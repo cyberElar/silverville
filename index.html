@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9f0f5">
+<title>Silverville · 银溪河谷三维沙盘</title>
+<link rel="icon" href="data:,">
+<style>/*STYLES*/</style>
+</head>
+<body>
+<main id="viewport" aria-label="Silverville 三维城市沙盘">
+<canvas id="model" tabindex="0" aria-label="拖动旋转，右键平移，滚轮缩放。点击街区查看详情。"></canvas>
+<div id="labels"></div>
+</main>
+<header>
+<div class="brand">
+<svg viewBox="0 0 44 44" width="43" height="43" aria-hidden="true"><path fill="#136be0" d="M2 31 20 1h5l5 9L14 22q-3 3 1 5l9 4L10 41z"/><path fill="#1aaf88" d="m32 14 10 17-7 10H15l14-9q4-3 0-5l-8-4z"/></svg>
+<div><h1>Silverville</h1><p>银溪河谷城市沙盘</p></div></div>
+<nav id="views" class="glass">
+<button id="perspective" aria-pressed="true" data-i="cube">立体</button>
+<button id="plan" aria-pressed="false" data-i="plan">俯视</button>
+<button id="fly" aria-pressed="false" data-i="fly" title="从河面开始漫游">漫游</button>
+</nav>
+<div class="actions">
+<button class="glass" id="help" data-i="book" aria-label="模型说明" title="模型说明"><span>说明</span></button>
+<button class="glass" id="tag" data-i="label" aria-pressed="true" aria-label="地标标签" title="地标标签"><span>标签</span></button>
+<button id="export" data-i="save" aria-expanded="false" aria-controls="downloads">导出<span data-i="down"></span></button>
+</div>
+</header>
+<div class="glass menu" id="downloads" hidden>
+<button id="print" data-i="printer">制作图纸 <small>11 页 / A4</small></button>
+<button id="png" data-i="image">当前视角 <small>PNG</small></button>
+<button id="glb" data-i="cube">三维模型 <small>GLB</small></button>
+<div class="divider"></div>
+<button id="save" data-i="save">保存布局 <small>JSON</small></button>
+<button id="load" data-i="upload">载入布局</button>
+<input type="file" id="upload" accept=".json,application/json" hidden>
+</div>
+<div id="stats" aria-live="polite"></div>
+<div id="side">
+<button id="time" class="glass" aria-label="切换昼夜"></button>
+<button id="north" class="glass" title="朝向地图上方" aria-label="朝向地图上方">
+<svg id="needle" viewBox="0 0 44 44"><path d="M22 6 30 25 22 21 14 25Z" fill="#e9674e"/><path d="M22 38 14 25 22 23 30 25Z" fill="#537187"/></svg>
+</button>
+<div class="glass tools">
+<button id="plus" data-i="plus" title="放大" aria-label="放大"></button>
+<button id="minus" data-i="minus" title="缩小" aria-label="缩小"></button>
+<button id="fit" data-i="fit" title="重置视角" aria-label="重置视角"></button>
+</div>
+<button id="full" data-i="expand" class="glass" title="全屏" aria-label="全屏"></button>
+</div>
+<div class="dock glass" id="dock" aria-label="主题图层"></div>
+<div class="scale"><div id="bar"></div><span id="measure">50 mm</span></div>
+<div id="flight" class="glass" hidden><b id="height"></b><span>WASD 移动　空格 ↑　Shift ↓　拖动转向　Esc 退出</span></div>
+<nav id="scenes" hidden class="glass" aria-label="漫游机位"><button data-view="1">河心岛</button><button data-view="2">车站</button><button data-view="3">天际线</button><button data-view="4">市集</button></nav>
+<div id="editbar" class="glass" hidden><button id="undo" data-i="undo">撤销</button><button id="reset">恢复布局</button></div>
+<aside class="glass" id="detail" hidden>
+<div class="between"><div id="type"></div><button data-i="close" id="close" title="收起详情" aria-label="收起详情"></button></div>
+<h2 id="name"></h2><p id="description"></p>
+<div id="numbers"></div>
+<h3>手工制作</h3><p id="tip"></p>
+<div class="between" id="detailActions"><button data-i="fit" id="focus">近看</button><button id="swap" data-i="swap">互换位置</button></div>
+</aside>
+<div id="swapHint" class="glass" hidden>选择另一个街区来互换位置<button id="cancel">取消</button></div>
+<dialog id="guide">
+<div class="between"><h2>沙盘说明</h2><button data-i="close" onclick="this.closest('dialog').close()" aria-label="关闭说明"></button></div>
+<p>Powerville 右上地块。上游在图上方，风向与河水相反。支流、岛屿和街区是本版的设计选择。点击右侧指南针可让地图上方回正。</p>
+<div class="facts"><div><b>600 × 450</b>底板尺寸 / mm</div><div><b>16</b>可交换地块</div><div><b>600</b>住宅套数</div></div>
+<h3>查看与调整</h3>
+<p>按 W、A、S、D 从当前角度开始飞行，或点「漫游」从河道上空出发。空格升高，Shift 降低，拖动转向，滚轮变焦，Esc 返回全城。数字键 1 至 4 可切换机位。自由镜头能穿过建筑。漫游时，1 mm 模型高度对应 1 m 场景高度。</p>
+<p>上游车站与外围城区是漫游布景。住宅统计、GLB 导出和制作图纸限于中间的课堂沙盘。</p>
+<p>拖动旋转，右键拖动平移，滚轮缩放。触屏可用双指平移和缩放。点击街区可查看尺寸和制作方法，再选「互换位置」调整布局。底部按钮用于查看各类设施。</p>
+<h3>从模型到实物</h3>
+<p>200 栋独栋、100 户联排和 300 套公寓按户数建模。底板尺寸暂定，课件第 7 页与项目书第 2 页规定不同，请先向老师确认再切板。导出图纸时选择 A4 横向、实际大小，先用 50 mm 标尺校准。</p>
+<h3>设计假设</h3>
+<p>四类能源为风能、太阳能、生物质能和天然气，供电能力尚未测算。道路宽度和楼高为手工模型尺寸。布局保存在当前浏览器，建议导出 JSON 留档。</p>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<div id="wait">正在装配银溪河谷…</div>
+<script>/*APP*/</script>
+</body>
+</html>

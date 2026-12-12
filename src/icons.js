@@ -1,0 +1,26 @@
+const paths={
+  sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+  moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+  fly:'M3 11 21 3l-8 18-2-8zM11 13 21 3',
+  cube:'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10',
+  plan:'M3 3h7v8H3zM14 3h7v5h-7zM3 15h7v6H3zM14 12h7v9h-7z',
+  label:'M3 4h10l8 8-9 9-9-9zM8 8h.01M8 7a1 1 0 1 0 0 2 1 1 0 1 0 0-2',
+  book:'M3 4c4-1 6 0 9 2 3-2 5-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2zM12 6v15',
+  save:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',down:'m5 9 7 7 7-7',
+  upload:'M12 15V3m-5 5 5-5 5 5M3 15v5h18v-5',printer:'M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11h.1',
+  image:'M3 3h18v18H3zM3 17l5-5 3 3 4-5 6 7M8 7a1 1 0 1 0 .1 0',
+  plus:'M12 5v14M5 12h14',minus:'M5 12h14',close:'M6 6l12 12m0-12L6 18',
+  expand:'M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4',fit:'M12 2v3m0 14v3M2 12h3m14 0h3M12 5a7 7 0 1 0 .1 0M12 10a2 2 0 1 0 .1 0',
+  undo:'M8 4 3 9l5 5M4 9h10a6 6 0 0 1 0 12H9',swap:'M3 7h17l-4-4M21 17H4l4 4',
+  map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
+  home:'M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7',
+  civic:'M2 9h20L12 3 2 9Zm2 3v6m5-6v6m6-6v6m5-6v6M2 21h20',
+  transit:'M5 20v1m14-1v1M4 6q0-3 3-3h10q3 0 3 3v12H4ZM4 12h16M8 15h.1m8 0h.1M9 6h6',
+  bolt:'M14 2 4 14h7l-1 8 10-13h-7z',
+  leaf:'M5 19Q-3 6 20 3q2 20-13 16M3 22 15 9',
+  wind:'m12 12-1 10h2l-1-10M12 12 3 8l3-2 6 6 2-10 2 3-4 7 9 3-3 2-6-5',
+  water:'M2 9q3-3 6 0t6 0q3-3 8 0M2 15q3-3 6 0t6 0q3-3 8 0',
+  tower:'M3 21h18M5 21V8h6v13m0-12V3h8v18M8 12v1m0 3v1m7-10v1m0 3v1m0 3v1',
+  bridge:'M2 17h20M2 13q10-17 20 0M6 9v8m12-8v8M12 6v11'
+};
+export const icon=(key,s=18)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>';

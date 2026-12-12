@@ -1,0 +1,291 @@
+import { corners } from './scene.js';
+
+function pathOf(points, closed = true) {
+  const path = new Path2D();
+  for (const [x, y] of points) path.lineTo(x, y);
+  if (closed) path.closePath();
+  return path;
+}
+
+// Silhouette of an extruded rectangle under parallel projection.
+function hull(points) {
+  const order = points.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  function half(list) {
+    const edge = [];
+    for (const p of list) {
+      while (edge.length > 1) {
+        const a = edge.at(-2), b = edge.at(-1);
+        if ((b[0]-a[0])*(p[1]-a[1]) > (b[1]-a[1])*(p[0]-a[0])) break;
+        edge.pop();
+      }
+      edge.push(p);
+    }
+    edge.pop();
+    return edge;
+  }
+  return [...half(order), ...half(order.reverse())];
+}
+
+const anchors = [
+  ['T1', '银溪站'], ['C1', '市政广场'], ['P1', '河心公园'], ['E1', '能源区'],
+  ['S2', '中小学校'], ['C4', '医院'], ['B1', '市集'], ['S3', '高中'],
+  ['P6', '林地公园'], ['B2', '办公园区'], ['P2', '球场'], ['B3', '工业区']
+];
+
+export function markers(canvas, data, images) {
+  const g = canvas.getContext('2d');
+  const palette = Object.fromEntries(data.categories.map(c => [c.key, c.color]));
+  const items = new Map([...data.blocks, ...data.zones, ...data.strips].map(b => [b.id, b]));
+  const mapBox = [[0, 0], [840, 0], [840, 594], [0, 594]];
+  let hits = [], labels = [];
+  const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
+
+  function paint(path, color) {
+    g.fillStyle = color;
+    g.fill(path);
+  }
+  function trace(path, color, width) {
+    g.strokeStyle = color;
+    g.lineWidth = width;
+    g.stroke(path);
+  }
+  function line(points, color, width) {
+    trace(pathOf(points, false), color, width);
+  }
+  function dot(x, y, radius, color) {
+    g.beginPath();
+    g.arc(x, y, radius, 0, Math.PI * 2);
+    g.fillStyle = color;
+    g.fill();
+  }
+
+  function hit(x, y) {
+    for (const l of labels) {
+      if (Math.abs(x - l.x) < l.w / 2 && Math.abs(y - l.y) < l.h / 2) return l.b;
+    }
+    g.save();
+    g.resetTransform();
+    const found = hits.find(item => {
+      if (!item.width && g.isPointInPath(item.path, x, y)) return true;
+      g.lineWidth = item.width || 4;
+      return g.isPointInStroke(item.path, x, y);
+    });
+    g.restore();
+    return found?.b;
+  }
+
+  function flatView(view, p, shapes, active) {
+    g.save();
+    g.transform(...p.ground);
+    g.drawImage(images[view.finish ? 1 : 0], 0, 0, 840, 594);
+    g.restore();
+    for (const { b, path, roof } of shapes) {
+      const muted = active && b.key !== active;
+      const color = muted ? '#ced5ce' : palette[b.key];
+      paint(path, color);
+      paint(path, '#15383650');
+      paint(roof, color);
+      trace(roof, '#32473a60', .65);
+      if (view.finish && !muted) {
+        paint(roof, b.key === 'D' ? '#ad6547' : '#788e93');
+        const top = corners(b).map(([x,y]) => p.project(x,y,b.h));
+        line(top.slice(0, 3), '#fffdf3', .8);
+        if (p.k > 1.8) {
+          for (let z = b.h - 2; z > 0; z -= 2.5) {
+            const ring = corners(b).map(([x,y]) => p.project(x,y,z));
+            g.save();
+            g.clip(path);
+            trace(pathOf(ring), '#ebf2f2', .8);
+            g.restore();
+          }
+        }
+      }
+    }
+  }
+
+  function feature(b, p, active, view) {
+    const selected = active === b.key;
+    const routes = b.key === 'grid' || b.key === 'bus';
+    const width = clamp(p.k * b.width, 2, 28);
+    if (routes && !selected && !view[b.key]) return;
+    for (const points of b.lines) {
+      const path = pathOf(points.map(([x,y]) => p.project(x,y)), !b.width);
+      hits.push({ b, path, width: b.width ? width + 5 : 0 });
+      if (selected) {
+        if (!b.width) paint(path, palette[b.key] + '45');
+        trace(path, '#173f37bb', width + 6);
+        trace(path, '#d3ff4c', width + 3.2);
+      }
+      if (routes || selected) {
+        if (routes && !selected) trace(path, '#fffdf6', width + 2);
+        if (b.key === 'grid') g.setLineDash([2.3 * width, 1.8 * width]);
+        trace(path, palette[b.key], width);
+        g.setLineDash([]);
+      }
+    }
+  }
+
+  function label(b, value, p, focused, selected) {
+    const [x,y] = p.project(b.x, b.y, b.h || 0);
+    if (x < -5 || x > p.width + 5 || y < -5 || y > p.height + 5) return;
+    const size = p.width < 500 ? 11 : 12;
+    g.font = '600 ' + size + 'px "Segoe UI Variable","Microsoft YaHei UI",sans-serif';
+    const w = Math.ceil(g.measureText(value).width) + 18, h = size + 10;
+    const gap = clamp(p.k * Math.min(b.w || 9, b.d || 9) * .65, 6, 55);
+    const dy = Math.max(24, h + gap), dx = w / 2 + gap + 8;
+    const choices = [[0,-dy],[dx,-dy*.75],[-dx,-dy*.75],[dx,0],[-dx,0],[0,dy],[dx,dy],[-dx,dy]];
+    let spot;
+    for (const [mx,my] of choices) {
+      const u = x + mx, v = y + my;
+      if (u < w/2 + 2 || u > p.width - w/2 - 2 || v < h/2 + 2 || v > p.height - h/2 - 2) continue;
+      if (labels.some(l => Math.abs(u-l.x) < (w+l.w)/2 + 4 && Math.abs(v-l.y) < (h+l.h)/2 + 4)) continue;
+      spot = { x:u, y:v, w, h, b };
+      break;
+    }
+    if (!spot) return;
+    labels.push(spot);
+    const dark = focused || selected;
+    const fill = focused ? '#083e35' : selected ? '#174535' : '#fffffff0';
+    const outline = dark ? '#d6ff52' : '#fdfefa';
+    const path = new Path2D();
+    path.roundRect(spot.x - w/2, spot.y - h/2, w, h, 5);
+    const link = [[x,y],[spot.x,spot.y]];
+    line(link, '#fffdf4e0', 2.8);
+    line(link, '#163b39', 1.15);
+    dot(x, y, 3, outline);
+    dot(x, y, 1.7, '#173b36');
+    g.save();
+    g.shadowBlur = 6;g.shadowOffsetY = 2;g.shadowColor = '#1a42353b';
+    paint(path, fill);
+    g.restore();
+    trace(path, dark ? outline : '#315f4d38', dark ? 1.5 : .8);
+    g.fillStyle = dark ? '#ffffff' : '#24483f';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(value, spot.x, spot.y + .5);
+  }
+
+  function draw(view, p, active, focus, fallback) {
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    const width = Math.round(p.width * ratio), height = Math.round(p.height * ratio);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;canvas.height = height;
+    }
+    g.setTransform(ratio, 0, 0, ratio, 0, 0);
+    g.clearRect(0, 0, p.width, p.height);
+    g.lineJoin = 'round';g.lineCap = 'round';
+    hits = [];
+    labels = [];
+    const shapes = [];
+    for (const b of data.blocks) {
+      const [cx,cy] = p.project(b.x,b.y);
+      const r = p.k * (b.h + Math.max(b.w,b.d)) + 12;
+      if (cx < -r || cy < -r || cx > p.width + r || cy > p.height + r) continue;
+      const pts = corners(b);
+      const foot = pts.map(([x,y]) => p.project(x,y));
+      const roof = pts.map(([x,y]) => p.project(x,y,b.h));
+      shapes.push({b, path:pathOf(hull(foot.concat(roof))), roof:pathOf(roof), depth:cy});
+    }
+    shapes.sort((l,r) => l.depth-r.depth);
+    if (fallback) flatView(view, p, shapes, active);
+    const boundary = pathOf(mapBox.map(([x,y]) => p.project(x,y)));
+    if (active) {
+      // Remove only the veil over the chosen shapes, preserving shaded facades.
+      paint(boundary, '#f9faf36b');
+      g.save();
+      g.globalCompositeOperation = 'destination-out';
+      if (!fallback) {
+        for (const {b,path} of shapes) if (b.key === active) paint(path,'white');
+      }
+      g.restore();
+    }
+    const seam = [p.project(420,0),p.project(420,594)];
+    if (!view.finish) {
+      g.setLineDash([5,5]);
+      line(seam, '#254b4d86', 1);
+      g.setLineDash([]);
+      for (const [x,y] of seam) dot(x,y,2.2,'#32574e');
+    }
+    for (const b of data.zones) feature(b, p, active, view);
+    for (const [key, stops] of [['bus',data.stops],['grid',data.nodes]]) {
+      if (view[key] || active === key) for (const point of stops) {
+        const [x,y] = p.project(...point);
+        const radius = clamp(1.65*p.k, 2.4, 8);
+        dot(x,y,radius+1,palette[key]);dot(x,y,radius*.64,'#ffffff');
+      }
+    }
+    const selected = [];
+    function highlight(b,path,focused) {
+      const wide = b.w >= 7 || p.k > 3;
+      const thick = wide ? (p.width > 500 ? 8 : 5) : 2.5;
+      g.save();
+      // Draw the stroke outside only, leaving the small roofs and their edges visible.
+      const outside = new Path2D();
+      outside.rect(0,0,p.width,p.height);
+      outside.addPath(path);
+      g.clip(outside,'evenodd');
+      trace(path,'#16493ac7',thick + 3);
+      trace(path,'#d4ff38',thick + 1);
+      if (focused) trace(path,'#164639',2.2);
+      g.restore();
+    }
+    if (active === 'R') {
+      for (const strip of data.strips) {
+        const outline = corners(strip).flatMap(([x,y]) => [p.project(x,y),p.project(x,y,strip.h)]);
+        highlight(strip,pathOf(hull(outline)),strip.id === focus || strip.members.includes(focus));
+      }
+    }
+    for (const item of shapes) {
+      const { b, path, roof } = item;
+      hits.push(item);
+      if (active === b.key) {
+        selected.push(b);
+        if (b.key !== 'R') highlight(b,path,b.id === focus);
+        else if (!view.finish && p.k >= 1.5) trace(roof,b.id === focus ? '#0c473e' : '#fdffed',b.id === focus ? 2 : .9);
+      }
+      const roofIds = !view.finish && (!active || active === 'D' || active === 'R') &&
+        !anchors.some(([id]) => id === b.id) && b.id !== focus;
+      const room = p.k * Math.min(b.d,b.w) * p.v;
+      if (view.labels && roofIds && (!active || b.key === active) && room >= (b.key === 'R' ? 16 : 24)) {
+        const [x,y] = p.project(b.x,b.y,b.h);
+        g.save();
+        g.clip(roof);
+        g.fillStyle = ['D','A','R','E1','C4'].includes(b.key) ? '#263731' : 'white';
+        g.font = '700 ' + Math.min(12, Math.round(room * .55)) + 'px Segoe UI, sans-serif';
+        g.textAlign = 'center';g.textBaseline = 'middle';
+        const heading = view.yaw - b.a + (b.w < b.d ? Math.PI/2 : 0);
+        const angle = Math.atan2(Math.sin(heading)*p.v,Math.cos(heading));
+        g.translate(x,y);
+        g.rotate(angle);
+        if (Math.cos(angle) < 0) g.rotate(Math.PI);
+        g.fillText(b.id,0,0,Math.min(80,Math.max(b.w,b.d)*p.k*p.v*.86));
+        g.restore();
+      }
+    }
+    hits.reverse();
+    if (focus) {
+      const b = items.get(focus);
+      const value = b.members ? b.id + '  ' + b.w + ' mm' : b.cn ? b.id+'  '+b.cn : b.id;
+      label(b,value,p,true,true);
+    }
+    if (active && view.labels) {
+      if (active === 'R' && p.k >= 2.2) {
+        for (const strip of data.strips) {
+          if (strip.id !== focus && !strip.members.includes(focus)) label(strip,strip.id + '  ' + strip.w + ' mm',p,false,true);
+        }
+      }
+      for (const b of [...selected, ...data.zones.filter(z => z.key === active)]) {
+        if (b.id === focus) continue;
+        if (b.key === 'D' || b.key === 'R') continue;
+        const title = b.key === 'S' || !b.h ? b.cn : b.id;
+        label(b,title,p,false,true);
+      }
+    } else if (view.labels) {
+      const limit = p.width < 500 ? 4 : p.width < 820 ? 7 : 10;
+      for (const [id,name] of anchors.slice(0, p.k < 2 ? limit : anchors.length)) {
+        label(items.get(id),name,p,false,false);
+      }
+    }
+  }
+  return { draw, hit };
+}

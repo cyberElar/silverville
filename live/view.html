@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Silverville Live · 银溪河谷</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142733"><link rel="icon" href="data:,">
+<style>/* STYLE */</style>
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="银溪河谷三维城市。单击画面进入鼠标视角，按 Esc 释放。WASD 移动，双击空格切换飞行和步行。"></canvas>
+<div id="reticle" hidden aria-hidden="true"></div>
+<div id="releaseTip" hidden><span id="pilotMode">飞行</span>　·　Esc 释放鼠标</div>
+<div id="hud">
+<header>
+<div class="signature">
+<svg viewBox="0 0 46 46" width="41" height="41" aria-hidden="true"><path d="M7 24 21 5h10l-9 11H37l-4 5H13L4 32H0z" fill="#fff"/><path fill="#6ee4bd" d="M37 23h8L26 42H14l9-11H9l4-5h20l-4 5z"/></svg>
+<div><div class="word">Silverville</div><div class="subtitle"><i></i><span id="location">银溪河谷</span></div></div>
+</div>
+<nav class="tools glass" aria-label="显示设置">
+<button id="study" data-icon="map" aria-label="项目图例" title="项目图例 (G)"><span>项目图例</span></button>
+<button id="sound" data-icon="mute" title="环境音 SFX" aria-label="环境音" aria-pressed="false"></button>
+<button id="quality" data-icon="speed" title="画质设置" aria-label="画质设置"></button>
+<button id="help" data-icon="keyboard" aria-label="按键说明" title="按键说明"></button>
+<button id="hide" data-icon="eye" title="隐藏界面 (H)" aria-label="隐藏界面"></button>
+<button id="full" data-icon="full" title="全屏" aria-label="全屏"></button>
+</nav></header>
+<div id="options" hidden class="glass pop">
+<strong>画质</strong><div class="seg" id="tiers"><button data-tier="0">轻量</button><button data-tier="1" aria-pressed="true">均衡</button><button data-tier="2">精细</button></div>
+<label>水面倒影<input type="checkbox" id="mirror" checked></label>
+<label>动态阴影<input type="checkbox" id="shadow" checked></label>
+<label>显示帧率<input type="checkbox" id="showFPS"></label>
+<label for="lookSpeed">鼠标灵敏度 <output id="lookValue">100%</output></label>
+<input id="lookSpeed" type="range" min="20" max="220" step="5" value="100">
+</div>
+<div id="fps" hidden>FPS</div>
+<div id="hotspots" hidden></div>
+<div id="directions">
+<button class="glass" id="onFoot" data-icon="walk" title="从河心岛步行 (7)" aria-label="进入步行模式">步行</button>
+<div class="glass" id="daylight" role="group" aria-label="光照">
+<button aria-label="日间" title="日间" data-light="0" data-icon="sun"></button>
+<button aria-label="日落" title="日落" data-light="1" data-icon="evening" aria-pressed="true"></button>
+<button aria-label="夜间" title="夜间" data-light="2" data-icon="moon"></button>
+</div>
+<div class="glass" id="playbar">
+<button id="run" data-icon="pause" aria-label="暂停" title="暂停 (P)"></button>
+<button id="speed" aria-label="播放速度" title="播放速度">1×</button>
+</div>
+</div>
+<nav id="views" aria-label="选择观察点" class="glass">
+<button data-go="0" data-icon="valley" aria-pressed="true">全景</button>
+<button data-go="1" data-icon="walk">河心岛</button>
+<button data-go="2" data-icon="bus">公交</button>
+<button data-go="3" data-icon="train">城铁</button>
+<button data-go="4" data-icon="boat">游船</button>
+<button data-go="5" data-icon="map">总图</button>
+</nav>
+<div id="mapBox">
+<button id="mapButton" title="查看城市路网" aria-label="查看城市路网"><canvas id="radar" width="372" height="372"></canvas>
+<svg viewBox="0 0 20 20" width="15" height="15" id="compass"><path d="m10 1 7 17-7-5-7 5z" fill="white"/><path d="m10 1 7 17-7-5z" fill="#93b9c3"/></svg></button>
+</div>
+<div id="tips">单击画面锁定鼠标　 ·　WASD 移动　 ·　双击空格切换步行</div>
+<div role="status" id="notice" hidden></div>
+</div>
+<button id="reveal" aria-label="显示界面" data-icon="eye" hidden></button>
+<dialog id="atlas">
+<div class="between"><h2>课堂模型图例</h2><button data-icon="x" id="guideClose" aria-label="关闭图例"></button></div>
+<div id="guideChoices"></div>
+<div class="atlasGrid">
+<div class="diagram">
+<div class="guidePaper"><canvas id="guideMap" aria-label="可按类别查看的课堂底图"></canvas><div id="guideTags"></div></div>
+<div class="between caption"><span>水流 ↓　风向 ↑</span><span>1∶2500　600 × 450 mm</span></div>
+</div>
+<section class="facts"><h3 id="guideHeading"></h3><p id="guideBody"></p><div id="guideList"></div>
+<div class="caption">点选图号可在三维城市中定位。A1–C3 对应制作手册第 7–15 页。</div></section></div>
+</dialog>
+<dialog id="instructions">
+<div class="between"><h2>漫游银溪</h2><button data-icon="x" id="close" aria-label="关闭"></button></div>
+<p>沿着晚高峰的公交线过桥，看列车进站。点下方的机位可以随时回到河湾和商业街。</p>
+<dl>
+<dt>环顾四周</dt><dd>单击后移动鼠标</dd>
+<dt>释放鼠标</dt><dd>Esc</dd>
+<dt>前后左右</dt><dd>W A S D</dd>
+<dt>切换步行与飞行</dt><dd>双击空格 / F</dd>
+<dt>飞行升降</dt><dd>空格 / Shift</dd>
+<dt>跳跃 / 蹲下</dt><dd>步行时空格 / Shift</dd>
+<dt>加速</dt><dd>双击 W 或按住 R</dd>
+<dt>切换机位 / 岛上步行</dt><dd>1 – 6 / 7</dd>
+<dt>课堂模型图例</dt><dd>G</dd>
+<dt>暂停 / 光照 / 隐藏界面</dt><dd>P / T / H</dd>
+<dt>回到全景</dt><dd>1</dd>
+</dl>
+<p>滚轮变焦，右上角画质设置中可调灵敏度。若浏览器不允许锁定指针，可在窗口内移动鼠标环视，移到边缘持续转向。触屏拖动转向，双指缩放。</p>
+<p>步行沿街区和河岸移动，请从桥面过河。建筑按地块边界阻挡，街景小物、行人和车辆没有碰撞。飞行可直接穿越建筑。</p>
+<p>这是一份城市设计演示，交通按编排的时刻表运行。需要实体制作尺寸时，请使用原版课堂沙盘。</p>
+</dialog>
+<div id="loading">
+<div class="word">Silverville</div><progress max="100" value="8"></progress><p id="loadingText">正在加载河谷和街道…</p>
+</div>
+<script id="meshData" type="application/octet-stream">@@MESH@@</script>
+<script id="routes" type="application/octet-stream">@@ROUTES@@</script>
+<script>/* APPLICATION */</script>
+</body></html>

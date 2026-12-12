@@ -1,0 +1,12 @@
+html,body{background:#e5ede8;color-scheme:light;overflow:auto}
+#atlas{display:block;position:relative;inset:auto;max-height:none;margin:clamp(8px,2vw,26px) auto;box-shadow:0 6px 45px #072c2117}
+#movingMap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#links{display:flex;gap:15px}#links a{color:#185a4a;font-weight:600;text-underline-offset:4px}
+#atlas #guideChoices{margin-top:20px}
+#transit{display:flex;gap:5px;align-items:center;color:#385b52;margin-top:12px}
+#transit button{color:#fff;background:#226452;padding:7px 13px;min-height:32px}
+#transit button:hover{color:#203c40}
+#transit span{font-size:13px;padding-left:8px}
+#atlas:not([data-section=travel]):not([data-section=nature]) #transit{display:none}
+#result{background:#e2ede2;font-size:13px;padding:11px 12px;border-radius:6px;line-height:1.6}
+@media(max-width:710px){#links{font-size:12px;gap:9px}#atlas h2{font-size:17px}#atlas>.between{align-items:start;flex-direction:column;gap:10px}#transit{flex-wrap:wrap}#transit span{font-size:12px;display:block;width:100%;padding:6px 0}}

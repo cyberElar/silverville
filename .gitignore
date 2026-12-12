@@ -1,0 +1,10 @@
+node_modules/
+.superpowers/
+tmp/
+__pycache__/
+*.pyc
+*.blend[0-9]*
+*.lnk
+/Silverville-Live-Package.zip
+/Unit 6 Powerville & Slides 2026-27.pptx
+/Unit 6 Powerville Project 2026-27.pdf
