@@ -2,7 +2,9 @@
 
 查看[双语城市规划、模拟与答辩资料](docs/planning/README.md)。
 
-手工搭建和分工请用 **[双 A2 互动沙盘](Silverville-A2.html)**。在 GitHub 文件页点 **Download raw file**，用 Chrome 或 Edge 打开下载的 HTML，单个文件即可离线使用。
+本周实体初版使用 **[双人手工包](output/Silverville-Workshop.zip)**。先量单张底板，再看[采购表](output/Silverville-Supplies.xlsx)和[图解指南](output/pdf/Silverville-Workshop.pdf)。指南第 2 页列材料，第 6 页是展示图例，第 10 页画出了水面和河岸高差。小板与 A2 各有一套纸样，均可用 A4 拼贴。全程可以手工完成，[打印件](output/Silverville-Print.zip)仅供选用。[重建与核对方法](live/board/schoolkit/README.md)。
+
+查位置和朝向可用 **[双 A2 互动沙盘](Silverville-A2.html)**。在 GitHub 文件页点 **Download raw file**，用 Chrome 或 Edge 打开下载的 HTML，单个文件即可离线使用。手工包采用新版风能、太阳能、核能和天然气。下方原版图纸与互动沙盘的 E3 仍为沼气，制作时请用手工包内的定位图和能源标牌。
 
 搜索 `Apartments` 可同时高亮 6 栋公寓。点「搭建清单」按左右板导出 CSV。切换「搭建版」和「成品版」会保留镜头和选区，两版共用 348 个编号。
 
