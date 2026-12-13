@@ -1,5 +1,7 @@
 # Silverville 银溪河谷
 
+查看[双语城市规划、模拟与答辩资料](docs/planning/README.md)。
+
 手工搭建和分工请用 **[双 A2 互动沙盘](Silverville-A2.html)**。在 GitHub 文件页点 **Download raw file**，用 Chrome 或 Edge 打开下载的 HTML，单个文件即可离线使用。
 
 搜索 `Apartments` 可同时高亮 6 栋公寓。点「搭建清单」按左右板导出 CSV。切换「搭建版」和「成品版」会保留镜头和选区，两版共用 348 个编号。

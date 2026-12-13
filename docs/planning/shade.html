@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>温差和遮阴 · Air temperature and shade</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#113d3a;background:#fafbf7;font:14px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+article{padding:17px 19px;max-width:880px;margin:auto}
+h2{font-size:18px;line-height:1.35;margin:0 0 5px}
+p{margin:4px 0;color:#425d58}small{font-size:12px;color:#48645e}
+.temps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.temps section{border-left:4px solid #b64e27;padding-left:12px}
+.temps section+section{border-color:#087482}
+.big{display:block;font-size:25px;line-height:1.4;font-weight:700;color:#a64623}
+.temps section+section .big{color:#076a7a}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;margin:9px 0}
+output{font-size:21px;font-weight:700}
+button{font:inherit;font-size:13px;margin-right:3px;color:#224e46;border:1px solid #9ebbb4;background:#fff;padding:4px 9px;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#15594b;color:white;border-color:#15594b}
+button:focus-visible,input:focus-visible{outline:3px solid #9d4a1a}
+input{accent-color:#156655;width:100%;margin:6px 0}
+.range{display:flex;justify-content:space-between;font-size:12px}
+.pen{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0;text-align:center}
+.plan{height:135px;overflow:hidden;position:relative;background:repeating-linear-gradient(90deg,#abc3b337 0 1px,transparent 1px 20px),repeating-linear-gradient(0deg,#abc3b337 0 1px,transparent 1px 20px),#f2eddd;margin:6px 0}
+.plan i,.plan em,.plan span{position:absolute;top:50%;left:50%;width:60px;height:60px;transform:translate(-50%,-50%)}
+.plan i{border:2px dashed #504734;z-index:1}
+.plan em{background:repeating-linear-gradient(-45deg,#237064 0px 4px,#387f74 4px 8px);opacity:.84}
+.plan span{background:#d34f27;border:2px solid white;border-radius:20px;width:13px;height:13px;z-index:2;box-shadow:0 0 0 1px #713627}
+.plan b{position:absolute;top:3px;left:7px;color:#435953;font-size:12px}
+.state{font-weight:700;font-size:14px}
+.state[data-in="false"]{color:#9b4822}
+.legend{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:12px;color:#365a55}
+.legend b:before{content:"";width:12px;height:10px;display:inline-block;vertical-align:-1px;margin-right:5px;border:1.5px dashed #504734}
+.legend b:nth-child(2):before{border:0;background:#287465}
+.legend b:nth-child(3):before{border:0;border-radius:50%;background:#d34f27}
+hr{border:0;border-top:1px solid #cddbd4;margin:18px 0}
+strong{font-weight:700}
+@media(max-width:440px){article{padding:13px}.temps,.pen{gap:8px}.temps section{padding-left:7px}.temps small{display:block}.big{font-size:21px}button{padding:4px 7px}body{font-size:13px}}
+</style></head><body>
+<article>
+<h2>同一对站点，温差会反向</h2>
+<p>Air temperature · 香港天文台总部 − 打鼓岭</p>
+<div class="temps"><section>06:00 · 清晨<span class="big">≈ +2.2 °C</span><small>22.2 − 20.0 °C</small></section>
+<section>14:00 · 午后<span class="big">≈ −1.0 °C</span><small>24.9 − 25.9 °C</small></section></div>
+<small>香港 1989–2007 年日变化均值读图约数，Lam 图 15。Hong Kong observations, approximate values. 银溪本地温差待测。</small>
+<hr>
+<h2>站棚向西移 1 米，谁能多遮一会儿？</h2>
+<p>Silverville · 阴影几何试算 / Shade only</p>
+<div class="tools"><output id="time" for="slider">15:00</output><nav><button data-min="600">10:00</button><button data-min="720">12:00</button><button data-min="900">15:00</button></nav></div>
+<input id="slider" aria-label="当地真太阳时 Local solar time" type="range" min="480" max="1020" value="900" step="5">
+<div class="range"><span>08:00</span><span>当地真太阳时 / Solar time</span><span>17:00</span></div>
+<div class="pen">
+<section><strong>居中 / Centered</strong><div class="plan"><b>↑ N</b><i></i><em></em><span></span></div><div class="state"></div></section>
+<section><strong>西移 / West 1 m</strong><div class="plan"><b>↑ N</b><i></i><em></em><span></span></div><div class="state"></div></section>
+</div>
+<div class="legend"><b>棚顶 Roof</b><b>阴影 Shade</b><b>观察点 Point</b></div>
+<p id="reason" aria-live="polite"></p>
+<small>北纬 23°，春分，3 × 3 m 棚顶高 3.5 m，观察点高 1.5 m。固定单点，无邻栋或树木遮挡。Equinox geometry at 23° N, one point. 阴影可移出图框。</small>
+<hr>
+<strong>08:00–17:00 总遮阴 / Total shade</strong>
+<p>居中 276 min · 西移 248 min</p>
+<p>下午 14–16 时多遮 58 分钟，整个时段少遮 28 分钟。 / 58 more minutes from 2 to 4 pm, 28 fewer overall.</p>
+</article>
+<script>
+const slider=document.querySelector('#slider');
+const time=document.querySelector('output');
+const buttons=document.querySelectorAll('button');
+function draw(){
+ const m=Number(slider.value);
+ const a=Math.PI/180;
+ const dx=2*Math.tan((m/60-12)*15*a)/Math.cos(23*a);
+ const dy=2*Math.tan(23*a);
+ time.value=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ for(const b of buttons)b.setAttribute('aria-pressed',Number(b.dataset.min)===m);
+ const inside=[0,1].map(shift=>Math.abs(dx-shift)<=1.5&&Math.abs(dy)<=1.5);
+ document.querySelectorAll('.plan').forEach((panel,i)=>{
+  panel.querySelector('i').style.marginLeft=(-i*20)+'px';
+  const shadow=panel.querySelector('em');
+  shadow.style.marginLeft=((dx-i)*20)+'px';
+  shadow.style.marginTop=(-dy*20)+'px';
+  const text=panel.nextElementSibling;
+  text.dataset.in=inside[i];
+  text.textContent=inside[i]?'有遮阴 · Shaded':'日晒 · In sun';
+ });
+ document.querySelector('#reason').textContent=inside[0]===inside[1]?'当前两案相同。Both options agree.':inside[0]?'此时西移会失去遮阴。Moving west loses shade.':'此时西移可增加遮阴。Moving west adds shade.';
+}
+for(const b of buttons)b.onclick=()=>{slider.value=b.dataset.min;draw()};
+slider.oninput=draw;
+draw();
+</script></body></html>
