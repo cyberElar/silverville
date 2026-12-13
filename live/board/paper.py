@@ -17,9 +17,16 @@ root = Path(__file__).resolve().parents[2]
 tmp = root / "tmp/live/board"
 dest = root / "output/pdf"
 dest.mkdir(parents=True, exist_ok=True)
-data = json.loads((tmp / "layout.json").read_text(encoding="utf-8"))
-categories = {c["key"]: c for c in data["categories"]}
-zones = {z["id"]: z for z in data["zones"]}
+
+
+def use_layout(layout):
+    """Select the source for drawing, including standalone hand-building kits."""
+    global data, categories, zones
+    data = layout
+    categories = {c["key"]: c for c in data["categories"]}
+    zones = {z["id"]: z for z in data["zones"]}
+
+
 ink = "#173b3c"
 jade = "#006957"
 sub = "#4b6563"
@@ -207,8 +214,10 @@ def ground(p, finish=False, printed=False):
         p.text(820, 8.4, "840 × 594 mm", 3.8, "num", sub, "right")
 
 
-def footprints(p, left):
-    for pin in json.loads((tmp / "callouts.json").read_text()):
+def footprints(p, left, pins=None, blocks=None):
+    if pins is None:
+        pins = json.loads((tmp / "callouts.json").read_text())
+    for pin in pins:
         u, v = pin["x"], pin["y"]
         if (u < 420) != left:
             continue
@@ -218,7 +227,7 @@ def footprints(p, left):
         p.rect(u - width / 2, v - height / 2, width, height, white, ink, .2, .85)
         size = 2.36 if pin["key"] == "R" else 3.05
         p.text(u, v + size * .35, pin["id"], size, "num", ink, "center")
-    for b in data["blocks"]:
+    for b in data["blocks"] if blocks is None else blocks:
         if (b["x"] < 420) != left:
             continue
         p.c.saveState()
@@ -409,6 +418,7 @@ def raster(file, prefix, width):
 
 
 if __name__ == "__main__":
+    use_layout(json.loads((tmp / "layout.json").read_text(encoding="utf-8")))
     panels()
     key_sheet()
     texture("build")

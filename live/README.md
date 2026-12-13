@@ -14,6 +14,13 @@
 
 机位切换会将公交、列车和船只调到较容易看清的时间点。移动相机可退出跟随。动态交通使用编排的轨迹，船只与列车有自己的往返周期。自由漫游相机可以穿过建筑物，未模拟完整的碰撞或真实客流。环境音默认关闭。
 
+## 在 Blender 中查看完整城区
+
+- 日常查看用 `Silverville-Realtime.blend`。打开后鼠标移到 3D 视口，按 Z 选择「渲染」，然后按空格播放。首次切换时 EEVEE 会编译着色器。按 Z 选择「实体」可快速调整机位。
+- 实时版使用日间光照，视口采样 1 次，F12 出图采样 32 次。树木根据场景活动相机的位置和焦距选择三档细节。自由环视时，树木仍以活动相机为准。要让树木细节跟随新视角，可在实时版中用 Ctrl + Alt + 数字小键盘 0 把相机对齐当前视图。
+- 精细视频使用 `Silverville-Live.blend`。文件选择 Cycles 的 GPU 计算，预览像素尺寸为 2，正式输出 1920 × 1080。Cycles 计算后端由各台电脑的 Blender 偏好设置决定。使用兼容的 NVIDIA RTX 显卡时，在「编辑 → 偏好设置 → 系统 → Cycles 渲染设备」里选择 OptiX 并勾选显卡。
+- 两版共享行人的步态模型，每个人沿各自的轨迹移动。要编辑一人的路线，选择对应的集合实例。修改步态模型会影响同一组行人。
+
 ## 场景与实体
 
 `Silverville-Live.blend` 用 Blender 5.3.1 保存。右上角场景菜单可切换到以下两个场景。
@@ -43,6 +50,7 @@ python -B live/check_motion.py 60
 python -B live/kit.py
 $blender = 'D:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe'
 & $blender -b --factory-startup --python-exit-code 1 -P live/city.py
+& $blender -b --factory-startup Silverville-Live.blend --python-exit-code 1 -P live/realtime.py
 node live/bundle.mjs
 node --test live/test.mjs
 & $blender -b --factory-startup Silverville-Live.blend --python-exit-code 1 -P live/render.py -- school

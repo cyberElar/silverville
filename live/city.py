@@ -33,8 +33,13 @@ sc.name='01 • Silverville Live | 银溪河谷'
 sc.unit_settings.system='METRIC';sc.unit_settings.scale_length=1;sc.unit_settings.length_unit='METERS'
 sc.render.engine='CYCLES';sc.render.fps=FPS;sc.frame_end=END
 sc.sync_mode='FRAME_DROP'
+sc.cycles.device='GPU'
 sc.cycles.samples=24
-sc.cycles.preview_samples=3
+sc.render.preview_pixel_size='2'
+sc.cycles.preview_samples=8
+sc.cycles.use_preview_denoising=True
+sc.cycles.preview_denoising_start_sample=2
+sc.cycles.preview_denoiser='AUTO'
 sc.cycles.use_denoising=True;sc.cycles.max_bounces=4
 sc.cycles.diffuse_bounces=2;sc.cycles.glossy_bounces=3
 sc.cycles.sample_clamp_indirect=3

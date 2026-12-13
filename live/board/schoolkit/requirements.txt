@@ -1,0 +1,9 @@
+numpy>=2.0
+shapely>=2.1
+manifold3d>=4.0
+trimesh>=4.0
+lib3mf>=2.4
+Pillow>=10.0
+reportlab>=4.2
+pypdf>=5.0
+pypdfium2>=4.30
