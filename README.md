@@ -9,6 +9,7 @@
 | 贴到底板上的定位图 | [两页 A2](output/pdf/Silverville-A2.pdf) |
 | 分工、下料和剪标牌 | [两页 A4](output/pdf/Silverville-Key.pdf) |
 | 编辑手工模型 | [双视图 Blender 文件](Silverville-A2.blend)，在右上角 View Layer 切换 |
+| 在 Blender 中实时看城区 | [日间实时版](Silverville-Realtime.blend)，按 Z 选择「渲染」，空格播放 |
 | 展示完整城区 | [精细 Blender 母版](Silverville-Live.blend) · [1080p 短片](Silverville-Live.mp4) · [离线漫游](Silverville-Live.html) |
 
 两张 A2 竖放并排，整板为 840 × 594 mm。按 100% 实际大小单面打印，核对 50 mm 标尺。左页右边和右页左边各裁掉 6 mm 打印纸，沿板缝对齐，外侧各留 6 mm。旧版 Field Kit 和 Housing 表采用 600 × 450 mm 坐标。

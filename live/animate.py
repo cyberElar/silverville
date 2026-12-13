@@ -44,6 +44,14 @@ def gait(assets):
         curves(target,fields)
         assets[root]=obj
 
+def instance_walker(obj, prototype):
+    # One shape-key evaluation per walking cycle. Each traveller still follows
+    # an independent route, with an individual heading and scale.
+    obj.instance_type = 'COLLECTION'
+    obj.instance_collection = prototype
+    obj.empty_display_size = .14
+
+
 def actor_animation(motion,library):
     assets={key:list(value.objects)[0]for key,value in library.items()}
     gait(assets)
@@ -80,7 +88,10 @@ def actor_animation(motion,library):
         times=(frames-1)/FPS+offset
         if period:times=times%period
         keep=(times>=0)&(times<=path[-1,0])
-        obj=bpy.data.objects.new('%s • %04d'%(control,i),assets[control].data)
+        mesh = None if segment == 'foot' else assets[control].data
+        obj=bpy.data.objects.new('%s • %04d'%(control,i),mesh)
+        if segment == 'foot':
+            instance_walker(obj, library[control + '_0'])
         groups[segment].objects.link(obj)
         obj.scale=(actor['k'],)*3
         obj['route']=actor['route']
