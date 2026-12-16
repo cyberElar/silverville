@@ -1,6 +1,6 @@
-# Silverville 双人手工包
+# 历史手工包 · 小板与双 A2
 
-下载 [整包](../../../output/Silverville-Workshop.zip) 后先解压。直接阅读[制作指南](../../../output/pdf/Silverville-Workshop.pdf)或使用[采购与核价表](../../../output/Silverville-Supplies.xlsx)。独立的[打印包](../../../output/Silverville-Print.zip)是整包中的选配子集。文件可离线打开，商品示例链接仅用于查规格。
+> **当前下料使用 [首期 1∶1200 的构建与核对说明](../phase1/README.md)。** [当前整包](../../../output/Silverville-Workshop.zip) 覆盖两张实测底板，共 267 件主体，四种发电设施都在板内。以下内容仅用于旧档案的历史检索，请勿混用。要复现旧版，请在对应历史版本的独立检出目录中运行旧命令。
 
 ## 怎么选版本
 
@@ -14,7 +14,7 @@
 - 02 给出 272 件的加工人、落板、中心位置、外形及模板。03 把 348 个原始编号映射到每一件。全城 600 户，公寓每栋 50 套，联排 24 段保留原户号。L18 单独保留 R073，以便查回现有底图。
 - 04 第 1 页可铺在整张模型板上作下料样。第 2 页规定叠法，第 3 页是方条切尺，第 4 至 6 页是草皮和水面贴片及其位置，第 7 页是可剪屋顶和标牌。手工高度就板厚取整，底面不变。
 - 立体岸先读指南第 10 页，再用 05。先在底座铺衬纸和透明片，再加垫高的干岸和岛，最后架桥。05 第 1 页竖向，后面横向。若赶工，可只用 04 第 5 页的水片。两种做法共用草皮样。
-- 四种能源分别为风能、太阳能、核能、天然气。E1、E3、E4 是区域来源的示意，E2 是放大样片，S3 再标出屋顶光伏。G1 表示接入点。老师是否分别认可区外供电仍需核对。原有互动网页和 Blender 保留原方案，勿混用旧能源标牌。
+- 四种能源分别为风能、太阳能、核能、天然气。E1、E3、E4 是区域来源的示意，E2 是放大样片，S3 再标出屋顶光伏。G1 表示接入点。老师是否分别认可区外供电仍需核对。互动沙盘的手工预览使用这组标识，原版 Blender 和旧图纸保留原方案。
 - 采购表 C5 选尺寸，F5 选出纸方式，C8 选河岸。选项会调整需补量。未填单价的物料单独计数，零表示免费。K 列是登记已购的下拉框。F 列是开工前库存。可用通用 CSV 和指南第 2 页代替表格软件。
 
 ## 从仓库根目录重建
@@ -37,6 +37,24 @@ node --test live/board/board.test.mjs
 node live/board/schoolkit/purchase.mjs
 & $kitPython -B live/board/schoolkit/build.py --xlsx tmp/scratch/school-kit/Silverville-Supplies.xlsx
 & $kitPython -B live/board/schoolkit/verify.py
+```
+
+## 网页预览
+
+`view_data.py` 从手工包的下料记录、桥面和剪贴轮廓生成 `live/board/workshop.json`，供离线页绘制实物预览。板面取 A2 档，手工屋面按纸贴样式做浅折面，门窗和木纹为示意。两种网页视图的高度与清单按手工板厚统一，原始 Blender 网格保持不变。
+
+更换布局时，先完成定位图、纹理和网格的原版生成流程，再按下列顺序生成同一份布局的手工包和预览。默认读取发布页，环境变量只在首次带入更新后的布局时使用。
+
+```powershell
+$env:SILVERVILLE_KIT_LAYOUT = 'tmp/live/board/layout.json'
+try {
+    & $kitPython -B live/board/schoolkit/view_data.py
+    & $kitPython -B live/board/schoolkit/build.py
+} finally {
+    Remove-Item Env:SILVERVILLE_KIT_LAYOUT
+}
+npm run build:a2
+node --test live/board/board.test.mjs
 ```
 
 ## 复核范围

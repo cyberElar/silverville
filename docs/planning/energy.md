@@ -1,5 +1,7 @@
 # 12 题证据自查与追问｜Energy Defense Audit
 
+> **首期更新**　实体和教学模拟以 [1∶1200 互动沙盘](../../Silverville-A2.html)、[承载力试算](../../Silverville-Capacity.html) 与 [案例和协商表](../../output/pdf/Silverville-Capacity.pdf) 为准。首期 E3 为临水微型核电，四种电源均在板内。下文保留原漫游和早期研究的测量口径，站距、光伏面积和区外供电假设不能直接套用。
+
 **结论与边界｜Working conclusion**　以高温日傍晚能否维持关键服务为检验，提议采用天然气联合循环、核能、太阳能光伏，另加陆上风电。选型是假设方案。课堂规则由同学确认。校方能否接受区外电源仍需核实。 / Test the proposed gas, nuclear, solar and onshore wind portfolio against a hot evening. Confirm whether grid imports qualify.
 
 这是一份备课核查表。每题先读英文问题，再用模型指出证据、解释局限并复算。题号按教师 PDF 第 3–4 页，评分看第 6–7 页。 / A rehearsal checklist. Use the model, explain the evidence and reproduce the calculations in your own words.

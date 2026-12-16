@@ -1,5 +1,7 @@
 # Silverville 逐题讨论清单｜Rubric & Oral Defense
 
+> **首期更新**　实体和教学模拟以 [1∶1200 互动沙盘](../../Silverville-A2.html)、[承载力试算](../../Silverville-Capacity.html) 与 [案例和协商表](../../output/pdf/Silverville-Capacity.pdf) 为准。首期 E3 为临水微型核电，四种电源均在板内。下文保留原漫游和早期研究的测量口径，站距、光伏面积和区外供电假设不能直接套用。
+
 先按老师的要求做独立核查，再由每位同学检验自己的理解。下表记录证据、可能扣分的位置和补救办法。状态代表准备程度，分数由老师评定。
 
 The audit checks each criterion before rehearsal. The team should verify the evidence and explain the reasoning in its own words. Readiness is not a predicted grade.

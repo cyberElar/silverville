@@ -1,0 +1,46 @@
+#tourPanel[hidden],#tourNotes[hidden],#tourNotes div[hidden]{display:none}
+body.sv-touring main>aside>:not(#tourPanel){display:none!important}
+body.sv-touring main>aside{display:block;background:white}
+body.sv-touring main{--rail:clamp(320px,26vw,405px)}
+body.sv-touring .closeups{visibility:hidden}
+#tourPanel{display:flex;flex-direction:column;gap:16px;overflow-y:auto;height:100%;padding:20px 21px;color:var(--ink)}
+#tourPanel>*{flex:none}
+#tourPanel h2{font-size:clamp(22px,1.8vw,31px);letter-spacing:-.025em;margin:3px 0 10px;line-height:1.16}
+#tourPanel p{font-size:clamp(15px,1.08vw,18px);margin:8px 0 0;line-height:1.52}
+#tourPanel strong{font-size:clamp(15px,1.12vw,18px);line-height:1.35}
+#tourPanel select{width:100%;height:37px;border:1px solid #b9d0c8;border-radius:6px;background:white;padding:0 7px}
+.tour-top,.tour-buttons{display:flex;align-items:center;justify-content:space-between}
+#tourPanel button{background:#eff4f2;gap:8px}
+#tourPanel button:hover{background:#d8eee4}
+#tourPanel button[data-step=next],#tourPanel .tour-data{background:var(--jade);color:white}
+#tourPanel .tour-data{font-size:15px;min-height:41px}
+#tourPanel .tour-ask{padding:13px 14px;background:#e8f4eb;border-left:3px solid var(--jade)}
+#tourPanel .tour-ask b{color:var(--jade)}
+#tourPanel small{font-size:11px;font-weight:500}
+#tourNotes{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#tourNotes div,#tourNotes span,#tourNotes i{position:absolute;top:0;left:0}
+#tourNotes span{font-size:clamp(13px,1.04vw,17px);background:#fffffffa;color:#163f3a;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px #133b3440;border-radius:5px;padding:4px 9px}
+#tourNotes b{color:#087461;margin-right:2px}
+#tourNotes i{height:1px;background:#255445;transform-origin:left center}
+#tourNotes div:after{content:'';position:absolute;left:-4px;top:-4px;width:6px;height:6px;background:#145e52;border:1.5px solid white;border-radius:50%}
+@media(max-height:840px){#tourPanel{gap:10px;padding:12px 16px}#tourPanel h2{font-size:22px}#tourPanel p{line-height:1.4;font-size:15px}#tourPanel .tour-ask{padding:10px 12px}}
+@media(max-width:760px){body.sv-touring .closeups{display:none}#tourPanel{padding:12px}}
+/* At laptop browser heights the stop selector already shows the full headline. */
+@media(min-width:761px) and (max-height:715px){
+  #tourPanel{gap:8px;padding:10px 14px}
+  #tourPanel .tour-top{order:-2}
+  #tourPanel h2{display:none}
+  #tourPanel select{font-size:15px;font-weight:650;height:35px}
+  #tourPanel .tour-buttons button,#tourPanel .tour-top button{min-height:30px}
+  #tourPanel p{font-size:14.5px;line-height:1.33;margin-top:5px}
+  #tourPanel .tour-ask{padding:8px 11px}
+  #tourPanel .tour-data{min-height:35px}
+  #tourPanel [data-step=reset]{min-height:31px}
+}
+@media(min-width:761px) and (max-height:620px){
+  #tourPanel{gap:6px;padding-block:8px}
+  #tourPanel .tour-top b{display:none}
+  #tourPanel .tour-top{position:absolute;top:8px;right:14px}
+  #tourPanel .tour-buttons{margin-right:84px}
+  #tourPanel p{font-size:14px}
+}
