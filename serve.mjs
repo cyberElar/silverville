@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 const port=Number(process.env.PORT||5177);
 const pages = new Map([
   ['/','Silverville-A2.html'],
+  ['/Silverville-Capacity.html','Silverville-Capacity.html'],
   ['/Silverville-A2.html','Silverville-A2.html'],
   ['/Silverville-Live.html','Silverville-Live.html'],
   ['/Silverville.html','Silverville.html']

@@ -1,6 +1,6 @@
 import {projection} from './scene.js';
 
-export const home = { x:420, y:297, yaw:0, tilt:.59, zoom:1 };
+export const home = { x:380, y:285, yaw:.075, tilt:.73, zoom:1 };
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 
 export function gestures(canvas, view, render, point, hover) {
@@ -12,13 +12,13 @@ export function gestures(canvas, view, render, point, hover) {
   }
   const transform = () => projection(view, canvas.clientWidth, canvas.clientHeight);
   function change() {
-    view.x = clamp(view.x, 0, 840);
-    view.y = clamp(view.y, 0, 594);
+    view.x = clamp(view.x, 0, 760);
+    view.y = clamp(view.y, 0, 570);
     hover();
     render();
   }
   function fit() {
-    Object.assign(view, home, { tilt:view.tilt === 0 ? 0 : home.tilt });
+    Object.assign(view, home, view.tilt === 0 ? { tilt:0,yaw:0 } : {});
     change();
   }
   function zoom(factor, x = canvas.clientWidth/2, y = canvas.clientHeight/2) {

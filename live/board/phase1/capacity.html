@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f8f6">
+<link rel="icon" href="data:,">
+<title>Silverville · 城市承载力与邻城协作</title>
+<style>/* CSS */</style>
+<body>
+<header>
+  <div class="brand"><svg width="40" height="40" viewBox="0 0 46 46"><path d="M7 24 21 5h10l-9 11H37l-4 5H13L4 32H0z" fill="#076754"/><path d="M37 23h8L26 42H14l9-11H9l4-5h20l4-5z" fill="#3baa87"/></svg><b>Silverville</b><strong>城市承载力</strong></div>
+  <div class="controls"><label><span id="caseLabel">情景</span> <select id="scenario"></select></label><button id="lang" title="L">EN</button><button id="inputs">调整假设</button><button id="reset">重置</button><button id="return" hidden>回沙盘</button></div>
+</header>
+<nav aria-label="查看主题"></nav>
+<main><p>正在核对 600 户的出行路线…</p></main>
+<footer><span>银溪平原首期　1∶1200　教学推演</span><span>人口、负荷、班次、库存和交易均可调整。实际需求与邻城协议待核实。</span></footer>
+<dialog id="edit"><form method="dialog"><div class="dialogbar"><h2>调整情景假设</h2><button type="button" id="closeEdit">取消</button></div>
+<div id="fields"></div><div class="dialogfoot"><span>仅本次页面有效，所有主题共用。</span><button class="primary" id="apply">更新试算</button></div></form></dialog>
+<script type="application/json" id="city">@@PLAN@@</script>
+<script type="application/json" id="routes">@@ROUTES@@</script>
+<script type="application/json" id="references">@@REFERENCES@@</script>
+<img id="base" hidden alt="" src="data:image/png;base64,@@BASE@@">
+<script>/* APP */</script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+[
+  {
+    "title": [
+      "从地图读地形",
+      "Reading the river plain"
+    ],
+    "key": [
+      "两个人一起做，三个视角解释。",
+      "Two people, three planning perspectives."
+    ],
+    "body": [
+      "我们选了区域图右上方。平原便于连街，低洼地块也可能积水。先保留西北草地，拿到高程、洪水和土层资料再谈扩建。",
+      "Our site is in the northeast. Gentle terrain can make streets easier to connect. Low ground may collect water. We keep the northwest meadow open until we can check elevations, flood levels and soil."
+    ],
+    "ask": [
+      "两人共享制作，能否用三个职业视角汇报？",
+      "Can both of us share the build and cover all three roles?"
+    ],
+    "camera": [
+      380,
+      285,
+      800,
+      600,
+      0,
+      0
+    ],
+    "pins": [
+      [
+        "P6",
+        "发展预留草地",
+        "Open meadow"
+      ],
+      [
+        "P1",
+        "公共河心岛",
+        "Island park"
+      ],
+      [
+        "E3",
+        "临水选址",
+        "Proposed site"
+      ],
+      [
+        "E1B",
+        "南风向北",
+        "Wind to north"
+      ]
+    ],
+    "page": "overview",
+    "link": [
+      "看全城试算",
+      "City overview"
+    ]
+  },
+  {
+    "title": [
+      "下班后，谁能到河边？",
+      "A walk after work"
+    ],
+    "key": [
+      "四栋临河公寓，200 套住宅。",
+      "Four riverside buildings, 200 apartments."
+    ],
+    "body": [
+      "把住房、店铺和工作地连起来。河景可以吸引居民，步道和公园也要让没有河景房的人自由进入。租金和通勤成本仍需核实。",
+      "Homes, small shops and jobs share this route. A river view may attract new residents. Both banks stay open even to people who cannot afford a waterfront home. Rents and travel costs still need checking."
+    ],
+    "ask": [
+      "怎样证明普通家庭也能享用这些公共空间？",
+      "What would show that the waterfront is accessible to all?"
+    ],
+    "camera": [
+      383,
+      267,
+      370,
+      265,
+      -0.14,
+      0.65
+    ],
+    "pins": [
+      [
+        "A02",
+        "西岸住宅",
+        "West homes"
+      ],
+      [
+        "A06",
+        "东岸住宅",
+        "East homes"
+      ],
+      [
+        "M03",
+        "主街店铺",
+        "Local shops"
+      ],
+      [
+        "T1",
+        "银溪站",
+        "Rail station"
+      ],
+      [
+        "P1",
+        "免费公园",
+        "Public park"
+      ]
+    ],
+    "page": "living",
+    "link": [
+      "看居住与学位",
+      "Housing and schools"
+    ]
+  },
+  {
+    "title": [
+      "让岛成为休息的地方",
+      "A car-free island"
+    ],
+    "key": [
+      "两座步桥，零条车道。",
+      "Two footbridges. No traffic lanes."
+    ],
+    "body": [
+      "步行过桥，绕岛散步，在树荫下休息。只在岛头和部分岸段用石块护脚，大部分岸线保留草灌。石块位置是设计建议，仍需核实冲刷。",
+      "Walk across, take the loop or sit in the shade. We propose rock protection at the island tip and selected bank sections, leaving most edges planted. Flow and scour studies would guide the final locations."
+    ],
+    "ask": [
+      "局部护脚和植被能否清楚表现防侵蚀思路？",
+      "Does the model show how we would limit bank erosion?"
+    ],
+    "camera": [
+      380,
+      271,
+      165,
+      172,
+      -0.2,
+      0.73
+    ],
+    "pins": [
+      [
+        "RP7",
+        "岛头护脚",
+        "Stone toe"
+      ],
+      [
+        "T3W",
+        "西步桥",
+        "West footbridge"
+      ],
+      [
+        "BK2",
+        "休息点",
+        "Seating"
+      ],
+      [
+        "P8",
+        "小凉亭",
+        "Pavilion"
+      ],
+      [
+        "T4E",
+        "公共步道",
+        "Public walk"
+      ]
+    ],
+    "page": "water",
+    "link": [
+      "看岸线与水源",
+      "Banks and water"
+    ]
+  },
+  {
+    "title": [
+      "上学和上班走哪条路？",
+      "The morning trip"
+    ],
+    "key": [
+      "同一个起点，两条过河路线。",
+      "Same origin, different crossings."
+    ],
+    "body": [
+      "从 A03 到市政厅，步行过岛约 326 米，开车经南桥约 336 米。南北车桥各为双向四车道。送学还要检查校门能否及时落客。",
+      "From A03 to City Hall, walking across the island takes about 326 m. Driving via the south bridge takes 336 m. Both road bridges have two lanes each way. The school drop-off can still back up."
+    ],
+    "ask": [
+      "比较桥头、公交和校门，还需要哪种早高峰证据？",
+      "What other rush-hour evidence should we collect?"
+    ],
+    "camera": [
+      382,
+      272,
+      405,
+      275,
+      0.02,
+      0.26
+    ],
+    "pins": [
+      [
+        "T2",
+        "北桥",
+        "North bridge"
+      ],
+      [
+        "A03",
+        "出发",
+        "Start"
+      ],
+      [
+        "C1",
+        "市政厅",
+        "City Hall"
+      ],
+      [
+        "T5",
+        "南桥",
+        "South bridge"
+      ],
+      [
+        "S1",
+        "小学",
+        "Primary school"
+      ]
+    ],
+    "bus": true,
+    "page": "transport",
+    "home": "A03",
+    "dest": "C1",
+    "link": [
+      "比较步行、公交与驾车",
+      "Compare three routes"
+    ]
+  },
+  {
+    "title": [
+      "核电靠水，下游怎么办？",
+      "Protecting drinking water"
+    ],
+    "key": [
+      "E3 是候选地。水向南流。",
+      "E3 is provisional. Water flows south."
+    ],
+    "body": [
+      "参考机型 eVinci 的冷却和运行无需取河水。上游水源仍须调查，净水检测后再用。工业径流单独收集，异常时通知下游。若洪水或水源保护条件不满足，就调整场址。",
+      "The eVinci concept needs no water for cooling or operation. We would assess an upstream source, treat and test supplies, contain industrial runoff and warn downstream users. Flood or source-water conflicts would move E3 inland."
+    ],
+    "ask": [
+      "老师是否接受板外调查上游水源，并保留 E3 退让方案？",
+      "Can we study an upstream source beyond the board and keep an inland alternative for E3?"
+    ],
+    "camera": [
+      448,
+      118,
+      305,
+      280,
+      0.015,
+      0.2
+    ],
+    "pins": [
+      [
+        "W0",
+        "上游调查方向",
+        "Upstream study"
+      ],
+      [
+        "E3",
+        "微型核电候选地",
+        "Microreactor site"
+      ],
+      [
+        "B3",
+        "工业区",
+        "Industry"
+      ],
+      [
+        "W1",
+        "下游核查点",
+        "Water check"
+      ],
+      [
+        "C4",
+        "医院",
+        "Hospital"
+      ]
+    ],
+    "page": "water",
+    "link": [
+      "追踪上下游影响",
+      "Follow the water"
+    ]
+  },
+  {
+    "title": [
+      "风和光能否共享土地？",
+      "Wind above, solar below"
+    ],
+    "key": [
+      "三台风机，五片地面光伏。",
+      "Three turbines and five solar arrays."
+    ],
+    "body": [
+      "西南风机面向南风，北侧两片光伏共用检修通道。东南有三片独立阵列。共享土地可能减少道路占用，仍要检查阴影、检修和洪水。",
+      "Three turbines face the southerly wind. Two solar arrays share access in the southwest. Three more sit in the southeast. Shared access can save space, but shade, maintenance and flooding need checks."
+    ],
+    "ask": [
+      "四种电源都在板内，这样表达是否足够？",
+      "Do our four on-board power sources meet the brief?"
+    ],
+    "camera": [
+      380,
+      484,
+      795,
+      218,
+      -0.02,
+      0.67
+    ],
+    "pins": [
+      [
+        "E1B",
+        "迎南风",
+        "South wind"
+      ],
+      [
+        "E2",
+        "共用通道",
+        "Shared access"
+      ],
+      [
+        "E2D",
+        "独立阵列",
+        "Solar field"
+      ],
+      [
+        "S3",
+        "屋顶光伏",
+        "Rooftop PV"
+      ]
+    ],
+    "page": "cases",
+    "link": [
+      "查看四个城市案例",
+      "Four case studies"
+    ]
+  },
+  {
+    "title": [
+      "城市能承载多少人？",
+      "What limits growth?"
+    ],
+    "key": [
+      "600 户。首期试算 1,650 人。",
+      "600 homes. A test population of 1,650."
+    ],
+    "body": [
+      "首期假设下，19 时仍缺 150 kW。若入住增至 2,050 人，小学约缺 25 个学位，供水和污水处理也吃紧。先解决这些约束，再决定是否开发西北草地。",
+      "Our baseline has a 150 kW shortfall at 19:00. At 2,050 residents, the primary school needs about 25 more places. Water and sewer demand also exceed our assumptions. Address these gaps before building on the meadow."
+    ],
+    "ask": [
+      "哪些容量要补资料，哪些可以用明确的课堂假设？",
+      "Which limits need local evidence, and which can we model as assumptions?"
+    ],
+    "camera": [
+      380,
+      285,
+      800,
+      600,
+      0.035,
+      0.41
+    ],
+    "pins": [
+      [
+        "G1",
+        "供电上限",
+        "Grid limit"
+      ],
+      [
+        "P6",
+        "预留地",
+        "Reserved land"
+      ],
+      [
+        "C4",
+        "医院关键负荷",
+        "Hospital demand"
+      ],
+      [
+        "S1",
+        "学位",
+        "School places"
+      ]
+    ],
+    "grid": true,
+    "page": "power",
+    "link": [
+      "看 19 时电力缺口",
+      "Inspect 19:00 power"
+    ]
+  },
+  {
+    "title": [
+      "与邻城协商什么？",
+      "A deal with our neighbors"
+    ],
+    "key": [
+      "先核本城需求，再谈交换。",
+      "Protect local needs before trading."
+    ],
+    "body": [
+      "有余电时讨论白天外送，晚间争取备用。每天约需 2.15 吨食物，两岸分别收货。河水往南流，我们还应共享水质与洪水预警。所有交换都待双方确认。",
+      "Offer surplus power by day and seek evening support. About 2.15 tonnes of food a day arrive through two proposed routes. Share flood and water-quality alerts downstream. No agreements have been signed."
+    ],
+    "ask": [
+      "能否与邻组交换逐小时数据并共同做一次断路测试？",
+      "May we exchange hourly data with another group and test a road closure together?"
+    ],
+    "camera": [
+      380,
+      285,
+      800,
+      600,
+      0,
+      0.14
+    ],
+    "pins": [
+      [
+        "B1",
+        "西岸分拨",
+        "West deliveries"
+      ],
+      [
+        "M03",
+        "东岸周转",
+        "East deliveries"
+      ],
+      [
+        "W2",
+        "下游联络",
+        "Downstream alert"
+      ],
+      [
+        "RG1",
+        "雨水花园",
+        "Rain garden"
+      ]
+    ],
+    "page": "trade",
+    "link": [
+      "打开协商提案",
+      "Review the proposal"
+    ]
+  }
+]

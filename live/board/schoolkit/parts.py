@@ -2,6 +2,7 @@
 import csv
 import json
 import math
+import os
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -17,12 +18,21 @@ SIZES = {"S": .60, "A2": 1.0}
 SIZE_NAME = {"S": "S  小板", "A2": "A2  大板"}
 
 
-def released():
-    # The hand kit can be rebuilt in a fresh clone without Blender or its scratch data.
+def master_bytes():
+    # A full layout rebuild can supply its new layout before publishing the HTML.
+    if "SILVERVILLE_KIT_LAYOUT" in os.environ:
+        return Path(os.environ["SILVERVILLE_KIT_LAYOUT"]).read_bytes().strip()
     match = re.search(rb'<script id="data"[^>]*>([^<]*)</script>', MAP.read_bytes())
     if not match:
         raise ValueError("Missing offline layout in Silverville-A2.html")
-    data = json.loads(match.group(1))
+    return match.group(1).replace(b'\\u003c',b'<').strip()
+
+
+def released():
+    # The hand kit can be rebuilt in a fresh clone without Blender or its scratch data.
+    data = json.loads(master_bytes())
+    if data.get("revision") == "phase1-1200":
+        raise ValueError("旧版纸样只适用旧坐标。首期请运行 python -B live/board/phase1/build.py")
     # E1/3/4 are diagram symbols. E2 is a magnified roof sample, not a generation site.
     labels = {"E1": ("风能", "Wind"), "E2": ("屋顶光伏", "Solar PV"),
               "E3": ("核能", "Nuclear"), "E4": ("天然气", "Natural gas")}
