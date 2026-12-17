@@ -13,12 +13,14 @@ from tempfile import NamedTemporaryFile
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / 'live'))
 # Optional package directory from live/README.md. Prefer the active environment.
 if (ROOT / 'tmp/live-py/numpy').is_dir():
     sys.path.append(str(ROOT / 'tmp/live-py'))
 import numpy as np
 
 import baseline
+from riverfront import nuclear
 from geometry import batches, digest, encode, inputs, require
 from replay import EXTRAS, SHOPS, replay
 
@@ -26,7 +28,7 @@ OUTPUT = ROOT / 'tmp/live/closeup/face-runs.json'
 LANDMARKS = {
     'office': ('B2',), 'market': ('B1',), 'city': ('C1','C2','C3'), 'hospital': ('C4',),
     'campus': ('S1','S2'), 'sports': ('S3',), 'utility': ('E1','E2','G1'),
-    'industry': ('B3','E3','E4'),
+    'industry': ('B3','E4'),
 }
 FINISHES = ['', 'road','stripe','pavement','stone','ashlar','granite','stucco','brick',
             'concrete','roof','copper','iron','walnut','joinery','linen','slate','bark',
@@ -54,22 +56,28 @@ def check_hashes(assets):
     return actual['district']
 
 
-def landmark(batch, lot, source, codes):
+def check_triangles(batch, lot, expected, scale, base):
     # Inverse of live/city.py: the model uses (east, north, up), the web mesh (east, up, -north).
     co, si = math.cos(lot['a']), math.sin(lot['a'])
-    p = batch.xyz[batch.faces][:,:,[0,2,1]] * [.001,-.001,.001] - [lot['x'],lot['y'],.145]
-    local = p @ np.array([[co,-si,0], [si,co,0], [0,0,1]]) / lot['scale']
-    expected = np.asarray(source['points'])
+    p = batch.xyz[batch.faces][:,:,[0,2,1]] * [.001,-.001,.001] - [lot['x'],lot['y'],base]
+    local = p @ np.array([[co,-si,0], [si,co,0], [0,0,1]]) / scale
     require(local.shape == expected.shape and np.max(np.abs(local-expected)) <= .002,
             f'{batch.name}: source triangle order or position changed (>2 mm)')
+
+
+def station(batch, lot, codes):
+    vertices, faces, paints = nuclear.shell()
+    check_triangles(batch, lot, np.asarray(vertices)[faces], 1., nuclear.BASE)
+    finishes = dict(plaza='pavement', ivory='stucco', blue='iron', gold='iron', pane='glass')
+    require(np.array_equal(batch.finish, [FINISHES.index(finishes[k]) for k in paints]),
+            'E3: unexpected station finish or face order')
+    return np.array([codes['E3'] if nuclear.PALETTE[k][2] else -1 for k in paints])
+
+
+def landmark(batch, lot, source, codes):
+    check_triangles(batch, lot, np.asarray(source['points']), lot['scale'], .145)
     labels = np.array([codes[s] if s else -1 for s in source['sites']])
     shell = np.isin(batch.finish, [7,8,12])
-    if batch.name == 'industry':
-        # The green domes and their collars in src/energy.js are exported as grass.
-        domes = (labels == codes['E3']) & (batch.finish == 19)
-        colors = Counter(bytes(rgb).hex() for rgb in batch.rgba[batch.faces[domes,0],:3])
-        require(colors == {'67a45e':40, '357861':192}, 'Digester domes or collars changed')
-        shell |= domes
     labels[~shell] = -1
     require(set(labels[labels >= 0]) == {codes[s] for s in LANDMARKS[batch.name]},
             f'{batch.name}: missing or unexpected public site')
@@ -107,9 +115,57 @@ def neighbourhood(batch, lookup, actual, lots, homes, roof_lookup, roof_counts):
     return labels
 
 
+def check_layout(model, sources):
+    lots = model['lots']
+    require(len(lots) == 926, 'Expected the original 926 lots')
+    lot = nuclear.site(model)
+    sites = json.loads(sources['live/riverfront/sites.json'])
+    approaches = json.loads(sources['live/riverfront/approaches/layout.json'])
+    require(model['riverfront'] == dict(sites, approaches=approaches),
+            'Live riverfront sites differ from the reviewed layout')
+    # plan.py keeps the surveyed approaches at full precision but rounds the roads.
+    lane = [[round(x, 4), round(y, 4)] for x,y in approaches['sideStreet']]
+    require(model['roads'][23]['name'] == 'lane 23' and model['roads'][23]['points'] == lane,
+            'Live lane 23 differs from the reviewed realignment')
+    power = model['study']['grid']['sources']
+    require(sorted(s['id'] for s in power) == ['E1','E2','E3','E4'], 'Expected four energy sources')
+    source = next(s for s in power if s['id'] == 'E3')
+    require(all(source[k] == round(lot[k], 3) for k in ('x','y')),
+            'E3: grid source must match the downstream site')
+    markers = [s for s in model['study']['sites'] if s['id'] == 'E3']
+    # grid.marker rounds to 1 mm before study rounds to 1 cm.
+    require(len(markers) == 1 and markers[0]['kind'] == 'energy' and
+            all(markers[0][k] == round(source[k], 2) for k in ('x','y')),
+            'E3: study marker must match the independent downstream site')
+    frontages = json.loads(sources['live/riverfront/frontages.json'])
+    require(len(frontages) == len({row[0] for row in frontages}) == 421 and
+            all(8 <= row[0] < len(lots) and row[0] != 327 and row[0] not in SHOPS for row in frontages),
+            'Expected 421 distinct relocated lots')
+    for i, seed, x, y, angle, road in frontages:
+        lot = lots[i]
+        require((lot['seed'], lot['x'], lot['y'], lot['a'], lot['road']) == (seed, x, y, angle, road),
+                f'Live frontage mismatch at lot {i}')
+    from riverfront import noise
+    require(model.get('railScreens') == noise.web_screens(noise.measure(model)),
+            'Live noise screens do not match surveyed lots')
+    # The four upper-deck demo cars are installed separately by the viewer.
+    actors = model['motion']['actors']
+    require(Counter(a['kind'] for a in actors) ==
+            {'road':495, 'foot':410, 'bike':54, 'bus':23, 'rail':20, 'water':3},
+            'Unexpected Live actor counts')
+    homes = model['study']['homes']
+    addresses = json.loads(sources['live/riverfront/addresses.json'])
+    require(len(homes) == len(addresses) == 306 and
+            {h['id']: h['index'] for h in homes} == addresses, 'Residential address mismatch')
+    counts = Counter((h['id'][0], lots[h['index']]['type'], h['units']) for h in homes)
+    require(counts == {('D', 'detached', 1): 200, ('R', 'row', 1): 100, ('A', 'apartment', 50): 6},
+            'Residential type or unit count mismatch')
+
+
 def classify(assets, sources):
     require(json.loads(assets['surfaces'])['names'] == FINISHES, 'Finish codes changed')
     model = json.loads(assets['routes'])
+    check_layout(model, sources)
     lots = model['lots']
     homes = {h['index'] for h in model['study']['homes']}
     require(len(homes) == 306 and homes == {i for i,l in enumerate(lots)
@@ -117,7 +173,7 @@ def classify(assets, sources):
     require([l['type'] for l in lots[:8]] == list(LANDMARKS), 'Public lot order changed')
     require(all(lots[i]['type'] == ('loft' if i == 330 else 'shop') for i in SHOPS),
             'Quayside lot types changed')
-    sites = [site for group in LANDMARKS.values() for site in group]
+    sites = [site for group in LANDMARKS.values() for site in group] + ['E3']
     require(set(sites + ['T1']) <= {s['id'] for s in model['study']['sites']}, 'Missing site IDs')
     tags = list(range(len(lots))) + list(EXTRAS) + sites
     codes = {tag: i for i,tag in enumerate(tags)}
@@ -129,10 +185,12 @@ def classify(assets, sources):
     require(civic.keys() == LANDMARKS.keys(), 'Source landmark set changed')
     report = {}
     covered = set()
-    for b in batches(assets['district']):
+    for b in batches(assets['district'], baseline.PROTECTED):
         if b.name in LANDMARKS:
             i = list(LANDMARKS).index(b.name)
             labels = landmark(b, lots[i], civic[b.name], codes)
+        elif b.name == nuclear.NAME:
+            labels = station(b, nuclear.site(model), codes)
         elif b.name in shops:
             # Return wall, masonry and roof cap. Exclude paving, counters and flowerpots.
             slate = (b.finish == 16) & (b.xyz[b.faces,1].mean(1) > 4000)
@@ -161,6 +219,9 @@ def classify(assets, sources):
             key = tag if isinstance(tag, str) else ('quay' if tag in SHOPS else lots[tag]['type'])
             totals[key] += count
     print(f'{len(lots)} lots. Faces by use:', json.dumps(totals, sort_keys=True))
+    require(not any(name.startswith(('Trackside | Noise screens',
+            'Silverville | Silver Creek crossings')) for name in report),
+            'Rail screens or bridge geometry selected as buildings')
     return report
 
 

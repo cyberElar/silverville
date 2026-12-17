@@ -5,7 +5,7 @@ const back=([x,y])=>[(x-420)*1.8,(323-y)*1.8];
 
 export function research(data,model,setSun,changed){
   const {traffic}=data;
-  let scenario=3;
+  let scenario=1;
   $('transit').innerHTML=`
     <div class="seg" id="simulation"><button aria-pressed="true">公交出行</button><button aria-pressed="false">供电压力</button></div>
     <div id="service">
@@ -16,7 +16,7 @@ export function research(data,model,setSun,changed){
     <label class="check"><input id="detour" type="checkbox">每户额外绕行 20 m</label>
     <div id="summary"></div>
     <div class="mapKey"><b>● 400 m 内</b><b>▲ 超出</b><b>◎ 原站</b><b>◆ 新站</b></div>
-    <p>点住宅查看到最近站的步行时间。每个公寓点计 50 户。站位按方案试算，车流按原有动画运行。</p></div>
+    <p>点住宅查看沿精细城区路网到最近站的步行估算，未经实测。每栋公寓计 50 户。增站不改变车流动画。</p></div>
     <div id="supply" hidden>
       <h2>傍晚供电缺口</h2>
       <small>1 h · 假设情景</small>
@@ -31,7 +31,7 @@ export function research(data,model,setSun,changed){
       <label class="check"><input id="outage" type="checkbox">模拟 G1 断电</label>
       <p id="powerNote"></p>
       <button id="restorePower">恢复初始值</button>
-      <p>拟议能源组合，区域供电经 G1 接入。原模型仍为风、光、沼气和天然气。未计储能、备用和第二馈线。</p>
+      <p>四种电源为风、光、微核和天然气。此处试算区域购电经 G1 接入的一个傍晚小时，未计储能、备用和第二馈线。</p>
     </div>`;
   const sources=()=> $('outage').checked?[0,0,0]:[100,800,Number($('gasPower').value)];
   function balance(){
@@ -70,11 +70,12 @@ export function research(data,model,setSun,changed){
       btn.querySelector('b').textContent=totals[i];
       btn.querySelector('i i').style.width=totals[i]/6+'%';
     }
-    $('summary').innerHTML=`<b>${names[scenario]} · ${600-total} 户超出</b><p>${[
-      '东西线与南北线共 10 对站。',
-      '新增 3 对大学街站，缩短医院和高中的到站步行距离。',
-      '新增 3 对果园路站，扩大东部住宅覆盖。',
-      '大学街增加 2 对，北桥线东段增加 1 对。试试绕行对覆盖率的影响。'
+    const close=traffic.homes.reduce((n,h,j)=>n+(distance(j)<=300?h[2]:0),0);
+    $('summary').innerHTML=`<b>${names[scenario]} · ${600-total} 户超出</b><p>≤ 300 m · ${close} 户</p><p>${[
+      '既有两条线共 10 对站。试试每户多走 20 m。',
+      '大学街增 3 对站。户均到站距离最短，医院也比 C 更近。',
+      '果园路增 3 对站。仅 8 户到站距离缩短。',
+      '大学街增 2 对，北桥线东段增 1 对。最远距离与 A 持平，高中更近。'
     ][scenario]}</p>`;
     changed();
   }

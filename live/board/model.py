@@ -16,6 +16,7 @@ import facades
 import neighborhood
 from legend import _Parts
 from pack_live import bake
+from riverfront import nuclear
 from urban_utils import mat
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -31,7 +32,8 @@ scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
 
 layout = json.loads((TMP / "layout.json").read_text(encoding="utf-8"))
-lots = json.loads((TMP.parent / "plan.json").read_text())["lots"]
+plan = json.loads((TMP.parent / "plan.json").read_bytes())
+lots = plan["lots"]
 types = {cat["key"]: cat for cat in layout["categories"]}
 home_colors = neighborhood._palette()
 office_colors = facades._palette()
@@ -52,7 +54,7 @@ areas = {
     "C3": ("city", 18, 40, -1, 22),
     "E1": ("utility", -13, 13, 14, 31), "E2": ("utility", -40, 15, -29, 9),
     "G1": ("utility", 19, 41, -29, 9),
-    "E3": ("industry", -40, -19, 7, 30), "E4": ("industry", 2, 40, 5, 31),
+    "E4": ("industry", 2, 40, 5, 31),
     "B3": ("industry", -38, 0, -28, -4),
 }
 whole = {"B1": "market", "B2": "office", "C4": "hospital"}
@@ -124,7 +126,10 @@ def fit(mesh, b):
 def detail(b, builder):
     code = b["id"]
     builder.name = code
-    if code in areas or code in whole:
+    if code == "E3":
+        # 成品与城区共用外观，位置、朝向和纸样尺寸统一由 add_parts 和 fit 设置。
+        obj = nuclear.add_station(builder.collection, plan)
+    elif code in areas or code in whole:
         obj = bpy.data.objects.new(code, landmark(code))
         builder.collection.objects.link(obj)
     else:
@@ -146,6 +151,96 @@ def detail(b, builder):
     return obj
 
 
+def approach(span, arm, deck, stone, chalk, median, steel):
+    """同一横断面同时控制路面、边线和坡底。最后一段直接贴到底板。"""
+    rows = arm["sections"]
+    lane = deck["lane"]
+
+    def point(row, lateral, z):
+        x, y, _, nx, ny, _ = row
+        return x + nx*lateral - 420, 297 - y - ny*lateral, z
+
+    def ring(row):
+        z, width = row[2], row[5]
+        bottom = max(0, z - deck["thickness"])
+        return [point(row, width, z), point(row, -width, z),
+                point(row, -width, bottom), point(row, width, bottom)]
+
+    vertices = [v for row in rows for v in ring(row)]
+    faces = []
+    for i in range(0, len(vertices)-4, 4):
+        for j in range(4):
+            a, b = i+j, i+(j+1)%4
+            faces.append((a, a+4, b+4, b))
+    faces.append(tuple(range(len(vertices)-1, len(vertices)-5, -1)))
+    span.add(vertices, faces, stone)
+
+    for i, (a, b) in enumerate(zip(rows, rows[1:])):
+        def stripe(v1, v2, w, paint):
+            span.face([point(row, v+off, row[2]+.025)
+                       for row, v, off in ((a,v1,w), (b,v2,w), (b,v2,-w), (a,v1,-w))], paint)
+
+        stripe(0, 0, .09, median)
+        for side in (-1, 1):
+            stripe(side*(a[5]-.16), side*(b[5]-.16), .14, chalk)
+            if i % 7 < 4:
+                stripe(side*lane, side*lane, .07, chalk)
+
+    for group in arm["supports"]:
+        row = rows[group["index"]]
+        h = row[2] - deck["thickness"]
+        pads = group["pads"]
+        # 单柱可能偏在路外，横梁需伸至坡底中心。
+        a, b = pads[0], pads[1] if len(pads) == 2 else row[:2]
+        span.box((a[0]+b[0])/2-420, 297-(a[1]+b[1])/2, h-.14,
+                 math.dist(a,b)+.85, .9, .32, steel, math.atan2(a[1]-b[1], b[0]-a[0]))
+        for x, y in pads:
+            span.box(x-420, 297-y, h/2, .9, .9, h, steel)
+
+
+def railway(parent, zone):
+    rail = _Parts(parent, "城铁与隔音屏 / Railway")
+    rail.name = "@rail T6"
+    steel = mat("Rail / rib", "384c51")
+    trim = mat("Rail / zinc", "d4ded9")
+    panel = mat("Rail / acoustic panel", "116ba5")
+    glass = mat("Rail / upper panel", "86d9eb")
+    base = zone["railBase"]
+
+    def strip(a, b, z0, z1, width, color, offset=0):
+        x, y = a
+        u, v = b
+        angle = math.atan2(y-v, u-x)
+        rail.box((x+u)/2 - 420 - offset*math.sin(angle), 297 - (y+v)/2 + offset*math.cos(angle),
+                 (z0+z1)/2, math.dist(a,b), width, z1-z0, color, angle)
+
+    for x, y in zone["piers"]:
+        rail.cyl(x-420, 297-y, (base-.65)/2, .78, .62, base-.65, steel)
+    track, = zone["lines"]
+    for a, b in zip(track, track[1:]):
+        strip(a, b, base-.65, base, 5.4, steel)
+        for offset in (-1.15, 1.15):
+            strip(a, b, base, base+.1, .22, trim, offset)
+
+    for screen in zone["railScreens"]:
+        pts, z = screen["points"], screen["base"]
+        for a, b, top in zip(pts[:-1], pts[1:], screen["tops"], strict=True):
+            if screen["mount"] == "platform":
+                # 站台边比轨道外挑，补到轨道梁的托板，出口处不延长屏障。
+                strip(a, b, base-.35, z, 3.1, trim, -screen["side"]*1.4)
+            sill = z + (top-z)*.55
+            strip(a, b, z, sill, .18, panel)
+            strip(a, b, sill, top-.09, .12, glass)
+            strip(a, b, top-.09, top, .2, panel)
+        for i, (x, y) in enumerate(pts):
+            top = max(screen["tops"][max(0,i-1):i+1])
+            rail.box(x-420, 297-y, (top+z)/2, .12, .2, top-z, steel)
+    rail.flush()
+    obj = rail.collection.objects[-1]
+    obj["Noise screens"] = len(zone["railScreens"])
+    obj["Screen bays"] = sum(len(s["tops"]) for s in zone["railScreens"])
+
+
 def scenery(parent):
     relief = json.loads((TMP / "relief.json").read_text())
     green = [mat("Canopy " + tone, tone) for tone in
@@ -164,8 +259,12 @@ def scenery(parent):
     span = _Parts(parent, "桥梁 / Crossings")
     chalk = mat("Bridge ivory", "f9efcf")
     stone = mat("Bridge asphalt", "63717a")
+    median = mat("Bridge centre line", "ffca56")
+    steel = mat("Bridge piers", "42606a")
     wood = mat("Pedestrian bridge", "bf824d")
     for zone in layout["zones"]:
+        if zone["id"] == "T6":
+            railway(parent, zone)
         if zone["key"] != "bridge":
             continue
         span.name = "@bridge " + zone["id"]
@@ -181,23 +280,58 @@ def scenery(parent):
                     297 - y + u * math.sin(a) + v * math.cos(a), h)
 
         walkway = zone["id"] == "T3"
-        arch = zone["id"] == "T2"
-        span.box(*point(length / 2, 0, .28), length, width, .56, wood if walkway else stone, a)
+        offsets = [-width / 2 + .21, width / 2 - .21]
+        rise = 0 if walkway else zone["deck"]["rise"]
+        ground = .56 if walkway else zone["deck"]["ground"]
+        for level in range(zone.get("decks", 1)):
+            top = ground + level * rise
+            thickness = zone["deck"]["thickness"] if level else ground
+            span.box(*point(length / 2, 0, top - thickness / 2), length, width, thickness,
+                     wood if walkway else stone, a)
+            for off in offsets:
+                span.box(*point(length / 2, off, top + .29), length, .42, .64, chalk, a)
+            if walkway:
+                continue
+            lane = zone["deck"]["lane"]
+            span.box(*point(length / 2, 0, top + .02), length, .18, .04, median, a)
+            for side in (-1, 1):
+                for u in range(2, int(length) - 1, 4):
+                    span.box(*point(u, side * lane, top + .02), 1.9, .13, .04, chalk, a)
+                # 中线两侧各两条同向车道，箭头在上下层都可见。
+                for j in range(zone["lanesPerDirection"]):
+                    v = side * (j + .5) * lane
+                    u = length / 2 - side * length / 4
+                    span.box(*point(u, v, top + .02), 2, .14, .04, chalk, a)
+                    tip = point(u - side * 1.4, v, top + .05)
+                    for dv in (-.37, .37):
+                        span.beam(point(u - side * .6, v + dv, top + .05), tip, .08, chalk)
         if not walkway:
-            for i in range(3, int(length) - 2, 5):
-                span.box(*point(i, 0, .58), 2, .22, .04, chalk, a)
-        for side in [-1, 1]:
-            off = side * (width / 2 - .17)
-            span.box(*point(length / 2, off, .75), length, .42, .7, chalk, a)
-            if arch:
-                for i in range(33):
-                    pt = point(length * i / 32, off, 1 + 10 * math.sin(i * math.pi / 32))
-                    if i:
-                        span.beam(prev, pt, .41, chalk, 8)
-                    if i % 2 == 0 and 0 < i < 32:
-                        span.beam(point(length * i / 32, off, .85), pt, .105, chalk)
-                    prev = pt
+            for arm in zone["arms"]:
+                approach(span, arm, zone["deck"], stone, chalk, median, steel)
+            for px, py in zone.get("archFeet", []):
+                seat = ground + rise + .44
+                span.box(px-420, 297-py, seat/2, 1.1, .85, seat, steel, a)
+                span.box(px-420, 297-py, .14, 1.4, 1.2, .28, steel, a)
+                span.box(px-420, 297-py, seat-.1, 1.15, .95, .32, median, a)
+            for off in offsets:
+                for t in ((.34, .66) if "archFeet" in zone else (.03, .34, .66, .97)):
+                    span.box(*point(length * t, off, ground + rise / 2), .95, .54, rise, steel, a)
+                if zone["id"] == "T2":
+                    for i in range(33):
+                        u = length * i / 32
+                        pt = point(u, off, ground + rise + .44 + 10 * math.sin(i * math.pi / 32))
+                        if i:
+                            span.beam(prev, pt, .41, chalk, 8)
+                        if i % 2 == 0 and 0 < i < 32:
+                            span.beam(point(u, off, ground + rise + .29), pt, .105, chalk)
+                        prev = pt
         span.flush()
+        if not walkway:
+            obj = span.collection.objects[-1]
+            obj["Decks"] = zone["decks"]
+            obj["Lanes per deck"] = zone["lanesPerDeck"]
+            obj["Lanes per direction per deck"] = zone["lanesPerDirection"]
+            obj["Upper approaches"] = ", ".join(a["id"] + " / " + a["road"] for a in zone["arms"])
 
 
 def add_parts(parent, detailed):

@@ -8,7 +8,8 @@ from docx.shared import Inches,Pt,RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH as Align
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT as Valign
 from docx.opc.constants import RELATIONSHIP_TYPE as Rel
-from plan import OUT, ROOT, TEMP, FOOT, WATER, TRAILS, DATA, LineString
+from shapely import Polygon
+from plan import OUT, ROOT, TEMP, FOOT, WATER, DATA, PARTS, BLOCKS, ECO, GROUPS
 
 DRAFT=ROOT/'docs/planning/scratch'
 dst=Path(sys.argv[1]) if len(sys.argv)>1 else OUT/'Silverville-Scratch.docx'
@@ -17,7 +18,124 @@ routes=json.loads((TEMP/'routes.json').read_text(encoding='utf8'))
 srcs=json.loads((Path(__file__).parent/'sources.json').read_text(encoding='utf8'))
 base=snap['snapshots']['base'];grow=snap['snapshots']['growth']
 assert base['land']['pop']==1650 and abs(base['electric']['total']['missing']-298.1)<.01
-assert abs(routes['paths']['open']['ped']['A03']['C1'][0]-325.6)<.01
+trips={(j['a'],j['b']):j for j in snap['examples']}
+school=trips['D112','S1']
+hall=trips['A03','C1']
+paths=routes['paths']['open']
+closure=routes['paths']['T2']
+for (a,b),j in trips.items():
+    assert all(j[k]==paths[k][a][b] for k in ('ped','car')), (a,b)
+    assert j['carWalk']==(j['car'][4] if len(j['car'])>4 else 0)
+assert hall['ped'][1]=='T3' and hall['car'][1] in ('T2','T5') and hall['car'][3] in ('upper','lower')
+assert hall['pedPath']==[routes['xy'][i] for i in hall['ped'][2]]
+walk_length=sum(math.dist(a,b) for a,b in zip(hall['pedPath'],hall['pedPath'][1:]))
+assert abs(hall['ped'][0]-walk_length*DATA['scale']/1000)<.5
+drop=routes['bay']['S1']
+assert drop in {b['id'] for b in DATA['bays']} and school['last']==routes['last']['S1']
+for i,stop in DATA['stations'].items():
+    assert routes['stations'][i]==list(stop),i
+for b in DATA['bays']:
+    assert routes['facilities'][b['id']][:2]==[b['x'],b['y']],b['id']
+onward=paths['car'][drop]['B3']
+hospital=paths['car']['A02']['C4']
+detour=closure['car']['A02']['C4']
+roads=base['roads']
+rush=snap['snapshots']['rush']['roads']
+bay=rush['bays'][drop]
+office_ids=[b['id'] for b in BLOCKS if b['key']=='B2']
+office_share=sum(routes['work'][i] for i in office_ids)
+assert len(office_ids)==9 and all(routes['work'][i]>0 for i in office_ids)
+assert math.isclose(office_share,.21) and math.isclose(sum(routes['work'].values()),1)
+assert 'B2' in office_ids and sum(i.startswith('O') for i in office_ids)==8
+station_dx=PARTS['B2']['x']-PARTS['T1']['x']
+station_note='B2 在车站西侧' if station_dx<0 else 'B2 在车站东侧' if station_dx>0 else 'B2 与车站南北相对'
+weights={i:PARTS[i]['w']*PARTS[i]['d']*PARTS[i]['h'] for i in office_ids}
+for i,v in weights.items():
+    assert math.isclose(routes['work'][i],.21*v/sum(weights.values())),i
+assert len(BLOCKS)==343 and sum(b.get('units',0) for b in BLOCKS)==600
+west_count=sum(b['x']<DATA['seam'] for b in PARTS.values())
+east_count=sum(b['x']>=DATA['seam'] for b in PARTS.values())
+assert west_count+east_count==len(PARTS)==267
+assert set(DATA['waterfront'])=={'A02','A03','A05','A06'}
+assert {b['key'] for b in BLOCKS if b['id'].startswith('E')}=={'E1','E2','E3','E4'}
+
+bridges={b['id']:b for b in DATA['bridges']}
+assert len(DATA['bridges'])==5 and set(bridges)=={'T2','T5','T3W','T3E','T6'}
+assert len(GROUPS)+len(bridges)==43 and sum(b.get('levels',1) for b in bridges.values())==7
+assert all(bridges[i]['access']=='walk' and not bridges[i]['lanes'] for i in ('T3W','T3E'))
+for i in ('T2','T5'):
+    b=bridges[i]
+    assert (b['w'],b['d'],b['levels'],b['totalLanes'])==(78,15,2,8)
+    assert b['lanes']==b['lanesPerDeck']==4 and b['laneWidth']==2.75
+    links=[s for s in DATA['streets'] if s.get('link')==i]
+    assert len(links)>=3 and all(s['lanes']==4 for s in links)
+ramps={r['id']:r for r in DATA['approaches']}
+assert len(DATA['approaches'])==4 and set(ramps)=={'T2W','T2E','T5W','T5E'}
+for i,r in ramps.items():
+    b=bridges[r['bridge']]
+    assert r['bridge']==i[:2] and r['lanes']==4 and r['laneWidth']==b['laneWidth']
+    sign=-1 if i.endswith('W') else 1
+    points=r['points']
+    edge=b['x']+sign*b['w']/2
+    assert r['width']==15 and b['h']==6.6
+    for p,(run,height) in zip(points,[(0,6.6),(15,6.6),(125,0)],strict=True):
+        assert math.dist(p,(edge+sign*run,b['y'],height))<.001,i
+    assert all(0<x<DATA['width'] and 0<y<DATA['height'] and z>=0 for x,y,z in points),i
+    assert math.isclose(math.dist(points[1],points[2]),math.hypot(110,6.6),abs_tol=.001)
+assert sorted(b['id'] for b in routes['roadBridges'])==['T2','T5']
+assert sorted((l['line'],l['bridge'],l['layer'],l['start'],l['end']) for l in routes['legs'] if l['bridge'])==[
+    ('U1','T2','upper','T1','A5'),('U3','T5','upper','S1','S3')]
+for b in routes['roadBridges']:
+    west,east=[ramps[b['id']+s]['points'] for s in 'WE']
+    assert b['upperConnected'] and b['upperEnds']==[list(west[-1][:2]),list(east[-1][:2])]
+    for points,(x,y) in zip((west,east),b['lowerEnds'],strict=True):
+        start,fold,_=points
+        assert abs(y-start[1])<.001 and min(start[0],fold[0])<x<max(start[0],fold[0])
+    xyz=west[::-1]+east
+    length=sum(math.dist(a,c) for a,c in zip(xyz,xyz[1:]))*DATA['scale']/1000
+    assert math.isclose(b['upperLengthM'],length,abs_tol=.001),b['id']
+for scenario in (roads,rush):
+    assert {(r['id'],r['way']) for r in scenario['bridges']}=={(i,d) for i in ('T2','T5') for d in ('E','W')}
+    for r in scenario['bridges']:
+        assert r['approachLanes']==r['lanesPerDeck']==4 and r['upperConnected']
+        assert r['upper']['bus']>0 and r['lower']['bus']==0
+        decks=(r['lower'],r['upper'])
+        for d in decks:
+            assert math.isclose(d['cap'],min(d['deck'],d['approach'],d['signal'],d['exit']))
+        assert math.isclose(r['peak'],sum(d['peak'] for d in decks))
+        limits=[r['regionalCap'],sum(d['cap'] for d in decks)]
+        limits.extend(d['cap']/d['share'] for d in decks if d['share']>0)
+        assert math.isclose(r['cap'],min(limits)) and math.isclose(r['ratio'],r['peak']/r['cap']),r
+    assert scenario['worst']['ratio']==max(r['ratio'] for r in scenario['bridges'])
+worst=roads['worst']
+direction={'E':'eastbound','W':'westbound'}[worst['way']]
+limit={'regional':'the shared downstream road','upper':'the upper route','lower':'the lower route'}[worst['bottleneck']]
+
+farms={f['id']:f for f in DATA['farms']}
+assert len(DATA['farms'])==2 and set(farms)=={'F1','F2'}
+assert sorted(z['id'] for z in DATA['zones'] if z['key']=='farm')==['F1','F2']
+for i,f in farms.items():
+    plot=Polygon(f['points'])
+    assert plot.is_valid and plot.bounds[3]<DATA['height']/2
+    assert (plot.centroid.x<DATA['seam'])==(i=='F1')
+    assert math.isclose(f['areaM2'],plot.area*(DATA['scale']/1000)**2)
+farm_area=sum(f['areaM2'] for f in farms.values())
+assert math.isclose(farm_area,DATA['farmAreaM2']) and math.isclose(farm_area,10252.8)
+water_y={w['id']:w['y'] for w in ECO['water']}
+assert water_y['W0']<PARTS['B3']['y']<water_y['W1']<PARTS['E3']['y']<water_y['W2']
+assert (PARTS['E3']['x'],PARTS['E3']['y'])==(430.5,535)
+assert Polygon(DATA['micro']).contains(FOOT['E3'])
+def via(leg):
+    return f" via {leg[1]} ({leg[3]} deck)" if leg[1] else ''
+def car_trip(leg):
+    walk=leg[4] if len(leg)>4 else 0
+    assert 0<=walk<=leg[0]
+    access=f", including {walk:.1f} m on foot" if walk else ""
+    return f"{leg[0]:.1f} m{via(leg)}{access}"
+def setback(i):
+    return FOOT[i].distance(WATER)*DATA['scale']/1000
+flats=[setback(i) for i,b in PARTS.items() if b['key']=='A']
+assert len(flats)==6 and 35<=min(flats)<=max(flats)<47
 doc=Document()
 sec=doc.sections[0]
 sec.page_width=Inches(8.5);sec.page_height=Inches(11)
@@ -116,8 +234,8 @@ def from_md(name,marker):
     return re.search(r'https://[^)>\s]+',line).group(0)
 
 page('Silverville, a river city for 600 households','教师核对稿   /   2026–27 学年   /   先请老师看岛和两岸，再确认分工、尺寸与能源规则。',True)
-para('We want a family on either bank to reach school, work and a quiet place by the river. We would keep the island car-free and the banks public. Before adding more buildings, we need a credible plan for evening power and clean water.')
-figure('Silverville-Desk.jpg',5.82,'Figure 1. Digital preview of the two boards at 1:1,200. The A4 sheet and ruler show their size. A physical fit check is still needed.')
+para('We put homes near the river and most of our nine office buildings on the outskirts. Can families still reach work easily? We keep both banks public and the island car-free. Before expanding, we need a plan for evening power and clean water.')
+figure('Silverville-Desk.jpg',5.82,f'Figure 1. Scale 1:1,200. The 343 addresses use 267 main pieces ({west_count} west, {east_count} east). Five bridge groups use seven decks and eight spacers. Add four separate ramp strips and four pads.')
 heading('What we need to confirm today')
 grid([1.28,5.22],[
     ('Question','Decision for the teacher'),
@@ -129,7 +247,7 @@ zh('短会用八站沙盘指图。正式汇报按项目书第 3–4 页的题序
 
 page('How the site shaped our choices','选了右上角的冲积平原。地形平缓、土壤肥沃、地基稳定是三件要分开验证的事。')
 para('The class map places us in the northeast. Water moves south and the assumed wind blows north. The map gives directions but no surveyed elevations, flood depths or soil profiles. We use an alluvial plain as our working interpretation.','Map evidence.')
-para('A gentle slope can reduce the amount of cutting and filling needed to join streets. It can also slow drainage. We follow the bank where the river bends and use a diagonal street to reach the station. We keep critical access to the hospital under review.','Planning response.')
+para('A gentle slope can reduce the amount of cutting and filling needed to join streets. It can also slow drainage. We follow the bank where the river bends. Check how each ramp meets the street network and whether people can still reach the station and hospital.','Planning response.')
 heading('Investigations before choosing a foundation')
 grid([1.43,2.43,2.64],[
   ('Check','Evidence to collect','What would change the plan?'),
@@ -137,66 +255,75 @@ grid([1.43,2.43,2.64],[
   ('Wet or soft soils','Compare boreholes or cone tests, seasonal groundwater and lab tests for strength and settlement.','Loose sand or compressible silt could warrant relocation, ground treatment or a different foundation.'),
   ('Bank retreat','Measure erosion at bends and bridge approaches. Compare bank sections after storms.','Retreat or change the bank treatment if scour reaches paths or foundations.')])
 heading('How far from water? How deep underground?')
-para('The nearest edges of A02, A03, A05 and A06 lie 35.1, 38.2, 46.0 and 41.9 m from the mapped river. Hospital C4 is 90.8 m away. These horizontal distances cannot tell us the flood level or the depth of a footing.')
+para(f"All six apartment buildings face the river. Their nearest edges lie {min(flats):.1f} to {max(flats):.1f} m from the mapped water. Hospital C4 is {setback('C4'):.1f} m away. No other building blocks the six sightlines on the plan. Views from individual apartments remain unverified.")
 para('Setbacks depend on mapped hazards and local rules. Foundation depth depends on loads, soil layers, groundwater, settlement and scour. We have no basis for choosing a depth in metres. See Ryder (1996), FHWA (2002) and FEMA (2020).')
 para('Compare two transparent trays with equal slopes and water volumes, one sandy and one with finer soil. Measure drainage time and retained water. This can illustrate infiltration. Only site-specific fieldwork could establish foundation conditions.','Small classroom check.')
 zh('在图上只量了楼边至水线。高水位、法定退距、基础埋深均未确定。若地层软弱或医院通道被淹，优先换址再比较工程方案。')
 
 page('How a school trip changes the road plan','Transportation & Infrastructure Planner   /   从住户到校门，再看家长上班，按单向最忙时段查瓶颈。')
-para('The mayor’s question is whether the city is efficient and easy to navigate. Our first test is a parent who drops a child off on the way to work. All journeys here are modeled examples.')
+para('Can a parent drop off a child and still get to work easily? These are modeled trips.')
 grid([1.56,2.36,2.58],[
  ('Trip','Route on the board','What we learn'),
- ('D112 to S1','Drive 801.3 m west via T5 to K1. Walk 62.8 m from the bay to school.','About 7 minutes to the school gate in the model. Walking all the way takes about 11 minutes.'),
- ('K1 to work','The same driver continues 650.4 m via T2 to B3. The two car legs total 1,451.7 m.','Count this chain once. The parent does not start again from D112. A direct work trip would be 395.6 m.'),
- ('A03 to C1','Walk 325.6 m via the island. The driving route uses T5 and covers 335.8 m.','About 4.3 minutes on foot versus 6.8 minutes by car with a parking allowance.'),
- ('A02 to C4','With T2 open, the drive is 369.6 m. With T2 closed, it is 685.9 m via T5.','The extra 316.3 m shows why the south crossing matters for hospital access.')])
+ ('D112 to S1',f"To {drop}, {car_trip(school['car'])}. Walk {school['last'][0]:.1f} m to school.",
+  f"About {school['auto']:.1f} minutes including drop-off, or {school['foot']:.1f} minutes walking all the way."),
+ (f'{drop} to work',f"To B3, {car_trip(onward)}. Both legs total {school['car'][0]+onward[0]:,.1f} m.",
+  f"Count the chain once. Direct from D112 to B3, {car_trip(paths['car']['D112']['B3'])}."),
+ ('A03 to C1',f"Walk {hall['ped'][0]:.1f} m across the island. The car trip is {car_trip(hall['car'])}.",
+  f"About {hall['foot']:.1f} minutes on foot or {hall['auto']:.1f} minutes by car including parking."),
+ ('A02 to C4',f"By car, {car_trip(hospital)}. With T2 closed, {car_trip(detour)}.",
+  f"Compare hospital access with and without T2. The difference is {detour[0]-hospital[0]:.1f} m.")])
 heading('Which part fills up first?')
-para('T2 and T5 each have two lanes per direction. Our 18 m cross section allocates 13.2 m to four lanes, 1.2 m to buffers and 3.6 m to two footways. T3 is for walking only.')
-para('For one approach, 2 × 1,900 × 0.85 × 0.42 gives about 1,357 car equivalents per hour. The signal limits flow before the bridge deck does. The green share and adjustment are assumptions using an FHWA capacity method.')
-para('In a heavier traffic test, the busiest direction reaches about 78% of its limit. K1 gets 51 cars in 15 minutes but can serve only about 41. Stagger school arrivals and count the queue before adding lanes.')
-para('For A03 to City Hall, walking takes 4.3 minutes. The bus option takes 11.1 minutes including walking and waiting. A short distance to a stop alone cannot prove the bus is convenient.','Check the timetable.')
-zh('程序把道路在路口、站点和入口处分段，计算最短路。步速按 4.5 km/h，公交候车按半个班距。没有实测起点终点、红灯等待或排队回堵。')
+para('T2 and T5 are double-decker bridges with four lanes per deck, two each way. Local traffic turns left or right at the lower T-junctions onto the riverside roads. Through traffic and buses U1 (T2) and U3 (T5) use the upper decks. Follow T2W, T2E, T5W and T5E over the riverside roads and down to the outer streets on the board. T3W and T3E carry pedestrians. T6 carries trains.')
+para(f"In the baseline, {worst['id']} {direction} has the highest demand relative to capacity. We estimate {worst['peak']:,.0f} car equivalents per hour against a limit of {worst['cap']:,.0f} set by {limit}. Check the signals and exits on each deck, then the road they share. Two decks do not guarantee twice the flow.")
+para(f"In a heavier traffic test, the busiest direction reaches {rush['worst']['ratio']:.0%} of its limit. {drop} gets about {bay['arrivals']:.0f} cars in 15 minutes and can serve about {bay['capacity']:.0f}. Stagger arrivals and count the queue before adding lanes.")
+para(f"Households walk an average of {roads['avgStop']:.1f} m to the nearest bus stop. The longest walk is {roads['far']['m']:.1f} m. From A03 to City Hall, the bus takes {hall['bus']['time']:.1f} minutes including walking and waiting, compared with {hall['foot']:.1f} minutes on foot.",'Check the timetable.')
+zh('下层到桥头转入滨河路，上层直行并通公交。按 Silverville-Ramps.pdf 直裁四条 125.2 × 15 mm 纸条，各在距桥端 15 mm 处折一次，加一个底垫。直坡坡度 6%，在板内落地。')
 
 page('A public island and a living riverbank','Land Use & Environmental Planner   /   指出木桥、休憩座椅、护脚和雨水花园，解释谁会受益。')
 figure('Silverville-Island.png',5.95,'Figure 2. The public walk bends between two seats. The two bridges have no vehicle lanes. The center joint divides the island for transport.')
-para('A household without a river view can still walk along either bank, cross for free and sit under trees. The island covers about 9,617 m². Its loop is about 317 m. Two footbridges have about 3.84 m of clear width each.','A break from traffic.')
+para('A02, A03, A05 and A06 have 200 apartments and direct paths to the river walk. The other 100 apartments in A01 and A04 connect via nearby streets. Everyone can use both banks and the island for free. The island covers about 9,617 m². Its loop is about 317 m. Each footbridge has 3.84 m of clear width.','A break from traffic.')
 para('Use small trees and low plants to shade rest areas and retain views. Leaves can intercept some pollutants. Shade and evapotranspiration can reduce heat. Test temperatures at matched sunny and shaded points, and check who can use the seats (EPA, 2026b).','Heat and air.')
 para('Use short rock toes at selected bank reaches and at the upstream tip. Leave planted sections between them. A filter under rock can limit soil loss. Check for end scour and downstream erosion before extending the hard cover (Broads Authority, n.d.).','Erosion.')
 para('Singapore’s Bishan–Ang Mo Kio Park gives its river room to spread during high flow. We borrow the idea of floodable open space. We would close low paths in unsafe water and need a flood study before claiming protection (PUB, n.d.).','A design precedent.')
 zh('试验建议：两盘同坡、同土、同浇水量，一盘裸土，另一盘加植被和局部石脚。重复比较流失泥沙。记录实测结果后再作判断。')
 
-page('Where will safe drinking water come from?','先区分水流方向、取水点、工业雨水、生活污水和净水。沿 W0、E3、W1、W2 指图。')
-para('The river flows south. Wind blows north. A spill carried by runoff could move downstream even on a day when air pollutants travel north. We need to ask the southeast group whether our waterways connect and where they draw water.')
-heading('Two alternatives for E3')
-para('Our model puts a proposed microreactor in the northern industrial area, with about 86 m from the building edge to the mapped water. This distance describes the drawing. It cannot establish a safe setback. Westinghouse says its eVinci design requires no water for cooling or operation. An experiment does not demonstrate reliable commercial service (Westinghouse, n.d., DOE, 2026).')
-para('Keeping E3 near existing industrial access separates it from the central park. An inland site could reduce contact with floodwater but may require new access and transmission. We would move it or revise the energy mix if flood, licensing, access or source-water checks fail.')
+page('Where will safe drinking water come from?','由北向南看 W0、农田 F1/F2、W1、微型核电候选地 E3 和 W2。先问邻城在哪里取水。')
+para('The river flows south while the assumed wind blows north. Rain can carry nutrients and sediment from the northern fields into the river. Trace drainage after storms and ask the neighboring group whether we share a channel and where they draw water.')
+heading('What changes when E3 moves downstream?')
+para(f"The proposed microreactor site is in the southeast, downstream of the city center. The building edge is {setback('E3'):.1f} m from the mapped water. The outline only shows space on the model. Neither the distance nor the move establishes safety for downstream users.")
+para('Westinghouse describes eVinci as needing no water for cooling or operation. That claim cannot settle local flood risk or prove reliable service (Westinghouse, n.d., DOE, 2026). Compare an inland site or change the energy mix if flood, access, licensing or source-water checks fail.')
 grid([1.16,2.76,2.58],[
  ('Location','Proposed action','Decision before use'),
- ('W0, beyond the north edge','Investigate an upstream source. Map the catchment, seasonal flow and upstream land uses.','Confirm water quality, treatment, testing and a backup source. Upstream water can still be polluted.'),
- ('W1, below industry','Keep industrial drainage separate. Contain spills and arrange monitoring before residential reaches.','Pause affected withdrawals when advised. Alert the water operator and downstream groups.'),
- ('W2, south edge','Share water-level and quality reports before and after storms.','Agree contacts, alternative water, notification triggers and who verifies recovery.')])
+ ('W0, north','Investigate supply beyond the map. Check seasonal flow and land uses upstream.','Test raw and treated water. Confirm a backup source before choosing an intake.'),
+ ('W1, below northern industry','Separate industrial runoff and contain spills. Sample below B3 and upstream of E3.','Notify the water operator and downstream users. Pause withdrawals when advised.'),
+ ('W2, south edge','Propose joint water quality checks with neighbors downstream of E3, including after storms.','Agree on alerts, backup water and who confirms recovery.')])
 heading('What the two rain gardens can do')
-para('With 4,366 m² of extra hard surface, 30 mm of rain and a runoff coefficient change from 0.25 to 0.90, extra runoff is about 85 m³. RG1 and RG2 together could hold up to 93 m³ at 70% effective area and 0.15 m depth. A 60 mm storm could add 170 m³. Check actual drainage and infiltration. Keep industrial water out (EPA, 2026a, 2026c).')
-para('An upstream intake would still need source assessment, treatment, monitoring and a safe fallback. Keep sanitary sewage on a separate collection and treatment route. No intake, treatment capacity or outfall permit has been verified.')
-zh('W0 是板外调查方向，W1 和 W2 为建议核查点。取水前须调查，净化后须检测。两个雨水花园的几何容积不代表防洪能力。')
+rain=base['goods']['rain']
+assert math.isclose(rain['runoff'],DATA['addedPavement']*.03*(.90-.25))
+assert math.isclose(rain['upperDeckArea'],sum(bridges[i]['w']*bridges[i]['d'] for i in ('T2','T5'))*(DATA['scale']/1000)**2)
+assert math.isclose(rain['rampArea'],4*125*15*(DATA['scale']/1000)**2,abs_tol=.01)
+assert math.isclose(rain['rampRunoff'],rain['rampArea']*.03*.9)
+para(f"On {DATA['addedPavement']:,.0f} m² of new pavement, a 30 mm storm adds {rain['runoff']:.0f} m³ of runoff as the coefficient rises from 0.25 to 0.90. At 60 mm it adds {2*rain['runoff']:.0f} m³. Gross runoff at 30 mm is {rain['upperDeckRunoff']:.0f} m³ from upper decks and {rain['rampRunoff']:.0f} m³ from ramps. Keep these separate from the land increase. RG1 and RG2 could hold {rain['storageLimit']:.0f} m³ at 70% effective area and 0.15 m depth. Check drainage and infiltration. Keep industrial water out (EPA, 2026a, 2026c).")
+para('Collect and treat sewage separately. No intake, treatment capacity or outfall permit has been verified.')
+zh('W0 只指板外上游供水调查方向。W1 拟查北部工业区来水，W2 拟与邻城联测 E3 下游水质。南移仍有风险，雨水花园容积也不能证明防洪能力。')
 
 page('Why would people choose to stay?','Economic & Community Development Planner   /   把住房、通勤、就业和免费休闲放在同一天里检验。')
-para('Imagine a nurse leaving A05. The modeled walk to C4 is 210 m, about 2.8 minutes before crossings and stairs. After a shift the nurse could meet a friend at a shop or sit by the river without buying anything. We would test this access with actual staff before assuming the route works (EPA, 2026).')
+para(f"From A01, the modeled walk to office B2 is {paths['ped']['A01']['B2'][0]:.1f} m. Reaching O01 on the western edge takes {paths['ped']['A01']['O01'][0]:.1f} m. The T1 station building is {paths['ped']['A01']['T1'][0]:.1f} m away, while the T1 bus stop is {paths['stops']['A01']['T1'][0]:.1f} m away. Check actual walking routes and travel costs with residents (EPA, 2026).")
 heading('Give people choices throughout the day')
 grid([1.32,2.71,2.47],[
  ('Time','Place and choice','What to measure'),
- ('Morning','T1 connects to the station district. B2 and eight other office buildings support nearby jobs.','Count arrivals and ask whether shift workers can catch the first service.'),
+ ('Morning',f"The model assigns {office_share:.0%} of work trips to nine office buildings in proportion to footprint area times height.",'Check actual staffing and ask whether shift workers can catch the first service.'),
  ('After school','S1 and S2 share the west campus area. S3 and the east field serve the other bank.','Check school places, safe crossings and public hours at the fields.'),
  ('Evening','M01–M04 face passing walkers. The island offers quiet seats. Two hotels are proposed in phase one.','Compare evening footfall, vacancies and noise. Keep through traffic and loading outside the island.')])
 heading('Can people afford to live near work?')
 para('A mix of housing sizes makes choice possible. It does not prove affordability. Ask for local rent, utilities, income and travel costs. A household spending more than 30% of income on housing merits a closer look under a common U.S. measure (U.S. Census Bureau, 2024).')
 para('For a teaching example, $900 a month including utilities on $3,000 income is 30%. At $1,200 it is 40%. Neither figure is a local rent quote. Check how much money remains for food and travel, and watch for displacement if waterfront prices rise.')
-para('Keep public access on both banks. Try a small market on the commercial side, limit evening noise beside homes, and check whether returning visitors support existing shops. A higher visitor count alone cannot show that new workers stayed.','Our proposal.')
+para('Keep both banks public, try a market by the shops and limit evening noise near homes. Check repeat visits and sales. More visitors alone cannot show that workers stayed. Five purple lines mark proposed T6 noise barriers beside homes. Keep the station and crossings clear. Measure train noise at A01 and east-bank homes before and after installation.','Our proposal.')
 para('Track whether hospital and school posts stay filled, what workers pay for rent and travel, and how long vacant shops stay empty. Compare those measures before and after changes.','What could show that people stay?')
-zh('首期保留九栋办公和两家酒店。观察上座率、岗位、房租和通勤后再讨论扩建，不默认将暂缓楼栋全部补回。')
+zh(f"A01 到 T1 站楼步行 {paths['ped']['A01']['T1'][0]:.1f} 米，到 T1 公交站牌 {paths['stops']['A01']['T1'][0]:.1f} 米。A04 到高中约 {paths['ped']['A04']['S3'][0]:.0f} 米。{station_note}，岗位分配为课堂假设。T6 住宅侧拟设五段声屏障，降噪效果待测。可选印 Silverville-NoiseScreen.pdf。")
 
 page('How much growth can the city support?','住宅数量是给定条件。人口由户均人数决定。每一项服务的上限都取决于假设和服务目标。')
-para('The model keeps all 600 homes. The baseline uses 4 people in each detached house, 2.5 per townhouse on average and 2 per apartment. The higher case uses 5, 3 and 2.5. We round service needs up when sizing whole places.')
+para('We keep 300 low-rise homes and 300 apartments. The baseline uses 4 people per detached house, 2.5 per townhouse and 2 per apartment. The higher case uses 5, 3 and 2.5. We round service needs up when sizing whole places.')
 grid([2.8,1.14,1.14,1.42],[
  ('Indicator','Baseline','Higher case','Test limit'),
  ('Residents','1,650','2,050','Variable'),
@@ -214,19 +341,21 @@ para('Power already falls short at 1,650. Test a remedy first, then try 1,700 re
 para('If every hour must balance without storage or trade, the first binding hour is 18:00. Under this exact weather and load profile it supports only 1,268 residents. This is a test of the assumed power mix. It does not set the legal or physical size of the city.')
 zh('计算例子：生活用水按每人每天 150 L，公共设施加 20%，污水按供水的 80% 回流。学位、处理能力和面积目标均为可调整的课堂设定。')
 
-page('Could the floodplain grow our food?','洪泛区可能有农业价值，但不能把低地、肥沃土壤和安全可食用混为一谈。')
+page('Could the floodplain grow our food?','北部上游农田 F1、F2 印在底图上，P6 仍是公共草地。先查农业面源污染，供货按零计。')
+para(f"F1 in the northwest covers {farms['F1']['areaM2']:,.1f} m² and F2 in the northeast covers {farms['F2']['areaM2']:,.1f} m². The {farm_area:,.1f} m² upstream ({farm_area/10000:.5f} ha) includes working space. We credit no harvest toward food supplies. P6 remains a separate {DATA['reserveArea']:,.0f} m² public meadow.")
 para('An alluvial plain can contain very different deposits. Fine material can retain water and nutrients. Sandy deposits can drain quickly. Low sites may waterlog. A landscape drawing cannot establish fertility or contamination (Driessen et al., 2001).')
-heading('Two choices for P6')
-para('Keep the full 9,331 m² as public meadow in phase one. Before changing its use, survey flood paths, historic uses, soil texture, contaminants, drainage and irrigation water. Keep food plots out of polluted runoff routes. Relocate the trial if safe growing conditions cannot be demonstrated.')
-para('For a reversible trial, mark a 24 × 24 m area, 20 × 20 mm on the board. With paths and teaching space, assume 30% is planted. That leaves 172.8 m² of beds. A garden study in Laramie reported about 0.51 lb/ft², or 2.49 kg/m² per season (Conk & Porter, 2016).')
-para('At that borrowed yield, a season gives about 430 kg before losses. At half the yield it gives 215 kg. Against 1,485 kg of fresh food a day, the larger estimate covers only about 0.08% of a year. Its strongest case is education and community use.')
+heading('What would we test before planting?')
+para('Check flood paths, past uses, soil contaminants and irrigation water. Fertilizer washed off many small areas can cause nonpoint source pollution downstream. Use soil tests to limit fertilizer, keep grass strips and check where runoff bypasses them after rain.')
+para('If a field passes these checks, we could test a 24 × 24 m plot (20 × 20 mm on the board). Planting 30% leaves 172.8 m² of beds. A Laramie garden study reported 2.49 kg/m² per season (Conk & Porter, 2016). That rate would give about 430 kg before losses, or 215 kg at half the rate. Neither figure predicts a local harvest. We would weigh the crop and record water use.')
 heading('Plan the supply route as well as the garden')
 grid([1.33,2.55,2.62],[
  ('Supply','Baseline assumption','If deliveries stop for three days'),
  ('Dry food','660 kg/day. Stock of 5,000 kg.','3,020 kg remain before setting aside a reserve.'),
  ('Fresh food','1,485 kg/day. Usable cold stock of 3,200 kg.','A deficit of 1,255 kg even if refrigeration works.'),
  ('Emergency water','60 m³ held. At 15 L/person/day, 24.75 m³ per day (WHO, n.d.).','A deficit of 14.25 m³. Clinical and firefighting needs require separate allowances.')])
-para('Bring regular orders through the north entry to B1 and the east entry to M03. If the north entry is unavailable, the east entry to B1 is about 783 m via T2, or 1,042 m via T5 if T2 also closes. Avoid school arrival times. Distances end at the board boundary.')
+backup=paths['freight']['backup']
+alternate=closure['freight']['backup']
+para(f"Bring regular orders through the north entry to B1 and the east entry to M03. If the north entry is unavailable, the east entry to B1 is about {backup[0]:,.0f} m{via(backup)}, or {alternate[0]:,.0f} m{via(alternate)} if T2 also closes. Avoid school arrival times. Distances end at the board boundary.")
 zh('只关闭北桥不等于全城断粮。断桥、外部配送中断和停电是可以分别改变的条件。')
 
 page('Why the energy mix needs a backup','先看发电场址，再点开逐时供电。对照 12 时和 19 时，区分功率、能量与供电可靠性。')
@@ -234,7 +363,7 @@ grid([1.28,2.64,2.58],[
  ('Power source','Why here?','What could change it?'),
  ('E1 wind','Three turbines face the assumed southerly wind. Spacing along the east–west row is about 125 m.','Verify wind speeds, noise, wildlife use, wake and setbacks. A wind arrow does not predict output.'),
  ('E2 solar','Two southwest arrays share access with wind. Three southeast arrays add a separate field.','Test shadow and service clearances. Keeping fields separate also reserves access and reduces concentration.'),
- ('E3 nuclear','A northern, low-profile concept tests a steady supply share. It is near industry and away from the main park.','Review flood, safety and licensing constraints. Do not assume the river is a cooling supply.'),
+ ('E3 nuclear','The east bank service road reaches the proposed site in the southeast. We test a steady supply share.','Check flood exposure, licensing and risks to downstream water users. Keep an inland alternative.'),
  ('E4 gas','Near G1 and the railway, dispatchable generation helps cover evening demand.','Check fuel delivery, noise, emissions and costs. Proximity to rail does not provide a fuel line.')])
 para('Ground arrays cover 54,000 m² including spacing. At 28% module coverage and 0.20 kWp/m², the estimate is 3,024 kWp. The S3 roof adds about 31.8 kWp at 35% coverage. Sharing access can reduce duplication, but turbine shadows and safety clearances still matter (Barker et al., 2021, Tripp et al., 2022).')
 heading('What happens when solar output falls?')
@@ -251,7 +380,7 @@ grid([1.25,2.54,2.71],[
  ('Issue','Our offer','What we need to ask'),
  ('Power','Report hourly surplus and available line capacity. Reduce the offer when sunlight falls.','Could you deliver 148.1 kW from 18:00 to 19:00 and 150 kW the following hour? What if both cities are short?'),
  ('Food','Combine orders and coordinate deliveries through B1 and the east-side shops.','Could a supplier reroute 0.8 tonnes a day during disruption? Confirm cold storage and road access.'),
- ('Travel','Schedule freight away from schools and offer timed transfers at T1.','Can the train take about 62 additional riders in the busiest 15 minutes, after through passengers?'),
+ ('Travel','Schedule freight away from schools and offer timed transfers at T1.',f"Can the train take {math.ceil(roads['journeys']['railWave'])} additional riders in the busiest 15 minutes, after through passengers?"),
  ('Water','Share storm warnings, control industrial runoff and report incidents.','Are we on the same channel? Identify intakes and the point of contact before an emergency.')])
 heading('What four real places teach us')
 para('Austin Energy makes ice or chilled water at night to reduce daytime cooling demand. We would test midday pre-cooling instead. Shifting 100 kWh out of each of the two short hours reduces our daily gap to 98.1 kWh (Austin Energy, n.d.).')
@@ -277,7 +406,7 @@ zh('示例电站成本不含项目融资与全部燃料费用。大型核电造�
 
 page('Energy evidence for Q6–11','口头讲解要指向实体模型。举例后返回银溪，讲清哪项证据会改变选择。')
 heading('Q6. Where would each technology fit?')
-para('Point to E1 in the open south, E2 on low-shade land, E3 in the proposed northern industrial area and E4 by G1. Wind needs a suitable measured resource. Solar needs unshaded area. Gas needs a fuel connection. Nuclear needs a qualified site and review.')
+para('Point to E1 in the open south, E2 on low-shade land, E3 at the proposed downstream site in the southeast and E4 by G1. Wind needs a suitable measured resource. Solar needs unshaded area. Gas needs a fuel connection. Nuclear needs a qualified site and review.')
 heading('Q7. Which environmental benefits are supported?')
 para('Historical life-cycle medians in g CO₂e/kWh were about 11 for onshore wind, 48 for utility solar, 12 for nuclear and 490 for combined-cycle gas, compared with 820 for pulverized coal. The actual benefit depends on what generation is displaced (Schlömer et al., 2014, Table A.III.2).')
 heading('Q8. What are the costs to people and nature?')

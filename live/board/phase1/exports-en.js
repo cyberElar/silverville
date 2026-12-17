@@ -1,3 +1,5 @@
+import {bridgeRows,landRows,layerName,homeWalk} from './capacity-lang.js';
+
 // Keep the CSV column order, units and precision aligned with capacity.js save().
 const fields = {
   D:'Occupancy per detached home (people)',
@@ -16,7 +18,7 @@ const fields = {
   closed:'Road bridge status',
   traffic:'External traffic per bridge in the main direction (vehicles/h)',
   green:'Effective green time at the bridge junction (%)',
-  through:'Downstream traffic continuing straight (%)',
+  through:'Through share for external traffic and the shared exit (%)',
   walkSpeed:'Walking speed (km/h)',
   carBias:'Car preference multiplier',
   busSeats:'Available places per bus',
@@ -62,18 +64,18 @@ const fields = {
   backupFood:'Assumed replacement delivery limit (tonnes/day)'
 };
 const values = {
-  closed:{open:'Both road bridges open', T2:'North bridge T2 closed', T5:'South bridge T5 closed'},
+  closed:{open:'Both road bridges open', T2:'North bridge T2 disrupted on both decks', T5:'South bridge T5 disrupted on both decks'},
   fault:{none:'None', grid:'G1 outage', nuclear:'E3 maintenance'},
   deal:{true:'Yes', false:'No'}
 };
 const scenarios = {
-  base:'Base case', growth:'More residents', storm:'Storm and closures', exchange:'Mutual aid',
+  base:'Base case', growth:'More residents', storm:'Storm and disruption', exchange:'Mutual aid',
   rush:'Heavy traffic', calm:'Low renewables and E3 outage', storage:'Shared battery',
   hospital:'Hospital backup', shift:'Pre-cooling', trade:'Power exchange',
   safe:'Split battery and pre-cooling', custom:'Custom settings'
 };
 const stops = {
-  W1:'Northwest homes', W2:'Station West', T1:'Rail station', A5:'East Bank apartments',
+  W1:'Northwest offices', W2:'Station West', T1:'Rail station bus stop', A5:'East Bank apartments',
   C4:'Hospital East', C1:'City Hall Street', SE:'Southeast homes', W3:'Southwest junction',
   M:'Main Street West', W4:'West Bank gardens', W5:'West campus', S1:'Elementary and middle schools',
   S3:'High school', EE:'East Bank homes'
@@ -84,28 +86,31 @@ const hour = h => String(h).padStart(2,'0')+':00';
 const status = u => u.deal?'Simulated agreement (unsigned)':'No agreement simulated';
 const csvCell = v => '"'+(typeof v==='number'?Number(v.toFixed(5)):String(v).replaceAll('"','""'))+'"';
 
-function transportRows(t,u) {
-  const suspended = {T2:'U1',T5:'U3'}[u.closed];
+function transportRows(t,r) {
+  const {suspended} = t;
   return [
     ['Bridge and direction','Morning traffic (passenger car equivalents/h)','Peak rate (passenger car equivalents/h)',
-      'Two-lane capacity (passenger car equivalents/h)','Four-lane capacity (passenger car equivalents/h)',
+      'Two-lane baseline (passenger car equivalents/h)','Combined capacity with junction limits (passenger car equivalents/h)',
       'Peak rate / capacity (ratio)','Estimated queue after 15 min (passenger car equivalents)'],
     ...t.bridges.map(b=>[bridges[b.id]+(b.way==='E'?' eastbound':' westbound'),
       b.vph,b.peak,b.before,b.cap,b.ratio,b.queued]),
     [],
     ['Bus line','From stop','To stop','Passengers in the morning peak hour',
-      'Passengers in the busiest 15 min','Available places in 15 min'],
-    ...t.legs.map(b=>[b.line,station(b.from),station(b.to),b.passengers,b.wave,b.line===suspended?0:b.cap/4]),
+      'Passengers in the busiest 15 min','Available places in 15 min','River crossing','Bus deck'],
+    ...t.legs.map(b=>[b.line,station(b.from),station(b.to),b.passengers,b.wave,suspended.includes(b.line)?0:b.cap/4,r.legs[b.i].bridge,layerName(r.legs[b.i].layer,true)]),
     [],
-    ['Home address','Households','Nearest active stop','Walking distance (m)'],
-    ...t.access.map(a=>[a.i,a.units,station(a.nearest),a.m])
+    ['Home address','Households','Nearest active stop','Walk to stop (m)','Walk alongside ramp to car (m)'],
+    ...t.access.map(a=>[a.i,a.units,station(a.nearest),a.m,homeWalk(r,t,a.i)]),
+    [],
+    ['Work destination','Assumed share of morning work trips (%)'],
+    ...Object.entries(r.work).map(([id,share])=>[id,100*share])
   ];
 }
 
 function powerRows(e) {
   return [
     ['Hour starting','Original demand (kW)','Net load shift (kW)','Demand (kW)','Wind (kW)','Solar (kW)',
-      'Nuclear allocation (kW)','Gas dispatched (kW)','Battery charging (kW)','Shared discharge (kW)',
+      'E3 nuclear allocation, southeast downstream site (kW)','Gas dispatched (kW)','Battery charging (kW)','Shared discharge (kW)',
       'Hospital discharge (kW)','Exports (kW)','Imports (kW)','Unused power (kW)','Power delivered (kW)',
       'Unmet demand (kW)','Shared energy at hour end (kWh)','Hospital energy at hour end (kWh)',
       'G1 throughput (kW)','G1 limit (kW)'],
@@ -136,7 +141,7 @@ const partners = [
     'Discuss joint orders, temporary distribution at B1 and sales through shops on both banks.',
     'Can you verify food sources, daily tonnage and delivery times? Local farm output remains unknown.'],
   ['Southern estuary','Alternative deliveries',
-    'Share road closures and available rail places. Discuss off-peak delivery slots.',
+    'Share road conditions and available rail places. Discuss off-peak delivery slots.',
     'Which detours, refrigerated transport and unloading times are available? Port access remains unverified.']
 ];
 const number = new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format;
@@ -157,10 +162,11 @@ function proposal(r,u,stats,partner,scenarioName) {
     `The proposed link limit is ${number(u.tie)} kW in either direction. Discuss exports from 09:00 until 16:00 and imports from 18:00 until 22:00.`,
     `The model counts ${number(e.total.sell)} kWh exported and ${number(e.total.buy)} kWh imported for this day. Attach the hourly exchange table and verify each delivery window.`,'',
     'Food and transport',
+    `F1 and F2 cover ${number(l.farmArea)} m² upstream. We count no harvest. We propose joint testing at W2 downstream of E3 and a review of public water intakes.`,
     `Daily purchases would cover ${number(g.dry)} kg of dry food and ${number(g.fresh)} kg of fresh food.`,
     `If ${u.delivery}% of regular deliveries stop for ${u.roadDays} days, we would need ${number(g.lost)} kg/day in replacement deliveries. The model counts ${number(g.accepted)} kg/day from partners.`,
     'We propose unloading between 10:00 and 15:00, using the north gate for B1 and the east gate for M03.',
-    `If the north gate closes, the route from the east gate to B1 via ${bridges[bridge]} covers about ${number(metres)} m inside the plan. Confirm off-site access and cold storage.`,
+    `If the north gate closes, the route from the east gate to B1 via ${bridges[bridge]} (${layerName(r.paths[u.closed].freight.backup[3],true)} deck) covers about ${number(metres)} m inside the plan. Confirm off-site access and cold storage.`,
     `Rail passengers may need ${number(Math.ceil(t.journeys.railWave))} places in the busiest 15 minutes of the morning peak. Check spare capacity with the operator.`,'',
     'Conditions for discussion',
     'Confirm road connections, shared waterways, wind direction and downstream drainage impacts together.',
@@ -179,7 +185,8 @@ export function exportEnglish(kind,{plan,r,u,stats,partner,scenario,file}) {
   let rows;
   switch(kind) {
     case 'proposal': return file('Proposal.txt',proposal(r,u,stats,partner,name));
-    case 'transport': rows = transportRows(stats.roads,u); break;
+    case 'transport': rows = [...transportRows(stats.roads,r),[],...bridgeRows(plan,r,stats.roads,true)]; break;
+    case 'land': rows = landRows(plan,stats,true); break;
     case 'trade': rows = tradeRows(stats.electric,u); break;
     case 'power': rows = powerRows(stats.electric); break;
     default: throw new RangeError('Unknown capacity export kind');

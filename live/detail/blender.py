@@ -410,6 +410,15 @@ def build(folder):
         records.extend(import_site(folder, site, tiers, blocks, palette, specs))
         if i % 25 == 0 or i == len(sites):
             print(f"Ultra {i}/{len(sites)} • {len(records)} meshes", flush=True)
+    # Upper-deck cars have a separate 120 s loop. The underlying 1,005
+    # actors, timetable and saved animation in Closeup stay untouched.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "blender"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from riverfront.upperflow import build_upper_flow
+    live_plan=json.loads((folder.parent/'plan.json').read_bytes())
+    if live_plan.get('riverfront',{}).get('approaches'):
+        group=build_upper_flow(scene,live_plan)
+        require(len(group.objects)==4,"上层车辆数量")
     inspection_cameras(scene, root, sites)
     bpy.context.view_layer.update()
     require(original == {s.name: scene_state(s) for s in data.scenes if s.name != TOUR}, "原场景播放设置变化")

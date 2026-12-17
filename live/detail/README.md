@@ -6,6 +6,8 @@
 
 | 演示内容 | 操作 | English |
 | --- | --- | --- |
+| 对照滨水住区与外围办公 | 按 `V` 对照布局，切换精细城区或实体版。顶部有 10 个实景机位 | Press `V` to compare layouts and choose from ten live views. |
+| 讲解桥梁和隔音 | 在 `V` 中选下表任一交通机位，按 `J` 或点「图解」。按 `P` 暂停或继续 | Select a transport view, press `J` or click Explain, then use `P` to pause or resume. |
 | 从全城认建筑 | 「三维沙盘」搜索 `Apartments`，再查 `A06`，点「到这里」 | In City Atlas, search for Apartments, then A06. Choose Walk here. |
 | 解释用途 | 按 `C` 切换 18 类建筑的外轮廓。原有墙面、玻璃和屋顶材质保持不变 | Press C for colour outlines by use. |
 | 看真实构件 | 回到「城市漫游」，点左上「精修巡览」或按 `K`。下拉框直达机位，`Shift + K` 后退 | In City Walk press K for the next close-up, Shift + K for the previous one. |
@@ -14,6 +16,20 @@
 | 单独看高清图 | 打开 [24 组高清对照](../../output/Silverville-Details.html)，拖动分界，滚轮放大，放大后拖动画面平移 | Drag the divider. Scroll to zoom and drag to pan. Use the arrows for other views. |
 
 **高清对照快捷键**　`←` / `→` 或 `Shift + K` / `K` 换机位，`L` 换语言，`U` 切原景或精修，`C` 恢复左右对照，`F` 展开大图，`0` 复位缩放。小地图的圆点和扇形表示摄像机与朝向。网页中同一个编号对应同一处空间位置。原来的 24 张 Q、D 摄影图仍在合并版「摄影集」。
+
+### 五个交通图解机位
+
+在合并页按 `V`，点选以下机位会自动跳到适合讲解的时刻。按 `J` 打开图解时会重新定位到该时刻，再按一次收起。图解跟随齿轮中的中英文设置。移动或转动镜头后图解消失，可按 `V` 重选机位。
+
+**Five transport views.** In the combined demo, press `V` and select a view below. Selecting the view or opening its diagram jumps to the cue time. Press `J` again to hide the diagram. Choose English or Chinese in settings. Moving or turning the camera clears the guide. Reselect the view with `V` to return.
+
+| `V` 实景机位 / Live view | 时刻 / Cue | `J` 图解 / Explain |
+| --- | ---: | --- |
+| 北双层桥 / North bridge | 31.5 s | 看两道拱肋的四个拱脚如何经支座、横梁接到桥墩。 / Trace the four arch feet through the bearings and crossbeams to the piers. |
+| 南双层桥 / South bridge | 49 s | 上层跨过滨河路，下层接岸边街道。每层 4 车道，下层净高 6 m。 / The upper deck crosses the riverfront streets and the lower deck meets them. Each carries four lanes, with 6 m of clearance below. |
+| 北桥立交 / North ramps | 45.5 s | 沿约 262 m 的回转匝道下桥，左转进东岸路，南行约 109 m 后右转上桥下层。 / Follow the 262 m ramp, turn left onto East Bank Road, head south about 109 m and turn right onto the lower deck. |
+| 南桥立交 / South ramps | 62 s | 从市场街经上层到大学街，南行约 44 m，右转接下层回程。 / Cross from Market Street to University Street, head south about 44 m and turn right to return on the lower deck. |
+| 铁路隔音 / Rail barriers | 7.2 s | 看住宅侧的吸声下板和透光上板。实际降噪量需现场测量。 / Find the absorptive lower panels and clear upper panels facing the homes. Noise reduction needs field measurements. |
 
 ### 可以直接讲的四个例子
 
@@ -26,24 +42,30 @@
 
 ## 文件边界
 
-- 漫游、精修工程和 UE5 素材均使用早期 **348 编号**的米制城区。保留原能源布局、轨道和地块。两张实测底板的 [1∶1200 首期沙盘](../../Silverville-A2.html) 单独维护。课堂制作、数量和能源论证以对应的首期文件为准。请勿用本版街景反推下料尺寸。
+- 漫游、精修工程和 UE5 素材使用同一份 **348 编号**的滨水城区。住宅、写字楼和部分背景建筑已调整，E3 迁到东岸下游，F1、F2 在北端上游，原有 926 个地块的顺序、建筑尺寸和轨道保留。南北车桥各有上、下两个四车道桥面，四条上层引道均落在图幅内。两张实测底板的 [1∶1200 首期沙盘](../../Silverville-A2.html) 单独维护。课堂制作、数量和能源论证以对应的首期文件为准。请勿用本版街景反推下料尺寸。
 - [Silverville-Ultra.blend](../../output/models/Silverville-Ultra.blend) 保留 Closeup 的 166 张内嵌图像、原 2,880 帧及 24 处切镜。在 Blender 5.3 的场景选择器切至 **Ultra • 24 特写 | Detail tour**，切到相机视图即可看 U01。每 120 帧换一处，U02 在 121 帧，U24 在 2761 帧。新旧场景共享模型与材质，独立保留切镜。隐藏 `Ultra • 银溪精修` 内的三个网格集合即可回看原景，保留检查相机集合。
 - [UE5 离线包](../../output/Silverville-UE5.zip)整包解压。先在空白测试关卡尝试 [北岸书店](../../output/UE5/Try_M02_Ultra.glb)。全城导入顺序见 [UE5 包说明](../../output/UE5/README.md)、[分块导入](UE5.md)、[相机](CAMERAS.md)、[走行检查盒](PROXIES.md)与[素材许可](ASSETS.md)。
 - Unreal Editor 未实机运行。包内为静态 glTF、GLB 和可选脚本。UE 内的实例管理、碰撞、材质、光照、水面、交通动画和性能调校仍需在目标工程完成。
+
+## 桥梁与出行
+
+- 精细版 T2 西接市场街、东接东岸路，T5 西接市场街、东接大学街。四条弯匝道的最后 12.05 m 均与地面街道平接。公交跨河走下层。网页与 Ultra 的 4 辆示意车从横街转上桥，过河后经对岸横街转回下层。它们与原有的 1,005 个动态主体、57 条时间路径分开统计。动画只示意路线，信号配时未经实测，承载力未经工程验算。
+- T2 links Market Street to East Bank Road and T5 links Market Street to University Street. All four ramps are level for the final 12.05 m. Buses use the lower deck. Four demonstration cars take the upper deck and return below via cross streets. The animation illustrates routes. Signal timings and structural capacity remain unverified.
+- 实体版为易搭建直坡。上层接直行车和 U1、U3，下层在桥头转入滨河路。两版通行能力和公交路线按各自路网解释，切勿混用。详见[纸桥制作](../board/phase1/README.md)和[接地方案](../riverfront/approaches/README.md)。
 
 ## 几何与精度
 
 69 个建模模块覆盖 926 个地块与独立的场景构件。946 条记录包括共用一个地块的多个设施和无地块的桥梁、站牌、湿地等。独栋、联排和背景楼按地块宽深、朝向和原建筑种子分别生成。建筑编号、地块、下料件和住宅户数分别计数。基础场景的 600 户含 200 栋独栋、100 户联排和 6 栋各 50 户的公寓。
 
-| 新增层 | 本层三角面 | 逐层累加 | UE5 可选版本 |
-| --- | ---: | ---: | --- |
-| 0 主轮廓 | 676,310 | 676,310 | LOD2 |
-| 1 中等细节 | 1,189,632 | 1,865,942 | LOD1 |
-| 2 近景细节 | 1,211,682 | 3,077,624 | LOD0 |
+| 精修层 / Detail tier | 本层三角面 / Added | 累计三角面 / Total | UE5 版本 / Export | 分块 / Tiles |
+| --- | ---: | ---: | --- | ---: |
+| 0 主轮廓 / Silhouette | 671,150 | 671,150 | LOD2 | 85 |
+| 1 中等细节 / Mid-range | 1,185,752 | 1,856,902 | LOD1 | 85 |
+| 2 近景细节 / Close-up | 1,207,362 | 3,064,264 | Detail（LOD0） | 85 |
 
-精修新增 119,409 个构件、310 种表面参数。网页按 128 米格网划为 602 个批次，坐标量化步长 0.1 毫米，按相机到批次包围盒的距离决定显示范围。Blender 保留每地每档一个网格，共 2,838 个。UE 交付按材质拆分顶点，三档各 85 块。另有基础城区的 7,308,011 个存储三角面，含多次放置的共享树木等原型。不要把实例展开量和新增几何量相加作为渲染帧数。
+本版精修共 **119,016 个构件、304 种表面参数**。网页按 128 m 格网分为 599 批，坐标量化步长 0.1 mm，按相机距离显示不同层级。Blender 按地点和层级组织为 2,838 个网格。表中每档都含前面各层，三档可择一使用。基础城区另计。 / This edition contains **119,016 primitives and 304 material definitions**. The web viewer groups them into 599 batches. Each export includes the preceding tiers. Use one version at a time and count the base city separately.
 
-[精修合包回读](../../output/UE5/validation.json)逐个比对了 9,232,872 个角点。最大世界位置误差约 0.021 毫米，未发现翻面或材质错配。Blender 的自定义着色法线有 20 个角点超过 0.1° 提醒值，最大约 0.297°，重写原始法线可复现相同存储值。常规 1° 验收通过，严格模式会报告失败。构件审计与重点地点抽查不代表全城无穿插或建筑工程验算通过。
+复核时用 `tmp/live/detail/manifest.json` 的 `stats.tierTriangles` 对照 `Detail`、`LOD/LOD1` 和 `LOD/LOD2` 各自的 `placements.json` 及分块 GLB。完整合包与 Detail 分块是同一套几何。导出三角面数与每帧实际绘制量分开统计。位置、法线和材质误差以同版 [Blender 回读报告](../../output/UE5/validation.json) 为准。 / Compare the build manifest with each placement list and its GLB tiles. The combined GLB and the Detail tiles contain the same geometry. Use the matching Blender round-trip report for position, normal and material checks.
 
 ## 从源码重建
 
@@ -68,7 +90,7 @@ npm run build:studio
 node --test live/studio/detail.test.mjs
 ```
 
-`compile.py` 固定旧版地址与坐标，在 `tmp/live/detail/` 写入每处的 NPZ 和清单。清单绑定路线与逐文件 SHA-256。审计报告使用新文件名。新增模块在 [sites](sites/) 定义 `build(k)`，由 [compile.py](compile.py) 注册地点和局部坐标。主城公共建筑、沿岸店面、普通建筑的基准点各不相同，使用同一个 Kit 变换生成相机和网格。
+`compile.py` 读取同版 Live 路线与 348 编号纸样，在 `tmp/live/detail/` 写入每处的 NPZ 和清单。清单绑定路线与逐文件 SHA-256。审计报告使用新文件名。新增模块在 [sites](sites/) 定义 `build(k)`，由 [compile.py](compile.py) 注册地点和局部坐标。主城公共建筑、沿岸店面、普通建筑的基准点各不相同，使用同一个 Kit 变换生成相机和网格。
 
 ### Blender 和成对照片
 

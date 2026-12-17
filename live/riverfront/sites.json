@@ -1,0 +1,89 @@
+{
+  "nuclear": {
+    "id": "E3",
+    "x": 80,
+    "y": -406,
+    "a": 4.91,
+    "w": 30,
+    "d": 43,
+    "h": 15,
+    "road": "east bank",
+    "entrance": [
+      24.225,
+      -417.168
+    ],
+    "driveWidth": 4
+  },
+  "farms": [
+    {
+      "id": "F1",
+      "points": [
+        [
+          -724,
+          355
+        ],
+        [
+          -679,
+          355
+        ],
+        [
+          -679,
+          491
+        ],
+        [
+          -724,
+          491
+        ]
+      ],
+      "areaM2": 6120.0
+    },
+    {
+      "id": "F2",
+      "points": [
+        [
+          -651,
+          392
+        ],
+        [
+          -611,
+          407
+        ],
+        [
+          -634.4,
+          469.4
+        ],
+        [
+          -674.4,
+          454.4
+        ]
+      ],
+      "areaM2": 2847.0
+    }
+  ],
+  "bridges": {
+    "T2": {
+      "road": "arch",
+      "decks": 2,
+      "levels": 2,
+      "lanesPerDeck": 4,
+      "lanesPerDirection": 2,
+      "totalLanes": 8,
+      "laneWidth": 3.0,
+      "deckRise": 6.96,
+      "clearHeight": 6,
+      "deckThickness": 0.96
+    },
+    "T5": {
+      "road": "south bridge",
+      "decks": 2,
+      "levels": 2,
+      "lanesPerDeck": 4,
+      "lanesPerDirection": 2,
+      "totalLanes": 8,
+      "laneWidth": 3.0,
+      "deckRise": 6.96,
+      "clearHeight": 6,
+      "deckThickness": 0.96
+    }
+  }
+}

@@ -58,9 +58,9 @@ test('All urban additions decode intact, honor LOD and respond while paused',()=
   const {stats,batches}=data;
   assert.equal(stats.modules,69);
   assert.equal(stats.sites,946);
-  assert.equal(stats.triangles,3077624);
-  assert.equal(stats.primitives,119409);
-  assert.equal(batches.length,602);
+  assert.equal(stats.triangles,3064264);
+  assert.equal(stats.primitives,119016);
+  assert.equal(batches.length,599);
   assert.equal(batches.reduce((n,b)=>n+b.geometry.index.count,0),stats.triangles*3);
   assert.throws(()=>readDetails(raw.slice(0,-4)));
   const scene=new T.Scene(),camera=new T.PerspectiveCamera();

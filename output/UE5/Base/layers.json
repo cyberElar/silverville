@@ -2,11 +2,11 @@
   "layers": [
     {
       "file": "Load_01_City.gltf",
-      "sha256": "54bdc885787a6dff50595efc18a6e2c4b028d60d28d68e6a9cf9db044765ecea",
-      "meshes": 81,
-      "nodes": 81,
-      "storedTriangles": 3345089,
-      "placedTriangles": 3345089,
+      "sha256": "f4207e37c0676c40a4c779db5d85fc8014091900330e5466f018532337dda668",
+      "meshes": 83,
+      "nodes": 83,
+      "storedTriangles": 3541092,
+      "placedTriangles": 3541092,
       "modules": [
         "SVB_Ground.gltf",
         "SVB_Water.gltf",
@@ -30,16 +30,13 @@
         "SVB_Avenues_p01_m01.gltf",
         "SVB_Avenues_p01_p00.gltf",
         "SVB_Avenues_p01_p01.gltf",
-        "SVB_Houses_m02_m01.gltf",
-        "SVB_Houses_m02_p00.gltf",
         "SVB_Houses_m01_m02.gltf",
         "SVB_Houses_m01_m01.gltf",
         "SVB_Houses_m01_p00.gltf",
-        "SVB_Houses_p00_m02.gltf",
+        "SVB_Houses_m01_p01.gltf",
         "SVB_Houses_p00_m01.gltf",
         "SVB_Houses_p00_p00.gltf",
-        "SVB_Houses_p01_m01.gltf",
-        "SVB_Houses_p01_p00.gltf",
+        "SVB_Houses_p00_p01.gltf",
         "SVB_City_m03_m01.gltf",
         "SVB_City_m03_p00.gltf",
         "SVB_City_m02_m02.gltf",
@@ -68,22 +65,24 @@
         "SVB_Landmark_campus.gltf",
         "SVB_Landmark_utility.gltf",
         "SVB_Landmark_industry.gltf",
+        "SVB_Landmark_E3_Microstation.gltf",
         "SVB_Turbines.gltf",
         "SVB_Shop_ARCH_PAPER.gltf",
         "SVB_Shop_FOUNDRY_PRESS.gltf",
         "SVB_Shop_NORTH_QUAY_BOOKS.gltf",
         "SVB_Shop_ORCHARD_PRINTS.gltf",
         "SVB_Shop_SILVER_STUDIO.gltf",
-        "SVB_Shop_THE_RIVER_ROOM.gltf"
+        "SVB_Shop_THE_RIVER_ROOM.gltf",
+        "SVB_Farms.gltf"
       ]
     },
     {
       "file": "Load_02_Street.gltf",
-      "sha256": "a1dcf54b7368cbe7b3cf1d7063e6e0b2e0e67da113e2a9fbcfeb24cebd74f8cb",
+      "sha256": "31069dec7030c14eaf3b8d6a6c52edb21723bcadff17d6b858d90d4ea7ba0f96",
       "meshes": 48,
-      "nodes": 489,
-      "storedTriangles": 1962312,
-      "placedTriangles": 25849361,
+      "nodes": 486,
+      "storedTriangles": 1960794,
+      "placedTriangles": 25634580,
       "modules": [
         "SVB_Fixtures.gltf",
         "SVB_Transit.gltf",
@@ -95,11 +94,11 @@
     },
     {
       "file": "Load_03_Plain.gltf",
-      "sha256": "25af38eef72a899f06ea0b21ed00c24257bca2d33fe1d8c3a17f39b562cd4ef7",
+      "sha256": "ab37b60c7200a5fc2dcc00c5a29035a8f363d14d267c296e02b927848f91f3dc",
       "meshes": 36,
       "nodes": 36,
-      "storedTriangles": 1799308,
-      "placedTriangles": 1799308,
+      "storedTriangles": 1771020,
+      "placedTriangles": 1771020,
       "modules": [
         "SVB_Plain_m03_m03.gltf",
         "SVB_Plain_m03_m02.gltf",
@@ -141,22 +140,22 @@
     },
     {
       "file": "SVB_Hedges.gltf",
-      "sha256": "f605fe73fd5a9265cf41c1aa0c6cd3666b89cac9bfa80a5f1cb1213707fd3df4",
+      "sha256": "ec82070c78d0db322a21deecdfd5bd58e76109212eca0554e34a3fd8e57b811a",
       "meshes": 4,
-      "nodes": 5370,
+      "nodes": 5334,
       "storedTriangles": 3600,
-      "placedTriangles": 4833000,
+      "placedTriangles": 4800600,
       "modules": [
         "SVB_Hedges.gltf"
       ]
     },
     {
       "file": "SVB_Trees.gltf",
-      "sha256": "4cb5334ac5d2b0f35c2e738ce6c85b82b26c0a5167af101da8d169ee5f2f4f81",
+      "sha256": "c2de42b5220b6da8def848f574d0e1d1aecd76273f9ac724a1c03814dee2d242",
       "meshes": 11,
-      "nodes": 6202,
+      "nodes": 5968,
       "storedTriangles": 197702,
-      "placedTriangles": 124070426,
+      "placedTriangles": 118459938,
       "modules": [
         "SVB_Trees.gltf"
       ]

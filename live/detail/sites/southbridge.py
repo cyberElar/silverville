@@ -220,8 +220,17 @@ def _rescue(f, edge):
 def build(k):
     world, angle, length, pitch, lane, walk = _span(k.plan)
     edge = lane+walk
+    bridge = k.plan.get('riverfront', {}).get('bridges', {}).get('T5', {})
+    rise = bridge.get('deckRise', 6.96)
+
+    def upper(s, v, z):
+        return world(s, v, z+rise)
+
     for side in (-1, 1):
         def frame(s):
+            return _frame(k, upper, angle, s, side)
+
+        def lower(s):
             return _frame(k, world, angle, s, side)
 
         for i in range(12, 45):
@@ -229,9 +238,9 @@ def build(k):
             _post(f, edge)
             _tray(f, edge, pitch, i)
             if i % 2 == 0:
-                _floorbeam(f, edge)
+                _floorbeam(lower(i*pitch), edge)
         for i in (13, 20, 27, 34, 41):
-            _grate(frame((i+.5)*pitch), lane)
+            _grate(frame((i+.5)*pitch), 6.30)
         for i in (1, 2, 3):
             _lamp(frame((i+.52)*length/4), edge)
-        _rescue(frame(length/2), edge)
+        _rescue(lower(length/2), edge)

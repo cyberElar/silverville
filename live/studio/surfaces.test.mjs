@@ -52,7 +52,12 @@ test('the viewer decodes street UVs, transparent shop glass and baked lighting',
       assert(ids[ix[j]]===ids[ix[j+1]] && ids[ix[j]]===ids[ix[j+2]]);
     }
   }
-  assert.equal(glass.size,6);
+  assert.equal(glass.size,7);
+  assert.equal([...glass].filter(name=>name.startsWith('Quay / Quayside /')).length,6);
+  const panels=city.filter(item=>item.name==='Trackside | Noise screens');
+  assert.equal(panels.filter(item=>item.glass).length,1);
+  assert.equal(panels.find(item=>item.glass).geo.index.count,210*6);
+  assert.ok(panels.some(item=>!item.glass));
   const civic=city.filter(o=>['office','market','campus','sports','hospital'].includes(o.name));
   assert.equal(civic.length,5);
   for(const item of civic){
@@ -79,9 +84,10 @@ test('all furniture prototypes have valid transforms, indices and hardware',()=>
     assert(geo.index.array.every(i=>i<geo.attributes.position.count));
   }
   const qty=name=>models.find(p=>p.name===name)?.poses.length;
-  assert.equal(qty('Sorting station'),32);
+  assert.equal(qty('Sorting station'),31);
+  assert.equal(qty('Drain'),51);
   assert.equal(qty('Touring bicycle'),23);
-  assert.equal(qty('Quay bench'),50);
+  assert.equal(qty('Quay bench'),49);
   assert.equal(qty('Shelter 6A')+qty('Shelter 6B'),20);
 });
 

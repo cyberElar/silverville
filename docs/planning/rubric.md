@@ -1,6 +1,6 @@
 # Silverville 逐题讨论清单｜Rubric & Oral Defense
 
-> **首期更新**　实体和教学模拟以 [1∶1200 互动沙盘](../../Silverville-A2.html)、[承载力试算](../../Silverville-Capacity.html) 与 [案例和协商表](../../output/pdf/Silverville-Capacity.pdf) 为准。首期 E3 为临水微型核电，四种电源均在板内。下文保留原漫游和早期研究的测量口径，站距、光伏面积和区外供电假设不能直接套用。
+> **版本说明｜Model versions**　实体搭建和首期试算见 [1∶1200 互动沙盘](../../Silverville-A2.html)、[承载力试算](../../Silverville-Capacity.html) 与 [案例和协商表](../../output/pdf/Silverville-Capacity.pdf)。[大合并版](../../Silverville-3D.html)采用精细城区和 1∶1800 叠图。 / Use the 1:1200 board for construction and first-phase calculations. The combined demo uses the detailed Live district and its 1:1800 overlay.
 
 先按老师的要求做独立核查，再由每位同学检验自己的理解。下表记录证据、可能扣分的位置和补救办法。状态代表准备程度，分数由老师评定。
 
@@ -86,23 +86,31 @@ The audit checks each criterion before rehearsal. The team should verify the evi
 
 项目书第 4–5 页。每项 4 分，以下逐项对照 Advanced。打印图通过不代表实物已经制作完成。 / Four points each. Check the assembled model separately from digital evidence.
 
-- **1 住宅 Housing · 可核对**　200 栋独栋供 2–8 人家庭，100 户联排供 1–4 人家庭，6 栋公寓各 50 套，共 600 户。联排按 24 段划线。 / Count households separately from structures. Label 6 × 50 on the model.
+- **1 住宅 Housing · 可核对**　200 栋独栋供 2–8 人家庭，100 户联排供 1–4 人家庭，6 栋公寓各 50 套，共 600 户。100 户联排在首期合为 24 段，在精细版合为 25 段，保留每户门牌。 / The 600 homes include 200 detached houses, 100 row houses and six apartment buildings with 50 units each. Keep all row-house IDs when cutting 24 strips at 1:1200 or 25 at 1:1800.
 
 - **2 服务 Services · 有位置依据**　C1 市政厅、C2 法院、C3 监狱、C4 医院，B1 市集、B2 办公、B3 工业。需用站点和入口说明可达性，补工业污染控制。 / Show all seven sites and justify access and industrial safeguards.
 
-- **3 学校 Schools · 待核门口**　从 A05 到 S1、S2 的路网近似分别 139 m、84 m。从 A06 到 S3 约 254 m。需复核校门、过街和无障碍。 / Test actual entrances, crossings and step-free access.
+- **3 学校 Schools · 待核门口**　精细城区东岸 A05 到西岸 S1、S2 的路网估算分别约 683 m、797 m，西岸 A06 到东岸 S3 约 516 m。需复核校门、过街和无障碍。 / Modeled cross-river walks from A05 to S1 and S2 are about 683 and 797 m, and A06 to S3 is about 516 m. Check gates, crossings and step-free access.
 
-- **4 交通 Transportation · 试算**　已有两条公交线、城铁和步行桥。比较现状和三种增站方案，还需班次与进出站实走验证。 / Report walking access separately from end-to-end travel time.
+- **4 交通 Transportation · 试算**　首期 3 线、14 个站位。两桥开放时，600 户到最近站户均步行 157.1 m，最远 D032 为 302.4 m。A03 到 C1 步行经 T3 为 325.6 m，驾车经 T5 下层为 334.5 m。 / Phase one has three routes and 14 stop locations. The walk to a stop averages 157.1 m, reaching 302.4 m at D032. From A03 to C1, walk 325.6 m via T3 or drive 334.5 m via the lower deck of T5.
 
-- **5 电力 Energy · 待裁定**　旧模型风、光、沼气、气中只有两种在清单内。拟用风、光、核、气。模型边缘明确区域供电，G1 是接入点。 / Confirm independent credit for labeled regional sources before revising the model.
+  **精细版对照｜Live comparison**　精细城区保留两条公交线、20 个站牌、城铁和步行桥。公交跨河走下层，上层每桥每向 1 辆示意车，共 4 辆。[四案](simulations.md)按路网估算均有 600 户在公交站 400 m 内。每户多走 20 m 后，现状、A、B、C 分别覆盖 596、600、599、600 户。若增站，优先验证户均距离最短的 A。还需实走并核对班次。 / Live retains two routes and 20 stops. Buses cross below and four demonstration cars run above. All four Live scenarios cover 600 homes at 400 m. A 20 m detour leaves 596, 600, 599 and 600 respectively. Test A first for the shortest mean walk. Verify routes and schedules.
 
-- **6 精明增长 Smart growth · 可论证**　公寓集中 300 户，西岸联系市场、办公室和车站。以实际可达距离检验混合用地，另查新增道路与占地。 / Compact housing and mixed destinations need route and land-use evidence.
+  **铁路隔音｜Rail barriers**　按 `V` 选「铁路隔音」。精细版按住宅轮廓至最近轨道中心线 100 m 以内筛出 222 户，占全城 600 户的 37%。用建筑中心投影核对同侧屏障，降噪量待测。首期用 5 条共 225 mm 的纸条示意。 / Press `V` for Rail barriers. Of 600 households, 222 (37%) live in buildings within 100 m of the nearest track centerline. Check the barrier on the same side at each projected building center. Noise reduction remains unmeasured. The physical model uses five strips totaling 225 mm.
 
-- **7 自然与水 Natural areas · 可定位**　P1 河心公园、P2 足球和篮球场、P3 银溪，P4–P7 河岸与公园。沿河工业排水和洪水风险仍需解释。 / Label the water resource, recreation and natural areas. Explain upstream risks.
+  **桥面与能力｜Decks and capacity**　T2 北桥和 T5 南桥均为上下层各 4 车道，每层每向 2 条，每桥共 8 条。首期下层接滨河路，上层经直坡接外侧路，U1 走 T2 上层，U3 走 T5 上层。按首期假设配时，每层单向进口限 1,356.6 当量小客车/小时。两层共用区域支路，每桥单向有效能力约 1,468.2，最忙的 T2 西行用到 19.35%。 / Both bridges have four lanes per deck, two each way, eight per bridge. In phase one, the lower decks meet riverfront streets. Upper ramps carry U1 on T2 and U3 on T5. Under the assumed signal timings, each directional entry admits 1,356.6 passenger-car equivalents per hour. The shared regional road limits each bridge to about 1,468.2 per direction under the default split. Westbound T2 uses 19.35%.
 
-- **8 尺寸与立体 Size and 3D · 待裁定**　实体计划为两张 A2 拼接。尺寸条款冲突见下。 / Obtain the assembled-size ruling first.
+- **5 电力 Energy · 可定位，供需待验证**　两版均为 E1 风电、E2 光伏、E3 微型核电、E4 天然气。清单内选光、核、气，另加陆上风电。首期板内四源在 19 时分别供 100、0、800、950 kW，仍缺 150 kW。大合并版另按一小时区域购电试算，见[分版对照](energy.md)。 / Both maps show wind, solar PV, micro nuclear and gas. Wind is the additional alternative. The first-phase sources deliver 100, 0, 800 and 950 kW respectively at 19:00, leaving a 150 kW gap. The combined demo uses a separate one-hour import scenario.
 
-- **9 标注与图例 Labels · 待更新**　A2 底图有定位编号和楼外标签，A4 有图例与标牌。能源变更后核对 E1–E4、G1、地图和旁白。 / Every label and spoken explanation must match the approved mix.
+- **6 精明增长 Smart growth · 可论证**　精细城区 926 个地块中 421 个移位。住宅中心到最近主河岸的直线距离按户加权平均 70.54 m，600 户都在 200 m 内。B2 留在原址，O01–O16 均距岸超过 400 m。用通勤路线说明办公外移的代价。 / In Live, 421 of 926 lots moved. All 600 homes are within 200 m of a mainland bank, averaging 70.54 m by household. B2 stayed in place and O01–O16 are over 400 m away. Trace a commute to explain the trade-off.
+
+- **7 自然与水 Natural areas · 可定位**　保留 P1 河心公园、P2 球场、P3 银溪及 P4–P7 河岸与公园。北端上游农田 F1、F2 在首期共 10,252.8 m²，精细城区共 8,967 m²。南端下游 E3 微型核电站为课堂概念选址。需与供水部门和下游邻城协调公共供水及水质监测，说明农田径流、工业排水与洪水风险。 / Identify the island park, sports grounds, creek and riverbank parks. The two northern upstream farms total 10,252.8 m² in phase one and 8,967 m² in Live. E3 is a conceptual micro nuclear site at the southern downstream end. Coordinate water supply and monitoring with the utility and downstream neighbors. Discuss farm runoff, industrial discharge and flooding.
+
+- **8 尺寸与立体 Size and 3D · 待裁定**　首期两板拼接，尺寸条款冲突见下。指认上下层各自的地面接路。四条直纸坡各 125.2 × 15 mm，距桥端 15 mm 折一次，各加一个底垫。检查坡底都在图框内，拆板时引道留在本板。 / Confirm the assembled size. Trace both decks to ground level. Cut four 125.2 × 15 mm strips, fold each once 15 mm from the bridge end and add one support each. Check that all four land inside the frame and stay on their own panels.
+
+  **两版对照｜Compare the models**　1∶1200 首期有 343 个编号、267 件主体。1∶1800 精细版有 348 个编号、273 件主体。按 `V` 看两桥上层弯匝道与横街的交汇。模型展示支撑和接路，承载力未经工程验算。 / The 1:1200 board has 343 IDs and 267 main pieces. The 1:1800 model has 348 IDs and 273 pieces. Press `V` to trace the curved ramps to cross streets. The geometry shows connections and supports. Structural capacity remains unverified.
+
+- **9 标注与图例 Labels · 待实物核对**　对照底图、标牌和旁白，逐一指出 F1、F2、E1–E4、G1、T2、T3、T5。旧图 E3 沼气仅供回顾。 / Match the farms, four power sources, substation and crossings to their IDs in the legend and narration. Reserve the earlier E3 biogas label for historical comparisons.
 
 - **10 手工完成度 Craftsmanship · 须实物验证**　先试做一个街角，检查 50 mm 标尺、拼缝、色块辨认、站牌牢固性与搬运。 / Check scale, alignment, legibility, durability and transport on a physical sample.
 
@@ -117,7 +125,7 @@ PDF 第 6–7 页。前 11 项对应能源题，共 44 分。第 12 项是口头
 | 3 变化 Changes | 能解释 / Ready to discuss | 逐源举一项技术改变 / One innovation per source |
 | 4 成本 Cost | 有基准 / Partial | 地区价格、寿命和融资 / Local cost and finance |
 | 5 效率 Efficiency | 有计算 / Partial | 比同一任务，区分利用率 / Define denominators |
-| 6 选址 Siting | 有案例 / Partial | 风资源、屋顶、区域合同 / Check site and supply |
+| 6 选址 Siting | 有案例 / Partial | 风资源、屋顶、公共供水与下游协调 / Wind, roofs, water supply and downstream coordination |
 | 7 环境效益 Benefits | 有比较 / Conditional | 说明替代哪种发电 / State the counterfactual |
 | 8 代价 Impacts | 有机制 / Partial | 说明减缓后残余影响 / Residual risks |
 | 9 研究 Research | 有来源 / Partial | 确认研究、许可、投运阶段 / Evidence stage |
@@ -142,13 +150,13 @@ PDF 第 8–13 页。每人需参与研究、搭建和展示，能解释自己�
 
 - **课堂规则已确认｜Classroom rule confirmed**　清单选四种中的三种，另加一种不同的替代能源。书面最低要求为四种能源，至少一种替代能源（项目书第 1、4、5 页）。 / Choose three of the four listed sources and one additional alternative. The written brief requires four sources including at least one alternative.
 
-- 项目书第 2 页，长边至少 62 cm、最多 84 cm，另一边 42–62 cm。第 5 页模型评分第 8 项上限为 2 × 2 ft，即每边 60.96 cm。按边长两者无交集。拟用 84 × 59.4 cm 拼板，裁板前需确认。 / The written size limits cannot both hold. Confirm the assembled board dimensions before cutting.
+- 项目书第 2 页，长边至少 62 cm、最多 84 cm，另一边 42–62 cm。第 5 页模型评分第 8 项上限为 2 × 2 ft，即每边 60.96 cm。按边长两者无交集。首期板面名义尺寸 80 × 60 cm，连接后最大约 82 × 61 cm。早期双 A2 方案为 84 × 59.4 cm。裁板前需确认。 / The written size limits cannot both hold. Confirm the first-phase size of 80 × 60 cm, up to about 82 × 61 cm assembled. The earlier double-A2 plan was 84 × 59.4 cm.
 
 - 展示题单数 energy source 与四种能源要求并存。暂按相同题号横向比较，确认是否有主讲能源，个人环节是否计时。 / Confirm one focal source versus four, and whether individual answers count toward the total time.
 
 # 选型讨论｜Energy shortlist
 
-先比较后决定。对每个候选项说明它能提供什么服务、场地是否合适、环境代价、效率与成本。标明实际依据、设计假设和未知项。 / Compare options before choosing four. For each, examine the service provided, siting, environmental effects, efficiency and cost. Label evidence, assumptions and unknowns.
+用以下比较解释本案选择。对每个候选项说明它能提供什么服务、场地是否合适、环境代价、效率与成本。标明实际依据、设计假设和未知项。 / Use the comparisons below to justify the four choices. For each, examine the service provided, siting, environmental effects, efficiency and cost. Label evidence, assumptions and unknowns.
 
 **项目书列名的四种｜Four sources named on page 1**
 
@@ -171,7 +179,7 @@ PDF 第 8–13 页。每人需参与研究、搭建和展示，能解释自己�
 | 地面大型光伏 / Utility-scale PV | 48 |
 | 陆上风电 / Onshore wind | 11 |
 
-这些数值供比较发电技术。估算本市实际排放还需要各电源的发电量。天然气联合循环的数值不能直接套到模型中的热电联产。 / Estimating local emissions requires generation by source. Combined-cycle power figures do not directly describe the city’s combined heat and power plant.
+这些数值供比较发电技术。估算本市实际排放还需要各电源的发电量。天然气联合循环的数值不能直接套到精细版标注的天然气热电联产或首期 E4。 / Estimating local emissions requires generation by source. Combined-cycle power figures do not directly describe the Live CHP plant or first-phase E4.
 
 [Schlömer et al. (2014), IPCC AR5 WGIII, Annex III, Table A.III.2, p. 1335](https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf#page=7)
 
@@ -189,7 +197,7 @@ PDF 第 8–13 页。每人需参与研究、搭建和展示，能解释自己�
 
 - 氢燃料电池 Hydrogen fuel cells（98–102）　氢是能源载体，需追溯制氢来源并确认老师的计数方式。 / Hydrogen is an energy carrier. Trace its production and check how the teacher counts it.
 
-第四个名额应选不同的替代能源。按老师认可的定义核查候选资格，再根据场地和数据筛选。 / Check that the fourth source qualifies as a distinct alternative, then assess its fit with the site and the available evidence.
+本案第四个名额为陆上风电。若重选，仍需核对替代能源资格、场地与数据。 / Onshore wind fills the fourth slot. Check eligibility, siting and evidence for any replacement.
 
 # College Board 官方课程对照｜AP Environmental Science
 

@@ -9,6 +9,9 @@ export const hours = {
 export const sum=(a,f=x=>x)=>a.reduce((v,x)=>v+f(x),0);
 const eta=Math.sqrt(.9), positive=x=>Math.max(0,x);
 export function power(plan,pop,u){
+  // Relocating the conceptual site does not change the assigned local share.
+  const nuclearSite=plan.blocks.find(b=>b.id==='E3');
+  if(!nuclearSite||nuclearSite.key!=='E3')throw Error('总图缺少 E3 微型核电场址');
   const area=k=>sum(plan.blocks.filter(b=>b.key===k||b.id===k),b=>b.w*b.d*(plan.scale/1000)**2);
   const ground=area('E2')*u.cover/100*.20, roof=area('S3')*.35*.20;
   const turbines=plan.blocks.filter(b=>b.key==='E1').length;
@@ -19,6 +22,8 @@ export function power(plan,pop,u){
   const protectedKW=rate*u.protect/100, sharedKW=rate-protectedKW;
   let soc=0, reserve=ring;
   const household=sum(plan.blocks,b=>b.units||0)*u.fixed+pop*u.personLoad;
+  // Bridge and ramp lighting remain part of the assumed non-residential
+  // demand. Lane counts alone do not establish additional load or supply.
   const loads=hours.home.map((n,h)=>n*household+hours.civic[h]*u.business);
   const shift=Math.min(u.move,loads[18]*.25,loads[19]*.25);
   const rows=loads.map((baseline,h)=>{
@@ -63,7 +68,7 @@ export function power(plan,pop,u){
   const best=rows.reduce((m,x)=>m.offer>=x.offer?m:x);
   // No claim that potential generation is consumed. Unused energy is curtailed.
   const peak=rows.reduce((m,x)=>m.need>=x.need?m:x);
-  return {rows,total,ground,roof,turbines,ring,spare,protectedKW,sharedKW,peak,worst,best,shift,
+  return {rows,total,nuclearSite,ground,roof,turbines,ring,spare,protectedKW,sharedKW,peak,worst,best,shift,
     worstEvening:Math.max(...rows.slice(18,22).map(r=>r.missing)),
     evening:sum(rows.slice(18,22),r=>r.missing),balanceLoss:total.charge-total.discharge-soc,
     end:soc,backupHours:protectedKW>=u.critical?ring*eta/u.critical:0,

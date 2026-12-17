@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {installCrops} from './studio/crops.js';
 
 // Ten degrees east of -Z, elevation 13.35°. Keep water glints and shadows in
 // step with the disk by reusing this direction (from the viewer to the sun).
@@ -152,7 +153,7 @@ function floodplain({random,noise,uniforms},river,wetlands){
     points.push(x,y,z);
     colors.push(c.r,c.g,c.b);
   }
-  const soil=new T.Color(0x544132),margin=new T.Color(0x668143);
+  const soil=new T.Color(0x544132),margin=new T.Color(0x668143),meadow=new T.Color(0x687e48);
   for(const side of [-1,1]){
     let last=-1,old=null;
     const parcels=Array.from({length:28},()=>tints[Math.floor(random()*tints.length)]);
@@ -173,7 +174,7 @@ function floodplain({random,noise,uniforms},river,wetlands){
         const height=urban?-.162:Math.abs(x)<1750 && !outside ? .104 :
           (.69+1.45*noise(x*.00118,z*.00127));
         if(random()<(outside ? .098 : .016))parcels[j]=tints[Math.floor(random()*tints.length)];
-        point(x,height,z,parcels[j]);
+        point(x,height,z,y<1020?meadow:parcels[j]);
         if(!wetlands&&!urban&&Math.abs(x)<3610&&Math.abs(y)<3900&&random()<(outside ? .33 : .085)){
           trees.push([x+random()*18,height,z,5+random()*8]);
         }
@@ -199,7 +200,7 @@ function floodplain({random,noise,uniforms},river,wetlands){
   ground.setAttribute('color',new T.Float32BufferAttribute(colors,3));
   ground.setIndex(tri);
   const land=new T.Mesh(ground,new T.MeshLambertMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide}));
-  land.name='Floodplain fields';
+  land.name='Floodplain meadow and upstream fields';
   land.material.onBeforeCompile=s=>{
     s.uniforms.grain=uniforms.grain;
     s.vertexShader='varying vec2 plainXZ;\n'+s.vertexShader.replace('#include <begin_vertex>',
@@ -211,8 +212,10 @@ function floodplain({random,noise,uniforms},river,wetlands){
         float field=texture2D(grain,(floor(warped/vec2(96.,174.))+.5)/256.).r;
         float rough=texture2D(grain,plainXZ*.0028).r;
         float hedge=1.-smoothstep(.48,.5,abs(fract(warped.x/96.)-.5));
-        diffuseColor.rgb*=mix(vec3(.61,.83,.67),vec3(1.21,1.09,.83),field)*
-          (.81+.42*rough)*(.68+.32*hedge);
+        // Three.js -Z runs upstream. Keep the parcel grid beyond the north edge.
+        float north=smoothstep(1020.,1080.,-plainXZ.y);
+        vec3 parcels=mix(vec3(.61,.83,.67),vec3(1.21,1.09,.83),field)*(.68+.32*hedge);
+        diffuseColor.rgb*=mix(vec3(1.),parcels,north)*(.81+.42*rough);
       `);
   };
   const leaves=new T.IcosahedronGeometry(1,0);
@@ -243,6 +246,7 @@ function floodplain({random,noise,uniforms},river,wetlands){
 }
 
 export function makeSky(scene,river,wetlands){
+  installCrops(scene,wetlands?.farms);
   const context=new T.Group();
   let uniforms;
   context.name='Silverville floodplain';

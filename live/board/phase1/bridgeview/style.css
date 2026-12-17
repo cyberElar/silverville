@@ -1,0 +1,138 @@
+:root {
+  --ink: #1a3049;
+  --muted: #50677e;
+  --blue: #165dd9;
+  --line: #d7e1eb;
+  --pad: clamp(20px, 2.6vw, 54px);
+  font: 14px/1.5 "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box }
+body { margin: 0; height: 100vh; height: 100dvh; min-height: 510px; display: grid; grid-template-rows: auto 1fr auto }
+svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linejoin: round; stroke-linecap: round }
+.symbols { position: absolute; width: 0; height: 0 }
+button {
+  appearance: none; border: 0; background: none; color: inherit; font: inherit; font-weight: 600;
+  cursor: pointer; min-height: 38px; display: inline-flex; align-items: center; gap: 7px;
+  justify-content: center; padding: 0 12px; border-radius: 8px; white-space: nowrap;
+}
+[hidden] { display: none !important }
+button:hover, button[aria-pressed=true] { background: #e7f0ff; color: var(--blue) }
+:focus-visible { outline: 3px solid #3080fa; outline-offset: -3px }
+.primary { background: var(--blue); color: white; padding: 0 16px }
+.primary:hover { background: #104ebd; color: white }
+header, footer, .brand, nav, .actions, .colors, .help, .tools, dl { display: flex; align-items: center }
+header, footer { padding: 0 var(--pad); gap: 20px }
+header { justify-content: space-between; border-bottom: 1px solid var(--line) }
+.brand { font-size: 21px; letter-spacing: -.6px; font-weight: 750; white-space: nowrap; gap: 9px }
+.brand svg { width: 40px; height: 32px; stroke-width: 2.3; color: var(--blue) }
+.brand span { font-size: 15px; letter-spacing: 0; border-left: 1px solid var(--line); padding-left: 16px; margin-left: 7px }
+nav { gap: 8px }
+nav button { position: relative; height: clamp(62px, 9vh, 78px); color: var(--muted); border-radius: 0 }
+nav button[aria-pressed=true], nav button:hover { color: var(--blue); background: none }
+nav button[aria-pressed=true]::after { position: absolute; content: ""; bottom: -1px; left: 8px; right: 8px; height: 3px; background: currentColor }
+.actions { gap: 8px; justify-content: end; min-width: 252px }
+main {
+  position: relative; min-height: 0; isolation: isolate; overflow: hidden;
+  background: radial-gradient(circle, #799abe35 .8px, transparent 1.1px) center/20px 20px,
+    radial-gradient(ellipse at center, #f8fbfe, #e8f0f8);
+}
+#stage, canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+canvas { pointer-events: none }
+#model { cursor: grab; touch-action: none; pointer-events: auto }
+#model:active { cursor: grabbing }
+.caption, .colors, .help, .tools { position: absolute }
+.caption, .colors { top: clamp(20px, 4vh, 40px) }
+.caption, .help { left: var(--pad); pointer-events: none; user-select: none }
+.colors, .tools { right: var(--pad); padding: 4px; border-radius: 12px; background: #ffffffed; box-shadow: 0 2px 7px #32455e10, 0 0 0 1px #334a681a }
+.caption div { font-weight: 600; color: var(--muted) }
+.caption span { border-left: 1px solid #bbcddd; margin-left: 10px; padding-left: 12px; font-weight: 500 }
+h1, h2, p, dl, dd { margin: 0 }
+h1 { margin-top: 4px; font-size: clamp(23px, 2.1vw, 34px); letter-spacing: -.6px; line-height: 1.35 }
+.colors button { min-height: 34px }
+#arches { margin-left: 6px; gap: 5px; box-shadow: -5px 0 0 -4px var(--line) }
+#arches[aria-pressed=true] { color: #08676b; background: #dcf4f1 }
+html[lang=en] ol[lang=zh-CN], html[lang=zh-CN] ol[lang=en] { display: none }
+#manual button[data-file] { white-space: normal; margin-top: 4px }
+i { width: 17px; height: 17px; border-radius: 50%; background: #697889; border: 1px solid #52608040 }
+[data-color=color] i { background: linear-gradient(125deg, #687688 40%, white 41% 61%, #ffbd16 62%) }
+.tools { bottom: 20px; gap: 3px }
+.tools button { padding: 0 10px; min-height: 36px }
+#home { margin-left: 6px }
+#home::before { content:""; height: 18px; width: 1px; background: var(--line); position: relative; left: -14px }
+.help { bottom: 30px; gap: 10px; color: var(--muted); font-size: 13px }
+footer { border-top: 1px solid var(--line); min-height: clamp(92px, 14vh, 128px); padding-block: 16px }
+#diagram { width: 90px; height: 56px; flex-shrink: 0; color: var(--blue); stroke-width: 1.65 }
+h2 { font-size: 18px }
+p { color: var(--muted); margin-top: 5px; line-height: 1.65 }
+dl { margin-left: auto; white-space: nowrap }
+dl div { padding: 0 clamp(18px, 2vw, 40px); border-left: 1px solid var(--line) }
+dl div:last-child { padding-right: 0 }
+dt { font-size: 13px; color: var(--muted) }
+dd { font-size: 23px; font-weight: 650; font-variant-numeric: tabular-nums }
+dd span { font-size: 14px; font-weight: 500; margin-left: 4px }
+dialog { border: none; padding: 28px; width: min(460px, 95vw); border-radius: 18px; color: inherit; box-shadow: 0 20px 90px #122b5050 }
+dialog::backdrop { background: #132b485c }
+dialog form { position: absolute; right: 12px; top: 15px }
+dialog p { margin: 10px 0 16px }
+ol { padding-left: 22px; line-height: 1.7 }
+li { margin-bottom: 12px }
+li::marker { color: var(--blue); font-weight: 700 }
+strong, small { display: block }
+#downloads [data-file] { text-align: left; width: 100%; padding: 12px 14px; justify-content: space-between; border: 1px solid var(--line); margin: 10px 0 }
+#downloads [data-file] svg { color: var(--blue) }
+small { color: var(--muted); font-weight: normal; font-size: 13px }
+@media (max-width: 1160px) {
+  .brand span { display: none }
+  .actions { min-width: 0 }
+  nav { gap: 0 }
+  nav button { padding: 0 9px }
+  footer { gap: 12px }
+  dl div { padding: 0 15px }
+}
+@media (max-width: 960px) {
+  header { flex-wrap: wrap; padding-top: 10px; gap: 0 }
+  nav { order: 3; width: 100%; justify-content: center }
+  nav button { height: 48px }
+  #diagram { display: none }
+  footer { flex-wrap: wrap }
+  dl { margin: 0; gap: 16px }
+  dl div { border: none; padding: 0 }
+  dd { font-size: 18px }
+}
+@media (max-width: 640px) {
+  :root { --pad: 14px; font-size: 13px }
+  body { min-height: 640px }
+  .brand { font-size: 17px; gap: 4px }
+  .brand svg { width: 30px }
+  .actions { gap: 2px }
+  .actions svg, nav svg, .help { display: none }
+  nav { justify-content: space-between }
+  button { padding: 0 7px }
+  .primary { padding: 0 10px }
+  .colors { top: 88px; right: auto; left: var(--pad) }
+  .colors button { min-height: 30px }
+  .tools { bottom: 14px }
+  h1 { font-size: 21px }
+  footer { gap: 8px; padding-block: 10px }
+  h2 { font-size: 16px }
+  p { margin-top: 2px }
+  dl { justify-content: space-between; width: 100%; gap: 4px }
+}
+dialog{max-height:94dvh;overflow:auto}
+#downloads [data-file]{padding:9px 14px;margin:6px 0}
+#downloads p{font-size:13px;line-height:1.6}
+@media(max-height:700px){#downloads{padding:19px 24px}#downloads [data-file]{padding:6px 12px}#downloads p{margin:7px 0 9px}}
+#downloads{width:min(680px,96vw);display:none}
+#downloads[open]{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#downloads h2,#downloads p{grid-column:1/-1;margin:0 0 8px}
+#downloads [data-file]{margin:0}
+#downloads p:last-child{margin:6px 0 0}
+@media(max-width:620px){#downloads[open]{grid-template-columns:1fr}}
+@media(max-width:400px){
+  .brand svg { display:none }
+  .actions button { padding: 0 5px }
+  #downloads, #manual { padding: 22px 16px }
+  #downloads [data-file] { white-space: normal }
+  nav button { padding: 0 5px }
+}

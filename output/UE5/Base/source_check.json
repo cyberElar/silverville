@@ -1,27 +1,31 @@
 {
   "ok": true,
-  "sourceSHA256": "91cc3c858cc1cfcdc3567614905b3dc827213df5eb908ca2b8900deaef8504de",
+  "sourceSHA256": "69116089ccc37e0492498556d191ad624aea7d6937d44fe19b225cdcc93121fc",
   "frame": 121,
-  "sourceTransforms": 12090,
+  "sourceTransforms": 11822,
   "maxMatrixError": 0.0,
   "byRole": {
     "ground": 4,
     "water": 2,
     "roads": 5,
     "riverbanks": 3,
-    "connections": 2,
+    "connections": 4,
     "parks": 2,
-    "landmarks": 8,
+    "landmarks": 9,
     "rotors": 3,
-    "furniture": 213,
+    "furniture": 210,
     "shelters": 20,
     "visitors": 28,
     "park_fixtures": 42,
     "displays": 184,
-    "greenery": 5370,
-    "woodland": 6202,
-    "habitat": 2
+    "greenery": 5334,
+    "woodland": 5968,
+    "habitat": 2,
+    "farms": 2
   },
+  "lights": 841,
+  "cameras": 30,
+  "markers": 24,
   "geometrySamples": {
     "residential": {
       "verticesSampled": 256,
@@ -30,7 +34,7 @@
     },
     "commercial": {
       "verticesSampled": 256,
-      "largestDistanceM": 1.0789593218788873e-05,
+      "largestDistanceM": 7.62939453125e-06,
       "maxBoundsErrorM": 0.0
     },
     "connections": {
@@ -59,6 +63,139 @@
       "maxBoundsErrorM": 0.0
     }
   },
-  "instanceRows": 12059,
-  "unit": "metres"
+  "instanceRows": 11786,
+  "unit": "metres",
+  "riverfrontTriangles": {
+    "asphalt": 6863,
+    "pavement": 12847,
+    "kerb": 13053,
+    "plaza": 4585,
+    "02b  Quays and edge courses   \u2022   \u9a73\u5cb8": 39988,
+    "Silver Creek | Regional rail": 51540,
+    "Trackside | Noise screens": 23316,
+    "Silverville | Silver Creek crossings": 134744,
+    "Silverville | Silver Creek crossings.001": 75096,
+    "industry": 17604,
+    "E3 Microstation": 1412,
+    "Floodplain | Upstream farm F1": 336,
+    "Floodplain | Upstream farm F2": 170
+  },
+  "upperLandings": {
+    "T2W": {
+      "road": "market street",
+      "centerBlenderM": [
+        -179.11907958984375,
+        90.26217651367188,
+        0.06999999284744263
+      ],
+      "deckEdgeCenterM": [
+        -167.57288360595703,
+        86.96836853027344,
+        0.07000000029802322
+      ],
+      "deckEdgeM": [
+        [
+          -168.1639862060547,
+          79.49169921875,
+          0.07000000029802322
+        ],
+        [
+          -166.98178100585938,
+          94.44503784179688,
+          0.07000000029802322
+        ]
+      ],
+      "flatApproachM": 12.06165999999999,
+      "lanesChecked": 4,
+      "probes": 1549,
+      "maxHeightGapM": 3.7990808486931815e-05
+    },
+    "T2E": {
+      "road": "east bank",
+      "centerBlenderM": [
+        149.67599487304688,
+        229.1856231689453,
+        0.06999999284744263
+      ],
+      "deckEdgeCenterM": [
+        161.77527618408203,
+        228.48902893066406,
+        0.07000000029802322
+      ],
+      "deckEdgeM": [
+        [
+          161.7317657470703,
+          235.98890686035156,
+          0.07000000029802322
+        ],
+        [
+          161.81878662109375,
+          220.98915100097656,
+          0.07000000029802322
+        ]
+      ],
+      "flatApproachM": 12.12691000000001,
+      "lanesChecked": 4,
+      "probes": 1559,
+      "maxHeightGapM": 6.698846817015935e-05
+    },
+    "T5W": {
+      "road": "market street",
+      "centerBlenderM": [
+        -320.6207580566406,
+        -364.0103759765625,
+        0.06999999284744263
+      ],
+      "deckEdgeCenterM": [
+        -308.5747833251953,
+        -363.7030334472656,
+        0.07000000029802322
+      ],
+      "deckEdgeM": [
+        [
+          -308.83148193359375,
+          -356.2074279785156,
+          0.07000000029802322
+        ],
+        [
+          -308.3180847167969,
+          -371.1986389160156,
+          0.07000000029802322
+        ]
+      ],
+      "flatApproachM": 12.050000000000011,
+      "lanesChecked": 4,
+      "probes": 1554,
+      "maxHeightGapM": 4.794478416442205e-05
+    },
+    "T5E": {
+      "road": "university street",
+      "centerBlenderM": [
+        173.00714111328125,
+        -285.4377746582031,
+        0.07000002264976501
+      ],
+      "deckEdgeCenterM": [
+        161.13922119140625,
+        -288.6912384033203,
+        0.07000000029802322
+      ],
+      "deckEdgeM": [
+        [
+          160.06988525390625,
+          -281.2678527832031,
+          0.07000000029802322
+        ],
+        [
+          162.20855712890625,
+          -296.1146240234375,
+          0.07000000029802322
+        ]
+      ],
+      "flatApproachM": 12.33028999999999,
+      "lanesChecked": 4,
+      "probes": 1588,
+      "maxHeightGapM": 9.288668632506658e-05
+    }
+  }
 }

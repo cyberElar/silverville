@@ -3,9 +3,11 @@ import {webTreeFactory} from '../src/webtrees.js';
 import {makeSky,duskSun,extendRiver} from './sky.js';
 import {makeWater} from './water.js';
 import {viewCache} from './cache.js';
+import {visibility} from './visibility.js';
 import {streetMaterials,plantHedges,wetStreet} from './studio/surfaces.js';
 import {grove} from './studio/foliage.js';
 import {furnishings} from './studio/items.js';
+import {installUpperFlow} from './studio/upperflow.js';
 import {installDetails} from './studio/detail.js';
 import {createOutlinePass} from './studio/outlines.js';
 
@@ -118,6 +120,7 @@ export function renderSystem(canvas,geo,data,surfaces){
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate=false;
   const materials=makeMaterials(surfaces),rotors=[];
+  const upperTraffic=installUpperFlow(scene,data,materials);
   const details=installDetails(scene,surfaces?.details,materials.illumination);
   const extended=extendRiver(data.river);
   const sky=makeSky(scene,extended,surfaces?.wetlands);
@@ -127,7 +130,7 @@ export function renderSystem(canvas,geo,data,surfaces){
   key.shadow.normalBias=.25;key.shadow.bias=-.00019;key.castShadow=true;
   key.shadow.camera.updateProjectionMatrix();
   scene.add(key,key.target,hemi);
-  const fog=scene.fog=new T.FogExp2(0xd4b7ae,.00067);
+  const fog=visibility(scene,camera,cache.clear);
   let tier=1,light=1,reflect=true,shadow=true;
   for(const item of geo){
     if(item.kind===1)continue;
@@ -156,7 +159,7 @@ export function renderSystem(canvas,geo,data,surfaces){
     const [lamp,skycol,base,intensity,power,haze,density,emit]=palette[mode];
     key.color.set(lamp);key.intensity=intensity;
     hemi.color.set(skycol);hemi.groundColor.set(base);hemi.intensity=power;
-    fog.color.set(haze);fog.density=density;
+    fog.light(haze,density);
     materials.illumination.value=emit;
     materials.shadowTint.value.set(haze);
     materials.sun.value.copy(mode===1?duskSun:daySun);
@@ -179,7 +182,9 @@ export function renderSystem(canvas,geo,data,surfaces){
   let lastMirror=-1;
   function draw(time,model,force=false){
     renderer.info.reset();
+    fog.update();
     camera.updateMatrixWorld(true);
+    upperTraffic(time);
     if(updateProps?.(camera,tier))cache.clear();
     if(details?.update(camera,tier)){
       cache.clear();
@@ -206,5 +211,5 @@ export function renderSystem(canvas,geo,data,surfaces){
     cache.clear();
   }
   function setUses(mode,focus){outlines?.set(mode,focus)}
-  return {renderer,scene,camera,materials,resize,draw,setTime,setSun,quality,setUses,details};
+  return {renderer,scene,camera,materials,resize,draw,setTime,setSun,setFog:fog.select,quality,setUses,details};
 }

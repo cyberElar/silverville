@@ -2,23 +2,25 @@
 [CmdletBinding()]
 param(
     [string]$Blender = 'D:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe',
+    [string]$Python = 'python',
+    [string]$Root = (Get-Location).Path,
     [switch]$VerifyOnly,
     [switch]$Preview
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
-if ((Get-Location).Path -ne $repo) { throw "Run from $repo" }
+if ((Resolve-Path -LiteralPath $Root).Path -ne $repo -or (Get-Location).Path -ne $repo) { throw "Run from $repo with its own build script" }
 if (-not (Test-Path -LiteralPath $Blender -PathType Leaf)) { throw 'Supply -Blender with the path to blender.exe' }
 $inputModel = 'output/models/Silverville-Closeup.blend'
 $out = 'output/UE5/Base'
-$expected = '91CC3C858CC1CFCDC3567614905B3DC827213DF5EB908CA2B8900DEAEF8504DE'
+$expected = (Get-Content -Raw -LiteralPath "$PSScriptRoot\closeup.sha256").Trim()
 function Confirm-CloseupSource {
     if ((Get-FileHash -LiteralPath $inputModel).Hash -ne $expected) {
-        throw 'This Base pipeline targets the legacy 348-ID Closeup file. Check the source before rebuilding.'
+        throw 'This Base pipeline targets the riverfront 348-ID Closeup file. Check the source before rebuilding.'
     }
 }
 function Invoke-BasePython([string[]]$Arguments) {
-    & python -B @Arguments
+    & $Python -B @Arguments
     if ($LASTEXITCODE -ne 0) { throw "Python failed in $($Arguments[0])" }
 }
 function Invoke-BaseBlender([string]$Script,[switch]$WithCity) {

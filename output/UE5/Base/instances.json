@@ -1,16 +1,16 @@
 {
   "cellM": 256,
   "cells": 149,
-  "instances": 12059,
+  "instances": 11786,
   "libraries": {
     "Library_Fixtures.gltf": {
-      "instances": 213,
+      "instances": 210,
       "byMesh": {
-        "SVB_Fixtures_000_Detail_Drain": 52,
+        "SVB_Fixtures_000_Detail_Drain": 51,
         "SVB_Fixtures_001_Detail_Faded_hydrant": 34,
         "SVB_Fixtures_002_Detail_Hydrant": 2,
-        "SVB_Fixtures_003_Detail_Quay_bench": 38,
-        "SVB_Fixtures_004_Detail_Sorting_station": 32,
+        "SVB_Fixtures_003_Detail_Quay_bench": 37,
+        "SVB_Fixtures_004_Detail_Sorting_station": 31,
         "SVB_Fixtures_005_Detail_Touring_bicycle": 23,
         "SVB_Fixtures_006_Detail_weed_plant_02_a_LOD0": 7,
         "SVB_Fixtures_007_Detail_weed_plant_02_b_LOD0": 7,
@@ -75,28 +75,28 @@
       }
     },
     "Library_Hedges.gltf": {
-      "instances": 5370,
+      "instances": 5334,
       "byMesh": {
-        "SVB_Hedges_000_Privet_0": 1375,
-        "SVB_Hedges_001_Privet_1": 1367,
-        "SVB_Hedges_002_Privet_2": 1271,
-        "SVB_Hedges_003_Privet_3": 1357
+        "SVB_Hedges_000_Privet_0": 1345,
+        "SVB_Hedges_001_Privet_1": 1365,
+        "SVB_Hedges_002_Privet_2": 1305,
+        "SVB_Hedges_003_Privet_3": 1319
       }
     },
     "Library_Trees.gltf": {
-      "instances": 6202,
+      "instances": 5968,
       "byMesh": {
-        "SVB_Trees_000_Fir_01": 443,
-        "SVB_Trees_001_Fir_02": 413,
-        "SVB_Trees_002_Fir_03": 445,
-        "SVB_Trees_003_Fir_04": 413,
-        "SVB_Trees_004_Fir_05": 411,
-        "SVB_Trees_005_Street_Maple_01": 775,
-        "SVB_Trees_006_Street_Maple_02": 773,
-        "SVB_Trees_007_Street_Maple_03": 778,
-        "SVB_Trees_008_Street_Maple_04": 810,
-        "SVB_Trees_009_Street_Maple_05": 806,
-        "SVB_Trees_010_Street_Maple_06": 135
+        "SVB_Trees_000_Fir_01": 378,
+        "SVB_Trees_001_Fir_02": 445,
+        "SVB_Trees_002_Fir_03": 421,
+        "SVB_Trees_003_Fir_04": 407,
+        "SVB_Trees_004_Fir_05": 448,
+        "SVB_Trees_005_Street_Maple_01": 741,
+        "SVB_Trees_006_Street_Maple_02": 730,
+        "SVB_Trees_007_Street_Maple_03": 795,
+        "SVB_Trees_008_Street_Maple_04": 748,
+        "SVB_Trees_009_Street_Maple_05": 721,
+        "SVB_Trees_010_Street_Maple_06": 134
       }
     }
   }

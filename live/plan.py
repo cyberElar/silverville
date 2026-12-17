@@ -305,14 +305,152 @@ def intersections():
                 if part.length<.001:continue
                 a,b=sorted((line.project(Point(part.coords[0])),line.project(Point(part.coords[-1]))))
                 bands.append([a,b])
+        # Four true at-grade T junctions. End the receiver's paint and
+        # move its crossings and street furniture out of the turn envelope.
+        # Only the landing counts. Earlier crossings are grade-separated.
+        for arm in approaches['arms'].values():
+            if r['name']!=arm['road']:continue
+            s,x,y,z=arm['line'][-1]
+            tip=Point(x,y)
+            assert abs(z-.07)<1e-4 and tip.distance(line)<.1
+            approach=LineString([v[1:3] for v in arm['line'] if v[0]>=s-12])
+            foot=approach.buffer(8.85)
+            for part in sh.get_parts(line.intersection(foot)):
+                if part.length<.001:continue
+                bands.append(sorted(line.project(Point(pt)) for pt in (part.coords[0],part.coords[-1])))
         merged=[]
         for a,b in sorted(bands):
             if merged and a<merged[-1][1]+9:merged[-1][1]=max(merged[-1][1],b)
             else:merged.append([a,b])
         ans.append(merged)
     return ans
+# Street-front parcels keep the original sizes, addresses, seeds and order.
+# Rows hold lot index, seed, east, north, rotation in radians and access street.
+# Fit the riverside neighbourhood after all procedural draws, so subsequent
+# lots and the six detailed shops never get renumbered by a housing change.
+def riverside_housing():
+    slots=json.loads((root/'live/riverfront/frontages.json').read_bytes())
+    seen=set()
+    street_names={r['name'] for r in roads}
+    assert len(lots)==926
+    for i,seed,x,y,a,street_name in slots:
+        lot=lots[i]
+        assert (i>=8 and i not in {327,330,335,346,358,386,465}
+                and i not in seen and seed==lot['seed'] and street_name in street_names),i
+        seen.add(i)
+        lot.update(x=x,y=y,a=a,road=street_name)
+        occupied[i]=obb(x,y,a,lot['w'],lot['d'])
+    plotIndex.clear()
+    for poly in occupied:
+        for cell in cells(poly):plotIndex[cell].append(poly)
+    # Measured centre-to-bank distances. Footprint setback, roadways,
+    # walking links and the 1:1800 sheet margin are checked separately.
+    homes=[l for l in lots if l['type'] in ('detached','row','apartment')]
+    offices=[l for l in lots if l['type'] in ('office','tower','spire')]
+    bank=lambda l: water.distance(Point(l['x'],l['y']))
+    assert len(homes)==306 and max(map(bank,homes)) < 200
+    assert len(offices)==29 and sum(bank(l)>=400 for l in offices)==28
+    assert all(l['road'] in ('west bank','east bank') for l in lots[8:14])
+    for i in range(8,14):
+        sight=sh.shortest_line(Point(lots[i]['x'],lots[i]['y']),water)
+        assert all(j==i or not p.intersects(sight) for j,p in enumerate(occupied)),i
+    access=sh.union_all([LineString([q(t,y),near(flows[t],q(t,y))]).buffer(1.9,quad_segs=2)
+                         for t,name in enumerate(('west bank','east bank')) for y in BANK_LINKS[name]])
+    assert all(not p.intersects(access) and not p.intersects(banksTrail) for p in occupied)
+
+BANK_LINKS={'west bank':(-455,-232,-118,-45,13,164,338,444),
+            'east bank':(-455,-228,-118,-45,13,164,338,444)}
+
+def check_approach(key,arm,bridge):
+    """按实际桥宽核对弯道内缘、下穿路面及末端平交口。"""
+    s,x,y,z=np.asarray(arm['line']).T
+    assert s[0]==0 and np.all(np.diff(s)>0) and np.all(np.diff(z)<=0),key
+    assert np.allclose(z[s>=s[-1]-12],.07),key
+    axis=np.column_stack((x,y))
+    tangent=np.gradient(axis,axis=0)
+    normal=tangent[:,::-1]*[-1,1]/np.linalg.norm(tangent,axis=1)[:,None]
+    street=next(r for r in roads if r['name']==bridge['road'])
+    half=np.interp(s,[0,30],[street['w']/2+street['sw'],7.5])
+    sides=[axis+sign*normal*half[:,None] for sign in (-1,1)]
+    for edge in sides:
+        assert np.all(abs(np.diff(z))<.06*np.linalg.norm(np.diff(edge,axis=0),axis=1)),key
+    left,right=sides
+    deck=Polygon(np.vstack((left,right[::-1])))
+    assert deck.is_valid and not meets(deck),key
+    assert box(-730.8,-466.2,730.8,559.8).contains(deck),key
+    assert deck.disjoint(water) and deck.disjoint(railLine.buffer(8.8)),key
+    assert all(deck.disjoint(park) for park in parks),key
+    # 末段 12 m 为市政路平交口。其他车行道上方按全板厚至少留 5.5 m。
+    strips=sh.polygons(np.stack((left[:-1],right[:-1],right[1:],left[1:]),axis=1))
+    low=z[1:]-bridge['deckThickness']-.07<5.5
+    assert not sh.intersects(roadbed,strips[low & (s[:-1]<s[-1]-12)]).any(),key
+    for support in arm['supports']:
+        for xy in support['pads']:
+            foot=Point(xy).buffer(1.08)
+            assert not meets(foot) and foot.disjoint(paved) and foot.disjoint(banksTrail),key
+    turns=approaches['turns'][key]
+    assert set(turns)=={'inLeft','inRight','outLeft','outRight'},key
+    assert all(t['receiver']==arm['road'] for t in turns.values()),key
+
+def riverfront_sites():
+    # Independent teaching plots. Retain all 926 lot indices used for the address book.
+    spec=json.loads((root/'live/riverfront/sites.json').read_bytes())
+    station=spec['nuclear']
+    bed=obb(*(station[k] for k in ('x','y','a','w','d')))
+    access=LineString([pos(station,v=-station['d']/2),station['entrance']])
+    assert abs(east.distance(Point(station['entrance']))) < .1
+    assert all(road['name'] in ('arch','south bridge') for road in (roads[2],roads[3]))
+    assert station['y'] < south.bounds[3] and bed.bounds[3] < -350
+    assert bed.distance(water)>15 and not bed.intersects(protected)
+    assert not meets(bed) and not meets(access.buffer(station['driveWidth']/2,cap_style='flat'))
+    assert bed.distance(banksTrail)>0
+    fields=[]
+    for farm in spec['farms']:
+        field=Polygon(farm['points'])
+        assert field.is_valid and abs(field.area-farm['areaM2'])<.01
+        assert field.bounds[1]>300 and field.distance(water)>15
+        assert field.disjoint(protected) and not meets(field),farm['id']
+        assert all(field.disjoint(other) for other in fields)
+        fields.append(field)
+    assert len(fields)==2 and {b['id'] for b in spec['farms']}=={'F1','F2'}
+    assert set(spec['bridges'])=={'T2','T5'}
+    for b in spec['bridges'].values():
+        assert (b['decks'],b['lanesPerDeck'],b['totalLanes'])==(2,4,8)
+        assert abs(b['deckThickness']+b['clearHeight']-b['deckRise'])<.0001
+    spec['approaches']=approaches
+    assert set(approaches['arms'])==set(approaches['turns'])=={'T2W','T2E','T5W','T5E'}
+    for key,arm in approaches['arms'].items():
+        line=arm['line']
+        assert len(line)>1 and line[0][3]==7.03 and abs(line[-1][3]-.07)<.0001,key
+        road=next(r for r in roads if r['name']==arm['road'])
+        assert road['line'].distance(Point(line[-1][1:3]))<.1,key
+        path=LineString([row[1:3] for row in line])
+        assert box(-730.8,-466.2,730.8,559.8).contains(path.buffer(7.5,cap_style='flat')),key
+        assert not meets(path.buffer(7.5,cap_style='flat')),key
+        assert all(path.distance(f)>7.5 for f in [bed,access,*fields]),key
+        assert max(abs(p[3]-q[3])/(q[0]-p[0]) for p,q in zip(line,line[1:]))<.06
+        check_approach(key,arm,spec['bridges'][key[:2]])
+    return spec
+
+approaches=json.loads((root/'live/riverfront/approaches/layout.json').read_bytes())
+
+def realign_south_lane():
+    # Apply this adjustment after the deterministic parcel generator. Preserve
+    # its sequence, and use the new centreline for all traffic / surface work.
+    global roadbed,paved,protected,w12
+    assert roads[23]['name']=='lane 23'
+    points=approaches['sideStreet']
+    assert dist(points[0],roads[23]['line'].coords[0])<.001 and dist(points[-1],roads[23]['line'].coords[-1])<.001
+    w12=roads[23]['line']=LineString(points)
+    roadbed=sh.union_all([r['line'].buffer(r['w']/2,quad_segs=3) for r in roads])
+    paved=sh.union_all([r['line'].buffer(r['w']/2+r['sw'],quad_segs=3) for r in roads])
+    protected=sh.union_all([paved.buffer(.28),railLine.buffer(8.8),station,riverSpace,LineString(walkEnds).buffer(6),*parks])
+    sh.prepare(protected);sh.prepare(paved);sh.prepare(roadbed)
+
 def main():
     anchor_buildings();residential();towers()
+    riverside_housing()
+    realign_south_lane()
     print('Civic sites',[(d['type'],round(d['x']),round(d['y']),round(d['a']*180/pi),d.get('scale')) for d in lots[:22]])
     print('Counts',collections.Counter(u['type'] for u in lots),collections.Counter(u['lod'] for u in lots))
     print('Streets',len(roads),round(sum(r['line'].length for r in roads)/1000,2),'km')
@@ -321,11 +459,15 @@ def main():
     for i,p in enumerate(occupied):
         assert not protected.intersects(p)
         assert all(i==j for j in spatial.query(p,predicate='intersects')),(i,lots[i])
-    plan=rounded(dict(lots=lots,river=river,island=island,walkway=walkway,rail=rail,junctions=intersections(),
+    plan=rounded(dict(lots=lots,riverfront=riverfront_sites(),river=river,island=island,walkway=walkway,rail=rail,junctions=intersections(),
         roads=[dict(name=u['name'],w=u['w'],sw=u['sw'],points=list(u['line'].coords)) for u in roads],
-        riverside=[list(t.coords) for t in flows],walkEnds=walkEnds))
+        riverside=[list(t.coords) for t in flows],walkEnds=walkEnds,bankLinks=BANK_LINKS))
+    plan['riverfront']['approaches']=approaches
+    from riverfront.noise import measure, web_screens
+    plan['railScreens']=web_screens(measure(plan))
     (out/'plan.json').write_text(json.dumps(plan,separators=(',',':')))
     return plan
 if __name__=='__main__':main()
+else:realign_south_lane()
 
 

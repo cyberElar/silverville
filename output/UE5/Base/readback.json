@@ -26,16 +26,16 @@
     },
     {
       "file": "Load_01_City.gltf",
-      "objects": 81,
-      "meshes": 81,
-      "triangles": 3345089,
-      "materials": 338,
+      "objects": 83,
+      "meshes": 83,
+      "triangles": 3541092,
+      "materials": 349,
       "images": 53,
       "boundsBlenderM": [
         [
           -1750.0,
           -8500.0,
-          -4.179999828338623
+          -5.650000095367432
         ],
         [
           1750.0,
@@ -43,13 +43,17 @@
           166.0
         ]
       ],
-      "maxBoundsErrorM": 0.0
+      "maxBoundsErrorM": 0.0,
+      "e3Driveway": {
+        "probes": 15,
+        "maxHeightErrorM": 9.698867797780508e-07
+      }
     },
     {
       "file": "Load_02_Street.gltf",
-      "objects": 489,
+      "objects": 486,
       "meshes": 48,
-      "triangles": 25849361,
+      "triangles": 25634580,
       "materials": 82,
       "images": 104,
       "boundsBlenderM": [
@@ -64,14 +68,18 @@
           4.930065354966672
         ]
       ],
-      "maxBoundsErrorM": 3.886367494487786e-08
+      "maxBoundsErrorM": 3.886367494487786e-08,
+      "t3PlantTrianglesChecked": {
+        "River \u2022 sedges and gravel": 35703,
+        "Park \u2022 island margin": 37638
+      }
     },
     {
       "file": "Load_03_Plain.gltf",
       "objects": 36,
       "meshes": 36,
-      "triangles": 1799308,
-      "materials": 17,
+      "triangles": 1771020,
+      "materials": 18,
       "images": 0,
       "boundsBlenderM": [
         [
@@ -89,45 +97,45 @@
     },
     {
       "file": "SVB_Hedges.gltf",
-      "objects": 5370,
+      "objects": 5334,
       "meshes": 4,
-      "triangles": 4833000,
+      "triangles": 4800600,
       "materials": 5,
       "images": 0,
       "boundsBlenderM": [
         [
-          -592.1998895095198,
-          -460.72821053468283,
-          0.1256431347302538
+          -299.5681874838447,
+          -452.4170675325334,
+          0.13111019643126554
         ],
         [
-          621.110742578282,
-          193.48335178535478,
+          273.61389513102137,
+          556.8146923423451,
           31.623721322021574
         ]
       ],
-      "maxBoundsErrorM": 3.322759312140988e-08
+      "maxBoundsErrorM": 4.011099008494057e-08
     },
     {
       "file": "SVB_Trees.gltf",
-      "objects": 6202,
+      "objects": 5968,
       "meshes": 11,
-      "triangles": 124070426,
+      "triangles": 118459938,
       "materials": 34,
       "images": 0,
       "boundsBlenderM": [
         [
-          -1544.111708152604,
-          -1363.9814731110177,
+          -1543.9650215954607,
+          -1363.3838682729,
           0.0
         ],
         [
-          1542.7207336948115,
-          1454.0554660140017,
-          24.01731795892306
+          1542.7358896747048,
+          1454.2980339722483,
+          24.015160415081482
         ]
       ],
-      "maxBoundsErrorM": 1.250594550583628e-06
+      "maxBoundsErrorM": 1.6499632238264894e-06
     }
   ]
 }

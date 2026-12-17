@@ -2,32 +2,32 @@
   "format": "Silverville static city and geometry add-ons",
   "testedInUnrealEditor": false,
   "base": {
-    "meshes": 180,
-    "nodes": 12178,
-    "primitives": 2354,
-    "storedTriangles": 7308011,
-    "placedTriangles": 159897184,
+    "meshes": 182,
+    "nodes": 11907,
+    "primitives": 2159,
+    "storedTriangles": 7474208,
+    "placedTriangles": 154207230,
     "droppedDegenerates": 4778,
-    "bytes": 529518661,
+    "bytes": 554841375,
     "textureBytes": 122621343,
-    "materials": 466
+    "materials": 478
   },
   "detail": {
-    "vertices": 1785128,
-    "triangles": 3077624,
-    "primitives": 119409,
+    "vertices": 1777690,
+    "triangles": 3064264,
+    "primitives": 119016,
     "sites": 946,
     "modules": 69,
     "tierTriangles": [
-      676310,
-      1189632,
-      1211682
+      671150,
+      1185752,
+      1207362
     ]
   },
   "lodTriangles": [
-    3077624,
-    1865942,
-    676310
+    3064264,
+    1856902,
+    671150
   ],
   "detailRoundTrip": {
     "passed": true,
@@ -35,7 +35,7 @@
     "strict": false,
     "warning_deg": 0.1,
     "blender": "5.3.1",
-    "sha256": "9367d66d6368ee1f686df777eaed7ab9688f724eebd6e0f0c1253769f8228ac6",
+    "sha256": "ce906a5ffadfd63eca216d88c3a03a7db11057cea329538fb01775e3f6eeeedc",
     "axes": [
       "East",
       "North",
@@ -45,18 +45,18 @@
     "tiles": 85,
     "sites": 946,
     "boardIDs": 348,
-    "materials": 310,
-    "palette": 310,
-    "triangles": 3077624,
-    "vertices": 4968483,
-    "materialSlots": 1467,
+    "materials": 304,
+    "palette": 304,
+    "triangles": 3064264,
+    "vertices": 4949752,
+    "materialSlots": 1424,
     "wrongMaterialFaces": 0,
     "flippedFaces": 0,
     "backFacingCorners": 0,
     "faceOverLimit": 0,
-    "customWarnings": 20,
+    "customWarnings": 25,
     "replayMismatches": 0,
-    "corners": 9232872,
+    "corners": 9192792,
     "bounds": [
       [
         -1116.1012115478516,
@@ -86,9 +86,9 @@
       "bounds_m": 3.396875001726585e-05,
       "position_m": 2.083257831982455e-05,
       "local_glb_m": 0.0,
-      "face_deg": 0.40179373889899384,
-      "polygon_deg": 0.4017938854219664,
-      "custom_deg": 0.29669555011821325,
+      "face_deg": 0.41228774773617877,
+      "polygon_deg": 0.41228849824500907,
+      "custom_deg": 0.3092717641767593,
       "pbr": 9.536743172944284e-08
     },
     "limits": {
@@ -105,10 +105,10 @@
   "housingProxies": 306,
   "collisionConfigured": false,
   "cameraCount": 24,
-  "cameraSha256": "b39574217dd34194f734ea4d2e0806d2d241d66f51ab3fb92def529444199a0d",
+  "cameraSha256": "139c3d603ffb6d44050abb76a6f65e4afb52c9402bfb92142224f3f56159153d",
   "sample": {
     "file": "Try_M02_Ultra.glb",
-    "sha256": "e481fa2ff93610a50cc28f20314ca6f48235d8c6f716aacc71b0df10f8f7398a"
+    "sha256": "a31d0c5ddf4428defcc2f68b5c324f64aa5cbabecddf7b730e0c74f224d54e5b"
   },
   "limitations": [
     "The glTF scene is static. Materials and animations require engine setup.",

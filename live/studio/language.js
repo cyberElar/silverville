@@ -1,5 +1,13 @@
 // One dictionary covers the live controls, embedded A2 tool and map annotations.
 const messages = {
+  '银溪自北向南。上游分布 F1、F2 两块农田，南端下游为 E3。两岸保留公共步道、草甸和湿地。':'Silver Creek flows south past farms F1 and F2 to the proposed E3 site downstream. Both banks retain public paths, meadows and wetlands.',
+  '两桥上下各 4 车道，四端接地。两条公交线各有 5 对站点。按地块中心沿模型路网到最近公交站计算，600 户在 400 m 内，500 m 内为 600 户。':'Both bridges have four lanes per deck and connect to streets at both ends. All 600 homes have a modelled walking route of up to 400 m to a stop on the two bus lines.',
+  '规划对照':'Compare plans','布局对照 (V)':'Compare plans (V)','规划对照与实景机位':'Compare plans and live views',
+  '返回三维城市':'Back to the city','实景机位':'Live views','住宅与办公调整前后':'Homes and offices before and after',
+  '两岸住宅':'Riverfront homes','A03 望河':'View from A03','外围办公':'Outer offices','上游农田':'Upstream farms',
+  '图解':'Explain','桥梁与隔音图解':'Bridge and rail diagrams',
+  '北桥立交':'North ramps','南桥立交':'South ramps','铁路隔音':'Rail barriers',
+  '北双层桥':'North bridge','南双层桥':'South bridge','下游核电':'Nuclear site',
   '精修巡览':'Detail tour','建筑特写':'Detail views','精修':'Detail','原景':'Base',
   '切换精修层 (U)':'Toggle details (U)','建筑与场景精修':'Architecture & scenery',
   '下一处特写 (K)':'Next view (K)','上一处特写 (Shift + K)':'Previous view (Shift + K)',
@@ -11,7 +19,7 @@ const messages = {
   '模拟 G1 断电':'Simulate G1 outage','恢复初始值':'Reset scenario',
   '三种区域电源同时断开。医院备用时长未知。':'All three external sources are offline. Hospital backup time is unknown.',
   '调节燃气实供量。即使足额供应，仍缺 150 kWh。':'Adjust gas delivery. Even full output leaves a 150 kWh deficit.',
-  '拟议能源组合，区域供电经 G1 接入。原模型仍为风、光、沼气和天然气。未计储能、备用和第二馈线。':'Proposed imports share G1. The original model shows wind, solar, biogas and gas. This test assumes no storage, backup or second feeder.',
+  '四种电源为风、光、微核和天然气。此处试算区域购电经 G1 接入的一个傍晚小时，未计储能、备用和第二馈线。':'The city shows wind, solar, micro nuclear and gas. This one-hour scenario models evening imports via G1, without storage, reserves or a second feeder.',
   '雨后街景':'After rain','摄影集':'Photos','上一张':'Previous','下一张':'Next',
   '进入这个机位':'Explore this view','北桥拱廊':'The arcade','北岸书店':'The bookshop',
   '下载原图':'Download original','查看原尺寸':'Actual size','适应窗口':'Fit to window',
@@ -62,12 +70,12 @@ const messages = {
   '步行至最近站点 ≤ 400 米':'Within a 400 m walk of a stop',
   '现状':'Baseline','A 大学街':'A University','B 果园路':'B Orchard','C 组合':'C Hybrid',
   '每户额外绕行 20 m':'Add a 20 m detour for each home',
-  '东西线与南北线共 10 对站点。':'The two lines have ten pairs of stops.',
-  '新增 3 对大学街站，缩短医院和高中的到站步行距离。':'Three new pairs along University bring the hospital and high school closer to stops.',
-  '新增 3 对果园路站，扩大东部住宅覆盖。':'Three pairs on Orchard extend coverage to eastern neighborhoods.',
-  '大学街增加 2 对，北桥线东段增加 1 对。试试绕行对覆盖率的影响。':'Two new pairs on University and one on the eastern bridge route. Test the impact of a detour.',
+  '既有两条线共 10 对站。试试每户多走 20 m。':'The two existing lines have ten stop pairs. Try a 20 m detour.',
+  '大学街增 3 对站。户均到站距离最短，医院也比 C 更近。':'Three pairs on University give the shortest mean walk and a shorter hospital walk than C.',
+  '果园路增 3 对站。仅 8 户到站距离缩短。':'Three pairs on Orchard shorten the walk for only eight households.',
+  '大学街增 2 对，北桥线东段增 1 对。最远距离与 A 持平，高中更近。':'Two pairs on University and one east of the north bridge match A on the longest walk and bring a stop closer to the high school.',
   '● 400 m 内':'● Within 400 m','▲ 超出':'▲ Beyond','◎ 原站':'◎ Existing','◆ 新站':'◆ Proposed',
-  '点住宅查看到最近站的步行时间。每个公寓点计 50 户。站位按方案试算，车流按原有动画运行。':'Select a home for its walk to the nearest stop. Each apartment block represents 50 homes. Proposed stops affect access estimates only. Vehicles follow the original timetable.',
+  '点住宅查看沿精细城区路网到最近站的步行估算，未经实测。每栋公寓计 50 户。增站不改变车流动画。':'Select a home for a modeled walk to the nearest stop. Routes have yet to be field-checked. Each apartment block counts as 50 homes. Traffic animation stays unchanged.',
   'Urban heat · 春分　23° N':'Urban heat · Equinox, 23° N','真太阳时':'Solar time','当地真太阳时':'Local solar time',
   '高亮建筑投影 · 体块估算':'Show estimated building shadows','站棚西移 1 米，谁受益？':'Move the shelter 1 m west?',
   '居中':'Centered','西移 1 m':'West 1 m','遮阴 · Shade':'Shaded','日晒 · Sun':'In sunlight',
@@ -87,6 +95,7 @@ const messages = {
   '·　Esc 释放鼠标':'· Esc to release','从河心岛步行 (7)':'Walk on the island (7)','切换飞行 (F)':'Fly (F)',
   '已进入窗口内环视，移到边缘持续转向，Esc 退出':'Move to an edge to keep turning. Esc to release.',
   '已切换轻量画质，可在右上角手动调整':'Switched to Eco. Change quality in Settings.',
+  '漫游远景雾':'City Walk haze','清晰':'Clear','薄雾':'Misty','无雾':'Off',
   '画质':'Quality','设置':'Settings','画质设置':'Settings','轻量':'Eco','均衡':'Balanced','精细':'High',
   '水面与湿路倒影':'Water & wet road reflections','动态阴影':'Shadows','显示帧率':'Show FPS','鼠标灵敏度':'Sensitivity',
   '显示设置':'Display controls','环境音':'Sound','环境音 SFX':'Sound','按键说明':'Controls','隐藏界面':'Hide controls',
@@ -108,12 +117,11 @@ const messages = {
   '200 栋独栋':'200 houses','100 户联排':'100 townhomes','6 栋公寓':'6 apartment blocks',
   '独栋每户可住 2–8 人，联排每户 1–4 人。每栋公寓 10 层，每层 5 套。白灰色楼块表示周围街区。':'Detached homes house 2–8 people and townhomes 1–4. Apartments have ten floors of five units. Gray blocks give context.',
   '法院、市政厅和监狱共用市政广场。小学和初中分设两栋校舍，高中与运动场相邻。':'The court, city hall and jail share a plaza. Elementary and middle schools are separate. The high school adjoins the field.',
-  '橙色线路从能源区接入变电站，沿街布置，随拱桥过河。沼气与天然气是两种燃料。供电量尚未测算。':'Orange feeders meet at the substation and cross the arch bridge. Biogas and natural gas are separate fuels. Capacity remains unverified.',
+  '风电、光伏、微型核电和天然气接入 G1 变电站。南端下游的 E3 沿东岸接线，西岸线路经北拱桥过河。E3 仅为概念选址，需与供水部门和下游社区协调。供电量尚未测算。':'Four sources connect to G1. E3 is a proposed downstream nuclear site on the east bank. Its location requires consultation with water providers and downstream communities. Output has not been established.',
   '银溪向南流经开阔平原。两岸保留草甸、湿地和林带，河心岛设步道，东岸有足球场和篮球半场。':'Silver Creek flows south across an open plain. Meadows, wetlands and trees line both banks. Walk on the island or visit the east bank sports park.',
   '点选图号可在三维城市中定位。A1–C3 对应制作手册第 7–15 页。':'Select an ID to visit. A1–C3 refer to the original Field Kit, pages 7–15.',
   '恢复住宅分类':'By dwelling type','按 400 m 分组显示':'Group by 400 m access',
   '绿色为 400 m 以内，砖红为超过 400 m。仅统计 600 户，阈值为比较假设。':'Green marks homes within 400 m and red the remainder. This threshold is illustrative.',
-  '两条公交线路各设 5 对站点。按地块中心沿模型路网到最近公交站计算，421 户在 400 m 内，500 m 内为 457 户。':'Each bus line has five stop pairs. 421 homes are within 400 m and 457 within 500 m by the modeled street network.',
   '加载建筑和水系…':'Loading buildings and river…','沿河岸铺设街道…':'Preparing streets…',
   '放置车辆、列车和行人…':'Adding transit and residents…','调整镜头和日落光线…':'Setting the light…',
   '正在加载平原和街道…':'Loading the plain and streets…','Silverville · 银溪平原城市实验室':'Silverville · City Studio'
@@ -126,16 +134,16 @@ const hints={
   S:'Two schools share the west campus. The high school faces the east fields. Use blue for all three.',
   C3:'Place the red block south of city hall.', C4:'Mark a white cross and leave a road entrance.',
   C1:'The tallest civic block has a clock tower.', C2:'Place north of city hall facing the plaza.',
-  B2:'Group cuts by height. The tallest offices cluster near the station.',
+  B2:'Group cuts by height. Use the B2 and O labels on the plan to place the office buildings.',
   B1:'Use a large block for the market and small pieces for shops.',
   H:'Follow the printed outlines near the station and main roads.',
   B3:'Mark the factory and fuel systems separately in the northeast.',
   E1:'Mount a paper rotor on a 25 mm stem.',E2:'Draw a white grid on a dark blue panel.',
-  E3:'Use a short cylinder for the digester.',E4:'Label the combined heat and power unit separately.',
+  farm:'F1 and F2 are demonstration plots on the upstream plain. Use the printed base.',E3:'Represent E3 as a separate block downstream. Water use and siting need review with neighbouring cities.',E4:'Label the combined heat and power unit separately.',
   G1:'The four feeders meet here and follow the street across the bridge.',
   T1:'Align the station with the railway.',park:'Use two bank strips and three park shapes.',
   field:'Mark soccer and basketball courts on one green sheet.',river:'The river flows south around the island.',
-  bridge:'Buses cross in the north. The central footbridge reaches the island. Homes use the south bridge.',
+  bridge:'The north and south bridges each have two decks, four lanes per deck. The island crossing is for walking and cycling.',
   trail:'Follow the banks with walking and cycling paths.',bus:'Two lines with five stop pairs each.',
   rail:'The railway crosses the river and serves Silver Creek Station.',grid:'The orange line is a conceptual feeder. Capacity has not been calculated.'
 };
@@ -154,12 +162,14 @@ export function language(data,redraw,spots=[]) {
     const label=source.trim();
     if(dict.has(label))return source.replace(label,dict.get(label));
     return source
+      .replace(/两条公交线路各设 5 对站点。按地块中心沿模型路网到最近公交站计算，(\d+) 户在 400 m 内，500 m 内为 (\d+) 户。/,
+        'Each bus line has five stop pairs. From lot centers, the modeled walk to the nearest stop is within 400 m for $1 homes and within 500 m for $2 homes.')
       .replace(/(\d+) 个编号/g,'$1 IDs').replace(/(\d+) 件下料/g,'$1 cuts')
       .replace(/(\d+) 项/,'$1 items').replace(/(\d+) 栋/,'$1 blocks')
       .replace(/(\d+) 套/,'$1 units').replace(/(\d+) 段/,'$1 strips')
       .replace('查看全部','Show all ').replace('左板','West').replace('右板','East')
       .replace('每户 ','Unit ').replace('整段 ','Strip ').replace('长 ','Length ')
-      .replace(/(\d+) 户超出/,'$1 homes outside')
+      .replace(/(\d+) 户超出/,(_,n)=>n==='1'?'1 home outside':n+' homes outside')
       .replace(/(\d+) 户/,'$1 homes').replace(/(\d+) 处/,'$1 sites')
       .replace(/(\d+) 时/,'$1:00').replace('到站约','Stop ≈').replace('分钟','min')
       .split(/(　| · )/).map(s=>dict.get(s)||s).join('')

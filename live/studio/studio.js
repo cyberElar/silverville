@@ -3,6 +3,8 @@ import {icon} from '../icons.js';
 import {catalog, spot} from './directory.js';
 import {research} from './research.js';
 import {language} from './language.js';
+import {riverfront} from './riverfront.js';
+import {transportGuide} from './transport.js';
 import {detailTour} from './tour.js';
 import {gallery} from './gallery.js';
 
@@ -15,7 +17,7 @@ const modes = [
   ['heat','sun','热岛与遮阴','Urban Heat']
 ];
 
-export function studio({table,setUses,details,model,scene,camera,rig,light,setSun,timeOfDay,invalidate,refresh}) {
+export function studio({table,setUses,details,model,scene,camera,rig,light,setSun,timeOfDay,seek,invalidate,refresh}) {
   const {categories,byId,search} = catalog(table);
   const homes = model.study.homes;
   const addresses = new Map(homes.map((h,i)=>[h.id,i]));
@@ -89,6 +91,14 @@ export function studio({table,setUses,details,model,scene,camera,rig,light,setSu
   const tour=details?detailTour(details,spots,rig,light,changed,()=>tab==='walk',()=>{
     if(selected){pick(null);syncHighlights()}
   }):null;
+  const story=details&&$('riverfrontData')?transportGuide({model,camera,scene,seek,refresh}):null;
+  const riverPanel=story?riverfront({model,rig,light,refresh,story,
+    canOpen:()=>tab==='walk'||tab==='plan',
+    openWalk:()=>{
+      enter('walk');tour?.leave();
+      if(selected){pick(null);syncHighlights()}
+    }
+  }):null;
   const translate=language(table,changed,spots);
   function project(x,y,z=0) {
     cursor.set(x,z,-y).project(camera);
@@ -124,6 +134,7 @@ export function studio({table,setUses,details,model,scene,camera,rig,light,setSu
   }
   function enter(next){
     if(next===tab)return;
+    story?.clear();
     rig.unlock();rig.stop();
     $('mapTip').hidden=true;
     $('options').hidden=true;
@@ -146,7 +157,6 @@ export function studio({table,setUses,details,model,scene,camera,rig,light,setSu
     $('heat').hidden=tab!=='heat';
     if(survey){
       light(0);
-      scene.fog.density=.000115;
       if(tab==='heat')lab.sun();
       if(tab==='transit')fit();
     }else{
@@ -237,7 +247,7 @@ export function studio({table,setUses,details,model,scene,camera,rig,light,setSu
   $('exitPaper').onclick=()=>paper.close();
   paper.onclose=()=>{refresh();changed()};
   document.addEventListener('keydown',e=>{
-    if(tab==='walk'||document.querySelector('dialog[open]'))return;
+    if(tab==='walk'||document.querySelector('dialog[open]')||e.defaultPrevented)return;
     if(e.key==='Escape'){
       if(query.value){query.value='';filter()}
       else if(selected||active)pick(null);
@@ -353,11 +363,11 @@ export function studio({table,setUses,details,model,scene,camera,rig,light,setSu
     }else if(tab==='transit'&&lab.power){
       for(const id of ['G1','C4','B3','S3','S1'])if(selected?.id!==id)tag(byId.get(id),id+' · '+name(byId.get(id)));
     }else if(tab==='transit'){
-      for(const id of ['A06','D048','D030','C4','T1'])if(selected?.id!==id)tag(byId.get(id),id);
+      for(const id of ['A06','D172','R083','C4','T1'])if(selected?.id!==id)tag(byId.get(id),id);
     }else tag(byId.get('T3'),'河心岛步行桥');
     if(tab==='transit'&&selected)info();
   }
   window.addEventListener('resize',changed);
   new ResizeObserver(changed).observe(panel);
-  return {leaveTour:()=>tour?.leave(),get survey(){return tab!=='walk'},get reading(){return paper.open||photos.open},update,overview:()=>enter('plan')};
+  return {drawGuide:()=>story?.draw(),leaveTour:()=>{tour?.leave();story?.clear()},get survey(){return tab!=='walk'},get reading(){return paper.open||photos.open||!!riverPanel?.open},update,overview:()=>enter('plan')};
 }

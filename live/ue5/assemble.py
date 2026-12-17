@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'output/UE5/Base'
 LAYERS={
     'Load_01_City': {'ground','water','roads','riverbanks','connections','parks','avenues',
-                     'residential','commercial','landmarks','rotors','shopfronts'},
+                     'residential','commercial','landmarks','rotors','shopfronts','farms'},
     'Load_02_Street': {'furniture','shelters','park_fixtures','displays','visitors','habitat'},
     'Load_03_Plain': {'hinterland'},
     'SVB_Hedges': {'greenery'},

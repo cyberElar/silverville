@@ -6,7 +6,9 @@ from shapely.geometry import Polygon,box
 from plan import (PARTS, FOOT, STRIPS, W, H, BRIDGES, DATA, OUT, TEMP, SEAM, CAT, layers,
                   ISLAND, CHANNEL, RIVER_HOMES, fmt, prepare, side, outline, savecsv)
 from drawing import Book, INK, TEAL, MUTE, LINE, WHITE, BLUE, RUST, WASH, fit, arrow, mix
-from maps import PDF, deck, pv, ground, cross
+from maps import PDF, deck, directions, pv, ground, cross
+from supplies import board_counts, part_name, bridge_pads
+from rampsheet import upper_bus
 from reportlab.lib.units import mm
 
 LAYERS=Counter(t for b in PARTS.values() if b['key'] not in ['D','R'] for t in layers(b))
@@ -57,15 +59,19 @@ def residential(p):
     assigned=set()
     for bank in (0,1):
         y=50+bank*109
-        p.section(y,['西岸','东岸'][bank],'4 条独栋，每条 25 栋    /    2 条联排，每条 6 段')
-        homes=sorted(i for i,b in PARTS.items() if i.startswith('D') and (b['x']>=380)==bool(bank))
-        assert len(homes)==100
+        panel=('左','右')[bank]
+        counts=board_counts(panel)
+        p.section(y,['西岸','东岸'][bank],
+                  '独栋 {houses} 栋，每条 25 栋    /    联排 {strips} 段，共 {townhomes} 户'.format(**counts))
+        homes=sorted(i for i,b in PARTS.items() if i.startswith('D') and side(b)==panel)
+        strips=sorted(b['id'] for b in STRIPS if side(b)==panel)
+        assert len(homes)==100 and len(strips)==12
         for row in range(6):
             v=y+7+row*14
             x=14
             p.rect(x,v,180,7.5,'#EEF1E9',LINE,.15)
             for code in (homes[row*25:row*25+25] if row<4 else
-                         [b['id']for b in STRIPS[bank*12+(row-4)*6:bank*12+(row-3)*6]]):
+                         strips[(row-4)*6:(row-3)*6]):
                 b=PARTS[code];w=b['w'];assigned.add(code)
                 p.rect(x,v,w,7.5,WHITE,INK,.15)
                 fit(p,x+w/2,v+4.4,code,w-.55,1.95 if row<4 else 2.2,'num',INK,'center',.65)
@@ -147,6 +153,71 @@ def patterns():
     p.c.save()
     return p.c.getPageNumber()-1
 
+def road_templates(p,b,x):
+    pads=bridge_pads(b)
+    length,width,height=b['padSize']
+    w,d=b['w'],b['d']
+    cx=x+w/2
+    seam=cx+SEAM-b['x']
+    name='T2   北桥' if b['id']=='T2' else 'T5   南桥'
+    p.text(x,46,name,4.2,'bold',INK)
+    p.text(x+w,46,f"中心 X {fmt(b['x'])}    /    {fmt(w)} × {fmt(d)} mm 各两片",3,'cn',TEAL,'right')
+    for lower,y in [(False,61),(True,88)]:
+        bus=upper_bus(b)
+        p.text(x,y-9.4,'下层  ·  转入滨河路' if lower else f"上层  ·  {bus} 直行，左接 {b['id']}W，右接 {b['id']}E",2.9,'bold',TEAL)
+        piece=dict(b,x=cx,y=y)
+        deck(p,piece)
+        for u in [cx-19,cx+19]:directions(p,piece,u)
+        if lower:
+            for dx,dy in pads:
+                p.rect(cx+dx-length/2,y+dy-width/2,length,width,'#F7C194',RUST,.14)
+        p.rect(x,y-d/2,w,d,None,INK,.16)
+        p.polygon([(seam,y+d/2+.35),(seam-1.05,y+d/2+2),(seam+1.05,y+d/2+2)],TEAL)
+        p.text(seam+2,y+d/2+3,'中缝对位',2.5,'cn',TEAL)
+    # Transfer the eight pad footprints to scrap, split the long strips last.
+    for j in range(len(pads)):
+        p.rect(x+length*j,105,length,width,WHITE,INK,.13)
+    p.text(x+19,107,f"{b['id']} 垫块  × {len(pads)}     每块 {fmt(length)} × {fmt(width)} mm，厚 {fmt(height)} mm",2.85,'cn',INK)
+
+def bridge_sheet(p):
+    by_id={b['id']:b for b in BRIDGES}
+    p.head('双层车桥与单层桥   /   5 组','7 片桥面均按外框裁，含贴纸厚约 0.8 mm。三角尖对板缝，只定位，不切断桥面。橙框为垫块粘贴位。','05   /   BRIDGES','原大下料    1∶1200')
+    road_templates(p,by_id['T2'],15)
+    road_templates(p,by_id['T5'],117)
+    p.section(119,'从桥头看双层车桥','放大 5 倍，勿剪    /    单位 mm')
+    p.rect(12,123,186,53,WASH,r=1.3)
+    # 5:1 transverse section at a support. Feet sit entirely outside the road.
+    for y in [133,162]:
+        p.rect(21,y,75,4,INK)
+        for j in range(4):
+            x=31+13.75*j
+            p.rect(x,y,13.75,4,'#536F76',WHITE,.17)
+            p.text(x+6.875,y+3.1,'车道 '+str(j+1),2.55,'bold',WHITE,'center')
+    for x in (21,88.5):
+        p.rect(x,137,7.5,25,'#F7C194',RUST,.23)
+        p.text(x+3.75,150.5,'垫',3,'bold',RUST,'center')
+    p.text(58.5,130,'上层   /   每向 2 车道',3.1,'bold',INK,'center')
+    p.text(58.5,172,'下层   /   每向 2 车道',3.1,'bold',INK,'center')
+    arrow(p,58.5,146,31,146);arrow(p,58.5,146,86,146)
+    p.text(58.5,144,'车行净宽 11',3.1,'bold',TEAL,'center')
+    p.text(58.5,155,'净高 5',3.2,'bold',TEAL,'center')
+    arrow(p,38,153,38,137);arrow(p,38,153,38,162)
+    for j,(title,line) in enumerate([
+        ('01   切两根垫条','用 5 mm 泡沫余料切两条 16 × 1.5，每 4 mm 切断。'),
+        ('02   下层四角点胶','垫块长边顺车道，贴外沿，离桥端 0.5，不占车道。'),
+        ('03   盖上层，四边对齐','两片车道都朝上。胶干后量总高 6.6，面高差 5.8。')]):
+        p.text(104,131+j*16,title,3.45,'bold',TEAL)
+        fit(p,104,137+j*16,line,90,3.08)
+    p.text(12,183,'垫块中心相对桥心为 (±36.5, ±6.75)。每层 4 条车道各宽 2.75，两侧各留 0.5 隔离带和 1.5 步道。',3,'cn',MUTE)
+    p.section(195,'铁路与上岛步行桥','以下三片原大    /    贴到同厚背卡')
+    for i,x,y in [('T6',15,207),('T3W',15,225),('T3E',117,225)]:
+        b=by_id[i]
+        deck(p,dict(b,x=x+b['w']/2,y=y))
+        p.text(x+b['w']+4,y+1,i+'   '+fmt(b['w'])+' × '+fmt(b['d'])+('   铁路' if i=='T6' else '   仅步行'),3.2,'bold',INK)
+    p.text(12,236,'T3W、T3E 各留在本板，净宽 3.2 mm，两侧各 0.8 mm 矮栏。T6 中心对准板缝。',3.12,'cn',MUTE)
+    p.note(243,'合板后再装桥   /   标高见 Workshop 第 4 页，四条引道另印 Ramps 一页','T2 桥心在缝东 2 mm，T5 在缝西 6 mm。每桥共 8 车道。上层两端用可移胶带接直坡，下层在桥头转入滨河路。平贴也做双层。跨缝三桥仅单侧固定，收板前整桥取下，引道各留本板。',height=24)
+    p.foot('先量左侧校准尺，再核对任一车桥长 78 mm。',True)
+
 def water():
     p=Book(BANK,'水面与桥面纸样')
     for row in range(3):
@@ -158,7 +229,7 @@ def water():
             p.line([(u,v),(u+5,v-.65),(u+10,v)],'#91D7D7',.23)
         p.line([(105,y),(105,y+190)],INK,.16,[2,1])
         p.rect(x,y,120,190,None,INK,.17)
-        p.text(75,49,'西岸 W'+str(row+1),3.2,'bold',TEAL,'center');p.text(135,49,'东岸 E'+str(row+1),3.2,'bold',TEAL,'center')
+        p.text(75,49,'西岸  /  '+['北','中','南'][row],3.2,'bold',TEAL,'center');p.text(135,49,'东岸  /  '+['北','中','南'][row],3.2,'bold',TEAL,'center')
         p.note(252,'仅立体河岸用','每张底板的中缝一侧依次贴北、中、南三条，每条宽 60 mm。透明片同样分开，不跨底板粘贴。')
         p.foot('水面衬纸所在的图幅 X 范围为 320–440 mm。',True)
     p.head('陆地和河心岛','这是水道边界的核对图。用已经铺好的定位图裁河槽。下方公园是原大备用件。','05   /   ISLAND','两半分开')
@@ -175,39 +246,35 @@ def water():
     p.text(105,248,'剪下后，沿中缝切成两半。',3,'cn',TEAL,'center')
     p.note(255,'岛可直接从原定位图取下','同一处只贴一套岛。备用岛仅在切坏或需要重印时使用。')
     p.foot('主街两座上岛桥各在本板内。',True)
-    p.head('桥面   /   共五件','沿外框剪下，贴到约 0.8 mm 厚卡纸上。T2、T5、T6 只固定一端，便于拆开。','05   /   BRIDGES','实际尺寸')
-    for j,b in enumerate(BRIDGES):
-        y=59+j*33
-        p.text(13,y-10.5,b['id']+'    '+fmt(b['w'])+' × '+fmt(b['d'])+' mm',3.3,'num',INK)
-        deck(p,dict(b,x=13+b['w']/2,y=y))
-        p.text(151,y+1,'无车木桥 · 17 × 4.8' if j in (2,3) else ['铁路桥','北桥 · 双向四车道','','','南桥 · 双向四车道'][j],3,'bold',TEAL)
-    p.note(214,'对齐桥头','T2、T5 各 78 × 15 mm。对准四条车道，北桥中心在中缝东 2 mm，南桥在中缝西 6 mm。T3W、T3E 仅供步行。')
-    p.note(241,'若采用平贴','直接保留印在底图上的河水和岛，只剪本页桥面叠贴即可。不要把两张底板粘死。',True)
-    p.foot('先试拼，跨缝桥收纳时取下或单侧掀起。',True)
+    bridge_sheet(p)
+    assert p.c.getPageNumber()==6
     p.c.save()
 
 def key():
     p=Book(KEY,'展板图例与标牌')
-    p.head('银溪平原   /   Silverville','首期 600 户    1∶1200    1 cm = 12 m    北向上    站前斜街与公共滨水步道','DISPLAY KEY','展示时放在板旁')
+    p.head('银溪平原   /   Silverville','首期 600 户    1∶1200    1 cm = 12 m    北向上    两座双层车桥与四条落地引道','DISPLAY KEY','展示时放在板旁')
     rows=[]
     for c in CAT.values():
         k=c['key']
         group=[b for b in PARTS.values() if b['key']==k]
         ids=[b['id'] for b in group]
         code={'D':'D001–D200','A':'A01–A06','R':'R001–R100','B1':'B1 / M','B2':'B2 / O','H':'H04 / H05',
-              'E1':'E1 / E1B / E1C','E2':'E2 至 E2E','park':'P1 / P4 / P5 / P7','field':'P2 / P2E',
+              'E1':'E1 / E1B / E1C','E2':'E2 至 E2E','park':'P1 / P4 / P5 / P7','field':'P2 / P2E','farm':'F1 / F2',
               'river':'P3','bridge':'T2 / T3 / T5','trail':'T4 / E / I / C / A','eco':'RP1–8 / BK1–2 / RG1–2','grid':'G','bus':'U1–U3','rail':'T6','reserve':'P6'}.get(k,' / '.join(ids))
-        description={'D':'200 户独栋','A':'6 栋，每栋 50 套','R':'100 户，24 条整段','S':'小学、初中、高中',
-        'E1':'西南三台，迎南风','E2':'西南两块，东南三块','E3':'北段临水工业区','E4':'铁路旁的燃气厂','G1':'向两岸分配电力',
-        'park':'河心公园及绿地','reserve':'首期草地，约 0.93 公顷','field':'学校旁各一座','river':'向南流经中心区','bridge':'上岛桥步行，南北桥各四车道',
+        description={'D':'200 户独栋','A':'6 栋临河，每栋 50 套','R':'100 户，24 段，集中在两岸','S':'小学、初中、高中',
+        'B2':'9 栋，8 栋 O 号楼在东西外围',
+        'E1':'西南三台，迎南风','E2':'西南两块，东南三块','E3':'东南下游，课堂概念选址','E4':'铁路旁的燃气厂','G1':'向两岸分配电力',
+        'park':'河心公园及绿地','reserve':'首期草地，约 0.93 公顷','field':'学校旁各一座','farm':'北部上游，两片均印在底图','river':'向南流经中心区','bridge':'上岛步行，南北桥双层各层 4 车道',
         'eco':'石脚、树荫座椅和雨水花园','trail':'两岸公开通行，河心岛禁车','bus':'青色实线与圆点','rail':'东西向，连接银溪站','grid':'橙色虚线，供电示意'}.get(k,str(len(ids))+' 处')
         rows.append([code,c['cn'],c['en'],description])
-    p.table(44,[47,33,48,58],['定位编号','类别','English','如何辨认'],rows,7.85,3.04,[c['color']for c in CAT.values()])
-    p.foot('主动线   银溪站 / 商业街 / 河心公园 / 市政广场     •     西北草地留作未来发展')
-    labels=[(i,b['cn'])for i,b in PARTS.items() if b['key']not in ('D','R')]+[(z['id'],z['cn']) for z in DATA['zones']]
-    labels += [('L%02d'%j,'联排 '+str(STRIPS[j-1]['units'])+' 户')for j in range(1,25)]
+    end=p.table(44,[47,33,48,58],['定位编号','类别','English','如何辨认'],rows,7.4,3.04,[c['color']for c in CAT.values()])
+    assert end<=277 and 'farm' in CAT
+    p.foot('四栋公寓有小路直通滨河步道，A01 和 A04 从邻街接入。上层引道编号末尾 W 为西板，E 为东板。')
+    labels=[(i,part_name(b))for i,b in PARTS.items() if b['key']not in ('D','R')]+[(z['id'],z['cn']) for z in DATA['zones']]
+    labels += [(b['id'],b['cn']) for b in sorted(STRIPS,key=lambda b:b['id'])]
     labels += [('D%03d–%03d'%(i,i+9),'独栋 10 户')for i in range(1,201,10)]
-    labels += [('K1','西校区落客'),('K2','东校区落客')]
+    labels += [(bay['id'],bay['cn']) for bay in DATA['bays']]
+    assert len(labels)<=126 and {'F1','F2'}<={i for i,_ in labels}
     for j in range(0,len(labels),126):
         p.head('剪贴标牌   /   选重点设施','沿框剪开，贴到细卡条或屋面旁。先标主要设施，重复住宅可只用底图和分区牌。','LABELS','六列排布')
         for n,(code,cn) in enumerate(labels[j:j+126]):

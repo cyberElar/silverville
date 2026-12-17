@@ -33,6 +33,7 @@ ink = "#173b3c"
 jade = "#006957"
 sub = "#4b6563"
 white = "#ffffff"
+screen_blue = "#116ba5"
 for name, font in [("cn", "msyh.ttc"), ("bold", "msyhbd.ttc"), ("en", "arial.ttf"), ("num", "arialbd.ttf")]:
     pdfmetrics.registerFont(TTFont(name, "C:/Windows/Fonts/" + font, subfontIndex=0))
 
@@ -127,6 +128,86 @@ def stop_line(p, z, color, width, dash=None):
         p.line(line, color, width, dash)
 
 
+def farmland(p, zone):
+    ring = zone["lines"][0]
+    p.polygon(ring, "#f0d78b", "#91722e", .5)
+    p.c.saveState()
+    p.c.clipPath(p.path(ring), stroke=0)
+    xs, ys = zip(*ring)
+    span = max(ys) - min(ys)
+    for i, u in enumerate(range(math.floor(min(xs) - span), math.ceil(max(xs)), 3)):
+        p.line([(u, min(ys)), (u + span, max(ys))], ("#a7af4c", "#7e943a")[i % 2], 1.3)
+    p.c.restoreState()
+    x, y = zone["x"], zone["y"]
+    p.rect(x - 10, y - 3.1, 20, 6.2, "#fff9df", "#91722e", .32, 1)
+    p.text(x, y + 1.2, zone["id"] + " 农田", 3.4, "bold", "#524315", "center")
+
+
+def ramp(p, arm, lane, finish):
+    rows = arm["sections"]
+
+    def line(offset):
+        return [(x + nx*offset, y + ny*offset) for x, y, _, nx, ny, _ in rows]
+
+    edges = [[(x + side*nx*w, y + side*ny*w) for x,y,_,nx,ny,w in rows] for side in (-1,1)]
+    p.polygon(edges[0] + edges[1][::-1], "#495e6a")
+    for edge in edges:
+        p.line(edge, "#fff6d8", .48)
+    p.line(line(0), "#ffce62", .3)
+    for side in (-1, 1):
+        p.line(line(side * lane), white, .23, [2, 1.6])
+    if not finish:
+        # 圆点标柱脚，上坡段另用浅色圆心区分矮支撑。
+        for group in arm["supports"]:
+            pads = group["pads"]
+            if len(pads) == 2:
+                p.line(pads, "#23485d", .38)
+            short = rows[group["index"]][2] < rows[0][2] - .1
+            for x, y in pads:
+                p.dot(x, y, .85, white if short else "#1a6556", white if not short else "#1a6556", .32)
+
+
+def landing(p, arm):
+    x, y, _, nx, ny, w = arm["sections"][-1]
+    u, v = arm["label"]
+    p.line([(x-nx*w,y-ny*w), (x+nx*w,y+ny*w)], "#f9bf48", .8)
+    p.line([(x,y),(u,v)], "#164653", .42)
+    p.dot(x, y, .92, "#f9bf48", "#164653", .25)
+    p.rect(u-7.5, v-3, 15, 6, "#164653", r=1)
+    p.text(u, v+1.1, arm["id"], 3.1, "num", white, "center")
+
+
+def road_bridge(p, zone, finish):
+    (x, y), *_, (u, v) = zone["lines"][0]
+    length = math.hypot(u - x, v - y)
+    w = zone["width"]
+    lane = zone["deck"]["lane"]
+    for arm in zone["arms"]:
+        ramp(p, arm, lane, finish)
+    p.c.saveState()
+    p.c.translate(x, y)
+    p.c.rotate(math.degrees(math.atan2(v - y, u - x)))
+    p.rect(0, -w / 2, length, w, "#677780")
+    p.line([(0, 0), (length, 0)], "#ffce62", .32)
+    for side in (-1, 1):
+        p.line([(0, w/2 * side), (length, w/2 * side)], "#fff6d8", .48)
+        p.line([(0, lane * side), (length, lane * side)], white, .26, [2, 1.6])
+    # 标注留在本幅河道内，避开跨桥的公交和配电线。
+    p.rect(length / 2 - 19, -13, 38, 6.4, "#184250", r=1)
+    p.text(length / 2, -8.6, zone["id"] + "  双层各 4 车道", 3.15, "bold", white, "center")
+    p.c.restoreState()
+    if not finish:
+        for px, py in zone.get("archFeet", []):
+            p.rect(px-.7, py-.7, 1.4, 1.4, "#1a6556", white, .24)
+
+
+def rail_screens(p):
+    # 逐段画，不连跨站台出口和河道。白底线将屏障与城铁、配电线分开。
+    for color, width in ((white, 1.18), (screen_blue, .7)):
+        for screen in zones["T6"]["railScreens"]:
+            p.line(screen["points"], color, width)
+
+
 def networks(p):
     for color, width in [(white, 2.1), ("#00786e", 1.4)]:
         for code in ("U1", "U2"):
@@ -172,6 +253,9 @@ def ground(p, finish=False, printed=False):
                 for w, tint in [(23, "#acd889"), (13, "#bce298"), (4, "#a1cb7e")]:
                     p.line(zone["lines"][0], tint if not finish else {23: "#8cb869", 13: "#a0c779", 4: "#709c54"}[w], w)
             p.c.restoreState()
+    for zone in data["zones"]:
+        if zone["key"] == "farm":
+            farmland(p, zone)
     for code in ("T4", "T4E"):
         stop_line(p, zones[code], "#629254", 2.5)
         stop_line(p, zones[code], "#fffae1", 1.75)
@@ -190,6 +274,9 @@ def ground(p, finish=False, printed=False):
             p.line(street["points"], "#fffcef", .45, [2.6, 2.1])
     for code in ("T2", "T5", "T3"):
         z = zones[code]
+        if z.get("decks") == 2:
+            road_bridge(p, z, finish)
+            continue
         foot = code == "T3"
         stop_line(p, z, "#957653" if foot else "#6e7982", z["width"] + 1.2)
         stop_line(p, z, "#eec187" if foot else "#fffae8", z["width"])
@@ -201,6 +288,12 @@ def ground(p, finish=False, printed=False):
     stop_line(p, zones["T6"], "#f4f1e8", 1.5, [2.1, 1.75])
     if printed:
         networks(p)
+    else:
+        rail_screens(p)
+    # 接路端线压在公交、配电符号之上，避免 T5W 的金线被公交线遮住。
+    for code in ("T2", "T5"):
+        for arm in zones[code]["arms"]:
+            landing(p, arm)
     p.c.restoreState()
     p.rect(14, 12, 812, 570, None, "#bdc8bf", .23)
     for x in range(20, 825, 10):
@@ -263,6 +356,7 @@ def panels():
         p.c.translate(-6 if left else -414, 0)
         ground(p, printed=True)
         footprints(p, left)
+        rail_screens(p)  # 站台两段位于 T1 底面内或紧靠站房。
         p.c.restoreState()
         p.line([(xcut, 8), (xcut, 586)], "#788c89", .16, [2, 2])
         offset = 10 if left else 15
@@ -273,9 +367,10 @@ def panels():
                3.2, "bold", jade, "right")
         p.rect(offset - 1, 582.5, 74, 7, white)
         p.scale_bar(offset + 1, 586.5)
-        for i, (label, color) in enumerate([("公交", "#00786e"), ("配电", "#d6540d"), ("城铁", "#4c6068")]):
-            x = offset + 85 + i * 32
-            p.line([(x, 587), (x+9, 587)], color, 1.2, [2, 1.5] if i == 1 else None)
+        for i, (label, color) in enumerate([("公交", "#00786e"), ("配电", "#d6540d"),
+                                            ("城铁", "#4c6068"), ("隔音屏", screen_blue)]):
+            x = offset + 85 + i * 28
+            p.line([(x, 587), (x+9, 587)], color, .7 if i == 3 else 1.2, [2, 1.5] if i == 1 else None)
             p.text(x+12, 587.9, label, 3.2, "cn", ink)
         p.text(240, 587.7, "↑  风向 / Wind       ↓  水流 / Flow", 3.3, "bold", jade)
         p.text(402, 587.7, "北在上     1 : 1800", 3.2, "cn", sub, "right")
@@ -300,7 +395,7 @@ def key_sheet():
             continue
         names = {"S": "S1–S3", "D": "D", "R": "R", "B2": "B2 / O", "B1": "B1 / M", "H": "H", "A": "A01–06"}
         sizes = Counter((b["w"], b["d"], b["h"]) for b in parts)
-        labels = ["%d × %d × %d" % dims + ("   /   %d" % count if count > 1 else "")
+        labels = [" × ".join(f"{v:g}" for v in dims) + ("   /   %d" % count if count > 1 else "")
                   for dims, count in sorted(sizes.items())]
         p.rect(11, y - 3.4, 5, 4.2, cat["color"], r=.55)
         p.text(19, y, names.get(key, key), 3.35, "num")
@@ -320,10 +415,10 @@ def key_sheet():
     pieces = "，".join(f"{n*3} mm × {count} 段" for n, count in sorted(lengths.items(), reverse=True))
     notes = [
         "独栋可用 4 × 5 mm 泡沫条，每隔 5 mm 切一块。公寓每栋画 10 层，每层 5 套。",
-        "联排用 5 × 6 mm 泡沫条，每隔 3 mm 划分户线。先按以下长度切成 24 段。",
-        pieces + "。按网页清单中的排号摆放。",
+        f"联排用 5 × 6 mm 泡沫条，每隔 3 mm 划分户线。按第 2 页切割尺切成 {len(data['strips'])} 段。",
+        pieces + "。",
         "学校按 S1 小学、S2 初中、S3 高中排列，尺寸按编号顺序读取。监狱 C3 在市政厅南侧。",
-        "风电可用 12 × 8 mm 底座和 25 mm 高的纸风机。沼气罐用直径 11 mm 的圆柱。高度为建议值。",
+        "风机高 25 mm，底座 12 × 8 mm。南端 E3 用独立方块标出概念选址，公共供水和下游监测待协调。",
     ]
     for line in notes:
         y += 6.2
@@ -334,9 +429,11 @@ def key_sheet():
         "两张 A2 竖放并排。单面按实际大小打印，量准底图上的 50 mm 标尺。只裁纸张拼接侧的 6 mm。",
         "沿中缝拼合，左右外侧各留 6 mm。底板保留 840 × 594 mm。网页坐标从整板左上角量起。",
         "两岸、河心岛、西北公园、东北缓冲带各铺一片绿色材料。球场、道路、站点和配电线直接用底图。",
-        "银溪向南流，风向北。中央步行桥连接河心公园，东岸高中旁有足球场和篮球半场。",
+        "上游农田 F1、F2 印在底图上。T3 通往河心岛。T6 城铁旁的蓝线标出隔音屏，站台出口留空。",
+        "北桥 T2、南桥 T5 上下各 4 车道，每层双向各 2 条，每桥共 8 条。拼板后按底图另剪四条卡纸引道。",
+        "北桥双拱在方点处立柱落地。引道实心圆垫约 3 mm，空心圆垫约 1.5 mm，金色端线贴平接路。",
     ]:
-        y += 6.2
+        y += 5.25
         p.text(11, y, line, 3.42)
     assert y < 281, y
     p.line([(11, 283), (199, 283)], jade, .4)
@@ -363,27 +460,31 @@ def flags_and_strips(p):
         ("B1", "B1", "Shopping district", "社区商场与市集"), ("B2", "B2", "Office park", "办公园区"),
         ("B3", "B3", "Industry", "工业区"), ("G1", "G1", "Substation", "变电站"),
         ("E1", "E1", "Wind power", "风力发电"), ("E2", "E2", "Solar PV", "太阳能光伏"),
-        ("E3", "E3", "Biogas", "生物质沼气"), ("E4", "E4", "Natural gas CHP", "天然气热电联产"),
+        ("E3", "E3", "Micro nuclear", "微型核电  /  下游选址"), ("E4", "E4", "Natural gas CHP", "天然气热电联产"),
         ("P1", "park", "Island park", "河心自然公园"), ("P2", "field", "Ball fields", "社区球场"),
         ("P3", "river", "Silver Creek", "银溪  /  水流向南"), ("P6", "park", "Woodland park", "西北林地公园"),
         ("P4", "park", "West greenway", "西岸绿带"), ("P5", "park", "East greenway", "东岸绿带"),
         ("P7", "park", "Green buffer", "工业缓冲绿地"), ("U", "bus", "Bus routes", "公交  /  10 对站点"),
-        ("T1", "T1", "Rail station", "银溪站"), ("T2", "bridge", "Bus bridge", "北侧公交桥"),
+        ("T1", "T1", "Rail station", "银溪站"), ("T2", "bridge", "North · 4 + 4 lanes", "北桥  /  双层各 4 车道"),
         ("T3", "bridge", "Footbridge", "步行与骑行桥"), ("T4", "trail", "Riverside walks", "两岸步道"),
+        ("T5", "bridge", "South · 4 + 4 lanes", "南桥  /  双层各 4 车道"), ("T6", "rail", "Railway", "城铁  /  轨旁隔音屏"),
+        ("F1", "farm", "Upstream farm", "上游农田"), ("F2", "farm", "Upstream farm", "上游农田"),
     ]
     for i, (code, key, en, cn) in enumerate(labels):
-        x, y = 11 + (i % 4) * 47.3, 30 + (i // 4) * 13.6
+        x, y = 11 + (i % 4) * 47.3, 30 + (i // 4) * 12.8
         p.rect(x, y, 46, 12.4, white, "#a5bcb6", .16)
         p.rect(x + 1.3, y + 1.3, 9.5, 3.2, categories[key]["color"])
         p.text(x + 6, y + 9.7, code, 3.6, "num", ink, "center")
         p.text(x + 12, y + 5.3, en, 3.35, "num")
         p.text(x + 12, y + 9.8, cn, 2.8, "cn", sub)
         assert pdfmetrics.stringWidth(en, "num", 3.35) < 33.6
-    p.text(11, 163, "联排  /  24 段，100 户", 4.4, "bold", jade)
+        assert pdfmetrics.stringWidth(cn, "cn", 2.8) < 33.6
+    p.text(11, 163, f"联排  /  {len(data['strips'])} 段，100 户", 4.4, "bold", jade)
     p.text(11, 170, "绿色框为实际底面。材料高 6 mm，深 5 mm，按框长整段切下。白线每隔 3 mm 标出一户。", 3.35)
     p.text(11, 176, "小格数字是 R 编号的末三位。照底图编号对齐两端，网页可搜 L01 等排号。", 3.35)
+    rows = math.ceil(len(data["strips"])/3)
     for i, strip in enumerate(data["strips"]):
-        x, y = 11 + 63 * (i // 8), 183 + 11.3 * (i % 8)
+        x, y = 11 + 63 * (i // rows), 183 + (94 / rows) * (i % rows)
         p.text(x, y + 3.7, strip["id"], 3.5, "num")
         p.text(x + 10, y + 3.7, "左" if strip["x"] < 420 else "右", 3, "cn", sub)
         p.text(x + 16, y + 3.7, str(strip["w"]) + " mm", 3.2, "num")

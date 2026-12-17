@@ -29,7 +29,7 @@ header,.between{justify-content:space-between}header{position:fixed;left:var(--m
 #mapBox{position:fixed;right:var(--m);bottom:var(--m)}
 #mapButton{display:block;width:clamp(124px,12vw,182px);aspect-ratio:1;padding:0;background:#12272be0;border-radius:50%;overflow:hidden;border:2px solid #eefff599;box-shadow:0 4px 30px #091d3659}
 #radar{display:block;width:100%;height:100%}#compass{position:absolute;top:9px;left:50%;transform:translateX(-50%)}
-#options{position:fixed;right:var(--m);top:calc(var(--m) + 65px);width:234px;padding:18px;z-index:6}#tiers{gap:5px;margin:10px 0 18px;padding:3px;background:#0003;border-radius:12px}#tiers button{flex:1;font-size:13px;min-height:33px;padding:7px 10px}
+#options{position:fixed;right:var(--m);top:calc(var(--m) + 65px);width:234px;padding:18px;z-index:6}#options .seg{gap:5px;margin:10px 0 18px;padding:3px;background:#0003;border-radius:12px}#options .seg button{flex:1;font-size:13px;min-height:33px;padding:7px 10px}
 #options label{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:36px}
 #options input{accent-color:var(--accent);width:16px;height:16px}
 #fps{position:fixed;top:calc(var(--m) + 67px);left:var(--m);background:#143332cc;color:var(--accent);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:5px}

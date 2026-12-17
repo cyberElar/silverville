@@ -1,9 +1,10 @@
 {
   "schema": 1,
   "source": "output/models/Silverville-Closeup.blend",
-  "sourceSHA256": "91cc3c858cc1cfcdc3567614905b3dc827213df5eb908ca2b8900deaef8504de",
+  "sourceSHA256": "69116089ccc37e0492498556d191ad624aea7d6937d44fe19b225cdcc93121fc",
   "scene": "01 • Silverville | Floodplain",
   "layout": "legacy-closeup-348",
+  "revision": "riverfront",
   "frame": 121,
   "basis": "Blender metres East North Up -> glTF metres East Up South (x,z,-y)",
   "worldOriginBlenderM": [
@@ -11,7 +12,7 @@
     0,
     0
   ],
-  "coveredSourceObjects": 12186,
+  "coveredSourceObjects": 11918,
   "omitted": {
     "Movement • bike": 54,
     "Movement • bus": 23,
@@ -19,12 +20,12 @@
     "Movement • rail": 20,
     "Movement • road": 495,
     "Movement • water": 3,
-    "Preview • light trees": 2,
+    "Preview • light trees": 1,
     "Water trail • ferry • 1004": 1,
     "Water trail • skiff • 1002": 1,
     "Water trail • skiff • 1003": 1
   },
-  "lights": 847,
+  "lights": 841,
   "cameras": 30,
   "modules": [
     {
@@ -32,12 +33,12 @@
       "role": "ground",
       "file": "SVB_Ground.gltf",
       "buffer": "SVB_Ground.bin",
-      "bytes": 688141,
+      "bytes": 685984,
       "nodes": 4,
       "meshes": 4,
       "primitives": 4,
-      "storedTriangles": 7943,
-      "placedTriangles": 7943,
+      "storedTriangles": 7949,
+      "placedTriangles": 7949,
       "droppedDegenerates": 2,
       "boundsBlenderM": [
         [
@@ -55,7 +56,7 @@
       "textures": [
         "Textures/T_grass_BaseColor_84bab6231a87.jpg",
         "Textures/T_grass_MR_33d463568bed.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg"
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg"
       ],
       "sources": [
         "Island green",
@@ -63,8 +64,8 @@
         "Lawn west",
         "yard"
       ],
-      "sha256": "b56d366c4331a8b38dae7704043de89a7cdeba9904a55badec78b401a3ecd4fe",
-      "bufferSHA256": "327f4233d51f4cbf81da85ba5d8a62e075e970526e0628e0615557516849c079"
+      "sha256": "f12e34768cd716404152a7fdf8dcfdccb7e03278f8d605c282689fc7dd677087",
+      "bufferSHA256": "1db9c592ce5bd81d0f408ded4070affc6298e070d9f4fb5bb8dd97cb86ecf175"
     },
     {
       "module": "SVB_Water",
@@ -104,12 +105,12 @@
       "role": "roads",
       "file": "SVB_Streets.gltf",
       "buffer": "SVB_Streets.bin",
-      "bytes": 4758408,
+      "bytes": 4822125,
       "nodes": 5,
       "meshes": 5,
       "primitives": 5,
-      "storedTriangles": 37756,
-      "placedTriangles": 37756,
+      "storedTriangles": 38319,
+      "placedTriangles": 38319,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -142,20 +143,20 @@
         "plaza",
         "promenade"
       ],
-      "sha256": "f1cd6d019939a41a2883ab5ce88eb52ffa0d18f4b04a147c7545d633892a8de9",
-      "bufferSHA256": "153089a778a0601cf429a5071e2115cd0e68ddba661ccf9dbe7a50af4713896f"
+      "sha256": "963258b072fa15e5b204b2facfa0b1e3d6221d84a68bec6fd957c7ecb78c2b28",
+      "bufferSHA256": "15494a2d1d101e6effab92577596eeb8e535ad3fc3ffa39901cc3f3887a69f27"
     },
     {
       "module": "SVB_Riverbanks",
       "role": "riverbanks",
       "file": "SVB_Riverbanks.gltf",
       "buffer": "SVB_Riverbanks.bin",
-      "bytes": 10593165,
+      "bytes": 10485210,
       "nodes": 3,
       "meshes": 3,
-      "primitives": 14,
-      "storedTriangles": 89138,
-      "placedTriangles": 89138,
+      "primitives": 15,
+      "storedTriangles": 88406,
+      "placedTriangles": 88406,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -169,7 +170,7 @@
           1.1413111686706543
         ]
       ],
-      "materials": 14,
+      "materials": 15,
       "textures": [
         "Textures/T_ashlar_BaseColor_ec3a2224ded7.jpg",
         "Textures/T_ashlar_MR_d8df4823f2f2.png",
@@ -185,6 +186,9 @@
         "Textures/T_iron_MR_7206e0ce03b7.png",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_old_sandstone_02_normal_jpg_adcce9ca3f57.jpg",
+        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
+        "Textures/T_pavement_MR_f8c71972d7e8.png",
+        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
         "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
         "Textures/T_slate_BaseColor_c172dc159e0b.jpg",
         "Textures/T_slate_MR_4b049e427bfc.png",
@@ -200,35 +204,36 @@
         "Banks • granite and landings",
         "Water table | retaining edges"
       ],
-      "sha256": "0f6c672a8deeaf14c031fccf35c406a99d71e179eeb0502b531a3078111a5d31",
-      "bufferSHA256": "7838e09f7a7076ad184d5d967f7db1e57873600eeffec256e9167594a53e9f78"
+      "sha256": "0c632fd1f89a955a5c5e4189082ebe6b5cc2ae764ab599bf2acefae13ac47b36",
+      "bufferSHA256": "e88b5f4e04cb89c7b862f5ec9e3117c2c5d21ae7bd87f9c3eeaedca81c81b0dd"
     },
     {
       "module": "SVB_Crossings",
       "role": "connections",
       "file": "SVB_Crossings.gltf",
       "buffer": "SVB_Crossings.bin",
-      "bytes": 7892591,
-      "nodes": 2,
-      "meshes": 2,
-      "primitives": 25,
-      "storedTriangles": 82152,
-      "placedTriangles": 82152,
+      "bytes": 35884801,
+      "nodes": 4,
+      "meshes": 4,
+      "primitives": 46,
+      "storedTriangles": 284696,
+      "placedTriangles": 284696,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
           -1580.126708984375,
-          -336.1517639160156,
-          -0.18199999630451202
+          -371.3305358886719,
+          -5.650000095367432
         ],
         [
           1570.8634033203125,
           450.63018798828125,
-          39.801761627197266
+          46.975093841552734
         ]
       ],
-      "materials": 25,
+      "materials": 33,
       "textures": [
+        "Textures/T_asphalt_04_normal_jpg_ff9ff97e7ae3.jpg",
         "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
         "Textures/T_concrete_MR_49d87de1dc96.png",
         "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
@@ -239,22 +244,26 @@
         "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
         "Textures/T_pavement_MR_f8c71972d7e8.png",
         "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
+        "Textures/T_stripe_BaseColor_257c0a445a11.jpg",
+        "Textures/T_stripe_MR_b57362d2969a.png",
         "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
         "Textures/T_walnut_MR_f77de90edafd.png"
       ],
       "sources": [
         "Silver Creek | Regional rail",
-        "Silverville | Silver Creek crossings"
+        "Silverville | Silver Creek crossings",
+        "Silverville | Silver Creek crossings.001",
+        "Trackside | Noise screens"
       ],
-      "sha256": "472b6d564cf2566299199253fdd8d43afd51aaec800ed64bc5f77e5c3ea4906a",
-      "bufferSHA256": "9245afe0d2c15428de8f9bd3e99ba34053ff557d1c59e74d4a5087965d24af2f"
+      "sha256": "46faeb12683d6c6e033ec6dc52b303b3b1fb4cc07f7977e916003f5c6f1edce8",
+      "bufferSHA256": "683d82281990a06f197dd2b16ef603be3cb099dc9ab80ed3ae461e4092625a39"
     },
     {
       "module": "SVB_Parks",
       "role": "parks",
       "file": "SVB_Parks.gltf",
       "buffer": "SVB_Parks.bin",
-      "bytes": 2230634,
+      "bytes": 2230646,
       "nodes": 2,
       "meshes": 2,
       "primitives": 37,
@@ -289,7 +298,7 @@
         "Textures/T_gravel_MR_0d2ca887c93f.png",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_linen_BaseColor_84696b092628.jpg",
         "Textures/T_linen_MR_0e6bd80e7884.png",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
@@ -306,8 +315,8 @@
         "East bank • Community playing fields",
         "Island • waterside promenade"
       ],
-      "sha256": "cdfca660a7f074897353ae664255ed1719759d13ca784405d028175af7337673",
-      "bufferSHA256": "c930295e2cf51514c850434bad315dc356b4ac909335fcdd83f3e2a75096d694"
+      "sha256": "2444744fbc5afa308482948c81559490895a5928b9ea7caac6e7a59c07c2de08",
+      "bufferSHA256": "3d01988ac1f9a63f2a2ab5ea54e56bf9f92c8a362938433a662bc5e763fad053"
     },
     {
       "module": "SVB_Avenues_m02_m02",
@@ -350,7 +359,7 @@
       "role": "avenues",
       "file": "SVB_Avenues_m02_m01.gltf",
       "buffer": "SVB_Avenues_m02_m01.bin",
-      "bytes": 117921,
+      "bytes": 118497,
       "nodes": 1,
       "meshes": 1,
       "primitives": 2,
@@ -378,8 +387,8 @@
       "sources": [
         "Avenues • road paint, luminaires and furniture"
       ],
-      "sha256": "ce1a0e82651f79af308f6ae497f936707eabe2f5e9628f8413d17cf63f17d40c",
-      "bufferSHA256": "25439fdc6dff15e10a815b5c7f78f2859e8a37bb3442415c54e46b7a2a0892fa"
+      "sha256": "5daafc429b4d0a9d6525c19dcd44102b00a2e669540381883c1c79ff17eaa60e",
+      "bufferSHA256": "b0d13fbf924c117a8bac2349704f11d0d2966b95989a5d124e30753ec2589f40"
     },
     {
       "module": "SVB_Avenues_m02_p00",
@@ -495,12 +504,12 @@
       "role": "avenues",
       "file": "SVB_Avenues_m01_m01.gltf",
       "buffer": "SVB_Avenues_m01_m01.bin",
-      "bytes": 2415466,
+      "bytes": 2428411,
       "nodes": 1,
       "meshes": 1,
       "primitives": 6,
-      "storedTriangles": 23906,
-      "placedTriangles": 23906,
+      "storedTriangles": 24032,
+      "placedTriangles": 24032,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -529,20 +538,20 @@
         "Avenues • road paint, luminaires and furniture",
         "Avenues • road paint, luminaires and furniture.001"
       ],
-      "sha256": "d1e3aebc7ea7d386267f5364ada03ba46c155774ff45888070cba011fea9afe0",
-      "bufferSHA256": "f2630ac698ad9928096e804ce5fb56fd8bf7d5e99b471e35a7da31c45062f42e"
+      "sha256": "da42d65bc8b7cb1f1bd20887fe0e8fa22d97e1bc7bb632aa0ec233ceddb17a4e",
+      "bufferSHA256": "65b911bd9bfdf64c12e239a54a66d1aa8e59af6b8efbe57706c05ecae7f76b6c"
     },
     {
       "module": "SVB_Avenues_m01_p00",
       "role": "avenues",
       "file": "SVB_Avenues_m01_p00.gltf",
       "buffer": "SVB_Avenues_m01_p00.bin",
-      "bytes": 2353741,
+      "bytes": 2370901,
       "nodes": 1,
       "meshes": 1,
       "primitives": 6,
-      "storedTriangles": 23554,
-      "placedTriangles": 23554,
+      "storedTriangles": 23726,
+      "placedTriangles": 23726,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -571,15 +580,15 @@
         "Avenues • road paint, luminaires and furniture",
         "Avenues • road paint, luminaires and furniture.001"
       ],
-      "sha256": "d8fc5ebf4b9bc93d44e28388f6ff2c1ef53975c535bd11e3da57b0d52aff6fb1",
-      "bufferSHA256": "cfa33b712d058b54f978605668a49d6f160eba1a1bd8e569d7a3d86ac5b77c38"
+      "sha256": "48699ea4231a113640c80a4e7c3cc5ff77c0d6a86af7ea0c4cf1abaf67aeaf1c",
+      "bufferSHA256": "53cb49c4f2cb6704e8cd7cdb5960d38389aa23b4a1015e537a57b6623cc7b99b"
     },
     {
       "module": "SVB_Avenues_m01_p01",
       "role": "avenues",
       "file": "SVB_Avenues_m01_p01.gltf",
       "buffer": "SVB_Avenues_m01_p01.bin",
-      "bytes": 41426,
+      "bytes": 41330,
       "nodes": 1,
       "meshes": 1,
       "primitives": 2,
@@ -608,8 +617,8 @@
         "Avenues • road paint, luminaires and furniture",
         "Avenues • road paint, luminaires and furniture.001"
       ],
-      "sha256": "f54c207341d58e7b6c85f03981035c538dffd877eb08387b5746ba7810b1d404",
-      "bufferSHA256": "520dfe880ff02a90bb337b347d56e0de81562acb09e0d63fbb5dc69b05ed327e"
+      "sha256": "949c4442e5324f079cd145144af2e7b3a3bbc10f6c716b10540766baabef1374",
+      "bufferSHA256": "7bc07b2c2c048db4da96cfc5d8a9099c54e04d23001f728f2b9301e1aed9698c"
     },
     {
       "module": "SVB_Avenues_p00_m02",
@@ -652,12 +661,12 @@
       "role": "avenues",
       "file": "SVB_Avenues_p00_m01.gltf",
       "buffer": "SVB_Avenues_p00_m01.bin",
-      "bytes": 2707409,
+      "bytes": 2699034,
       "nodes": 1,
       "meshes": 1,
       "primitives": 6,
-      "storedTriangles": 26778,
-      "placedTriangles": 26778,
+      "storedTriangles": 26694,
+      "placedTriangles": 26694,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -686,20 +695,20 @@
         "Avenues • road paint, luminaires and furniture",
         "Avenues • road paint, luminaires and furniture.001"
       ],
-      "sha256": "a4ea6cdf28cb67a65671c32a3df870644d1333559ba5ff83a6be2404e61a3732",
-      "bufferSHA256": "cdc01ad1e3db59942796566c171143e934844522fcc9b5c4fd944cf611798845"
+      "sha256": "4144501417b21bcd0cfb91d5783bfaff9895b8816c8e9dd90954c066bf7aa5a3",
+      "bufferSHA256": "a61398bec18a59902dccd9776f800e5f1da69a9157081052df173d8369805c3c"
     },
     {
       "module": "SVB_Avenues_p00_p00",
       "role": "avenues",
       "file": "SVB_Avenues_p00_p00.gltf",
       "buffer": "SVB_Avenues_p00_p00.bin",
-      "bytes": 2053078,
+      "bytes": 2039662,
       "nodes": 1,
       "meshes": 1,
       "primitives": 6,
-      "storedTriangles": 20482,
-      "placedTriangles": 20482,
+      "storedTriangles": 20342,
+      "placedTriangles": 20342,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -728,8 +737,8 @@
         "Avenues • road paint, luminaires and furniture",
         "Avenues • road paint, luminaires and furniture.001"
       ],
-      "sha256": "8926389b766ef6c7b03b10def43b824fde7c28018360683227f09f14c92ee6cd",
-      "bufferSHA256": "fc4d6d565fa5c5847f775878f59ab18144e2b55cf0dfc4777e66b355c7ad5f57"
+      "sha256": "684be9291f33f83e4a8c9d1dafabf1c87b3226def054d569acb39b1b081e75a7",
+      "bufferSHA256": "d39234f2685335888edc9a4e29c552ed819c81e7ae8a23c7cfca5c902abc6272"
     },
     {
       "module": "SVB_Avenues_p00_p01",
@@ -877,7 +886,7 @@
         "Avenues • road paint, luminaires and furniture.001"
       ],
       "sha256": "5edf755672a2460feca7cb5815e3103784be17ee17e83e4c0b413e41d8c9d081",
-      "bufferSHA256": "c18bd73f2edbc5f964145954e81e3b7ac403fe7099e7331993ff46aff83dd5ab"
+      "bufferSHA256": "b9cd193f58ba08e4932a400bb9a9d08f86b2997a7edd1fabe3e64f04563c0bb4"
     },
     {
       "module": "SVB_Avenues_p01_p01",
@@ -916,240 +925,27 @@
       "bufferSHA256": "d09c2dabab51f407a3d9257bb74ad4c3d88318ab9c4e24b8caeed0967bd72dfc"
     },
     {
-      "module": "SVB_Houses_m02_m01",
-      "role": "residential",
-      "file": "SVB_Houses_m02_m01.gltf",
-      "buffer": "SVB_Houses_m02_m01.bin",
-      "bytes": 3081538,
-      "nodes": 1,
-      "meshes": 1,
-      "primitives": 54,
-      "storedTriangles": 30316,
-      "placedTriangles": 30316,
-      "droppedDegenerates": 0,
-      "boundsBlenderM": [
-        [
-          -600.6449584960938,
-          -350.2192077636719,
-          -0.017999999225139618
-        ],
-        [
-          -379.5482482910156,
-          3.486663818359375,
-          32.42161560058594
-        ]
-      ],
-      "materials": 54,
-      "textures": [
-        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
-        "Textures/T_brick_MR_e553730f3520.png",
-        "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
-        "Textures/T_concrete_MR_49d87de1dc96.png",
-        "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
-        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
-        "Textures/T_copper_MR_905d9beea70d.png",
-        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
-        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
-        "Textures/T_granite_MR_201070e9fad7.png",
-        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
-        "Textures/T_grass_MR_33d463568bed.png",
-        "Textures/T_gravel_BaseColor_385722983f09.jpg",
-        "Textures/T_gravel_MR_0d2ca887c93f.png",
-        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
-        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
-        "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
-        "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
-        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
-        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
-        "Textures/T_pavement_MR_f8c71972d7e8.png",
-        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
-        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
-        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
-        "Textures/T_roof_BaseColor_c66b2966bfcb.jpg",
-        "Textures/T_roof_MR_1ed8f52f6a34.png",
-        "Textures/T_roof_slates_03_normal_jpg_0c84aae4b7b7.jpg",
-        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
-        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
-        "Textures/T_stucco_MR_0bed6c591b72.png",
-        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
-        "Textures/T_walnut_MR_f77de90edafd.png",
-        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
-        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
-      ],
-      "sources": [
-        "Riverside | 河湾住宅",
-        "Riverside | 河湾住宅.001",
-        "Riverside | 河湾住宅.002",
-        "Riverside | 河湾住宅.003"
-      ],
-      "sha256": "7ffc21c2b50aae3d0ecb4be6fd80c9b4fe1c1a43751ca80693b851f92d633afe",
-      "bufferSHA256": "16850983d19dd02ae0929a550f7611073527da1faaf4a9f41553a3ec2110ef37"
-    },
-    {
-      "module": "SVB_Houses_m02_p00",
-      "role": "residential",
-      "file": "SVB_Houses_m02_p00.gltf",
-      "buffer": "SVB_Houses_m02_p00.bin",
-      "bytes": 622115,
-      "nodes": 1,
-      "meshes": 1,
-      "primitives": 42,
-      "storedTriangles": 5687,
-      "placedTriangles": 5687,
-      "droppedDegenerates": 0,
-      "boundsBlenderM": [
-        [
-          -585.5430908203125,
-          -4.332275390625,
-          -0.017999999225139618
-        ],
-        [
-          -453.2789306640625,
-          37.11445617675781,
-          9.044476509094238
-        ]
-      ],
-      "materials": 42,
-      "textures": [
-        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
-        "Textures/T_brick_MR_e553730f3520.png",
-        "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
-        "Textures/T_concrete_MR_49d87de1dc96.png",
-        "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
-        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
-        "Textures/T_copper_MR_905d9beea70d.png",
-        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
-        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
-        "Textures/T_granite_MR_201070e9fad7.png",
-        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
-        "Textures/T_grass_MR_33d463568bed.png",
-        "Textures/T_gravel_BaseColor_385722983f09.jpg",
-        "Textures/T_gravel_MR_0d2ca887c93f.png",
-        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
-        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
-        "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
-        "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
-        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
-        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
-        "Textures/T_pavement_MR_f8c71972d7e8.png",
-        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
-        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
-        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
-        "Textures/T_roof_BaseColor_c66b2966bfcb.jpg",
-        "Textures/T_roof_MR_1ed8f52f6a34.png",
-        "Textures/T_roof_slates_03_normal_jpg_0c84aae4b7b7.jpg",
-        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
-        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
-        "Textures/T_stucco_MR_0bed6c591b72.png",
-        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
-        "Textures/T_walnut_MR_f77de90edafd.png",
-        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
-        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
-      ],
-      "sources": [
-        "Riverside | 河湾住宅.001",
-        "Riverside | 河湾住宅.002",
-        "Riverside | 河湾住宅.003"
-      ],
-      "sha256": "8ce0fc902bc00817994d92ae854fda75ced12ded38bece84f4286764d7fae724",
-      "bufferSHA256": "b81524abb7ddb7f740988a3ef934a69f243d5df6a3dae251992983fe1b26d581"
-    },
-    {
       "module": "SVB_Houses_m01_m02",
       "role": "residential",
       "file": "SVB_Houses_m01_m02.gltf",
       "buffer": "SVB_Houses_m01_m02.bin",
-      "bytes": 1340390,
-      "nodes": 1,
-      "meshes": 1,
-      "primitives": 50,
-      "storedTriangles": 12826,
-      "placedTriangles": 12826,
-      "droppedDegenerates": 0,
-      "boundsBlenderM": [
-        [
-          -292.2518310546875,
-          -438.8912048339844,
-          -0.017999999225139618
-        ],
-        [
-          -161.65325927734375,
-          -381.6561279296875,
-          9.453880310058594
-        ]
-      ],
-      "materials": 50,
-      "textures": [
-        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
-        "Textures/T_brick_MR_e553730f3520.png",
-        "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
-        "Textures/T_concrete_MR_49d87de1dc96.png",
-        "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
-        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
-        "Textures/T_copper_MR_905d9beea70d.png",
-        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
-        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
-        "Textures/T_granite_MR_201070e9fad7.png",
-        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
-        "Textures/T_grass_MR_33d463568bed.png",
-        "Textures/T_gravel_BaseColor_385722983f09.jpg",
-        "Textures/T_gravel_MR_0d2ca887c93f.png",
-        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
-        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
-        "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
-        "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
-        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
-        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
-        "Textures/T_pavement_MR_f8c71972d7e8.png",
-        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
-        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
-        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
-        "Textures/T_roof_BaseColor_c66b2966bfcb.jpg",
-        "Textures/T_roof_MR_1ed8f52f6a34.png",
-        "Textures/T_roof_slates_03_normal_jpg_0c84aae4b7b7.jpg",
-        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
-        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
-        "Textures/T_stucco_MR_0bed6c591b72.png",
-        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
-        "Textures/T_walnut_MR_f77de90edafd.png",
-        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
-        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
-      ],
-      "sources": [
-        "Riverside | 河湾住宅.001",
-        "Riverside | 河湾住宅.002"
-      ],
-      "sha256": "33eea5d773f4ff7f0283d394bc8bca9c92c5851b63419e5c124fa4c786d38528",
-      "bufferSHA256": "4ec329a8388ad6079e8a9737e4c7854124dca28e874dac927d1b408a1efab58d"
-    },
-    {
-      "module": "SVB_Houses_m01_m01",
-      "role": "residential",
-      "file": "SVB_Houses_m01_m01.gltf",
-      "buffer": "SVB_Houses_m01_m01.bin",
-      "bytes": 2281519,
+      "bytes": 1962454,
       "nodes": 1,
       "meshes": 1,
       "primitives": 53,
-      "storedTriangles": 22247,
-      "placedTriangles": 22247,
+      "storedTriangles": 19072,
+      "placedTriangles": 19072,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
-          -389.7073059082031,
-          -384.94622802734375,
+          -288.045166015625,
+          -456.8808288574219,
           -0.017999999225139618
         ],
         [
-          -181.00714111328125,
-          1.644439697265625,
-          36.071617126464844
+          -138.03903198242188,
+          -381.4939270019531,
+          12.082988739013672
         ]
       ],
       "materials": 53,
@@ -1173,7 +969,7 @@
         "Textures/T_iron_MR_7206e0ce03b7.png",
         "Textures/T_joinery_BaseColor_10b398c82226.jpg",
         "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
         "Textures/T_pavement_MR_f8c71972d7e8.png",
@@ -1197,374 +993,31 @@
         "Riverside | 河湾住宅.002",
         "Riverside | 河湾住宅.003"
       ],
-      "sha256": "77abf92a6b1327cedfcde2a125e1965c7b80f308e75c96a7a228f63e72df054d",
-      "bufferSHA256": "fbb9909b97b75ea8281d9c9647c7f8bef29041d7d4048d67e4014a69e6f925cc"
+      "sha256": "68d0d72525ef5b545c2df6092beedd5858963cfd2fa96f1e4beeddffb751e4e2",
+      "bufferSHA256": "00ed072ec8842ecbaa66f433a1ff1e38aafc8ab37f91bb0273cc24dd5500d27c"
     },
     {
-      "module": "SVB_Houses_m01_p00",
+      "module": "SVB_Houses_m01_m01",
       "role": "residential",
-      "file": "SVB_Houses_m01_p00.gltf",
-      "buffer": "SVB_Houses_m01_p00.bin",
-      "bytes": 1127324,
-      "nodes": 1,
-      "meshes": 1,
-      "primitives": 29,
-      "storedTriangles": 10892,
-      "placedTriangles": 10892,
-      "droppedDegenerates": 0,
-      "boundsBlenderM": [
-        [
-          -383.20440673828125,
-          -3.8208770751953125,
-          -0.017999999225139618
-        ],
-        [
-          -273.5391540527344,
-          195.5310516357422,
-          36.845420837402344
-        ]
-      ],
-      "materials": 29,
-      "textures": [
-        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
-        "Textures/T_brick_MR_e553730f3520.png",
-        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
-        "Textures/T_copper_MR_905d9beea70d.png",
-        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
-        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
-        "Textures/T_granite_MR_201070e9fad7.png",
-        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
-        "Textures/T_grass_MR_33d463568bed.png",
-        "Textures/T_gravel_BaseColor_385722983f09.jpg",
-        "Textures/T_gravel_MR_0d2ca887c93f.png",
-        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
-        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
-        "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
-        "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
-        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
-        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
-        "Textures/T_pavement_MR_f8c71972d7e8.png",
-        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
-        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
-        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
-        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
-        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
-        "Textures/T_stucco_MR_0bed6c591b72.png",
-        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
-        "Textures/T_walnut_MR_f77de90edafd.png",
-        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
-        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
-      ],
-      "sources": [
-        "Riverside | 河湾住宅"
-      ],
-      "sha256": "d5fac1c4f340bbe5f1c8da77427c45e71277cca41161fd0fe1792f73196d6b17",
-      "bufferSHA256": "e0ebbb87a15228ea6183d5da08baf6ff0d985864f3e12812b702f84526bb0141"
-    },
-    {
-      "module": "SVB_Houses_p00_m02",
-      "role": "residential",
-      "file": "SVB_Houses_p00_m02.gltf",
-      "buffer": "SVB_Houses_p00_m02.bin",
-      "bytes": 1702855,
-      "nodes": 1,
-      "meshes": 1,
-      "primitives": 50,
-      "storedTriangles": 16480,
-      "placedTriangles": 16480,
-      "droppedDegenerates": 0,
-      "boundsBlenderM": [
-        [
-          141.39256286621094,
-          -465.7930908203125,
-          -0.017999999225139618
-        ],
-        [
-          317.9503479003906,
-          -382.85601806640625,
-          9.431273460388184
-        ]
-      ],
-      "materials": 50,
-      "textures": [
-        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
-        "Textures/T_brick_MR_e553730f3520.png",
-        "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
-        "Textures/T_concrete_MR_49d87de1dc96.png",
-        "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
-        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
-        "Textures/T_copper_MR_905d9beea70d.png",
-        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
-        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
-        "Textures/T_granite_MR_201070e9fad7.png",
-        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
-        "Textures/T_grass_MR_33d463568bed.png",
-        "Textures/T_gravel_BaseColor_385722983f09.jpg",
-        "Textures/T_gravel_MR_0d2ca887c93f.png",
-        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
-        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
-        "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
-        "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
-        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
-        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
-        "Textures/T_pavement_MR_f8c71972d7e8.png",
-        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
-        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
-        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
-        "Textures/T_roof_BaseColor_c66b2966bfcb.jpg",
-        "Textures/T_roof_MR_1ed8f52f6a34.png",
-        "Textures/T_roof_slates_03_normal_jpg_0c84aae4b7b7.jpg",
-        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
-        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
-        "Textures/T_stucco_MR_0bed6c591b72.png",
-        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
-        "Textures/T_walnut_MR_f77de90edafd.png",
-        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
-        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
-      ],
-      "sources": [
-        "Riverside | 河湾住宅.001",
-        "Riverside | 河湾住宅.002",
-        "Riverside | 河湾住宅.003"
-      ],
-      "sha256": "32d040d4cf16701b377ca9185067ce8575340b43320edcb9a09e71adbfed8326",
-      "bufferSHA256": "6b98ea7551f180638e151c5ecaeeef4b4fea6e2669d25ced36fa6d2aeac4d471"
-    },
-    {
-      "module": "SVB_Houses_p00_m01",
-      "role": "residential",
-      "file": "SVB_Houses_p00_m01.gltf",
-      "buffer": "SVB_Houses_p00_m01.bin",
-      "bytes": 7930604,
-      "nodes": 1,
-      "meshes": 1,
-      "primitives": 54,
-      "storedTriangles": 79299,
-      "placedTriangles": 79299,
-      "droppedDegenerates": 0,
-      "boundsBlenderM": [
-        [
-          101.2070083618164,
-          -384.72100830078125,
-          -0.017999999225139618
-        ],
-        [
-          387.2951965332031,
-          -13.896713256835938,
-          35.87827682495117
-        ]
-      ],
-      "materials": 54,
-      "textures": [
-        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
-        "Textures/T_brick_MR_e553730f3520.png",
-        "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
-        "Textures/T_concrete_MR_49d87de1dc96.png",
-        "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
-        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
-        "Textures/T_copper_MR_905d9beea70d.png",
-        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
-        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
-        "Textures/T_granite_MR_201070e9fad7.png",
-        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
-        "Textures/T_grass_MR_33d463568bed.png",
-        "Textures/T_gravel_BaseColor_385722983f09.jpg",
-        "Textures/T_gravel_MR_0d2ca887c93f.png",
-        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
-        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
-        "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
-        "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
-        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
-        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
-        "Textures/T_pavement_MR_f8c71972d7e8.png",
-        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
-        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
-        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
-        "Textures/T_roof_BaseColor_c66b2966bfcb.jpg",
-        "Textures/T_roof_MR_1ed8f52f6a34.png",
-        "Textures/T_roof_slates_03_normal_jpg_0c84aae4b7b7.jpg",
-        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
-        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
-        "Textures/T_stucco_MR_0bed6c591b72.png",
-        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
-        "Textures/T_walnut_MR_f77de90edafd.png",
-        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
-        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
-      ],
-      "sources": [
-        "Riverside | 河湾住宅",
-        "Riverside | 河湾住宅.001",
-        "Riverside | 河湾住宅.002",
-        "Riverside | 河湾住宅.003"
-      ],
-      "sha256": "89141ab6dbafeecffd9be7a9dded1f93b77a0e35d822655e8a3b5bb8f0baa8ff",
-      "bufferSHA256": "4441126234277703b4d8e677eac4e2b41a83ea3ec6108c902cc4f800477fcaa5"
-    },
-    {
-      "module": "SVB_Houses_p00_p00",
-      "role": "residential",
-      "file": "SVB_Houses_p00_p00.gltf",
-      "buffer": "SVB_Houses_p00_p00.bin",
-      "bytes": 647422,
-      "nodes": 1,
-      "meshes": 1,
-      "primitives": 26,
-      "storedTriangles": 6114,
-      "placedTriangles": 6114,
-      "droppedDegenerates": 0,
-      "boundsBlenderM": [
-        [
-          322.0570068359375,
-          111.63231658935547,
-          -0.017999999225139618
-        ],
-        [
-          348.8268127441406,
-          142.01126098632812,
-          34.90459442138672
-        ]
-      ],
-      "materials": 26,
-      "textures": [
-        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
-        "Textures/T_brick_MR_e553730f3520.png",
-        "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
-        "Textures/T_concrete_MR_49d87de1dc96.png",
-        "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
-        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
-        "Textures/T_copper_MR_905d9beea70d.png",
-        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
-        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
-        "Textures/T_granite_MR_201070e9fad7.png",
-        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
-        "Textures/T_grass_MR_33d463568bed.png",
-        "Textures/T_gravel_BaseColor_385722983f09.jpg",
-        "Textures/T_gravel_MR_0d2ca887c93f.png",
-        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
-        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
-        "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
-        "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
-        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
-        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
-        "Textures/T_pavement_MR_f8c71972d7e8.png",
-        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
-        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
-        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
-        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
-        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
-        "Textures/T_stucco_MR_0bed6c591b72.png",
-        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
-        "Textures/T_walnut_MR_f77de90edafd.png",
-        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
-        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
-      ],
-      "sources": [
-        "Riverside | 河湾住宅"
-      ],
-      "sha256": "2ecc3f83595fafac0f3a7ef34252d1a821a321c3d70c347336ae7a5cf2a2e3fb",
-      "bufferSHA256": "5e88ec09a4bd77008cb8ad5815837d292889c5dbd6379116ffd2956ef394ef21"
-    },
-    {
-      "module": "SVB_Houses_p01_m01",
-      "role": "residential",
-      "file": "SVB_Houses_p01_m01.gltf",
-      "buffer": "SVB_Houses_p01_m01.bin",
-      "bytes": 623606,
-      "nodes": 1,
-      "meshes": 1,
-      "primitives": 46,
-      "storedTriangles": 5638,
-      "placedTriangles": 5638,
-      "droppedDegenerates": 0,
-      "boundsBlenderM": [
-        [
-          381.4381408691406,
-          -228.9289093017578,
-          -0.017999999225139618
-        ],
-        [
-          582.9924926757812,
-          1.98516845703125,
-          8.761954307556152
-        ]
-      ],
-      "materials": 46,
-      "textures": [
-        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
-        "Textures/T_brick_MR_e553730f3520.png",
-        "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
-        "Textures/T_concrete_MR_49d87de1dc96.png",
-        "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
-        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
-        "Textures/T_copper_MR_905d9beea70d.png",
-        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
-        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
-        "Textures/T_granite_MR_201070e9fad7.png",
-        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
-        "Textures/T_grass_MR_33d463568bed.png",
-        "Textures/T_gravel_BaseColor_385722983f09.jpg",
-        "Textures/T_gravel_MR_0d2ca887c93f.png",
-        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
-        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
-        "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
-        "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
-        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
-        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
-        "Textures/T_pavement_MR_f8c71972d7e8.png",
-        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
-        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
-        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
-        "Textures/T_roof_BaseColor_c66b2966bfcb.jpg",
-        "Textures/T_roof_MR_1ed8f52f6a34.png",
-        "Textures/T_roof_slates_03_normal_jpg_0c84aae4b7b7.jpg",
-        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
-        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
-        "Textures/T_stucco_MR_0bed6c591b72.png",
-        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
-        "Textures/T_walnut_MR_f77de90edafd.png",
-        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
-        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
-      ],
-      "sources": [
-        "Riverside | 河湾住宅.001",
-        "Riverside | 河湾住宅.002",
-        "Riverside | 河湾住宅.003"
-      ],
-      "sha256": "6d0f2a1fd6b028c8c6b0c2fe959df8fc378421c10713d4a4f259932df89a8320",
-      "bufferSHA256": "7fa6b5a7b98815695d79e3ff89974f5c9d1ecae758dbace1c4ebf82d2f0d2666"
-    },
-    {
-      "module": "SVB_Houses_p01_p00",
-      "role": "residential",
-      "file": "SVB_Houses_p01_p00.gltf",
-      "buffer": "SVB_Houses_p01_p00.bin",
-      "bytes": 2715619,
+      "file": "SVB_Houses_m01_m01.gltf",
+      "buffer": "SVB_Houses_m01_m01.bin",
+      "bytes": 4592611,
       "nodes": 1,
       "meshes": 1,
       "primitives": 55,
-      "storedTriangles": 26653,
-      "placedTriangles": 26653,
+      "storedTriangles": 45544,
+      "placedTriangles": 45544,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
-          451.697998046875,
-          -1.9928741455078125,
+          -305.62445068359375,
+          -384.7842712402344,
           -0.017999999225139618
         ],
         [
-          622.7775268554688,
-          163.31549072265625,
-          12.09464168548584
+          -146.95347595214844,
+          -3.3286895751953125,
+          35.87827682495117
         ]
       ],
       "materials": 55,
@@ -1588,7 +1041,7 @@
         "Textures/T_iron_MR_7206e0ce03b7.png",
         "Textures/T_joinery_BaseColor_10b398c82226.jpg",
         "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
         "Textures/T_pavement_MR_f8c71972d7e8.png",
@@ -1612,8 +1065,362 @@
         "Riverside | 河湾住宅.002",
         "Riverside | 河湾住宅.003"
       ],
-      "sha256": "0c69c9eec1fd5e3922d765a89f1ce562be4add9615bc3e595454cfedf16f479f",
-      "bufferSHA256": "66d4b91f563a9df1193e246053abd450c6f68afe3d288f580ebae00ce846b699"
+      "sha256": "05022e5974d9911d8d875d9020e95b61321489ae939b00a9df6018804561f3c9",
+      "bufferSHA256": "c52c0116bdb382f4f9982b8bee83ea8d9c42c4476f721d87ac8888191862494c"
+    },
+    {
+      "module": "SVB_Houses_m01_p00",
+      "role": "residential",
+      "file": "SVB_Houses_m01_p00.gltf",
+      "buffer": "SVB_Houses_m01_p00.bin",
+      "bytes": 4833540,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 54,
+      "storedTriangles": 47958,
+      "placedTriangles": 47958,
+      "droppedDegenerates": 0,
+      "boundsBlenderM": [
+        [
+          -186.023193359375,
+          35.788330078125,
+          -0.017999999225139618
+        ],
+        [
+          -6.2418060302734375,
+          385.8557434082031,
+          36.845420837402344
+        ]
+      ],
+      "materials": 54,
+      "textures": [
+        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
+        "Textures/T_brick_MR_e553730f3520.png",
+        "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
+        "Textures/T_concrete_MR_49d87de1dc96.png",
+        "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
+        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
+        "Textures/T_copper_MR_905d9beea70d.png",
+        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
+        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
+        "Textures/T_granite_MR_201070e9fad7.png",
+        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
+        "Textures/T_grass_MR_33d463568bed.png",
+        "Textures/T_gravel_BaseColor_385722983f09.jpg",
+        "Textures/T_gravel_MR_0d2ca887c93f.png",
+        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
+        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
+        "Textures/T_iron_MR_7206e0ce03b7.png",
+        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
+        "Textures/T_joinery_MR_68c9f76f3be7.png",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
+        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
+        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
+        "Textures/T_pavement_MR_f8c71972d7e8.png",
+        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
+        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
+        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
+        "Textures/T_roof_BaseColor_c66b2966bfcb.jpg",
+        "Textures/T_roof_MR_1ed8f52f6a34.png",
+        "Textures/T_roof_slates_03_normal_jpg_0c84aae4b7b7.jpg",
+        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
+        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
+        "Textures/T_stucco_MR_0bed6c591b72.png",
+        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
+        "Textures/T_walnut_MR_f77de90edafd.png",
+        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
+        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
+      ],
+      "sources": [
+        "Riverside | 河湾住宅",
+        "Riverside | 河湾住宅.001",
+        "Riverside | 河湾住宅.002",
+        "Riverside | 河湾住宅.003"
+      ],
+      "sha256": "6f31713848cc376cdfffdea5e9a3950575c9654c0b077a72c0533ba887b530ec",
+      "bufferSHA256": "be2080ca6abd694e9b8fa513f8e8d25680dbf91af1f2408b7ccac25122bf96ac"
+    },
+    {
+      "module": "SVB_Houses_m01_p01",
+      "role": "residential",
+      "file": "SVB_Houses_m01_p01.gltf",
+      "buffer": "SVB_Houses_m01_p01.bin",
+      "bytes": 2973406,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 52,
+      "storedTriangles": 29308,
+      "placedTriangles": 29308,
+      "droppedDegenerates": 0,
+      "boundsBlenderM": [
+        [
+          -173.62619018554688,
+          383.0089111328125,
+          -0.017999999225139618
+        ],
+        [
+          -19.647674560546875,
+          556.538330078125,
+          11.932726860046387
+        ]
+      ],
+      "materials": 52,
+      "textures": [
+        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
+        "Textures/T_brick_MR_e553730f3520.png",
+        "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
+        "Textures/T_concrete_MR_49d87de1dc96.png",
+        "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
+        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
+        "Textures/T_copper_MR_905d9beea70d.png",
+        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
+        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
+        "Textures/T_granite_MR_201070e9fad7.png",
+        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
+        "Textures/T_grass_MR_33d463568bed.png",
+        "Textures/T_gravel_BaseColor_385722983f09.jpg",
+        "Textures/T_gravel_MR_0d2ca887c93f.png",
+        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
+        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
+        "Textures/T_iron_MR_7206e0ce03b7.png",
+        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
+        "Textures/T_joinery_MR_68c9f76f3be7.png",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
+        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
+        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
+        "Textures/T_pavement_MR_f8c71972d7e8.png",
+        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
+        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
+        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
+        "Textures/T_roof_BaseColor_c66b2966bfcb.jpg",
+        "Textures/T_roof_MR_1ed8f52f6a34.png",
+        "Textures/T_roof_slates_03_normal_jpg_0c84aae4b7b7.jpg",
+        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
+        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
+        "Textures/T_stucco_MR_0bed6c591b72.png",
+        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
+        "Textures/T_walnut_MR_f77de90edafd.png",
+        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
+        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
+      ],
+      "sources": [
+        "Riverside | 河湾住宅",
+        "Riverside | 河湾住宅.001",
+        "Riverside | 河湾住宅.002",
+        "Riverside | 河湾住宅.003"
+      ],
+      "sha256": "f4e3d5dc9b876bd86da95701aa3ee936bc309537b7e2beb6f4567ef628384b86",
+      "bufferSHA256": "c53c76a7f8afac16045eac9916d41d0c4a4a61b886cf1c0954646291f06020ba"
+    },
+    {
+      "module": "SVB_Houses_p00_m01",
+      "role": "residential",
+      "file": "SVB_Houses_p00_m01.gltf",
+      "buffer": "SVB_Houses_p00_m01.bin",
+      "bytes": 2709898,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 48,
+      "storedTriangles": 26648,
+      "placedTriangles": 26648,
+      "droppedDegenerates": 0,
+      "boundsBlenderM": [
+        [
+          15.4024658203125,
+          -163.28416442871094,
+          -0.017999999225139618
+        ],
+        [
+          210.2683868408203,
+          -0.70843505859375,
+          35.60438919067383
+        ]
+      ],
+      "materials": 48,
+      "textures": [
+        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
+        "Textures/T_brick_MR_e553730f3520.png",
+        "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
+        "Textures/T_concrete_MR_49d87de1dc96.png",
+        "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
+        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
+        "Textures/T_copper_MR_905d9beea70d.png",
+        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
+        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
+        "Textures/T_granite_MR_201070e9fad7.png",
+        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
+        "Textures/T_grass_MR_33d463568bed.png",
+        "Textures/T_gravel_BaseColor_385722983f09.jpg",
+        "Textures/T_gravel_MR_0d2ca887c93f.png",
+        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
+        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
+        "Textures/T_iron_MR_7206e0ce03b7.png",
+        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
+        "Textures/T_joinery_MR_68c9f76f3be7.png",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
+        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
+        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
+        "Textures/T_pavement_MR_f8c71972d7e8.png",
+        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
+        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
+        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
+        "Textures/T_roof_BaseColor_c66b2966bfcb.jpg",
+        "Textures/T_roof_MR_1ed8f52f6a34.png",
+        "Textures/T_roof_slates_03_normal_jpg_0c84aae4b7b7.jpg",
+        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
+        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
+        "Textures/T_stucco_MR_0bed6c591b72.png",
+        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
+        "Textures/T_walnut_MR_f77de90edafd.png",
+        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
+        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
+      ],
+      "sources": [
+        "Riverside | 河湾住宅",
+        "Riverside | 河湾住宅.001",
+        "Riverside | 河湾住宅.002",
+        "Riverside | 河湾住宅.003"
+      ],
+      "sha256": "e61914b0cd0d7a07349e57cec934ef609b4c726d1f3401aa2e075a6ab2a71e28",
+      "bufferSHA256": "d1457a68dc21ea7d697da680bcbca1f58c263373016e050aa562ddff273499c1"
+    },
+    {
+      "module": "SVB_Houses_p00_p00",
+      "role": "residential",
+      "file": "SVB_Houses_p00_p00.gltf",
+      "buffer": "SVB_Houses_p00_p00.bin",
+      "bytes": 4537005,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 51,
+      "storedTriangles": 44998,
+      "placedTriangles": 44998,
+      "droppedDegenerates": 0,
+      "boundsBlenderM": [
+        [
+          130.21751403808594,
+          10.27520751953125,
+          -0.017999999225139618
+        ],
+        [
+          288.4741516113281,
+          386.0965270996094,
+          36.071617126464844
+        ]
+      ],
+      "materials": 51,
+      "textures": [
+        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
+        "Textures/T_brick_MR_e553730f3520.png",
+        "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
+        "Textures/T_concrete_MR_49d87de1dc96.png",
+        "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
+        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
+        "Textures/T_copper_MR_905d9beea70d.png",
+        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
+        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
+        "Textures/T_granite_MR_201070e9fad7.png",
+        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
+        "Textures/T_grass_MR_33d463568bed.png",
+        "Textures/T_gravel_BaseColor_385722983f09.jpg",
+        "Textures/T_gravel_MR_0d2ca887c93f.png",
+        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
+        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
+        "Textures/T_iron_MR_7206e0ce03b7.png",
+        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
+        "Textures/T_joinery_MR_68c9f76f3be7.png",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
+        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
+        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
+        "Textures/T_pavement_MR_f8c71972d7e8.png",
+        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
+        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
+        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
+        "Textures/T_roof_BaseColor_c66b2966bfcb.jpg",
+        "Textures/T_roof_MR_1ed8f52f6a34.png",
+        "Textures/T_roof_slates_03_normal_jpg_0c84aae4b7b7.jpg",
+        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
+        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
+        "Textures/T_stucco_MR_0bed6c591b72.png",
+        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
+        "Textures/T_walnut_MR_f77de90edafd.png",
+        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
+        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
+      ],
+      "sources": [
+        "Riverside | 河湾住宅",
+        "Riverside | 河湾住宅.001",
+        "Riverside | 河湾住宅.002",
+        "Riverside | 河湾住宅.003"
+      ],
+      "sha256": "0bf185fe9a8467f4d9dc2e7543fa9785cd454aca38a5e3b0bda343da1dcbfe22",
+      "bufferSHA256": "5cffb45547b76815d9028880dc157a7eada2471a21a243218b178646ed7b9115"
+    },
+    {
+      "module": "SVB_Houses_p00_p01",
+      "role": "residential",
+      "file": "SVB_Houses_p00_p01.gltf",
+      "buffer": "SVB_Houses_p00_p01.bin",
+      "bytes": 214894,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 25,
+      "storedTriangles": 1804,
+      "placedTriangles": 1804,
+      "droppedDegenerates": 0,
+      "boundsBlenderM": [
+        [
+          163.17311096191406,
+          380.0083312988281,
+          -0.017999999225139618
+        ],
+        [
+          180.89938354492188,
+          406.72467041015625,
+          7.034999847412109
+        ]
+      ],
+      "materials": 25,
+      "textures": [
+        "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
+        "Textures/T_brick_MR_e553730f3520.png",
+        "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
+        "Textures/T_concrete_MR_49d87de1dc96.png",
+        "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
+        "Textures/T_copper_BaseColor_94759a7d997b.jpg",
+        "Textures/T_copper_MR_905d9beea70d.png",
+        "Textures/T_fine_grained_wood_normal_jpg_5fd6f38ec64b.jpg",
+        "Textures/T_granite_BaseColor_accb9717f9ee.jpg",
+        "Textures/T_granite_MR_201070e9fad7.png",
+        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
+        "Textures/T_grass_MR_33d463568bed.png",
+        "Textures/T_gravel_BaseColor_385722983f09.jpg",
+        "Textures/T_gravel_MR_0d2ca887c93f.png",
+        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
+        "Textures/T_iron_MR_7206e0ce03b7.png",
+        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
+        "Textures/T_joinery_MR_68c9f76f3be7.png",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
+        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
+        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
+        "Textures/T_pavement_MR_f8c71972d7e8.png",
+        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
+        "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
+        "Textures/T_rock_05_normal_jpg_4797d712e163.jpg",
+        "Textures/T_roof_BaseColor_c66b2966bfcb.jpg",
+        "Textures/T_roof_MR_1ed8f52f6a34.png",
+        "Textures/T_roof_slates_03_normal_jpg_0c84aae4b7b7.jpg",
+        "Textures/T_rooms_jpg_9e21fd522f62.jpg",
+        "Textures/T_walnut_BaseColor_2d85aadacccb.jpg",
+        "Textures/T_walnut_MR_f77de90edafd.png",
+        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg",
+        "Textures/T_worn_asphalt_normal_jpg_954f70f7996a.jpg"
+      ],
+      "sources": [
+        "Riverside | 河湾住宅.001"
+      ],
+      "sha256": "329eeafabb5e9717d3d5e31e95a59cf75253e0e28e37c9d7225674719bf13fb0",
+      "bufferSHA256": "72978ff90e3ba489e48ca6f803bb0377fb505fd32c936537b17f726d46c15836"
     },
     {
       "module": "SVB_City_m03_m01",
@@ -1767,12 +1574,12 @@
       "role": "commercial",
       "file": "SVB_City_m02_m01.gltf",
       "buffer": "SVB_City_m02_m01.bin",
-      "bytes": 731079,
+      "bytes": 2652875,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 38,
-      "storedTriangles": 7222,
-      "placedTriangles": 7222,
+      "primitives": 43,
+      "storedTriangles": 28746,
+      "placedTriangles": 28746,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -1781,12 +1588,12 @@
           0.1599999964237213
         ],
         [
-          -509.5830993652344,
-          -1.724395751953125,
-          37.93230056762695
+          -503.5294494628906,
+          12.27703857421875,
+          118.0
         ]
       ],
-      "materials": 38,
+      "materials": 43,
       "textures": [
         "Textures/T_ashlar_BaseColor_ec3a2224ded7.jpg",
         "Textures/T_ashlar_MR_d8df4823f2f2.png",
@@ -1795,48 +1602,57 @@
         "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
         "Textures/T_concrete_MR_49d87de1dc96.png",
         "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
+        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
+        "Textures/T_grass_MR_33d463568bed.png",
         "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
+        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
+        "Textures/T_joinery_MR_68c9f76f3be7.png",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_old_sandstone_02_normal_jpg_adcce9ca3f57.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
         "Textures/T_rooms_jpg_9e21fd522f62.jpg",
         "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
-        "Textures/T_stucco_MR_0bed6c591b72.png"
+        "Textures/T_stucco_MR_0bed6c591b72.png",
+        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg"
       ],
       "sources": [
+        "Silverville | Architecture",
+        "Silverville | Architecture.001",
+        "Silverville | Architecture.002",
         "Silverville | Architecture.004",
         "Silverville | Architecture.005"
       ],
-      "sha256": "8e5c7468d97f8f706079e262e7f6e0ff9edb483c6f28ae79763b0c26802f7459",
-      "bufferSHA256": "2105c95e5bac1ff7d221f630d9ca39fc0c89bd3ed0ddb8e7fcd7f952f4d69654"
+      "sha256": "d9e5ba3b650411818bb2f06e4343707aa5a592b7990d6bc90985a4ccd874ca01",
+      "bufferSHA256": "dcc5aeee8eca0bf2e5b4e148a88c166e63277da0c7a389c76b3e87d37150477e"
     },
     {
       "module": "SVB_City_m02_p00",
       "role": "commercial",
       "file": "SVB_City_m02_p00.gltf",
       "buffer": "SVB_City_m02_p00.bin",
-      "bytes": 835094,
+      "bytes": 1666110,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 38,
-      "storedTriangles": 8330,
-      "placedTriangles": 8330,
+      "primitives": 41,
+      "storedTriangles": 17494,
+      "placedTriangles": 17494,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
           -1018.1365356445312,
-          13.705825805664062,
+          -10.4122314453125,
           0.1599999964237213
         ],
         [
-          -503.3852233886719,
+          -507.84344482421875,
           522.0142211914062,
-          38.106300354003906
+          161.7664031982422
         ]
       ],
-      "materials": 38,
+      "materials": 41,
       "textures": [
         "Textures/T_ashlar_BaseColor_ec3a2224ded7.jpg",
         "Textures/T_ashlar_MR_d8df4823f2f2.png",
@@ -1845,23 +1661,32 @@
         "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
         "Textures/T_concrete_MR_49d87de1dc96.png",
         "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
+        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
+        "Textures/T_grass_MR_33d463568bed.png",
         "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
+        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
+        "Textures/T_joinery_MR_68c9f76f3be7.png",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_old_sandstone_02_normal_jpg_adcce9ca3f57.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
         "Textures/T_rooms_jpg_9e21fd522f62.jpg",
         "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
-        "Textures/T_stucco_MR_0bed6c591b72.png"
+        "Textures/T_stucco_MR_0bed6c591b72.png",
+        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg"
       ],
       "sources": [
+        "Silverville | Architecture",
+        "Silverville | Architecture.001",
+        "Silverville | Architecture.002",
         "Silverville | Architecture.003",
         "Silverville | Architecture.004",
         "Silverville | Architecture.005"
       ],
-      "sha256": "4316bc3e03edfb71028b3aa8db0e9f6d8cf045e8bb2ddd5afcecc2f97ac61c49",
-      "bufferSHA256": "c9fd34db1efc48c3dc50e0b3b5ce5075f9f9828c576ac3f677ea7c37db5a721f"
+      "sha256": "413914efe7906819be61e3c61461335890e84efdc9e14c7c6c82e614ddfd52e9",
+      "bufferSHA256": "922193e1e5794a9879c877b34c5d6a57b42b7c4aaf322520e8cc04ad8a0c56c3"
     },
     {
       "module": "SVB_City_m02_p01",
@@ -1968,12 +1793,12 @@
       "role": "commercial",
       "file": "SVB_City_m01_m01.gltf",
       "buffer": "SVB_City_m01_m01.bin",
-      "bytes": 2166235,
+      "bytes": 2225300,
       "nodes": 1,
       "meshes": 1,
       "primitives": 47,
-      "storedTriangles": 22521,
-      "placedTriangles": 22521,
+      "storedTriangles": 23217,
+      "placedTriangles": 23217,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -1983,8 +1808,8 @@
         ],
         [
           -6.4409637451171875,
-          6.858428955078125,
-          69.34249877929688
+          8.894287109375,
+          89.00760650634766
         ]
       ],
       "materials": 47,
@@ -2003,7 +1828,7 @@
         "Textures/T_iron_MR_7206e0ce03b7.png",
         "Textures/T_joinery_BaseColor_10b398c82226.jpg",
         "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_old_sandstone_02_normal_jpg_adcce9ca3f57.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
@@ -2020,30 +1845,30 @@
         "Silverville | Architecture.004",
         "Silverville | Architecture.005"
       ],
-      "sha256": "62ad26e3b8979557051186091a0d38b30be6183b25ca7c2e00e74704a165c986",
-      "bufferSHA256": "f2bd156bdd68a45723d7c502cc1bf8f937d987d33688731d6a91a9125ccd7c87"
+      "sha256": "c416b33fc7f7a9b9959a41c1e1df9ad1da8a48d97eedf36e504969d4e47c08cf",
+      "bufferSHA256": "244b17fa03c481baa4eafa94e319c39e7bb833640b7c2b462463ad8469e81b6a"
     },
     {
       "module": "SVB_City_m01_p00",
       "role": "commercial",
       "file": "SVB_City_m01_p00.gltf",
       "buffer": "SVB_City_m01_p00.bin",
-      "bytes": 10839285,
+      "bytes": 5607768,
       "nodes": 1,
       "meshes": 1,
       "primitives": 48,
-      "storedTriangles": 118919,
-      "placedTriangles": 118919,
+      "storedTriangles": 60349,
+      "placedTriangles": 60349,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
-          -518.03662109375,
-          -6.50262451171875,
+          -520.68505859375,
+          -7.889739990234375,
           0.1599999964237213
         ],
         [
           -3.2160491943359375,
-          515.9025268554688,
+          518.23388671875,
           166.0
         ]
       ],
@@ -2063,7 +1888,7 @@
         "Textures/T_iron_MR_7206e0ce03b7.png",
         "Textures/T_joinery_BaseColor_10b398c82226.jpg",
         "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_old_sandstone_02_normal_jpg_adcce9ca3f57.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
@@ -2080,31 +1905,31 @@
         "Silverville | Architecture.004",
         "Silverville | Architecture.005"
       ],
-      "sha256": "b6c361513804fc251c45033ec626cfac35f384ec68557980587a8a80f5e255c7",
-      "bufferSHA256": "3befaeb111653aacfb74fdbe5a1d027b4a40d177d5368d29ceca11e28dae492e"
+      "sha256": "2248d8e1e23a14bfeebdf68002a6f8a3c065f559b0785d80ebef27463e487b37",
+      "bufferSHA256": "53ce142b3f4638ded49808d034ebdaa54265450224008ccead412d4cdca7e72c"
     },
     {
       "module": "SVB_City_m01_p01",
       "role": "commercial",
       "file": "SVB_City_m01_p01.gltf",
       "buffer": "SVB_City_m01_p01.bin",
-      "bytes": 771299,
+      "bytes": 663669,
       "nodes": 1,
       "meshes": 1,
       "primitives": 38,
-      "storedTriangles": 7662,
-      "placedTriangles": 7662,
+      "storedTriangles": 6510,
+      "placedTriangles": 6510,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
           -514.728759765625,
-          506.8611755371094,
+          511.4579162597656,
           0.1599999964237213
         ],
         [
-          -63.48162841796875,
+          -132.2950439453125,
           935.5401611328125,
-          64.62329864501953
+          35.0
         ]
       ],
       "materials": 38,
@@ -2131,8 +1956,8 @@
         "Silverville | Architecture.004",
         "Silverville | Architecture.005"
       ],
-      "sha256": "c61ac9a7117fb4bc4bf1ce83a0ee0ce85009edf6953fb9ba9ec2ee764ca27749",
-      "bufferSHA256": "642ad6b4df700105296c01385d3f4e959d8ab8325afc455dc11fcddb1829726b"
+      "sha256": "5098ec66d60a14220164866653fbb28a8125bc8f0d1b585623682df75976f937",
+      "bufferSHA256": "9b469a7b2a9f177f5393c9e72fd739a5491fcddeccef3efd5e446f081ac0068a"
     },
     {
       "module": "SVB_City_p00_m02",
@@ -2188,12 +2013,12 @@
       "role": "commercial",
       "file": "SVB_City_p00_m01.gltf",
       "buffer": "SVB_City_p00_m01.bin",
-      "bytes": 1861842,
+      "bytes": 2079647,
       "nodes": 1,
       "meshes": 1,
       "primitives": 47,
-      "storedTriangles": 19167,
-      "placedTriangles": 19167,
+      "storedTriangles": 21655,
+      "placedTriangles": 21655,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -2204,7 +2029,7 @@
         [
           523.1986083984375,
           8.504302978515625,
-          49.62484359741211
+          75.33650207519531
         ]
       ],
       "materials": 47,
@@ -2223,7 +2048,7 @@
         "Textures/T_iron_MR_7206e0ce03b7.png",
         "Textures/T_joinery_BaseColor_10b398c82226.jpg",
         "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_old_sandstone_02_normal_jpg_adcce9ca3f57.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
@@ -2240,20 +2065,20 @@
         "Silverville | Architecture.004",
         "Silverville | Architecture.005"
       ],
-      "sha256": "3380bda8425f56fee6901f578625da470c5539e00664fcadb6cbbba80d6d813b",
-      "bufferSHA256": "f35c3d6b2cf4676ed29b9e64e96507c7e252a579275a70d04708b74b5c14b61e"
+      "sha256": "e84ecab1d8374bb508fcc3a5c2e2bab720cb0a1968e2d6160d7dcd18106624ed",
+      "bufferSHA256": "39067c0b89043031f60a2b3e7b07ac8ba8b7f93ad9f6a2cb9b63bc2e35f9e289"
     },
     {
       "module": "SVB_City_p00_p00",
       "role": "commercial",
       "file": "SVB_City_p00_p00.gltf",
       "buffer": "SVB_City_p00_p00.bin",
-      "bytes": 2921026,
+      "bytes": 2885719,
       "nodes": 1,
       "meshes": 1,
       "primitives": 47,
-      "storedTriangles": 30815,
-      "placedTriangles": 30815,
+      "storedTriangles": 30434,
+      "placedTriangles": 30434,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -2262,9 +2087,9 @@
           0.1599999964237213
         ],
         [
-          516.4042358398438,
+          518.55810546875,
           521.724365234375,
-          71.0
+          109.5093994140625
         ]
       ],
       "materials": 47,
@@ -2283,7 +2108,7 @@
         "Textures/T_iron_MR_7206e0ce03b7.png",
         "Textures/T_joinery_BaseColor_10b398c82226.jpg",
         "Textures/T_joinery_MR_68c9f76f3be7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_old_sandstone_02_normal_jpg_adcce9ca3f57.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
@@ -2300,20 +2125,20 @@
         "Silverville | Architecture.004",
         "Silverville | Architecture.005"
       ],
-      "sha256": "58de5e5d32e255fa839a302a14c6c7a91fcf5e33e002f13ffcc48c37549b43eb",
-      "bufferSHA256": "38406526af237d88f4f79338a33729df4f4e26b355c89edb5d389dd354198e8f"
+      "sha256": "9d9c865dc345e05b096be2a2e26ae345e5c4f6557367ddc67e08a604a8f287ed",
+      "bufferSHA256": "eaa8156db476534711cfcb0e0a7c4688ec1bf1af6b4da03420e1e42f932f6006"
     },
     {
       "module": "SVB_City_p00_p01",
       "role": "commercial",
       "file": "SVB_City_p00_p01.gltf",
       "buffer": "SVB_City_p00_p01.bin",
-      "bytes": 649030,
+      "bytes": 686226,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 38,
-      "storedTriangles": 6370,
-      "placedTriangles": 6370,
+      "primitives": 40,
+      "storedTriangles": 6721,
+      "placedTriangles": 6721,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -2327,7 +2152,7 @@
           35.02330017089844
         ]
       ],
-      "materials": 38,
+      "materials": 40,
       "textures": [
         "Textures/T_ashlar_BaseColor_ec3a2224ded7.jpg",
         "Textures/T_ashlar_MR_d8df4823f2f2.png",
@@ -2336,23 +2161,29 @@
         "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
         "Textures/T_concrete_MR_49d87de1dc96.png",
         "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
+        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
+        "Textures/T_grass_MR_33d463568bed.png",
         "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
+        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
+        "Textures/T_joinery_MR_68c9f76f3be7.png",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_old_sandstone_02_normal_jpg_adcce9ca3f57.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
         "Textures/T_rooms_jpg_9e21fd522f62.jpg",
         "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
-        "Textures/T_stucco_MR_0bed6c591b72.png"
+        "Textures/T_stucco_MR_0bed6c591b72.png",
+        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg"
       ],
       "sources": [
         "Silverville | Architecture.003",
         "Silverville | Architecture.004",
         "Silverville | Architecture.005"
       ],
-      "sha256": "704f1ddbf82f4717960f63dd2d2ce8137bac5f8a3d2eb9add0fd373cae955b42",
-      "bufferSHA256": "8e50417b3df4c4f2c0df11eb6d7b939ffd83ce95bd8a17112654f2678897e32c"
+      "sha256": "197c6d577bd076e149ea5505a73077c080c4eeeb0b66a5271dad4be41f3ea022",
+      "bufferSHA256": "57667d98b51482116d0a3b153954bcac2b139a71d574e1530e092064fb72d15f"
     },
     {
       "module": "SVB_City_p01_m02",
@@ -2408,12 +2239,12 @@
       "role": "commercial",
       "file": "SVB_City_p01_m01.gltf",
       "buffer": "SVB_City_p01_m01.bin",
-      "bytes": 722741,
+      "bytes": 742879,
       "nodes": 1,
       "meshes": 1,
       "primitives": 38,
-      "storedTriangles": 7132,
-      "placedTriangles": 7132,
+      "storedTriangles": 7350,
+      "placedTriangles": 7350,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -2450,34 +2281,34 @@
         "Silverville | Architecture.004",
         "Silverville | Architecture.005"
       ],
-      "sha256": "c1486fadfc0281e9d320156d2e6eaa555572354d7b8764ba10217c8d2b98c45d",
-      "bufferSHA256": "33bd23af853aa2efd0fc001f0fb3e3431bbcf8b2825fdef485b968e058fdafa1"
+      "sha256": "932e3c25c9aa82aae22c34d035bac855198b302c671d03ef45a5894ede94eb6c",
+      "bufferSHA256": "15d83b54fd27ccc4deb0fbc6c90a55dd6e10e1670153e9938e3edf7fa87c525c"
     },
     {
       "module": "SVB_City_p01_p00",
       "role": "commercial",
       "file": "SVB_City_p01_p00.gltf",
       "buffer": "SVB_City_p01_p00.bin",
-      "bytes": 598671,
+      "bytes": 2914072,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 37,
-      "storedTriangles": 5808,
-      "placedTriangles": 5808,
+      "primitives": 46,
+      "storedTriangles": 31470,
+      "placedTriangles": 31470,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
-          511.1770324707031,
+          503.4483337402344,
           -0.800994873046875,
           0.1599999964237213
         ],
         [
           981.8219604492188,
           512.4818115234375,
-          38.63140106201172
+          122.0
         ]
       ],
-      "materials": 37,
+      "materials": 46,
       "textures": [
         "Textures/T_ashlar_BaseColor_ec3a2224ded7.jpg",
         "Textures/T_ashlar_MR_d8df4823f2f2.png",
@@ -2486,22 +2317,32 @@
         "Textures/T_concrete_BaseColor_1d3026912e09.jpg",
         "Textures/T_concrete_MR_49d87de1dc96.png",
         "Textures/T_concrete_wall_006_normal_jpg_fe70c7a5083a.jpg",
+        "Textures/T_grass_BaseColor_84bab6231a87.jpg",
+        "Textures/T_grass_MR_33d463568bed.png",
         "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
+        "Textures/T_joinery_BaseColor_10b398c82226.jpg",
+        "Textures/T_joinery_MR_68c9f76f3be7.png",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_old_sandstone_02_normal_jpg_adcce9ca3f57.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
         "Textures/T_rooms_jpg_9e21fd522f62.jpg",
         "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
-        "Textures/T_stucco_MR_0bed6c591b72.png"
+        "Textures/T_stucco_MR_0bed6c591b72.png",
+        "Textures/T_wood_peeling_paint_weathered_normal_jpg_1fa0aed3b18d.jpg"
       ],
       "sources": [
+        "Silverville | Architecture",
+        "Silverville | Architecture.001",
+        "Silverville | Architecture.002",
+        "Silverville | Architecture.003",
         "Silverville | Architecture.004",
         "Silverville | Architecture.005"
       ],
-      "sha256": "bc9ac563f8ad48cd8544f12b4371e0a97071715a3a31d730f37970b2687a5c21",
-      "bufferSHA256": "94c3864af68ec5cae53c71bb8827bbd2dba4dc39b45bf63d53a325236df59451"
+      "sha256": "98a320a73461bc1f881b41826a3f57b07045dbe4375dc73aed13c817fdd6f828",
+      "bufferSHA256": "f6e50f4a2d2855948b0a5b8a6b934ef2978a2d4abe2974724662b20043105d16"
     },
     {
       "module": "SVB_City_p01_p01",
@@ -2649,7 +2490,7 @@
       "role": "landmarks",
       "file": "SVB_Landmark_office.gltf",
       "buffer": "SVB_Landmark_office.bin",
-      "bytes": 20928457,
+      "bytes": 20928517,
       "nodes": 1,
       "meshes": 1,
       "primitives": 27,
@@ -2677,7 +2518,7 @@
         "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
         "Textures/T_rooms_jpg_9e21fd522f62.jpg",
@@ -2687,15 +2528,15 @@
       "sources": [
         "office"
       ],
-      "sha256": "5fefb289249af77f6b08abaa523a429b74ee5718813cd7e0f14caa8287d9e64b",
-      "bufferSHA256": "38a306e4d2bedf516d5c9bfcbb11de0a3127268ffe0f45e3579f6c514b9e9e40"
+      "sha256": "310b2e46430cb76315f14dd96c6466c4822a21979c59edd7951519b14588aceb",
+      "bufferSHA256": "9aa867d82daa83ba9984a26c7f7f7bdf41a1e1e2fc831e12640bc820d91cccce"
     },
     {
       "module": "SVB_Landmark_market",
       "role": "landmarks",
       "file": "SVB_Landmark_market.gltf",
       "buffer": "SVB_Landmark_market.bin",
-      "bytes": 12658661,
+      "bytes": 12659057,
       "nodes": 1,
       "meshes": 1,
       "primitives": 27,
@@ -2723,7 +2564,7 @@
         "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
         "Textures/T_rooms_jpg_9e21fd522f62.jpg",
@@ -2733,15 +2574,15 @@
       "sources": [
         "market"
       ],
-      "sha256": "118542dc42a71f269da66ba2526cbd7bc04b2ccdbe1fb3b368828c66829d92b5",
-      "bufferSHA256": "f0ad272cbc837c857ddb0ec5c3fe333aa57c181de9dcf89320801464f233a1f1"
+      "sha256": "670bd4aa97010233c98b686c32a8eb667c2cb2a5813b0eba7b0c646608342d88",
+      "bufferSHA256": "d75e36d7ccdcb63dc119b85aed5f7c9bfb33ea4f7aed629c88a8ce37b1c49f9a"
     },
     {
       "module": "SVB_Landmark_city",
       "role": "landmarks",
       "file": "SVB_Landmark_city.gltf",
       "buffer": "SVB_Landmark_city.bin",
-      "bytes": 1369492,
+      "bytes": 1369456,
       "nodes": 1,
       "meshes": 1,
       "primitives": 14,
@@ -2769,7 +2610,7 @@
         "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
         "Textures/T_pavement_MR_f8c71972d7e8.png",
@@ -2781,15 +2622,15 @@
       "sources": [
         "city"
       ],
-      "sha256": "a9b446067dbe57100cc3ef846ef72513ba15e93dfc836188dfc3df418617b4c2",
-      "bufferSHA256": "aa52a72e5a7c2561c8467d32ced678f7477c6fb91fbd5fea469455c97ce622ee"
+      "sha256": "cd89fff9a100c97717e87bdf39d0c4ffc431fa444e421172748c6ebfdf7e2934",
+      "bufferSHA256": "8a4742385797ae4590507693db51374dc00e9d852562992287dc9f9f3961952b"
     },
     {
       "module": "SVB_Landmark_hospital",
       "role": "landmarks",
       "file": "SVB_Landmark_hospital.gltf",
       "buffer": "SVB_Landmark_hospital.bin",
-      "bytes": 6681218,
+      "bytes": 6681326,
       "nodes": 1,
       "meshes": 1,
       "primitives": 26,
@@ -2817,7 +2658,7 @@
         "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
         "Textures/T_rooms_jpg_9e21fd522f62.jpg",
@@ -2827,15 +2668,15 @@
       "sources": [
         "hospital"
       ],
-      "sha256": "3ada2b222328e16b9105910f351c22f41684b22ae3e2bf1fdf4e4e94fb3b2991",
-      "bufferSHA256": "9c99dce913b66b84d5cc5d73221612a32f9b0ab88ed64d83ab627d609ca7dafc"
+      "sha256": "1229bca3b75c2098f56207714eae785311eeafa8e4b6b1074b50e0f0cee7c746",
+      "bufferSHA256": "500c7b01d002f0a25984f67921fc0baf1207796d3e394c0c96ae54c71b358067"
     },
     {
       "module": "SVB_Landmark_sports",
       "role": "landmarks",
       "file": "SVB_Landmark_sports.gltf",
       "buffer": "SVB_Landmark_sports.bin",
-      "bytes": 2191221,
+      "bytes": 2191281,
       "nodes": 1,
       "meshes": 1,
       "primitives": 11,
@@ -2863,7 +2704,7 @@
         "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
         "Textures/T_rooms_jpg_9e21fd522f62.jpg",
@@ -2873,15 +2714,15 @@
       "sources": [
         "sports"
       ],
-      "sha256": "45a8c6cf8f8f33017f7f7da71a3f547651f1a6eb5a8edf295609421a78735a69",
-      "bufferSHA256": "869ad1fdeffca548e51909d762c2cd2390052989a2aee90c0ac7f978a39ac7aa"
+      "sha256": "a1c0d2bcc9141a206faa1cbb61aa65aca96955db2cd6172276cef80b73e6fcbf",
+      "bufferSHA256": "ad72647c62d241f81d2e82ee73eb404948fd31ba1dfae5a125a1989464f78ac8"
     },
     {
       "module": "SVB_Landmark_campus",
       "role": "landmarks",
       "file": "SVB_Landmark_campus.gltf",
       "buffer": "SVB_Landmark_campus.bin",
-      "bytes": 2355968,
+      "bytes": 2355788,
       "nodes": 1,
       "meshes": 1,
       "primitives": 18,
@@ -2909,7 +2750,7 @@
         "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
         "Textures/T_pavement_MR_f8c71972d7e8.png",
@@ -2922,15 +2763,15 @@
       "sources": [
         "campus"
       ],
-      "sha256": "af78a1a5434099ea7377218bbd48d68b559096442229d50509fc7e215e9ffc77",
-      "bufferSHA256": "c5057ac12230adb4a2070501a1334b8fe9fab3cf07521375b74deef76424b479"
+      "sha256": "81e29747d9eae9f68adb7b6e53a9b32210e265e7ab1aa879cf9cf227f4010914",
+      "bufferSHA256": "776e6af987faa3f71e6f48c553346de132db4d8203187bfc51d0bd035eb1bdc2"
     },
     {
       "module": "SVB_Landmark_utility",
       "role": "landmarks",
       "file": "SVB_Landmark_utility.gltf",
       "buffer": "SVB_Landmark_utility.bin",
-      "bytes": 2917285,
+      "bytes": 2917393,
       "nodes": 1,
       "meshes": 1,
       "primitives": 13,
@@ -2958,7 +2799,7 @@
         "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
         "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
@@ -2967,20 +2808,20 @@
       "sources": [
         "utility"
       ],
-      "sha256": "c3805e9493103e4af6cad1cedd91c69f682a0a970855d2a062f847ef2910f6c2",
-      "bufferSHA256": "a7e3b21f096a49a7a8022418d2ee65cbc0b3c8f5db5795982c4623e9c7ecd142"
+      "sha256": "88ae9d4cd69b389737d7dd94e5060b58b9c0dbbaac7983f540dbdab427b5ebde",
+      "bufferSHA256": "3b1125151a864b9340cdd9a6e8e373f2d1d12b22efbc05f3f6f8ace872ef4fb1"
     },
     {
       "module": "SVB_Landmark_industry",
       "role": "landmarks",
       "file": "SVB_Landmark_industry.gltf",
       "buffer": "SVB_Landmark_industry.bin",
-      "bytes": 2564786,
+      "bytes": 1749420,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 21,
-      "storedTriangles": 25154,
-      "placedTriangles": 25154,
+      "primitives": 16,
+      "storedTriangles": 17604,
+      "placedTriangles": 17604,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -2994,7 +2835,7 @@
           33.66500045359135
         ]
       ],
-      "materials": 21,
+      "materials": 16,
       "textures": [
         "Textures/T_brick_BaseColor_c94e7a9038f8.jpg",
         "Textures/T_brick_MR_e553730f3520.png",
@@ -3003,7 +2844,7 @@
         "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
         "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
         "Textures/T_iron_MR_7206e0ce03b7.png",
-        "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+        "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
         "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
         "Textures/T_red_brick_03_normal_jpg_337503a65ff7.jpg",
         "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
@@ -3012,8 +2853,50 @@
       "sources": [
         "industry"
       ],
-      "sha256": "07492bc23c3bdbe1e90e3fe4fa838109ba4b4051decc86382a8943c83b9568b0",
-      "bufferSHA256": "55bb6ee6bbb7d90fc8c8139edb7498b782e5b2f6525b3f41ebfcf8c4dbbf3e46"
+      "sha256": "6bcd3c138559aa364507368bb77ec34ca2f4b7b15fa036de1e2a26c229f677fb",
+      "bufferSHA256": "089a003f3187f97c3577f41001f0888d096667a9fd7d77065f06600897a97c86"
+    },
+    {
+      "module": "SVB_Landmark_E3_Microstation",
+      "role": "landmarks",
+      "file": "SVB_Landmark_E3_Microstation.gltf",
+      "buffer": "SVB_Landmark_E3_Microstation.bin",
+      "bytes": 191202,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 5,
+      "storedTriangles": 1412,
+      "placedTriangles": 1412,
+      "droppedDegenerates": 0,
+      "boundsBlenderM": [
+        [
+          55.97351498901844,
+          -424.92911238223314,
+          0.0
+        ],
+        [
+          104.02648501098156,
+          -387.07088761776686,
+          14.999999538064003
+        ]
+      ],
+      "materials": 5,
+      "textures": [
+        "Textures/T_grey_plaster_03_normal_jpg_f48a12d3836f.jpg",
+        "Textures/T_iron_BaseColor_d3bfe8e784f3.jpg",
+        "Textures/T_iron_MR_7206e0ce03b7.png",
+        "Textures/T_metal_plate_02_normal_jpg_2e6fec7c1cf7.jpg",
+        "Textures/T_pavement_BaseColor_6f25a98b19f1.jpg",
+        "Textures/T_pavement_MR_f8c71972d7e8.png",
+        "Textures/T_rectangular_paving_normal_jpg_6ff11fa4b9b3.jpg",
+        "Textures/T_stucco_BaseColor_9e4223b6877e.jpg",
+        "Textures/T_stucco_MR_0bed6c591b72.png"
+      ],
+      "sources": [
+        "E3 Microstation"
+      ],
+      "sha256": "52487b90a7d62d0e77de2c89dd739087fc0f6ac953d5fba56f1bb0c19d899d9b",
+      "bufferSHA256": "95c1f5254089a604e9b09f52228aa8bd87520564941cfa08c7ace352c8fcb514"
     },
     {
       "module": "SVB_Turbines",
@@ -3203,7 +3086,7 @@
         "SILVERVILLE.003"
       ],
       "sha256": "fc25272f451063ca6623205d14714bb9525b71957cbb6fc9281dd0a91738ca01",
-      "bufferSHA256": "eb0d485f55689c3939e1b3bb407a82add3c088fef952bce200e96e8dff8e7514"
+      "bufferSHA256": "3df67421180658efb854c29faee406092a1705b87f33a6b9eaf5f3e1f24d86a1"
     },
     {
       "module": "SVB_Shop_NORTH_QUAY_BOOKS",
@@ -3349,7 +3232,7 @@
         "SILVERVILLE.002"
       ],
       "sha256": "f6c47ad7234c3991bbbdf64faac021fe820080bfe6856d3481563e5e1d356ad6",
-      "bufferSHA256": "5826ae9c3dda542ff54c51f54098a3094845d81b30865d94192d85d2c0e4275d"
+      "bufferSHA256": "a05f53e879f3375eb58c82a64643c5e9d87b4bed525b67b776023a21ff88ed51"
     },
     {
       "module": "SVB_Shop_SILVER_STUDIO",
@@ -3422,7 +3305,7 @@
         "SILVERVILLE.005"
       ],
       "sha256": "98d1cc57f7360d2ddf749963394035479c7465381df0606c8eed3098adafd25f",
-      "bufferSHA256": "629c1ab90486cf1af01fab949e230cb0d26cf0a31d1aa8175dc8c1ead9ef5159"
+      "bufferSHA256": "8ea0674241ac9108b83a787a910667c1f637c90e218cd010c16ebb1b20ba6a36"
     },
     {
       "module": "SVB_Shop_THE_RIVER_ROOM",
@@ -3495,19 +3378,19 @@
         "THE RIVER ROOM"
       ],
       "sha256": "a584e7bbe703e0b6c7cd0c1470c1e63c564cff21dc44f5fbf3908904b3a9ee87",
-      "bufferSHA256": "07f7e88a9f46236d731ef59bca3407f2cc51e26355e17a439d8af49ba47a85c8"
+      "bufferSHA256": "f05897d5a154a0ffe1684443292e94142d32e678628e45e3d9c159b567965ceb"
     },
     {
       "module": "SVB_Fixtures",
       "role": "furniture",
       "file": "SVB_Fixtures.gltf",
       "buffer": "SVB_Fixtures.bin",
-      "bytes": 22206973,
-      "nodes": 213,
+      "bytes": 22206129,
+      "nodes": 210,
       "meshes": 11,
       "primitives": 34,
       "storedTriangles": 417979,
-      "placedTriangles": 11297674,
+      "placedTriangles": 11084411,
       "droppedDegenerates": 674,
       "boundsBlenderM": [
         [
@@ -3589,8 +3472,8 @@
         "weed_plant_02_d_LOD0",
         "weed_plant_02_e_LOD0"
       ],
-      "sha256": "12e9ee667d9ddb90f1c3e71ca287dc1694fd6881ddc2adfd15b6efc97adb3010",
-      "bufferSHA256": "d5efbfced4ae7cdea8a84167490dd126ddf9f270f677dde2dcc38243a83639e5"
+      "sha256": "a962847ea2a668e6aa62c8ab8d251ffbd53e37b6e3b1299d33df5c68af991630",
+      "bufferSHA256": "40306a3e659f8a145d0807bb1b0330563680166269fc5030d5d2556c19770b4a"
     },
     {
       "module": "SVB_Transit",
@@ -3659,7 +3542,7 @@
         "seat_back"
       ],
       "sha256": "720f4b3dc110c0e316fa778322ea772facd1b90082aa9fc7f6c8ad55e6647ce7",
-      "bufferSHA256": "fbb046fb57e4a31e75ba5898ce59cfa5aae89c4aa4243d324731a2a95d133581"
+      "bufferSHA256": "95d0a2d8afebbd704d4b38fd17bbae4d66a7077cb351a7c4b2892978feee370c"
     },
     {
       "module": "SVB_Visitors",
@@ -3723,7 +3606,7 @@
         "woman-with-shopping-bags"
       ],
       "sha256": "548c4f5affb8d0e5101d80c964cf74ce60817fa53ae8d487f0beda41374ad7c4",
-      "bufferSHA256": "374d1d47d07b368a7b61ac71de078b93da10c85eba8af2c3578ea6c47cf43212"
+      "bufferSHA256": "2e274d1aac72822e2eb65b4b8b1a484111cc75b2a9537c8eb0804ce1097b1240"
     },
     {
       "module": "SVB_Park_Furniture",
@@ -3803,8 +3686,8 @@
         "seat_back",
         "street_lamp_01"
       ],
-      "sha256": "ff0e47839c657c485193b3c6b58219d941fa3bbea5d139457912fe9e5440e123",
-      "bufferSHA256": "009bbcc787466d2d810df8c3b3d7dcfb769f8a53fa1da0d684f8e42a0b5dcf0c"
+      "sha256": "0039450d8748fc301f3bcd9ab3dfbf68ad9319e5e7b0493f4711e9472eaaf300",
+      "bufferSHA256": "b8845a8f872a44ca20949743815c307a17c960c37b5b46ef0936908bfef5f596"
     },
     {
       "module": "SVB_Displays",
@@ -3947,29 +3830,29 @@
         "woman-with-shopping-bags"
       ],
       "sha256": "a8543ff40f8aa2af88656725ba2c04390269ce883d6abe926c2d174d634e927a",
-      "bufferSHA256": "58f5933001ce2189d9728524f7331a4292ea5beff6927857ad8884b6774d0058"
+      "bufferSHA256": "46d951dced9650c23f7c0797cc809c22b8592a7809b813c63a08f935ebbd0348"
     },
     {
       "module": "SVB_Hedges",
       "role": "greenery",
       "file": "SVB_Hedges.gltf",
       "buffer": "SVB_Hedges.bin",
-      "bytes": 1736697,
-      "nodes": 5370,
+      "bytes": 1730738,
+      "nodes": 5334,
       "meshes": 4,
       "primitives": 20,
       "storedTriangles": 3600,
-      "placedTriangles": 4833000,
+      "placedTriangles": 4800600,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
-          -592.2292630329769,
-          -460.8183271223269,
-          0.1256431347302538
+          -299.67325572481144,
+          -452.4722741737467,
+          0.13111019643126554
         ],
         [
-          621.2388527395411,
-          193.60831826670605,
+          273.6790016618989,
+          556.8828363898467,
           31.623721322021574
         ]
       ],
@@ -3981,7 +3864,7 @@
         "Privet.005",
         "Privet.007"
       ],
-      "sha256": "f605fe73fd5a9265cf41c1aa0c6cd3666b89cac9bfa80a5f1cb1213707fd3df4",
+      "sha256": "ec82070c78d0db322a21deecdfd5bd58e76109212eca0554e34a3fd8e57b811a",
       "bufferSHA256": "61cf7af288bfe7eb28d336e0c16d65ecacf3ca3241409e7b7efafd57a4b0c9f1"
     },
     {
@@ -3989,23 +3872,23 @@
       "role": "woodland",
       "file": "SVB_Trees.gltf",
       "buffer": "SVB_Trees.bin",
-      "bytes": 16731872,
-      "nodes": 6202,
+      "bytes": 16668082,
+      "nodes": 5968,
       "meshes": 11,
       "primitives": 44,
       "storedTriangles": 197702,
-      "placedTriangles": 124070426,
+      "placedTriangles": 118459938,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
-          -1546.164715963429,
-          -1364.9128130308602,
+          -1545.7146601619431,
+          -1364.540526032808,
           0.0
         ],
         [
-          1543.9182584761536,
-          1455.906225289527,
-          24.01731795892306
+          1543.735699624469,
+          1455.2773318913446,
+          24.015160415081482
         ]
       ],
       "materials": 34,
@@ -4023,7 +3906,7 @@
         "Maple 05 · 0005",
         "Maple 06 · 0027"
       ],
-      "sha256": "4cb5334ac5d2b0f35c2e738ce6c85b82b26c0a5167af101da8d169ee5f2f4f81",
+      "sha256": "c2de42b5220b6da8def848f574d0e1d1aecd76273f9ac724a1c03814dee2d242",
       "bufferSHA256": "b23834da6e3ee88fafb48b8012ff659242a98f53129685309b2fbd062dac6bdc"
     },
     {
@@ -4031,12 +3914,12 @@
       "role": "habitat",
       "file": "SVB_Habitat.gltf",
       "buffer": "SVB_Habitat.bin",
-      "bytes": 12770315,
+      "bytes": 12645091,
       "nodes": 2,
       "meshes": 2,
       "primitives": 30,
-      "storedTriangles": 131523,
-      "placedTriangles": 131523,
+      "storedTriangles": 130005,
+      "placedTriangles": 130005,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4060,20 +3943,53 @@
         "Park • island margin",
         "River • sedges and gravel"
       ],
-      "sha256": "0a60ef004217a6608b2584526cd841c15b357ead4175a297b3dc3c145003ee20",
-      "bufferSHA256": "605a602359dc4b8cc625d78c24fd71b6bbd959d6a599db6fa9f69fc1cfce5134"
+      "sha256": "843804f99cda1adf30e973dd1fd04164f7ce12ceb5b2f41ae9d0c5eb4a3da1c8",
+      "bufferSHA256": "23afbfc9c1ad25a146535af2215ec1e429aa33c47cde5ede749ec09a09ba3b61"
+    },
+    {
+      "module": "SVB_Farms",
+      "role": "farms",
+      "file": "SVB_Farms.gltf",
+      "buffer": "SVB_Farms.bin",
+      "bytes": 36687,
+      "nodes": 2,
+      "meshes": 2,
+      "primitives": 12,
+      "storedTriangles": 506,
+      "placedTriangles": 506,
+      "droppedDegenerates": 0,
+      "boundsBlenderM": [
+        [
+          -724.0,
+          355.0,
+          -0.03999999910593033
+        ],
+        [
+          -611.0,
+          491.0,
+          0.7400000095367432
+        ]
+      ],
+      "materials": 6,
+      "textures": [],
+      "sources": [
+        "Floodplain | Upstream farm F1",
+        "Floodplain | Upstream farm F2"
+      ],
+      "sha256": "d1b997790319ec142b94951990ae2ff694215d07d3220993894077739652c9d9",
+      "bufferSHA256": "280afcde5070532fafc14ce68660bd18d8e780231c827414de42fef910dcfbe5"
     },
     {
       "module": "SVB_Plain_m03_m03",
       "role": "hinterland",
       "file": "SVB_Plain_m03_m03.gltf",
       "buffer": "SVB_Plain_m03_m03.bin",
-      "bytes": 5708,
+      "bytes": 2718,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 3,
-      "storedTriangles": 48,
-      "placedTriangles": 48,
+      "primitives": 1,
+      "storedTriangles": 24,
+      "placedTriangles": 24,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4082,30 +3998,30 @@
           0.1011832132935524
         ],
         [
-          -8264.1591796875,
+          -8267.359375,
           -8200.0,
-          0.5834193825721741
+          0.5494193434715271
         ]
       ],
-      "materials": 3,
+      "materials": 1,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields"
       ],
-      "sha256": "3c62e03df23ded89fc6ee58785b891d1393368d83055a3df3cc81301fa6fa44b",
-      "bufferSHA256": "1095725c8a305a4500d599ac350daf4245b35e062543c2eb698e2f569a5bd516"
+      "sha256": "0c0a36cf43c46fe7ed0d2f1ddc0e1f0c99db6c23c50e3acfa15fc09167b40920",
+      "bufferSHA256": "1f589f533f8946205f4be13ca8ed2a4565f371ee3647a5d1ea601c3b072d18ef"
     },
     {
       "module": "SVB_Plain_m03_m02",
       "role": "hinterland",
       "file": "SVB_Plain_m03_m02.gltf",
       "buffer": "SVB_Plain_m03_m02.bin",
-      "bytes": 48544,
+      "bytes": 24765,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 8,
-      "storedTriangles": 760,
-      "placedTriangles": 760,
+      "primitives": 1,
+      "storedTriangles": 432,
+      "placedTriangles": 432,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4119,25 +4035,25 @@
           1.3288028240203857
         ]
       ],
-      "materials": 8,
+      "materials": 1,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields"
       ],
-      "sha256": "ad935ad508978cec7d483f8cfaa05a81faef266a99dd4f085244f3fada66683a",
-      "bufferSHA256": "ca71dbbf85be22f48f7e679230764aa06b3a2cbcbcc4fa1806d82686c55b42db"
+      "sha256": "44593f97b3aeeb8d96b41d537739f7621b84dde4175d1fa1ed61a0e0a618c658",
+      "bufferSHA256": "df7d63ab849894062801ea4c085f0a331b03db07180596c9939b4b6da36d3b93"
     },
     {
       "module": "SVB_Plain_m03_m01",
       "role": "hinterland",
       "file": "SVB_Plain_m03_m01.gltf",
       "buffer": "SVB_Plain_m03_m01.bin",
-      "bytes": 94110,
+      "bytes": 52956,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 9,
-      "storedTriangles": 1588,
-      "placedTriangles": 1588,
+      "primitives": 1,
+      "storedTriangles": 954,
+      "placedTriangles": 954,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4151,7 +4067,7 @@
           1.3237448930740356
         ]
       ],
-      "materials": 9,
+      "materials": 1,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields",
@@ -4159,20 +4075,20 @@
         "Floodplain | meadow, oxbows and fields.002",
         "Floodplain | meadow, oxbows and fields.003"
       ],
-      "sha256": "6c419b93367f3257196ca92aa21d1130edc9c7e405248440cac0fb2111bcde80",
-      "bufferSHA256": "3cee922abe21ba2c55d3e66ddffbda75488dd2ec0376cc43c9e4aeae9ae7ab1d"
+      "sha256": "c8057fc2d6d522025dbdf2db589ac6bbcf6096ba83a5a39c38eeb58c36cf2ccf",
+      "bufferSHA256": "6619335a215875254967d30301152443a8f2e2a7de39cbf6d45e3bb46a1b0518"
     },
     {
       "module": "SVB_Plain_m03_p00",
       "role": "hinterland",
       "file": "SVB_Plain_m03_p00.gltf",
       "buffer": "SVB_Plain_m03_p00.bin",
-      "bytes": 95550,
+      "bytes": 90041,
       "nodes": 1,
       "meshes": 1,
       "primitives": 8,
-      "storedTriangles": 1630,
-      "placedTriangles": 1630,
+      "storedTriangles": 1528,
+      "placedTriangles": 1528,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4194,8 +4110,8 @@
         "Floodplain | meadow, oxbows and fields.005",
         "Floodplain | meadow, oxbows and fields.006"
       ],
-      "sha256": "a055759a2fb849fe7392b5fa45a76d0913ced471ce9aa4050cc4c7db640f96ba",
-      "bufferSHA256": "2b9e95be5fa1633c3a734bfd520be909c61bf71572b89659752723f834382074"
+      "sha256": "5cb7f3c67126b0f53fdc305c066d17360581a4a5b647a6dc478000f79c6c20c3",
+      "bufferSHA256": "2b6b4b77d57bf853bf8f0be2e874d977fda45f75d31b2295688dc8d5549b34b9"
     },
     {
       "module": "SVB_Plain_m03_p01",
@@ -4267,12 +4183,12 @@
       "role": "hinterland",
       "file": "SVB_Plain_m02_m03.gltf",
       "buffer": "SVB_Plain_m02_m03.bin",
-      "bytes": 42114,
+      "bytes": 27364,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 9,
-      "storedTriangles": 624,
-      "placedTriangles": 624,
+      "primitives": 1,
+      "storedTriangles": 480,
+      "placedTriangles": 480,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4283,28 +4199,28 @@
         [
           -4019.377685546875,
           -8200.0,
-          1.3615704774856567
+          1.3282190561294556
         ]
       ],
-      "materials": 9,
+      "materials": 1,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields"
       ],
-      "sha256": "925051a95efefb0daa0de385cc7c3de27c3cfe62c74754e687b3e6edcc9f1e63",
-      "bufferSHA256": "6b1478f3493c750f86651e86b884c933377c217ed2ccb8d2971699afd8e176e4"
+      "sha256": "036b93564f19676201c4d2f388b7ac0306b8d4cf4948377077a50db22d63b3cf",
+      "bufferSHA256": "c56d50ca8ab0c430f62da39ce6c3a540cc7019b76b4187248d77f759bc31749d"
     },
     {
       "module": "SVB_Plain_m02_m02",
       "role": "hinterland",
       "file": "SVB_Plain_m02_m02.gltf",
       "buffer": "SVB_Plain_m02_m02.bin",
-      "bytes": 498631,
+      "bytes": 385293,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 14,
-      "storedTriangles": 9044,
-      "placedTriangles": 9044,
+      "primitives": 6,
+      "storedTriangles": 7076,
+      "placedTriangles": 7076,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4318,25 +4234,25 @@
           8.747578620910645
         ]
       ],
-      "materials": 14,
+      "materials": 6,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields"
       ],
-      "sha256": "2dd96fe6a9952d2cfbcdbbd4d5194159f8a319029582869fa98cc12154ed3812",
-      "bufferSHA256": "3831d742b17410fb8819d2e58fe2e19456519665db993279a5a7ac725ae404bc"
+      "sha256": "a5619e9e92354cb617f803c46466af9219be99d0afb2b0fbfc407bdbb253cfcf",
+      "bufferSHA256": "c665e999e00c59f2df3b0cca1669bc8d8ec13ddedc2835a6e80c75890651b4f2"
     },
     {
       "module": "SVB_Plain_m02_m01",
       "role": "hinterland",
       "file": "SVB_Plain_m02_m01.gltf",
       "buffer": "SVB_Plain_m02_m01.bin",
-      "bytes": 1466901,
+      "bytes": 1248921,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 14,
-      "storedTriangles": 27854,
-      "placedTriangles": 27854,
+      "primitives": 6,
+      "storedTriangles": 23948,
+      "placedTriangles": 23948,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4350,7 +4266,7 @@
           11.582930564880371
         ]
       ],
-      "materials": 14,
+      "materials": 6,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields",
@@ -4358,20 +4274,20 @@
         "Floodplain | meadow, oxbows and fields.002",
         "Floodplain | meadow, oxbows and fields.003"
       ],
-      "sha256": "b77966ef8a2052d0544951a2e0baa47893883e85917ee55bf2801fe59f9dae17",
-      "bufferSHA256": "1e19563398956ffa5fb65ebcab587a55fa74f57cc98d513dd6e8e1dae802c26f"
+      "sha256": "6a3ed65c43038eb146dbd1191ff7ab6c54b4261a2da177124fe7a4d61b296785",
+      "bufferSHA256": "b0cd64e03a4a217b026c01836c9f24440e7a61807096fed86e4606910177019f"
     },
     {
       "module": "SVB_Plain_m02_p00",
       "role": "hinterland",
       "file": "SVB_Plain_m02_p00.gltf",
       "buffer": "SVB_Plain_m02_p00.bin",
-      "bytes": 1469021,
+      "bytes": 1431359,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 14,
-      "storedTriangles": 27904,
-      "placedTriangles": 27904,
+      "primitives": 15,
+      "storedTriangles": 27190,
+      "placedTriangles": 27190,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4385,7 +4301,7 @@
           11.12448787689209
         ]
       ],
-      "materials": 14,
+      "materials": 15,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields.003",
@@ -4393,8 +4309,8 @@
         "Floodplain | meadow, oxbows and fields.005",
         "Floodplain | meadow, oxbows and fields.006"
       ],
-      "sha256": "99beb30da0685c82cf32e77c3da185225c91b0124630be6bae7573bb257186f9",
-      "bufferSHA256": "a8c3883386c1fed0a2d34059a528096d9979d9d3b3e1739bc190a0a3bb76238c"
+      "sha256": "affa3b6271814372c0ea0404bfb1ab60c7c55e2b8f28cc9a0d9d99b202abb762",
+      "bufferSHA256": "5b0fb6ff3d38585b6e4a4cde07af28a5028d2d2b77473aa84ada0c2ba74eb0e7"
     },
     {
       "module": "SVB_Plain_m02_p01",
@@ -4466,12 +4382,12 @@
       "role": "hinterland",
       "file": "SVB_Plain_m01_m03.gltf",
       "buffer": "SVB_Plain_m01_m03.bin",
-      "bytes": 42469,
+      "bytes": 27689,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 11,
-      "storedTriangles": 598,
-      "placedTriangles": 598,
+      "primitives": 3,
+      "storedTriangles": 454,
+      "placedTriangles": 454,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4485,25 +4401,25 @@
           1.3268648386001587
         ]
       ],
-      "materials": 11,
+      "materials": 3,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields"
       ],
-      "sha256": "45b6ec91103a6aa921c026629666d68066f3d4609b80c70da5c654de2babe292",
-      "bufferSHA256": "49c6d0b9f5404647d416e3e301dc1a288a80ba7d46e4cb6bde180246a22afb7a"
+      "sha256": "4d1f301b4dcc1959eda64dd6c93b5c7d988a893378685ebde6995ea8d32b2287",
+      "bufferSHA256": "a9702f60250d9eb56d3f38222b6ffaa999a45040e66ff661b81ed11a3aa18c54"
     },
     {
       "module": "SVB_Plain_m01_m02",
       "role": "hinterland",
       "file": "SVB_Plain_m01_m02.gltf",
       "buffer": "SVB_Plain_m01_m02.bin",
-      "bytes": 1016893,
+      "bytes": 903533,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 16,
-      "storedTriangles": 19440,
-      "placedTriangles": 19440,
+      "primitives": 8,
+      "storedTriangles": 17472,
+      "placedTriangles": 17472,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4517,26 +4433,26 @@
           11.071033477783203
         ]
       ],
-      "materials": 16,
+      "materials": 8,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields",
         "Floodplain | meadow, oxbows and fields.007"
       ],
-      "sha256": "db97a7b8e44ae06c1731f3ba3653ccb0d351e2a721aeef3ea9b7a4acc1a00244",
-      "bufferSHA256": "256f24846e1454376bbe741f012dbe6d4a91ceb2dff6e54de44039686e753673"
+      "sha256": "f9bc2fc2d77edd06f4e368027788806dce12a7d3abe68d38aec08689d938c3ce",
+      "bufferSHA256": "82b9e0d2d227698a5f81b4ba9a757c1ee8db405286d0a03352c01767b791dc45"
     },
     {
       "module": "SVB_Plain_m01_m01",
       "role": "hinterland",
       "file": "SVB_Plain_m01_m01.gltf",
       "buffer": "SVB_Plain_m01_m01.bin",
-      "bytes": 22376891,
+      "bytes": 22174241,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 17,
-      "storedTriangles": 404598,
-      "placedTriangles": 404598,
+      "primitives": 9,
+      "storedTriangles": 400896,
+      "placedTriangles": 400896,
       "droppedDegenerates": 12,
       "boundsBlenderM": [
         [
@@ -4550,33 +4466,35 @@
           12.519282341003418
         ]
       ],
-      "materials": 17,
+      "materials": 9,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields",
         "Floodplain | meadow, oxbows and fields.001",
         "Floodplain | meadow, oxbows and fields.002",
         "Floodplain | meadow, oxbows and fields.003",
+        "Floodplain | meadow, oxbows and fields.007",
         "Floodplain | meadow, oxbows and fields.008",
+        "Floodplain | meadow, oxbows and fields.009",
         "Floodplain | meadow, oxbows and fields.010",
+        "Floodplain | meadow, oxbows and fields.014",
         "Floodplain | meadow, oxbows and fields.015",
-        "Floodplain | meadow, oxbows and fields.016",
-        "Floodplain | meadow, oxbows and fields.017"
+        "Floodplain | meadow, oxbows and fields.016"
       ],
-      "sha256": "13074eaf8741d7b63fb753654893c7eff8e8182b410807e19675cb5944ac5836",
-      "bufferSHA256": "2e0d606a61ce9f880f0123272dcff2bde04f99dde0511a4f99297f5a4835cc0d"
+      "sha256": "fb0c1a93080c87f52dc8a3ad7b83fbaac41eed23969e8139f965a674953dd8a6",
+      "bufferSHA256": "f48d858391d7d1da6c66ad8048ca37ff44c233f4bbf592d6dcad9481c2604315"
     },
     {
       "module": "SVB_Plain_m01_p00",
       "role": "hinterland",
       "file": "SVB_Plain_m01_p00.gltf",
       "buffer": "SVB_Plain_m01_p00.bin",
-      "bytes": 21216857,
+      "bytes": 21192523,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 17,
-      "storedTriangles": 383572,
-      "placedTriangles": 383572,
+      "primitives": 18,
+      "storedTriangles": 383062,
+      "placedTriangles": 383062,
       "droppedDegenerates": 14,
       "boundsBlenderM": [
         [
@@ -4590,7 +4508,7 @@
           12.017845153808594
         ]
       ],
-      "materials": 17,
+      "materials": 18,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields.003",
@@ -4601,11 +4519,10 @@
         "Floodplain | meadow, oxbows and fields.013",
         "Floodplain | meadow, oxbows and fields.014",
         "Floodplain | meadow, oxbows and fields.015",
-        "Floodplain | meadow, oxbows and fields.016",
-        "Floodplain | meadow, oxbows and fields.017"
+        "Floodplain | meadow, oxbows and fields.016"
       ],
-      "sha256": "a3f9f4572a112336c0894945a11daf4b2ddb64e8d9dfaf03b71d4281c4eeb658",
-      "bufferSHA256": "9b2e5716c9e7b29aec7d079a4d419e7318f4cceb6860ee3f9e164d8d36a8c499"
+      "sha256": "4b4306bdb87b11a0754afe28bb493efd457f48972ddb2516b68f8c533adc5404",
+      "bufferSHA256": "bf63c02bf64f9d703baeac5b3525bd83026af4a2cb19cb9882438fd019732425"
     },
     {
       "module": "SVB_Plain_m01_p01",
@@ -4636,6 +4553,7 @@
       "sources": [
         "Floodplain | meadow, oxbows and fields.006",
         "Floodplain | meadow, oxbows and fields.007",
+        "Floodplain | meadow, oxbows and fields.013",
         "Floodplain | meadow, oxbows and fields.014"
       ],
       "sha256": "1aba23d0d1f199a0aad84a6bf9472ee29fb409199500d7202e64df072fbf15f5",
@@ -4669,7 +4587,7 @@
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields.007",
-        "Floodplain | meadow, oxbows and fields.015"
+        "Floodplain | meadow, oxbows and fields.014"
       ],
       "sha256": "ef153d04d00a942acad38da317a757f14eb468060d066082b47cd2fcefd89d5f",
       "bufferSHA256": "4233c9bc4d20317dd254e81d1f399b73ef957c24f39815826232bc9ae0c69e51"
@@ -4679,12 +4597,12 @@
       "role": "hinterland",
       "file": "SVB_Plain_p00_m03.gltf",
       "buffer": "SVB_Plain_p00_m03.bin",
-      "bytes": 45275,
+      "bytes": 30506,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 11,
-      "storedTriangles": 650,
-      "placedTriangles": 650,
+      "primitives": 3,
+      "storedTriangles": 506,
+      "placedTriangles": 506,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4698,26 +4616,26 @@
           1.3268648386001587
         ]
       ],
-      "materials": 11,
+      "materials": 3,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields",
         "Floodplain | meadow, oxbows and fields.007"
       ],
-      "sha256": "c28cff6e1cef3281fb0e445ea231369eb557206373707eb372d0fc9b94d31b22",
-      "bufferSHA256": "c182e6054871e88a28758f1a417bbc29465e99e922090f5380bb5e9af4c996d5"
+      "sha256": "9c0b3bd1f243f244143626697e8a086a2d4829ae525148c3d3810ffca1ac3bfa",
+      "bufferSHA256": "6ba7c6997bf11ae21cda17502ccca06a8fc1fdc4ddf73a34a3d6f77318f76566"
     },
     {
       "module": "SVB_Plain_p00_m02",
       "role": "hinterland",
       "file": "SVB_Plain_p00_m02.gltf",
       "buffer": "SVB_Plain_p00_m02.bin",
-      "bytes": 1222166,
+      "bytes": 1108815,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 16,
-      "storedTriangles": 23598,
-      "placedTriangles": 23598,
+      "primitives": 8,
+      "storedTriangles": 21630,
+      "placedTriangles": 21630,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4731,27 +4649,26 @@
           10.88365650177002
         ]
       ],
-      "materials": 16,
+      "materials": 8,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields",
-        "Floodplain | meadow, oxbows and fields.007",
-        "Floodplain | meadow, oxbows and fields.008"
+        "Floodplain | meadow, oxbows and fields.007"
       ],
-      "sha256": "93fe3a43a1e2f3213bac686c5e95e8f3a8408ef1bc87b3b5cd25a5ca529eedeb",
-      "bufferSHA256": "73ccefd02d1bb1214d2ab0a4223392e40c7f3d3adcfb00555650dc1e25b11d83"
+      "sha256": "1c17b9a759978e3beccd8b4e5c3b1d293b0daa9d1340105f0d15f1ce661cda45",
+      "bufferSHA256": "9a82f9dedf497d9771f5cf5d69d27215984377bc4d0007bcfa103e00e8312a3d"
     },
     {
       "module": "SVB_Plain_p00_m01",
       "role": "hinterland",
       "file": "SVB_Plain_p00_m01.gltf",
       "buffer": "SVB_Plain_p00_m01.bin",
-      "bytes": 19483027,
+      "bytes": 19277826,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 17,
-      "storedTriangles": 352350,
-      "placedTriangles": 352350,
+      "primitives": 9,
+      "storedTriangles": 348648,
+      "placedTriangles": 348648,
       "droppedDegenerates": 12,
       "boundsBlenderM": [
         [
@@ -4765,34 +4682,34 @@
           12.069350242614746
         ]
       ],
-      "materials": 17,
+      "materials": 9,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields",
         "Floodplain | meadow, oxbows and fields.001",
         "Floodplain | meadow, oxbows and fields.002",
+        "Floodplain | meadow, oxbows and fields.007",
         "Floodplain | meadow, oxbows and fields.008",
         "Floodplain | meadow, oxbows and fields.009",
         "Floodplain | meadow, oxbows and fields.010",
-        "Floodplain | meadow, oxbows and fields.011",
+        "Floodplain | meadow, oxbows and fields.014",
         "Floodplain | meadow, oxbows and fields.015",
-        "Floodplain | meadow, oxbows and fields.016",
-        "Floodplain | meadow, oxbows and fields.017"
+        "Floodplain | meadow, oxbows and fields.016"
       ],
-      "sha256": "dae73e1f69e44e298384bd00d3fc75e005fcc3ce725d8648729b06a1fd3bfc42",
-      "bufferSHA256": "a2220ddaeab51fc09d5ce4eba3ca679c84029924537faf4ff539053a8af73c60"
+      "sha256": "8ef6cef159540cc5f14332e7b8c81dc2912925d7b3d98e4bacf4d97a4cdcb362",
+      "bufferSHA256": "01f7e5de951caaf52efddf888c3cf81f3295f2cbc05a9a6bc00be11535b96926"
     },
     {
       "module": "SVB_Plain_p00_p00",
       "role": "hinterland",
       "file": "SVB_Plain_p00_p00.gltf",
       "buffer": "SVB_Plain_p00_p00.bin",
-      "bytes": 22755477,
+      "bytes": 22731135,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 17,
-      "storedTriangles": 411368,
-      "placedTriangles": 411368,
+      "primitives": 18,
+      "storedTriangles": 410858,
+      "placedTriangles": 410858,
       "droppedDegenerates": 10,
       "boundsBlenderM": [
         [
@@ -4806,11 +4723,14 @@
           11.916895866394043
         ]
       ],
-      "materials": 17,
+      "materials": 18,
       "textures": [],
       "sources": [
+        "Floodplain | meadow, oxbows and fields.003",
         "Floodplain | meadow, oxbows and fields.004",
+        "Floodplain | meadow, oxbows and fields.005",
         "Floodplain | meadow, oxbows and fields.006",
+        "Floodplain | meadow, oxbows and fields.010",
         "Floodplain | meadow, oxbows and fields.011",
         "Floodplain | meadow, oxbows and fields.012",
         "Floodplain | meadow, oxbows and fields.013",
@@ -4819,8 +4739,8 @@
         "Floodplain | meadow, oxbows and fields.016",
         "Floodplain | meadow, oxbows and fields.017"
       ],
-      "sha256": "d0a42db609fdb6a4afe9abf542139f32d1443410aad8b772b9bd0bdd66178803",
-      "bufferSHA256": "d98c37bada99ea42982cf596b81cbd876d3ab2fcc8098d40440df63229b01a5d"
+      "sha256": "02f1cb3647384aaf15a139da9f055c0fc55f3cb3ed4385539487350844b8a457",
+      "bufferSHA256": "994e1387b0c9b4f45c93d2522da8cdef8400cb3e537af5aea7e92ab4b71e9bd5"
     },
     {
       "module": "SVB_Plain_p00_p01",
@@ -4849,9 +4769,10 @@
       "materials": 16,
       "textures": [],
       "sources": [
+        "Floodplain | meadow, oxbows and fields.006",
         "Floodplain | meadow, oxbows and fields.007",
-        "Floodplain | meadow, oxbows and fields.014",
-        "Floodplain | meadow, oxbows and fields.015"
+        "Floodplain | meadow, oxbows and fields.013",
+        "Floodplain | meadow, oxbows and fields.014"
       ],
       "sha256": "dab770adf862590f77b1a7c18d2088bf469cfad645b40ffa05855b23d661bdf1",
       "bufferSHA256": "7041d66fcd3c92a571ed254ba037e2e6784087a43fbf9389c431691ec7419736"
@@ -4883,7 +4804,7 @@
       "materials": 11,
       "textures": [],
       "sources": [
-        "Floodplain | meadow, oxbows and fields.015"
+        "Floodplain | meadow, oxbows and fields.014"
       ],
       "sha256": "190aafa9df09f4839322d71be990e0458b35d71d0f227330c1d6a3a11281e98f",
       "bufferSHA256": "90dccda8cda233702d27261b8b7e6bc7425751080fd0e8f7ee7aee84cf7d3ae2"
@@ -4893,12 +4814,12 @@
       "role": "hinterland",
       "file": "SVB_Plain_p01_m03.gltf",
       "buffer": "SVB_Plain_p01_m03.bin",
-      "bytes": 42118,
+      "bytes": 27363,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 9,
-      "storedTriangles": 624,
-      "placedTriangles": 624,
+      "primitives": 1,
+      "storedTriangles": 480,
+      "placedTriangles": 480,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4909,28 +4830,28 @@
         [
           8307.8486328125,
           -8200.0,
-          1.3615704774856567
+          1.3282190561294556
         ]
       ],
-      "materials": 9,
+      "materials": 1,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields.007"
       ],
-      "sha256": "b9e9300b2a9d7a538f8c0ee5fc348f45a1d030df3481dc7a9021af7fa75786dd",
-      "bufferSHA256": "4bd06f746954e5537dd2a260e3d046ef372b1714555b50aac197de325bfdca94"
+      "sha256": "d6ee903639154657a21d0f824fe85a2939b4667556e5e937c4accfba00a4766c",
+      "bufferSHA256": "78fc26a692595ead4a16e6e37284564b5100113da3cd1805d854a38ee3314170"
     },
     {
       "module": "SVB_Plain_p01_m02",
       "role": "hinterland",
       "file": "SVB_Plain_p01_m02.gltf",
       "buffer": "SVB_Plain_p01_m02.bin",
-      "bytes": 497100,
+      "bytes": 383743,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 13,
-      "storedTriangles": 9030,
-      "placedTriangles": 9030,
+      "primitives": 5,
+      "storedTriangles": 7062,
+      "placedTriangles": 7062,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4944,26 +4865,25 @@
           10.710301399230957
         ]
       ],
-      "materials": 13,
+      "materials": 5,
       "textures": [],
       "sources": [
-        "Floodplain | meadow, oxbows and fields.007",
-        "Floodplain | meadow, oxbows and fields.008"
+        "Floodplain | meadow, oxbows and fields.007"
       ],
-      "sha256": "3dbd0956419785266f16fc07e967a99655b663a63b048476ec8769c8fd7d4f09",
-      "bufferSHA256": "be5e10468a56a3f09cd1b057d2234b1acc1918375f77e34d54a9212f66052866"
+      "sha256": "c2bf91f3c81be229bd06583972a6d859961bb3b6651c8838de4694a5e6640016",
+      "bufferSHA256": "4b36519d411186d762c9310888cb3a3e6e8cb70d54869bafe3376c86261f21a1"
     },
     {
       "module": "SVB_Plain_p01_m01",
       "role": "hinterland",
       "file": "SVB_Plain_p01_m01.gltf",
       "buffer": "SVB_Plain_p01_m01.bin",
-      "bytes": 1437161,
+      "bytes": 1219231,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 14,
-      "storedTriangles": 27256,
-      "placedTriangles": 27256,
+      "primitives": 6,
+      "storedTriangles": 23350,
+      "placedTriangles": 23350,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -4977,28 +4897,28 @@
           11.297172546386719
         ]
       ],
-      "materials": 14,
+      "materials": 6,
       "textures": [],
       "sources": [
+        "Floodplain | meadow, oxbows and fields.007",
         "Floodplain | meadow, oxbows and fields.008",
         "Floodplain | meadow, oxbows and fields.009",
-        "Floodplain | meadow, oxbows and fields.010",
-        "Floodplain | meadow, oxbows and fields.011"
+        "Floodplain | meadow, oxbows and fields.010"
       ],
-      "sha256": "7322987f755ea6a65f0df6d648cb49c1513d4419bd257752996dd338440956af",
-      "bufferSHA256": "737ef231b39e6ff75906e7f616247cc83a06ca3f720602d8e9da095dd90eb0af"
+      "sha256": "c3e6e3b648710034fd17222b26dbddf4c6f48eddc645d0b2170202575828c9f9",
+      "bufferSHA256": "050dd22f8767fe17861db8364454b63aef17b93baf8a7fa410e238686fd139a4"
     },
     {
       "module": "SVB_Plain_p01_p00",
       "role": "hinterland",
       "file": "SVB_Plain_p01_p00.gltf",
       "buffer": "SVB_Plain_p01_p00.bin",
-      "bytes": 1427580,
+      "bytes": 1389920,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 14,
-      "storedTriangles": 27068,
-      "placedTriangles": 27068,
+      "primitives": 15,
+      "storedTriangles": 26354,
+      "placedTriangles": 26354,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -5012,16 +4932,16 @@
           10.726934432983398
         ]
       ],
-      "materials": 14,
+      "materials": 15,
       "textures": [],
       "sources": [
+        "Floodplain | meadow, oxbows and fields.010",
         "Floodplain | meadow, oxbows and fields.011",
         "Floodplain | meadow, oxbows and fields.012",
-        "Floodplain | meadow, oxbows and fields.013",
-        "Floodplain | meadow, oxbows and fields.014"
+        "Floodplain | meadow, oxbows and fields.013"
       ],
-      "sha256": "44b8cb5f8d499a04f18ead07322b88fe7c8f8adc32ff7fc4c1e5467eda034ec1",
-      "bufferSHA256": "b86e16f9e40c77af17ada4304818c8f6a806f12a7748299481d0640239d0fb7a"
+      "sha256": "e59286e52e2bbcc325404eb8c2075f6efd25f704f69b8070330dcce718658036",
+      "bufferSHA256": "1f7f162ccc47b6b92a83ca3aaa77733fd36bd1083de723f2c2a14169a5b5c4a9"
     },
     {
       "module": "SVB_Plain_p01_p01",
@@ -5050,8 +4970,8 @@
       "materials": 14,
       "textures": [],
       "sources": [
-        "Floodplain | meadow, oxbows and fields.014",
-        "Floodplain | meadow, oxbows and fields.015"
+        "Floodplain | meadow, oxbows and fields.013",
+        "Floodplain | meadow, oxbows and fields.014"
       ],
       "sha256": "da2523e7eeb40867ba022ad8dba1fc60f357f0bd7dbb58128b1f5618c4083c2e",
       "bufferSHA256": "134167db2a8a32abc5eea1302a20e2548b47bc2a8d0c2611000f2a4ffd2dba50"
@@ -5083,7 +5003,7 @@
       "materials": 8,
       "textures": [],
       "sources": [
-        "Floodplain | meadow, oxbows and fields.015"
+        "Floodplain | meadow, oxbows and fields.014"
       ],
       "sha256": "91f39ddd1dd24b4edca535920645d826c07677cc7737747022ffb2f1b40b380f",
       "bufferSHA256": "36f0c1621abd889127cd80eef4a04c60d4430e156ae54e031af467a106196ff8"
@@ -5093,12 +5013,12 @@
       "role": "hinterland",
       "file": "SVB_Plain_p02_m03.gltf",
       "buffer": "SVB_Plain_p02_m03.bin",
-      "bytes": 5710,
+      "bytes": 2719,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 3,
-      "storedTriangles": 48,
-      "placedTriangles": 48,
+      "primitives": 1,
+      "storedTriangles": 24,
+      "placedTriangles": 24,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -5109,28 +5029,28 @@
         [
           8526.6552734375,
           -8200.0,
-          0.5834193825721741
+          0.5494193434715271
         ]
       ],
-      "materials": 3,
+      "materials": 1,
       "textures": [],
       "sources": [
         "Floodplain | meadow, oxbows and fields.007"
       ],
-      "sha256": "e66d82a2f6bbf0ce81dc5ed0cb86dbe2b5ae20c22826adafc0f4f779a9e3cfef",
-      "bufferSHA256": "398265a2c3a30b52d1de6501c7d0136e9cd73cc3379111844eef9f459cc8385b"
+      "sha256": "d1601980c4dd921d6f1637c86d51865b0984f742ec1f0eb7f50eeaa8830aeea5",
+      "bufferSHA256": "46cc233de8e97c97ab692727b8628bad121d38f18be27c1135680a10dd8b668c"
     },
     {
       "module": "SVB_Plain_p02_m02",
       "role": "hinterland",
       "file": "SVB_Plain_p02_m02.gltf",
       "buffer": "SVB_Plain_p02_m02.bin",
-      "bytes": 49323,
+      "bytes": 24658,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 9,
-      "storedTriangles": 758,
-      "placedTriangles": 758,
+      "primitives": 1,
+      "storedTriangles": 430,
+      "placedTriangles": 430,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -5144,26 +5064,25 @@
           1.3288028240203857
         ]
       ],
-      "materials": 9,
+      "materials": 1,
       "textures": [],
       "sources": [
-        "Floodplain | meadow, oxbows and fields.007",
-        "Floodplain | meadow, oxbows and fields.008"
+        "Floodplain | meadow, oxbows and fields.007"
       ],
-      "sha256": "0f19a26b6928bfa06c5c0cbf074005526d8bddd11a512ab31556e01e09142997",
-      "bufferSHA256": "1a68ce701a875a531edda7bc0f0624f1b69e50febd133e6250b29b83ce4c81bf"
+      "sha256": "7ee4610017decb73e86f772f54ea2aed757db2f7f496e49e6b4f4488b021baad",
+      "bufferSHA256": "12b01328f7a100f93e3aed6ef8daa89fe926065cecafb730628ae84c7054b679"
     },
     {
       "module": "SVB_Plain_p02_m01",
       "role": "hinterland",
       "file": "SVB_Plain_p02_m01.gltf",
       "buffer": "SVB_Plain_p02_m01.bin",
-      "bytes": 94064,
+      "bytes": 52957,
       "nodes": 1,
       "meshes": 1,
-      "primitives": 9,
-      "storedTriangles": 1588,
-      "placedTriangles": 1588,
+      "primitives": 1,
+      "storedTriangles": 954,
+      "placedTriangles": 954,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -5177,28 +5096,28 @@
           1.3237448930740356
         ]
       ],
-      "materials": 9,
+      "materials": 1,
       "textures": [],
       "sources": [
+        "Floodplain | meadow, oxbows and fields.007",
         "Floodplain | meadow, oxbows and fields.008",
         "Floodplain | meadow, oxbows and fields.009",
-        "Floodplain | meadow, oxbows and fields.010",
-        "Floodplain | meadow, oxbows and fields.011"
+        "Floodplain | meadow, oxbows and fields.010"
       ],
-      "sha256": "597ce53a5fdb30c41faab9f2f038a9735445aa4a53934ba95bf9c1be15cca029",
-      "bufferSHA256": "185cd693739a2ca18f9c90db67ab964e201b62e3e03faf55cfd56b281205fb88"
+      "sha256": "645c1a058dfe13d5a15da3c3ef02641de18e01e24e5309f09d3deda6a233c625",
+      "bufferSHA256": "7cdf106a7dc448c4abb49b064c286bc8e095ae909ddc8e1cc107af4127a78053"
     },
     {
       "module": "SVB_Plain_p02_p00",
       "role": "hinterland",
       "file": "SVB_Plain_p02_p00.gltf",
       "buffer": "SVB_Plain_p02_p00.bin",
-      "bytes": 95550,
+      "bytes": 90056,
       "nodes": 1,
       "meshes": 1,
       "primitives": 8,
-      "storedTriangles": 1630,
-      "placedTriangles": 1630,
+      "storedTriangles": 1528,
+      "placedTriangles": 1528,
       "droppedDegenerates": 0,
       "boundsBlenderM": [
         [
@@ -5215,13 +5134,13 @@
       "materials": 8,
       "textures": [],
       "sources": [
+        "Floodplain | meadow, oxbows and fields.010",
         "Floodplain | meadow, oxbows and fields.011",
         "Floodplain | meadow, oxbows and fields.012",
-        "Floodplain | meadow, oxbows and fields.013",
-        "Floodplain | meadow, oxbows and fields.014"
+        "Floodplain | meadow, oxbows and fields.013"
       ],
-      "sha256": "f911a2e4b965f30b22d9bc591e73e1991338679b56ac5d6bafccd2c891f2a65c",
-      "bufferSHA256": "e3d233dae7135c2bac6dd105afc655eb3296bbae289029d3ce19f5fe12a9192c"
+      "sha256": "353909ff3a731653ebd3f9aeab6af04390cb6ad93120b0e73fe1465871c9b172",
+      "bufferSHA256": "145b0e9ec6cc4c2db38cc337681e5397670fe1dae39bc77e665f9c67a391d36f"
     },
     {
       "module": "SVB_Plain_p02_p01",
@@ -5250,8 +5169,8 @@
       "materials": 8,
       "textures": [],
       "sources": [
-        "Floodplain | meadow, oxbows and fields.014",
-        "Floodplain | meadow, oxbows and fields.015"
+        "Floodplain | meadow, oxbows and fields.013",
+        "Floodplain | meadow, oxbows and fields.014"
       ],
       "sha256": "5852a00442e6634777f7b7f06e1383c612d9671c1f423a3f14f608fd24469116",
       "bufferSHA256": "acbc80580ea229524eff4f8a372853e1e082f8e88e4d755da41c8385b3c93148"
@@ -5283,7 +5202,7 @@
       "materials": 3,
       "textures": [],
       "sources": [
-        "Floodplain | meadow, oxbows and fields.015"
+        "Floodplain | meadow, oxbows and fields.014"
       ],
       "sha256": "940a19bf956fe5efd9c08fe88ad6135c7085b140e1ccdbd4c4518af9ed2120ce",
       "bufferSHA256": "3735c958b89234ec9b272bae15badbaa45490cf242babf99cbf1600d180d058a"
@@ -5586,7 +5505,7 @@
       "sha256": "68c9f76f3be75c40a3e4e3289fcaf95a0f78b09fa7411e789d101169ecf53d9a"
     },
     {
-      "file": "Textures/T_leafy_grass_nor_gl_1k_jpg_832328216adc.jpg",
+      "file": "Textures/T_leafy_grass_nor_gl_1k_jpg_001_832328216adc.jpg",
       "size": 1466049,
       "sha256": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6"
     },
@@ -6007,14 +5926,14 @@
     }
   ],
   "totals": {
-    "meshes": 180,
-    "nodes": 12178,
-    "primitives": 2354,
-    "storedTriangles": 7308011,
-    "placedTriangles": 159897184,
+    "meshes": 182,
+    "nodes": 11907,
+    "primitives": 2159,
+    "storedTriangles": 7474208,
+    "placedTriangles": 154207230,
     "droppedDegenerates": 4778,
-    "bytes": 529518661,
+    "bytes": 554841375,
     "textureBytes": 122621343,
-    "materials": 466
+    "materials": 478
   }
 }

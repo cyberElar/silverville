@@ -11,10 +11,13 @@ import itertools
 import json
 from math import sin, cos, sqrt, tau
 import re
+import sys
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
+sys.path.insert(0,str(ROOT/'live'))
+from riverfront import nuclear
 BUILD=ROOT/'tmp/live/detail'
 COLORS={
     'iron':('383f43',.33,.78),'steel':('abb3b4',.3,.74),'zinc':('778389',.45,.63),
@@ -27,7 +30,7 @@ COLORS={
 CIVIC={'C1':('cityhall',2),'C2':('court',2),'C3':('civic_annex',2),'C4':('clinic',3),
        'S1':('library_school',4),'S2':('middle_school',4),'S3':('high_school',5),
        'B1':('market',1),'B2':('offices',0),'B3':('factory',7),'E1':('wind',6),
-       'E2':('photovoltaic',6),'E3':('digester',7),'E4':('gas',7),'G1':('substation',6)}
+       'E2':('photovoltaic',6),'E3':('microstation',None),'E4':('gas',7),'G1':('substation',6)}
 SCENERY={'P1':'pavilion','T1':'station','T2':'northbridge','T3':'footway','T5':'southbridge',
          'P2':'courtpark','Quay':'quayedge','Island':'wetbanks','Floodplain':'foothill',
          'Stops':'stops','TreePits':'quayplant','Crossings':'crosswalks','Viaduct':'railspan'}
@@ -116,13 +119,19 @@ def round_shape(n):
 class Kit:
     def __init__(self,plan,code,module,index,materials):
         self.plan=plan;self.code=code;self.module=module;self.index=index;self.materials=materials
-        self.lot=lot=plan['lots'][index] if index is not None else None
+        # E3 uses a site-local frame like a landmark, but has no lots[] index.
+        lot=plan['lots'][index] if index is not None else None
+        if code=='E3':
+            lot=nuclear.site(plan)
+        self.lot=lot
         self.origin=np.zeros(3); self.rot=np.eye(3)
         if lot:
             c,s=cos(lot['a']),sin(lot['a'])
             self.origin[:2]=lot['x'],lot['y']
             self.rot=np.array([[c,s,0.],[-s,c,0.],[0.,0.,1.]])
-            if code in CIVIC:
+            if code=='E3':
+                self.origin[2]=nuclear.BASE
+            elif code in CIVIC:
                 self.rot*=lot['scale'];self.origin[2]=.145
             elif index in QUAY:
                 self.origin+=np.array([0.,-(lot['d']-1.08)/2,.15])@self.rot

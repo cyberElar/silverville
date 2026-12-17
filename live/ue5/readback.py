@@ -13,6 +13,58 @@ def load(name):
     return json.loads((BASE/name).read_text(encoding='utf-8'))
 
 
+def check_entry(objects):
+    """Probe the E3 driveway across its three separately exported surfaces."""
+    from mathutils.bvhtree import BVHTree
+    graph=bpy.context.evaluated_depsgraph_get()
+    surfaces=[]
+    for name in ('asphalt','02b  Quays and edge courses   •   驳岸','plaza'):
+        obj,=[o for o in objects if o.get('source')==name]
+        assert obj.matrix_world.is_identity,name
+        surfaces.append(BVHTree.FromObject(obj,graph))
+    # Midpoints of the low and high edges in Blender world metres.
+    low=np.array([35.0109,-415.00825])
+    high=np.array([37.9525,-414.41925])
+    along=(high-low)/3
+    across=np.array([-along[1],along[0]])
+    errors=[]
+    for side in (-1.9,0,1.9):
+        for s in (-.02,.02,1.5,2.98,3.02):
+            x,y=low+s*along+side*across
+            surface=surfaces[0 if s<0 else 2 if s>3 else 1]
+            hit,normal,_,_=surface.ray_cast((x,y,1),(0,0,-1))
+            assert hit and normal.z>.99,('E3 driveway',side,s)
+            errors.append(abs(hit.z-(.07+.075*min(1,max(0,s/3)))))
+    assert max(errors)<.002,errors
+    return dict(probes=len(errors),maxHeightErrorM=max(errors))
+
+
+def check_walk(objects):
+    """Keep T3 clear of blades and plumes. Stones below the walk are intentional."""
+    plants={'Creek | '+k for k in ('Sedge','Meadow','Rush','New tips','Reed','Plume',
+                                   'Seed','Cream','Buttercup','Willowherb')}
+    counts={}
+    for name in ('River • sedges and gravel','Park • island margin'):
+        obj,=[o for o in objects if o.get('source')==name]
+        assert obj.matrix_world.is_identity,name
+        mesh=obj.data
+        xyz=np.empty((len(mesh.vertices),3),np.float32)
+        mesh.vertices.foreach_get('co',xyz.ravel())
+        ix=np.empty((len(mesh.loop_triangles),3),np.int32)
+        mesh.loop_triangles.foreach_get('vertices',ix.ravel())
+        slots=np.empty(len(ix),np.int32)
+        mesh.loop_triangles.foreach_get('material_index',slots)
+        mask=np.array([m['blenderMaterial'] in plants for m in mesh.materials])
+        vegetation=xyz[ix[mask[slots]]]
+        assert len(vegetation)>0,name
+        # Include edge lights along the full walk between the two landings.
+        lo,hi=vegetation.min(axis=1),vegetation.max(axis=1)
+        overlap=(lo[:,0]<=71.2581)&(hi[:,0]>=-115.4995)&(lo[:,1]<=-41.77)&(hi[:,1]>=-48.23)
+        assert not overlap.any(),(name,int(overlap.sum()))
+        counts[name]=len(vegetation)
+    return counts
+
+
 def check(entry,tiles):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     file=BASE/entry['file']
@@ -54,6 +106,10 @@ def check(entry,tiles):
     assert error<.002,(entry['file'],error,actual,expected)
     result=dict(file=file.name,objects=len(objects),meshes=len(meshes),triangles=n,materials=len(bpy.data.materials),
                 images=len(bpy.data.images),boundsBlenderM=actual.tolist(),maxBoundsErrorM=float(error))
+    if file.name=='Load_01_City.gltf':
+        result['e3Driveway']=check_entry(objects)
+    if file.name=='Load_02_Street.gltf':
+        result['t3PlantTrianglesChecked']=check_walk(objects)
     print('READBACK',result,flush=True)
     return result
 

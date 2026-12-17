@@ -2,11 +2,14 @@
 from array import array
 from bisect import bisect_right
 from collections import defaultdict
+import json
 from math import ceil, cos, floor, hypot, sin, tau
+from pathlib import Path
 from random import Random
 
 import bpy
 from mathutils.noise import noise
+from riverfront.farms import build_farms
 
 
 def _ease(a, b, x):
@@ -230,4 +233,12 @@ def build_valley(data):
     fir_mat.name='Watershed • hillside spruce'
     fir_mat.diffuse_color=(.044,.117,.063,1.)
     ob.data.materials[0]=fir_mat
+    if data.get('riverfront', {}).get('farms'):
+        # city.py has already written the final street planting, but adds
+        # Blender's tree instances only after baking the standalone web mesh.
+        plants = Path(__file__).resolve().parents[1]/'tmp/live/plants.json'
+        planting = data.get('trees')
+        if planting is None and plants.exists():
+            planting = json.loads(plants.read_bytes())
+        build_farms(bpy.context.scene, data, planting)
     return coll

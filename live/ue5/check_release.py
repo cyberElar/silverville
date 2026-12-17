@@ -5,7 +5,7 @@ from pathlib import Path
 import json
 import struct
 from assemble import OUT, load, digest, group_report
-from instances import matrix_blender
+from instances import ROLES, matrix_blender
 
 
 def check(condition, detail):
@@ -18,10 +18,17 @@ def run():
     report=load(OUT/'validation.json')
     layers=load(OUT/'layers.json')
     prototypes=load(OUT/'instances.json')
+    pin=Path(__file__).with_name('closeup.sha256').read_text(encoding='ascii').strip()
+    check(manifest['sourceSHA256']==pin and manifest['layout']=='legacy-closeup-348'
+          and manifest['revision']=='riverfront','Unexpected Closeup version')
     modules={r['file']:r for r in manifest['modules']}
+    check(len(modules)==len(manifest['modules'])==report['gltf_files'],'Module count')
     check(report['ok'] and set(report['tiles'])==set(modules),'Module validation mismatch')
     check(len(layers['layers'])==5,'Expected five loading groups')
-    check(report['totals']['instanced_triangles']==manifest['totals']['placedTriangles'],'Triangle count')
+    for field,key in [('nodes','nodes'),('meshes','meshes'),('primitives','primitives'),
+                      ('storedTriangles','unique_triangles'),('placedTriangles','instanced_triangles'),
+                      ('bytes','module_bytes'),('textureBytes','texture_bytes'),('materials','distinct_material_names')]:
+        check(manifest['totals'][field]==report['totals'][key],field)
     check(Counter(p for row in layers['layers'] for p in row['modules'])==Counter(modules.keys()),'Overlap')
     check({p.name for p in OUT.glob('*.bin')}=={r['buffer'] for r in modules.values()},'Unlisted buffers')
     check({p.name for p in OUT.glob('*.gltf')}==
@@ -37,22 +44,32 @@ def run():
         name=Path(row['file']).stem
         check(group_report(name,[modules[k] for k in row['modules']])==row,name)
     reference={}
+    expected={name.replace('SVB_','Library_',1) for name,row in modules.items() if row['role'] in ROLES}
+    check(set(prototypes['libraries'])==expected and len(expected)==len(ROLES),'Prototype libraries')
     for library,info in prototypes['libraries'].items():
         doc=load(OUT/library)
         src=load(OUT/library.replace('Library_','SVB_'))
         for field in ('buffers','bufferViews','meshes','accessors','images','textures','materials'):
             check(doc.get(field)==src.get(field),library+' / '+field)
         check(len(doc['nodes'])==len(doc['meshes'])==len(info['byMesh']),library)
+        counts=Counter(src['meshes'][n['mesh']]['name'] for n in src['nodes'])
+        check(info['instances']==len(src['nodes']) and info['byMesh']==dict(counts),library+' placements')
         for n in src['nodes']:
             key=n['extras']['source']
             check(key not in reference,key)
             reference[key]=(library,src['meshes'][n['mesh']]['name'],matrix_blender(n))
+    check(len(reference)==prototypes['instances'] and prototypes['cellM']==256,'Instance totals')
+    cells=set()
     with (OUT/'instances.csv').open(encoding='utf-8-sig',newline='') as fp:
         for row in csv.DictReader(fp):
             key=row['object']
             matrix=[float(row[f'b{i}{j}'])for i in range(3)for j in range(4)]
             check(reference.pop(key)==(row['library'],row['mesh'],matrix),key)
+            cell=(int(row['cellEast']),int(row['cellNorth']))
+            check(cell==(matrix[3]//256,matrix[7]//256),key+' cell')
+            cells.add(cell)
     check(not reference,'Missing placement rows')
+    check(len(cells)==prototypes['cells'],'Cell count')
     demo=layers['example']
     f=OUT/demo['file']
     check(digest(f)==demo['sha256'],f.name)

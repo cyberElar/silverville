@@ -1,4 +1,4 @@
-"""Background-only, read-only-source export for the original Silverville Closeup."""
+"""Background-only, read-only-source export for the riverfront Silverville Closeup."""
 from collections import defaultdict
 from pathlib import Path
 import json
@@ -16,7 +16,7 @@ from materials import Materials
 ROOT=HERE.parents[1]
 OUT=ROOT/'output/UE5/Base'
 SOURCE=ROOT/'output/models/Silverville-Closeup.blend'
-SOURCE_HASH='91cc3c858cc1cfcdc3567614905b3dc827213df5eb908ca2b8900deaef8504de'
+SOURCE_HASH=(HERE/'closeup.sha256').read_text(encoding='ascii').strip()
 SCENE='01 • Silverville | Floodplain'
 SURFACE='Silverville surface'
 
@@ -303,7 +303,11 @@ class Export:
         self.instanced('Hedges','greenery',self.select('Street planting'))
         self.instanced('Trees','woodland',self.select('Silverville | Woodland'))
         self.single('Habitat','habitat',self.select('Silverville | Riparian'))
-        self.batch('Plain','hinterland',self.select('Floodplain |'),4096)
+        # F1/F2 are numbered city sites. Keep both nodes available without
+        # loading the optional distant plain, and never repeat them there.
+        farms=self.select('Floodplain | Upstream farm ')
+        self.single('Farms','farms',farms)
+        self.batch('Plain','hinterland',[o for o in self.select('Floodplain |') if o not in farms],4096)
         assert self.static==self.visited, self.static-self.visited
         assert len(set(m['module'] for m in self.modules))==len(self.modules)
         write_json(OUT/'lights.json',self.lighting)
@@ -315,7 +319,7 @@ class Export:
         combined.update(textureBytes=sum(t['size']for t in textures),materials=len({m['name']
             for r in self.modules for m in json.loads((OUT/r['file']).read_text(encoding='utf8'))['materials']}))
         report=dict(schema=1,source='output/models/'+SOURCE.name,sourceSHA256=SOURCE_HASH,
-                    scene=SCENE,layout='legacy-closeup-348',frame=self.scene.frame_current,
+                    scene=SCENE,layout='legacy-closeup-348',revision='riverfront',frame=self.scene.frame_current,
                     basis='Blender metres East North Up -> glTF metres East Up South (x,z,-y)',
                     worldOriginBlenderM=[0,0,0],coveredSourceObjects=len(self.visited),
                     omitted=self.omitted,lights=len(self.lighting),cameras=len(self.cameras),

@@ -46,7 +46,7 @@ def preflight():
     report=read(CHECK)['summary']
     base=read(OUT/'Base/manifest.json')
     source=read(OUT/'Base/source_check.json')
-    confirm(base['layout']=='legacy-closeup-348' and source['ok'] and read(OUT/'Base/validation.json')['ok'],'Base sources')
+    confirm(base['layout']=='legacy-closeup-348' and base['revision']=='riverfront' and source['ok'] and read(OUT/'Base/validation.json')['ok'],'Base sources')
     confirm(base['sourceSHA256']==source['sourceSHA256']==digest(ROOT/'output/models/Silverville-Closeup.blend'),'Base version')
     confirm(digest(OUT/'Detail/Silverville_Detail.glb')==report['sha256'] and report['passed'],'Stale round-trip result')
     for k in ('glb','manifest'):report.pop(k,None)
@@ -60,6 +60,11 @@ def preflight():
     for i,path in enumerate(['Detail','LOD/LOD1','LOD/LOD2']):
         plan=read(OUT/path/'placements.json')
         confirm(plan['maxLevel']==2-i and len(plan['assets'])==85,path)
+        identifiers={Path(a['file']).name for a in plan['assets']}
+        confirm(len(identifiers)==len(plan['assets']),path+' duplicate tiles')
+        if not i:
+            high_tiles=identifiers
+        confirm(identifiers==high_tiles,path+' tile index')
         confirm(plan['manifestSha256']==digest(BUILD/'manifest.json') and
                 plan['routesSha256']==compiled['baseRoutesSHA256'],path+' manifest')
         confirm(plan['triangles']==sum(compiled['stats']['tierTriangles'][:3-i]),path+' count')

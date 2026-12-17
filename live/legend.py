@@ -86,9 +86,78 @@ def _palette():
         roof='d7ccaf',glass='416176',red='c44836',rail='354f5a',trunk='87684b',
         bus='178581',grid='e4841c',riverEdge='4295a9',ball='45975e',line='d3d8cb',
         bark='775133',flat='e2dcc7',print='fffdf4',blue='335990',clay='c86e43',
-        tree0='578558',tree1='789c4c',tree2='397556',tree3='729553',tree4='3f805f')
+        tree0='578558',tree1='789c4c',tree2='397556',tree3='729553',tree4='3f805f',
+        soil='986f42',crop='86a044',grain='d6b647',asphalt='485963')
     return {k:mat('Studio / '+k,c,.76,0,.19 if k=='print' else .08 if k=='grid' else 0)
             for k,c in hexes.items()}
+
+
+def _bridge(root,plan,code,name,p):
+    # Use the street model's bank intersections and skew, in metres until placement.
+    from crossings import _Deck
+    road=next(r for r in plan['roads'] if r['name']==name)
+    spec=plan['riverfront']['bridges'][code]
+    assert (spec.get('road',name),spec.get('decks',2),spec.get('lanesPerDeck',4))==(name,2,4)
+    m=_Parts(root,'02 • '+code+' double-decker')
+    d=_Deck(m,p,road,plan['river'],spec)
+    for level,z in [('Lower',0.),('Upper',d.rise)]:
+        m.name=code+' / '+level+' / 2 + 2'
+        d.band(0,d.length,0,2*d.half,z-d.depth,d.depth,'rail')
+        d.stripe(0,d.length,0,12,z+.01,'asphalt')
+        d.stripe(0,d.length,0,.43,z+.05,'energy')
+        for side in (-1,1):
+            d.band(0,d.length,side*(d.half+6)/2,d.half-6,z,.18,'walk')
+            d.band(0,d.length,side*(d.half-.32),.64,z+.18,.75,'paper')
+            for i in range(14):
+                s=d.length*(i+.5)/14
+                d.stripe(s-2,s+2,side*3,.32,z+.05,'paper')
+            for fraction in (.23,.77):
+                for lane in (1.5,4.5):
+                    m.face([d.point(fraction*d.length-side*u,side*(lane-v),z+.07)
+                            for u,v in [(-3,-.23),(.5,-.23),(.5,-.85),(3,0),
+                                        (.5,.85),(.5,.23),(-3,.23)]],p['paper'])
+        m.flush()
+    m.name=code+' / Frame'
+    for side in (-1,1):
+        v=side*(d.half-.32)
+        last=None
+        for i in range(25):
+            s=i*d.length/24
+            if i%3==0:
+                m.beam(d.point(s,v,0),d.upper(s,v,0),.42,p['civic'])
+                if not d.arch and i:
+                    a,b=(0,d.rise) if i%6 else (d.rise,0)
+                    m.beam(d.point(s-d.length/8,v,a),d.point(s,v,b),.38,p['paper'])
+            if d.arch:
+                top=d.upper(s,v,.85+23*sin(pi*i/24))
+                if last:
+                    m.beam(last,top,.96,p['paper'])
+                if i%3==0:
+                    m.beam(d.upper(s,v,0),top,.32,p['face'])
+                last=top
+    for ob in m.finish().objects:
+        ob.scale=(.4,)*3
+        ob.location=(0,-21,.66)
+    return d.route(d.length/2)
+
+
+def _farms(root,farms,p):
+    for farm in farms:
+        m=_Parts(root,'01 • Upstream farm '+farm['id'])
+        ring=[_xy(*pt) for pt in farm['points']]
+        m.patch(ring,.16,p['soil'])
+        # The two surveyed fields are rectangles, one oblique. Follow their long edges.
+        a,b,c,d=ring
+        if hypot(b[0]-a[0],b[1]-a[1])>hypot(c[0]-b[0],c[1]-b[1]):
+            a,b,c,d=b,c,d,a
+        def at(t,u):
+            return tuple(x+t*(y-x)+u*(z-x) for x,y,z in zip(a,b,d))
+        count=round(hypot(b[0]-a[0],b[1]-a[1])/1.35)
+        for j in range(count):
+            lo,hi=(j+.13)/count,(j+.87)/count
+            m.patch([at(lo,.035),at(hi,.035),at(hi,.965),at(lo,.965)],.19,
+                    p[('crop','grain','tree1')[j//3%3]])
+        m.finish()
 
 
 def _ground(root,d,study,move,ground,p):
@@ -125,18 +194,7 @@ def _ground(root,d,study,move,ground,p):
         if abs(u)<298 and abs(v)<223:
             m.cyl(u,v,.47,1.11,1.11,.62,p['bus'],12)
             m.cyl(u,v,.805,.6,.6,.08,p['paper'],12)
-    # Fine ivory ribs on the main road bridge and two timber crossings.
-    for side in (-1,1):
-        knots=[]
-        for i in range(25):
-            x=8+106*i/24
-            y=102.9+x*.122+side*8.8
-            u,v=_xy(x,y)
-            knots.append((u,v,.7+9.3*sin(pi*i/24)))
-            if i:
-                m.beam(knots[-2],knots[-1],.42,p['paper'],6)
-            if i%3==0:
-                m.beam((u,v,.16),knots[-1],.135,p['face'],5)
+    # Island footbridges stay at ground level, independent of both road decks.
     m.ribbon(d['walkEnds'],2.65,.174,p['oak'])
     for dy in (-1.14,1.14):
         m.box(sum(q[0] for q in d['walkEnds'])*.2,-39+dy,.37,
@@ -338,9 +396,6 @@ def _landmarks(root,d,study,p):
                     box(u,v,1.48,3.4,.11,.12,p['paper'])
             wing(12,-6.08,6.1,7.7,3.76,'energy',1)
         elif typ=='industry':
-            for u,v in [(-11.6,7.4),(-4.4,7.4),(-8,.6)]:
-                m.cyl(*pt(u,v,2.76),3.4,3.4,4.89,p['face'],16)
-                m.cyl(*pt(u,v,6.1),3.6,1.22,1.84,p['tree2'],16)
             wing(8,5.34,10.3,9.3,6.4,'energy',1)
             for u in [7,11.4]:
                 m.cyl(*pt(u,7.7,10),1.1,.71,9,p['red'],10)
@@ -348,6 +403,13 @@ def _landmarks(root,d,study,p):
             wing(-6.8,-7.6,14.84,8,4.82,'energy',1)
             for c in range(5):
                 box(5.43+c*1.97,-7.64,1.36,1.72,6.53,2.18,p[['civic','clay','energy'][c%3]])
+    # Reuse the Live shell and rooftop emblem, linked only to the classroom.
+    from riverfront.nuclear import add_station, BASE
+    plant=d['riverfront']['nuclear']
+    station=add_station(m.collection,d)
+    station.name='Classroom / E3'
+    station.scale=(.4,)*3
+    station.location=(*_xy(plant['x'],plant['y']),.15+.4*BASE)
     for name,(x,y,w,depth,a) in study['park'].items():
         w,depth=w*.4,depth*.4
         box=_local(m,*_xy(x,y),a)
@@ -376,9 +438,11 @@ def _badges(root,study,p):
         'B1':(-91,-89,18),'B2':(-64,-6,40),'B3':(246,160,18),
         'S1':(-109,-124,16),'S2':(-155,-86,16),'S3':(56,-136,16),
         'P1':(-17,-22,19),'P2':(27,-142,14),'P3':(-42,-103,14),
-        'E1':(186,131,26),'E2':(153,202,19),'E3':(197,205,18),
-        'E4':(242,203,18),'G1':(146,158,15),
-        'T1':(-69,100,22),'T2':(21,42,22),'T3':(23,-48,14),'T4':(-41,-57,14)}
+        'E1':(191,149,29),'E2':(159,207,19),'E3':(54,-199,18),
+        'E4':(242,204,21),'G1':(136,163,15),
+        'F1':(-282,191,16),'F2':(-239,176,16),
+        'T1':(-69,100,22),'T2':(21,42,22),'T3':(23,-48,14),'T4':(-41,-57,14),
+        'T5':(-40,-169,16)}
     tilt=.60
     c,s=cos(tilt),sin(tilt)
     for site in study['sites']:
@@ -422,19 +486,20 @@ def _key(root,study,p):
     stripe(407,111,164,.65,'ink')
     text(325,102,'Map key',10.4)
     text(489,102,'Sheet',7.8,'teal','RIGHT')
-    tones={'C':'civic','B':'civic','P':'tree2','T':'teal','E':'energy','G':'energy','S':'school'}
+    tones={'C':'civic','B':'civic','P':'tree2','T':'teal','E':'energy','G':'energy','S':'school','F':'crop'}
     prev=''
     y=88.
     for site in study['sites']:
         code=site['id']
         if prev and code[0]!=prev:
-            y-=3.1
+            y-=1.3
         stripe(326.4,y,2.3,7.1,tones[code[0]])
         text(331,y,code,8.35)
-        text(349,y,site['en'],8.35)
+        text(349,y,site['en'],7.9)
         text(489,y,site['tile'],7.9,'teal','RIGHT')
         prev=code[0]
-        y-=10.25
+        y-=9.1
+    text(325,-154,'T2 / T5    2 + 2 lanes per deck, 8 per bridge',7.4,'teal')
     stripe(407,-161,164,.54,'ink')
     for i,(label,col) in enumerate([('Power grid','grid'),('Bus route','bus'),('Silver Creek','water')]):
         x=326+54*i
@@ -544,6 +609,20 @@ def classroom_overlay(sc,tmp):
     p=_palette()
     root=scene.collection
     _ground(root,plan,study,motion,ground,p)
+    # Keep extra area labels local to this print scale and preserve every existing ID.
+    labels={s['id']:s.copy() for s in study['sites']}
+    front=plan['riverfront']
+    plant=front['nuclear']
+    assert all(abs(plant[k]-labels['E3'][k])<.01 for k in ('x','y')), 'Rebuild grid and study for E3'
+    def pin(code,name,x,y):
+        tile='ABC'[int((615-y)//375)]+str(1+int((750+x)//500))
+        labels.setdefault(code,dict(id=code,x=x,y=y,tile=tile))['en']=name
+    for code,road,name in [('T2','arch','North double-decker'),('T5','south bridge','South double-decker')]:
+        pin(code,name,*_bridge(root,plan,code,road,p))
+    _farms(root,front['farms'],p)
+    for farm in front['farms']:
+        pin(farm['id'],'Upstream farm',*(sum(axis)/len(axis) for axis in zip(*farm['points'])))
+    study['sites']=list(labels.values())
     _green(root,plan,ground,p)
     _homes(root,plan,study,p)
     _landmarks(root,plan,study,p)

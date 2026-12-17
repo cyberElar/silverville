@@ -1,6 +1,7 @@
 import {scenarios, rainBudget} from './living.mjs';
 import {power, sum} from './power.mjs';
 import {journey} from './travel.mjs';
+import {officeAllocation,bridgeUse,deckControls,deckOverlay,tripLayer,tripOverlay,carSegments,tripLabel,approachProfiles,deckTable,bottleneck,layerName,busCrossing,farmLabels} from './capacity-lang.js';
 
 const formats = [0,1,2].map(maximumFractionDigits =>
   new Intl.NumberFormat('en-US', {maximumFractionDigits}));
@@ -12,13 +13,13 @@ const homeType = {D:'Detached', R:'Row house', A:'Apartment'};
 const crossings = {T2:'T2 north bridge', T5:'T5 south bridge', T3:'T3 island footpaths'};
 const direction = b => b.id+(b.way==='E'?' eastbound':' westbound');
 const stop = {
-  W1:'Northwest homes', W2:'Station West', T1:'Rail station', A5:'East Bank apartments',
+  W1:'Northwest offices', W2:'Station West', T1:'Rail station bus stop', A5:'East Bank apartments',
   C4:'Hospital East', C1:'City Hall Street', SE:'Southeast homes', W3:'Southwest junction',
   M:'Main Street West', W4:'West Bank gardens', W5:'West campus', S1:'Elementary & middle schools',
   S3:'High school', EE:'East Bank homes'
 };
 const scenarioNames = {
-  base:'Base case', growth:'More residents', storm:'Storm & closures', exchange:'Mutual aid',
+  base:'Base case', growth:'More residents', storm:'Storm & disruption', exchange:'Mutual aid',
   rush:'Heavy traffic', calm:'Low renewables & E3 outage', storage:'Shared battery',
   hospital:'Hospital backup', shift:'Pre-cooling', trade:'Power exchange', safe:'Split battery & pre-cooling',
   custom:'Custom settings'
@@ -55,37 +56,37 @@ const dot = ([x,y],color,radius=9) => `<circle cx="${x}" cy="${y}" r="${radius}"
 const label = (x,y,text,size=19) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="700"
   fill="#123f40" stroke="#fbfffb" stroke-width="5" paint-order="stroke">${escape(text)}</text>`;
 function geography(plan) {
-  const colors = {river:'#9fd4e4',park:'#a2cfa5',field:'#b9d7a0',reserve:'#cde3bc'};
+  const colors = {river:'#9fd4e4',park:'#a2cfa5',field:'#b9d7a0',farm:'#e3d08c',reserve:'#cde3bc'};
   return plan.zones.filter(z=>colors[z.key]).map(z=>z.lines.map(pts=>polygon(pts,colors[z.key])).join('')).join('')+
     plan.zones.filter(z=>z.key==='trail').map(z=>z.lines.map(pts=>line(pts,'#fffdf1',z.width)).join('')).join('')+
     plan.streets.map(s=>line(s.points,s.kind==='path'?'#ad7941':s.kind==='track'?'#879998':'#b3c4c3',s.width)).join('')+
     plan.zones.filter(z=>z.key==='bridge').map(z=>z.lines.map(pts=>polygon(pts,z.id==='T3'?'#b5793b':'#829b9d')).join('')).join('')+
     plan.blocks.map(b=>{
-      const fill = b.key==='A'?'#28796e':b.units?'#fffdf3':b.key==='E2'?'#7099b2':'#f2c675';
+      const fill = b.key==='A'?'#28796e':b.key==='B2'?'#646ad5':b.units?'#fffdf3':b.key==='E2'?'#7099b2':'#f2c675';
       return `<rect transform="translate(${b.x} ${b.y}) rotate(${-b.a*180/Math.PI})" x="${-b.w/2}" y="${-b.d/2}"
         width="${b.w}" height="${b.d}" fill="${fill}" stroke="#547674" stroke-width=".7"/>`;
     }).join('');
 }
-function map(plan,u,overlay,alt) {
-  const closed = plan.bridges.find(b=>b.id===u.closed);
-  const cross = closed ? `<path transform="translate(${closed.x} ${closed.y})" d="M-10 -10L10 10M-10 10L10 -10" stroke="#b83b22" stroke-width="6"/>` : '';
+function map(plan,overlay,alt) {
+
   return `<div class="map"><svg role="img" aria-label="${escape(alt)}" viewBox="0 0 ${plan.width} ${plan.height}">
-    ${geography(plan)}${overlay}${cross}${label(728,38,'N ↑')}</svg></div>`;
+    ${geography(plan)}${overlay}${label(728,38,'N ↑')}</svg></div>`;
 }
 
-function overview({plan,u,stats,scenario}) {
+function overview({plan,r,u,stats,scenario}) {
   const {land:l,electric:e,goods:g,roads:t} = stats;
   const count = sum(l.homes,h=>h.count);
   const worst = t.worst;
   const smallest = l.homes.reduce((a,b)=>a.per<b.per?a:b);
-  const mapLabels = [[132,140,'West Bank'],[623,140,'East Bank'],[380,163,'T2'],[380,346,'T5'],
-    [380,253,'Car-free island'],[247,411,'Schools'],[507,78,'Energy'],[590,526,'Solar arrays']];
+  const e3 = e.nuclearSite;
+  const mapLabels = [[132,140,'West Bank'],[623,140,'East Bank'],...plan.bridges.filter(b=>b.lanes).map(b=>[b.x,b.y-b.d/2-6,b.id]),
+    [380,253,'Car-free island'],[247,411,'Schools'],...farmLabels(plan),[e3.x,e3.y+5,'E3'],[590,526,'Solar arrays']];
   const row = (tab,name,value,body) => `<div class="row"><div class="lead"><h3>${value}</h3><p>${body}</p></div>${go(tab,name)}</div>`;
   return title(`Can ${n(count)} homes support ${n(l.pop,1)} residents?`,
     'Two students shared the work. We use three professional perspectives to explain one plan, from the paper map to the 3D model.',
     edit(0,'Change occupancy'),go('cases','Real projects'))+
-    `<div class="layout"><figure>${map(plan,u,mapLabels.map(p=>label(...p)).join(''),'Silverville with two road bridges and a pedestrian island')}
-      <figcaption>North is up. T3W and T3E link the public island to both banks on foot. Cars and buses cross at T2 or T5.</figcaption>
+    `<div class="layout"><figure>${map(plan,deckOverlay(plan,r)+mapLabels.map(p=>label(...p)).join(''),'Silverville with two road bridges and a pedestrian island')}
+      <figcaption>North is up. Dark green marks waterfront apartments. Most offices (purple) sit at the edges of town. F1 and F2 are upstream farms. E3 is a proposed site downstream. Four gold ramps connect the upper decks of T2 and T5 to city streets on the board. U1 and U3 cross on the upper decks. Local traffic turns onto riverside streets below. T3W and T3E carry pedestrians only.</figcaption>
       ${controls(button('Walk from A03 to City Hall',{tab:'transport',origin:'A03',dest:'C1',vehicle:'walk'}),go('water','Follow the river'))}
     </figure><div>${panel('Where does the plan come under pressure?',
       row('power','Power',e.worst.missing>.001?`${n(e.worst.missing,1)} kW short at ${hour(e.worst.h)}`:'All hourly loads served',
@@ -96,13 +97,13 @@ function overview({plan,u,stats,scenario}) {
         `This is the smallest average. Our target is ${n(u.goal,1)} m². Are there enough school places?`)+
       row('trade','Trade',`${n(g.need/1000,2)} tonnes of food per day`,
         `Fresh supplies cover ${n(g.freshDays,1)} days without deliveries. Who could keep the cold chain running?`))}
-      ${call('Try a different day','Each preset starts from the base assumptions. A storm closes T2, cuts deliveries and interrupts G1 in the evening.')}
+      ${call('Try a different day','Each preset starts from the base assumptions. The storm scenario disrupts both decks of T2, cuts deliveries and interrupts G1 in the evening.')}
       ${presets(scenario,'base','growth','storm','exchange')}</div></div>`+
     `<section>${figures(l.homes.map(h=>[homeType[h.key],n(h.count)+' homes',`${n(u[h.key],2)} people per home`])
       .concat([['Estimated population',n(l.pop,1),`${n(l.pupils,1)} school-age residents`]]))}</section>`;
 }
 
-function tripMap({plan,r,u,origin,dest},trip,mode) {
+function tripMap({plan,r,origin,dest,deck},trip,mode) {
   const draw = (ids,color,dash='') => {
     const points = ids.map(i=>r.xy[i]);
     return line(points,'#fff',10)+line(points,color,5.5,dash);
@@ -115,25 +116,28 @@ function tripMap({plan,r,u,origin,dest},trip,mode) {
       walk(b.first[2])+walk(b.last[2])+
       b.trips.flatMap(ride=>[ride.from,ride.to]).map(k=>dot(r.stations[k].slice(1),'#1f539e',6)).join('');
   } else if(mode==='car') {
-    overlay = draw(trip.car[2],'#aa4727')+(trip.last?walk(trip.last[2]):'');
+    const {drive,access}=carSegments(plan,r,trip);
+    overlay = draw(drive,'#aa4727')+(access.length?walk(access):'')+(trip.last?walk(trip.last[2]):'');
   } else overlay = draw(trip.ped[2],'#00664e');
   const start = r.xy[trip.ped[2][0]], end = r.xy[trip.ped[2].at(-1)];
-  const pin = ([x,y],id,below) => label(Math.min(plan.width-38,Math.max(38,x)),
-    Math.min(plan.height-8,Math.max(22,y+(below?33:-17))),id,22);
+
+  const routeLayer=tripLayer(r,trip,mode);
+  overlay=tripOverlay(plan,r,deck,routeLayer,overlay);
   overlay += dot(start,'#005345')+dot(end,'#c74320')+
-    pin(start,origin,start[1]>end[1])+pin(end,dest,start[1]<=end[1]);
-  return map(plan,u,overlay,`${mode} route from ${origin} to ${dest}`);
+    label(...tripLabel(plan,start,origin,start[1]>end[1]))+label(...tripLabel(plan,end,dest,start[1]<=end[1]));
+  return deckControls(deck,routeLayer,true)+map(plan,overlay,`${mode} route from ${origin} to ${dest}`);
 }
 
 function transport(state) {
   const {plan,r,u,stats,origin,dest,vehicle,scenario,sources} = state;
   const t = stats.roads, trip = journey(r,u,origin,dest), b = trip.bus;
+  const office = officeAllocation(plan,r.work);
   const mode = vehicle==='bus'&&!b?'walk':vehicle;
   const routes = [
     ['walk','Walk',trip.foot,`${n(trip.ped[0])} m via ${crossings[trip.ped[1]]||'local streets'}`],
     ['bus','Bus',b?.time,b?`${n(b.walk)} m on foot, ${n(b.wait,1)} min waiting and transferring, ${n(b.run,1)} min riding`:
       'No active connection with a walk of 400 m or less at each end.'],
-    ['car','Car',trip.auto,`${n(trip.car[0])} m via ${crossings[trip.car[1]]||'local streets'}${trip.last?`, then walk ${n(trip.last[0])} m from ${r.bay[dest]}`:', including parking time'}`]
+    ['car','Car',trip.auto,`${trip.carWalk?'Walk '+n(trip.carWalk,1)+' m to the car, then drive ':'Drive '}${n(trip.car[0]-trip.carWalk,1)} m via ${trip.car[1]?crossings[trip.car[1]]+' · '+layerName(trip.car[3],true):'local streets'}${trip.last?`, then walk ${n(trip.last[0])} m from ${r.bay[dest]}`:', including parking time'}`]
   ];
   const fastest = Math.min(...routes.map(row=>row[2]??Infinity));
   const select = (key,name,value,options) => `<label>${name}<select data-en-select="${key}">
@@ -141,27 +145,33 @@ function transport(state) {
   const homes = r.homes.map(([id,type])=>[id,homeType[type]]).sort(([a],[b])=>a.localeCompare(b));
   const destinations = Object.keys(r.facilities).filter(id=>!id.startsWith('K'))
     .map(id=>[id,plan.blocks.find(b=>b.id===id)?.en||'Destination']);
-  const caption = {walk:'Follow the green walking route.',bus:'Blue shows the bus ride. Dashed green lines show walking.',
-    car:'Brown shows the drive. School trips end with a walk from the drop-off bay.'};
+  const caption = {walk:'Follow the green walking route.',bus:'Blue shows the bus ride. Dashed green lines show walking. U1 crosses on the upper deck of T2 and U3 on the upper deck of T5.',
+    car:'Brown shows the drive. Dashed green lines show walks to the car or from a school drop-off bay.'};
   const w = t.worst, hot = t.hot;
   return title('Which route gets you there first?',
     `${n(t.journeys.work)} workers and ${n(t.journeys.pupil)} pupils travel in the morning peak. About ${n(t.journeys.paired)} drivers continue to work after school drop-off.`,
-    edit(1,'Traffic & schedules'),button('Export traffic',{file:'transport'}))+
+    edit(1,'Traffic & schedules'),button('Export traffic & bridges',{file:'transport'}))+
     `<div class="splitControls">${select('origin','Home',origin,homes)}${select('dest','To',dest,destinations)}
       ${routes.map(([vehicle,name,time])=>button(name,{vehicle},`aria-pressed="${mode===vehicle}" ${time==null?'disabled':''}`)).join('')}
     </div><div class="layout"><figure>${tripMap(state,trip,mode)}
-      <figcaption>${caption[mode]} Green marks the start and orange the destination. Only pedestrians can cross the island via T3W and T3E.</figcaption></figure>
+      <figcaption>${caption[mode]} Green marks the start and orange the destination. Purple marks offices. Only pedestrians can cross the island via T3W and T3E.</figcaption></figure>
       <div>${panel('Door-to-door estimates',routes.map(([id,name,time,desc])=>
         `<div class="row"><div class="lead"><h3>${name}${time===fastest?' · fastest':''}</h3><p>${desc}</p></div>
           <b>${time==null?'—':n(time,1)+' min'}</b></div>`).join(''))}
-      ${b?call('Bus itinerary',b.trips.map(x=>`${x.line} · ${stop[x.from]} → ${stop[x.to]}`).join('<br>Transfer to ')):''}
-      ${u.closed==='open'?'':call(`${crossings[u.closed]} closed`,`${u.closed==='T2'?'U1':'U3'} is suspended. Through traffic shifts to the remaining road bridge.`,true)}
+      ${b?call('Bus itinerary',b.trips.map(x=>`${x.line} · ${stop[x.from]} → ${stop[x.to]}${busCrossing(r,x,true)}`).join('<br>Transfer to ')):''}
+      ${u.closed==='open'?'':call(`${crossings[u.closed]} disrupted on both decks`,`Service suspended on ${t.suspended.join(', ')}. Through traffic shifts to the remaining road bridge.`,true)}
       ${note(`${n(t.coverage)} of ${n(sum(stats.land.homes,h=>h.count))} homes have an active stop within a 400 m walk. Average distance is ${n(t.avgStop)} m.`)}
       ${presets(scenario,'base','rush','storm')}</div></div>
+    ${call('Do offices on the outskirts mean longer trips?',
+      `Keep the same home and compare B2 with an O address. We assign ${pct(office.share)} of morning work trips to ${office.count} office buildings. We weight each by footprint × height, assuming equal floor heights and jobs per unit of floor area. Actual job counts need checking.${Object.hasOwn(r.work,dest)?` ${dest} accounts for ${pct(r.work[dest])} of all work trips.`:''}`)}
     <section>${panel('Can the junction clear the peak queue?',table(
-      ['Direction','Peak rate / h','Two lanes / h','Four lanes / h','Capacity used','Queue in 15 min'],
-      t.bridges.map(x=>[direction(x),n(x.peak),n(x.before),n(x.cap),mark(pct(x.ratio),x.ratio>1),n(x.queued,1)])))}
-      ${note(`Rates use passenger-car equivalents. For ${direction(w)}, the deck allows ${n(w.deck)} per hour, the signal ${n(w.signal)} and the exit ${n(w.exit)}. The lowest limit applies. We scale the busiest 15 minutes to an hourly rate. See the ${source(sources[5],'FHWA method')}.`)}
+      ['Direction','Peak rate / h','Two-lane baseline / h','Combined limit / h','Capacity used','Queue in 15 min','Bottleneck'],
+      t.bridges.map(x=>[direction(x),n(x.peak),n(x.before),n(x.cap),mark(pct(x.ratio),x.ratio>1),n(x.queued,1),bottleneck(x,true)])))}
+      ${call('Double-decker bridges',bridgeUse(r,true))}
+      ${approachProfiles(plan,true)}
+      ${panel('How does traffic split between decks?',deckTable(t,table,n,pct,true))}
+      ${note(`Rates use passenger-car equivalents per direction per hour, except bus counts. We scale the busiest 15 minutes to an hourly rate. Each deck takes the lowest of its deck, entrance, signal and exit limits. We divide each active deck’s limit by its peak share and compare both with the shared street. For ${direction(w)}, the street allows ${n(w.regionalCap)} and the combined limit is ${n(w.cap)}. See the ${source(sources[5],'FHWA method')}.`)}
+      ${note(`Through traffic accounts for ${n(u.through,1)}% of external cars and uses the upper deck. Other external cars use the lower deck. Driving times include ${n(r.bridgeDelayMin.upper,2)} min on an upper crossing or ${n(r.bridgeDelayMin.lower,2)} min on a lower crossing in addition to distance.`)}
     </section><div class="pair river-checks">
       ${panel('School drop-off in 15 minutes',Object.entries(t.bays).map(([id,bay])=>meter(`${id} · ${bay.places} bays`,bay.arrivals,bay.capacity,'cars')).join('')+
         note(`If arrivals exceed capacity, could grades start at different times? Each car stays for ${n(u.dwell,1)} seconds.`))}
@@ -237,7 +247,7 @@ function electricity({plan,stats,u,scenario}) {
     `<div class="layout wide"><figure><div class="chart">
       <div data-en-plot></div><div class="legend">${legend.map(([,name,color])=>`<span><i style="background:${color}"></i>${name}</span>`).join('')}</div>
       <div class="timeline"><label>Hour</label><input data-en-hour type="range" min="0" max="23" step="1" aria-label="Hour of day"><output class="time" data-en-time></output></div>
-    </div><figcaption>Bars show available wind, solar and nuclear power plus gas dispatched. Delivered power includes battery discharge and imports.</figcaption>
+    </div><figcaption>Bars show available wind, solar and nuclear power plus gas dispatched. Delivered power includes battery discharge and imports. E3 is a conceptual site downstream in the southeast. Its local power allocation is an assumption.</figcaption>
     ${presets(scenario,'base','shift','storage','safe','hospital','trade','calm')}</figure>
     <div data-en-ledger></div></div>
     <section>${figures([
@@ -262,13 +272,14 @@ function electricity({plan,stats,u,scenario}) {
     </div>`;
 }
 
-function living({stats,u,scenario,sources}) {
+function living({plan,stats,u,scenario,sources}) {
   const {land:l,goods:g} = stats;
   return title(`${n(l.per,1)} m² per person on average. Who has less?`,
     `The team chose a target of ${n(u.goal,1)} m² per person. Floor area comes from building footprints, floor counts and the assumed usable share.`,
-    edit(0,'Homes & schools'),edit(3,'Food & water'))+
+    edit(0,'Homes & schools'),edit(3,'Food & water'),button('Export land & water',{file:'land'}))+
     figures(l.homes.map(h=>[homeType[h.key]+' · '+n(h.count)+' homes',mark(n(h.per,1)+' m²',!h.pass),
       `Per person at ${n(u[h.key],2)} people per home`]).concat([['Public island park',n(l.park,1)+' m²','Per person, excluding sports fields']]))+
+    call('Riverside homes, public banks','All six buildings have clear sightlines to the river in the model. A02, A03, A05 and A06 have direct paths to the public river walks. A01 is near the Silver Creek station building and A04 near the high school. We still need to check individual views, flood risk and whether families can afford rent and travel.')+
     `<div class="pair">
       ${panel('How many people fit in one home?',table(['Type','Floors','Usable share','Area / home','People at target'],
         l.homes.map(h=>[homeType[h.key],h.floor,n(h.key==='A'?u.flat:u.net,1)+'%',n(h.perHome,1)+' m²',h.limit]))+
@@ -280,6 +291,8 @@ function living({stats,u,scenario,sources}) {
       ${panel('How long would food last?',stat('Dry / fresh food per day',`${n(g.dry,1)} / ${n(g.fresh,1)} kg`)+
         stat('Dry / fresh stock',`${n(g.grainDays,1)} / ${n(g.freshDays,1)} days`)+
         meter('Proposed storage at B1',g.storage,g.room,'m²')+
+        stat('Upstream farms F1 + F2',n(l.farmArea,2)+' m²')+
+        note(plan.farms.map(f=>`${f.id} ${n(f.areaM2,2)} m²`).join(', ')+', totalling '+(l.farmArea/10000).toFixed(5)+' ha including space for field work. Farm yields are unverified, so we budget for all food from outside the district.')+
         note(`We assume ${n(g.loads)} deliveries of up to two tonnes each per day from outside the district. Refrigeration and storage space still need checks.`)+
         controls(go('trade','Check backup deliveries')))}
       ${panel('What if the normal water supply stops?',
@@ -292,7 +305,7 @@ function living({stats,u,scenario,sources}) {
 function riverMap(plan) {
   const {water,gardens,shade,fittings} = plan.ecology;
   const points = water.map(({id,x,y})=>{
-    const yText = id==='W0'?17:y;
+    const yText = id==='W0'?1:y;
     const right = id==='W1';
     return line([[x,y],[right?465:296,yText]],'#175e80',2)+dot([x,y],'#175e80',7)+
       label(right?524:244,yText+5,{W0:'W0 · upstream',W1:'W1 · test',W2:'W2 · south'}[id]);
@@ -302,13 +315,13 @@ function riverMap(plan) {
   const names = plan.blocks.filter(b=>['B3','E3'].includes(b.id)).map(b=>label(b.x,b.y+5,b.id)).join('');
   const bridges = plan.bridges.filter(b=>b.access==='walk').map(b=>
     label(b.x+(b.x<plan.seam?-44:44),b.y+4,b.id)).join('');
-  return `<figure class="river-map"><svg role="img" viewBox="175 -14 410 600" aria-label="River flowing south from W0 past W1, the pedestrian island and both rain gardens to W2">
+  return `<figure class="river-map"><svg role="img" viewBox="175 -14 410 600" aria-label="River flowing south from W0 past the farms, W1, the island, the rain gardens and E3 to W2">
     ${geography(plan)}
     ${shade.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#48865a"/>`).join('')}
     ${fittings.map(f=>polygon(f.points,f.kind==='seat'?'#974718':'#536875')).join('')}
     ${points}${rain}${names}${bridges}${label(380,240,'Foot traffic only')}
-    ${label(380,483,'Flow ↓')}${label(380,88,'↓')}
-    </svg><figcaption>North is up. Blue dots mark proposed checks. W0 points beyond the board. RG1 and RG2 are proposed rain gardens near the south bridge.</figcaption></figure>`;
+    ${farmLabels(plan).map(p=>label(...p)).join('')}${label(380,483,'Flow ↓')}${label(380,88,'↓')}
+    </svg><figcaption>North is up. The yellow fields are upstream farms. All six dark green apartment buildings face the river. A02, A03, A05 and A06 have direct paths to the public river walks. Blue dots mark proposed checks. W0 points beyond the board. RG1 and RG2 are proposed rain gardens near the south bridge.</figcaption></figure>`;
 }
 function water({plan,stats,u,scenario,sources}) {
   const g = stats.goods, rain = g.rain;
@@ -317,15 +330,15 @@ function water({plan,stats,u,scenario,sources}) {
   const bar = (name,v,kind) => `<div class="rain-bar ${kind}"><div>${name}<strong>${n(v,1)} m³</strong></div>
     <div class="meter"><i style="width:${100*v/scale}%"></i></div></div>`;
   const steps = [
-    ['W0','Could we draw water upstream?','Investigate a source north of our industrial area. Check upstream pollution, dry-season flow, downstream needs and permits before taking water.'],
-    ['W1','What changes after rain?','Sample below the industrial site and compare turbidity and conductivity with upstream readings. If readings change sharply, contain suspect runoff and alert downstream users.'],
+    ['W0','Could we draw water upstream?','Investigate a public water source beyond the northern boundary. Check farm runoff from F1 and F2, dry-season flow, downstream needs and permits.'],
+    ['W1','What changes after rain?','Sample downstream of the northern industrial site and compare turbidity and conductivity with upstream readings. If readings change sharply, contain suspect runoff and alert downstream users.'],
     ['T3','How do people reach the island?','Both banks have public paths. T3W and T3E carry pedestrians only. Vegetation and local stone protection help limit bank erosion.'],
-    ['W2','Who needs warning downstream?','Confirm that the southern city shares this tributary. Agree on release times, water tests and emergency notices before discharging.']
+    ['W2','Who needs warning downstream?','Propose joint water testing downstream of E3 at the southern boundary. Confirm shared waterways and intake locations with neighbors. Agree on release times and alerts.']
   ];
   const overflow = rain.minimumUnstored;
   return title('How much water can we safely take and release?',
     'The river flows south. We still need field surveys for the intake, treatment works and drainage routes.',
-    edit(3,'Water use & rainfall'),go('trade','Downstream talks'))+
+    edit(3,'Water use & rainfall'),go('trade','Downstream talks'),button('Export land & water',{file:'land'}))+
     `<div class="river-layout">${riverMap(plan)}
       <ol class="river-steps">${steps.map(([id,q,a])=>`<li><span>${id}</span><div><h3>${q}</h3><p>${a}</p></div></li>`).join('')}</ol>
       ${panel('Could two rain gardens hold the extra runoff?',
@@ -334,7 +347,8 @@ function water({plan,stats,u,scenario,sources}) {
         bar('RG1 + RG2 maximum storage',rain.storageLimit,'rain-limit')+
         call(overflow>0?`At least ${n(overflow,1)} m³ needs another route`:g.runoff?'The volume fits if both gardens start empty':'No extra runoff in this event',
           'We assume no drainage or infiltration during the storm. Verify slopes and inlets first. Collect polluted road runoff and industrial drainage separately.',overflow>0)+
-        note(`Bridge widening adds ${n(plan.addedPavement,1)} m² of paving on land. Runoff coefficients rise from 0.25 to 0.90. We still need to measure the actual flow at W2.`)+
+        note(`Bridge widening adds ${n(plan.addedPavement,1)} m² of paving on land. Overlapping decks count only once. Runoff coefficients rise from 0.25 to 0.90. We still need to measure the actual flow at W2.`)+
+        note(`The upper decks cover ${n(rain.upperDeckArea,1)} m² and shed about ${n(rain.upperDeckRunoff,1)} m³. The four ramps project onto ${n(rain.rampArea,1)} m² and shed about ${n(rain.rampRunoff,1)} m³. Both are gross volumes, kept separate from extra land runoff and the garden comparison.`)+
         note(`The gardens cover ${n(rain.gardenArea,1)} m². At ${pct(rain.effectiveShare)} usable area and ${n(rain.runoffDepth,2)} m depth, they hold up to ${n(rain.storageLimit,1)} m³. The ${scenarios.storm.mods.rain} mm storm adds ${n(storm.runoff,1)} m³.`)+
         presets(scenario,'base','storm'))}
     </div>
@@ -343,8 +357,8 @@ function water({plan,stats,u,scenario,sources}) {
         meter('Treated water',g.water,u.waterPlant,'m³/day')+
         meter('Wastewater',g.waste,u.sewage,'m³/day')+
         note(`Households use ${n(g.domestic,1)} m³/day. Public buildings add 20%. We assume 80% returns as wastewater. Raw water availability, treatment losses and leakage remain unknown.`))}
-      ${panel('Does E3 need a riverfront site?',
-        `<p>The ${source(sources[6],'eVinci microreactor concept')} uses no river water for cooling. We still need to check flood risk and construction drainage. Could an inland site protect the riverbank?</p>`+
+      ${panel('Who is downstream of E3?',
+        `<p>E3 in the southeast is a conceptual ${source(sources[6],'microreactor')} site downstream of homes and upstream of W2. Review public water supplies and downstream water quality with neighbors. Compare flooding and construction impacts with an inland option before choosing a site.</p>`+
         call('Keep the water budgets separate','A rain garden can slow suitable runoff. Drinking water requires treatment and testing. Wastewater needs a separate treatment system.'))}
     </div>`;
 }
@@ -387,7 +401,7 @@ function trade({stats,r,u,partner,scenario}) {
         table(['On-board route','Distance','Purpose'],[
           ['North gate → B1',n(west[0])+' m','West Bank'],
           ['East gate → M03',n(east[0])+' m','East Bank'],
-          ['East gate → B1',n(backup[0])+' m','Backup via '+backup[1]]
+          ['East gate → B1',n(backup[0])+' m','Backup via '+backup[1]+' · '+layerName(backup[3],true)]
         ])+note(`A detour adds no food. Confirm the cold chain and unloading space. Rail commuters also need about ${n(Math.ceil(t.journeys.railWave))} seats in the busiest 15 minutes. Ask the operator about spare capacity.`)+
         controls(go('transport','Check the bridges'),go('water','Review downstream risks')))}
     </div>`;
@@ -427,7 +441,9 @@ const views = {overview,transport,power:electricity,living,water,trade,cases};
 const style = `<style>
   .capacity-en .layout>div,.capacity-en .panel,.capacity-en .pair>div{min-width:0}
   .capacity-en .pair>.panel+.panel{margin-top:0}
-  .capacity-en .layout.wide{grid-template-columns:minmax(0,1.95fr) minmax(370px,1fr)}
+  @media(min-width:821px){
+    .capacity-en .layout.wide{grid-template-columns:minmax(0,1.95fr) minmax(370px,1fr)}
+  }
   .capacity-en .map{background:#e5efe6}
   .capacity-en .chart [data-en-patch]{cursor:pointer}
   .capacity-en .stat strong{font-size:18px;flex-shrink:0}
@@ -454,14 +470,14 @@ const style = `<style>
 // Keep the range element in place while the host re-renders on every input.
 // The detached view and its handlers become collectible when the host switches language.
 const powerViews = new WeakMap();
-export function renderEnglish({plan,r,sources,u,stats,tab,origin,dest,vehicle,selected,partner,scenario,actions}) {
+export function renderEnglish({plan,r,sources,u,stats,tab,origin,dest,vehicle,deck,selected,partner,scenario,actions}) {
   const main = document.querySelector('main');
   let root = main.querySelector('.capacity-en');
   const previous = powerViews.get(root);
   const powerKey = tab==='power'?JSON.stringify([u,scenario]):null;
   if(!previous || previous.plan!==plan || previous.key!==powerKey) {
     const focusKey = main.contains(document.activeElement)?document.activeElement.dataset.enSelect:null;
-    const state = {plan,r,sources,u,stats,tab,origin,dest,vehicle,selected,partner,scenario};
+    const state = {plan,r,sources,u,stats,tab,origin,dest,vehicle,deck,selected,partner,scenario};
     main.innerHTML = `<div class="capacity-en" lang="en">${style}${views[tab](state)}</div>`;
     root = main.firstElementChild;
     if(tab==='power') powerViews.set(root,{plan,key:powerKey});

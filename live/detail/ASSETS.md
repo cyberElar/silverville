@@ -1,6 +1,6 @@
 # Silverville · UE5 离线包素材与许可说明
 
-适用于 **Silverville-3D 旧版 348 个编号**的静态基础城区（Base）和精修层（Detail）。以下据本地文件核对，网址仅供溯源，离线使用无需访问。包内路径从 `Base/`、`Detail/` 起算，`assets/`、`live/`、`blender/` 等为源仓库路径，单独复制离线包时可能没有这些目录。
+适用于 **Silverville-3D 滨水版 348 个编号**的静态基础城区（Base）和精修层（Detail）。以下据本地文件核对，网址仅供溯源，离线使用无需访问。包内路径从 `Base/`、`Detail/` 起算，`assets/`、`live/`、`blender/` 等为源仓库路径，单独复制离线包时可能没有这些目录。
 
 **再发布前请区分权利范围。** 本地来源说明将下列 Poly Haven 素材与所选 Mint 模型标为 CC0。未见把 Silverville 整套场景、精修网格、原创图集、预览图或脚本统一授予公众使用的许可。若要公开分发、出售或将这些项目内容用于其他作品，请先向相应权利人确认授权。本文只记录来源，不代为授予权利。
 
@@ -8,9 +8,9 @@
 
 | 位置 | 内容与核对依据 |
 | --- | --- |
-| `Base/` | 由 Silverville 的 `output/models/Silverville-Closeup.blend` 第 121 帧导出。地面、道路、河岸、建筑、商铺、街具、固定人物、平原、树木与绿篱见 `README.md`、`layers.json` 和 `manifest.json`。111 个场景模块共用 `Textures/` 中的 143 张图片。动态交通和步行动画不在此层。 |
+| `Base/` | 由 Silverville 的 `output/models/Silverville-Closeup.blend` 第 121 帧导出。地面、道路、河岸、建筑、商铺、街具、固定人物、平原、树木与绿篱见 `README.md`、`layers.json` 和 `manifest.json`。110 个场景模块共用 `Textures/` 中的 143 张图片。动态交通和步行动画不在此层。 |
 | `Base/Try_NorthQuay.glb` | 北岸书店试导单体，内嵌图片均能在上述 143 张中找到。`Blender-Readback.jpg` 是项目回读样图。场景索引、原型库和试导单体重复使用同一批素材。 |
-| `Detail/` | Silverville 的 `live/detail/compile.py` 从旧版 Live 路线及 `assets/closeup/studio-board.gz` 读取布局，按 `live/detail/sites/` 脚本生成建筑构件、站牌、桥岸和植被等，交由 `export_ue.py` 输出。核对 `placements.json`、85 个 `Tiles/*.glb` 和合并版 `Silverville_Detail.glb`，均未发现图片、纹理或外部资源引用。材质用颜色、金属度、粗糙度和发光等参数表达。 |
+| `Detail/` | Silverville 的 `live/detail/compile.py` 从滨水版 Live 路线及 `assets/closeup/studio-board.gz` 读取布局，按 `live/detail/sites/` 脚本生成建筑构件、站牌、桥岸和植被等，交由 `export_ue.py` 输出。核对 `placements.json`、85 个 `Tiles/*.glb` 和合并版 `Silverville_Detail.glb`，均未发现图片、纹理或外部资源引用。材质用颜色、金属度、粗糙度和发光等参数表达。 |
 
 Base 的 glTF 版权栏指向 `Base/SOURCES.md`，请保留该说明。其引用的 Closeup 下载名录涵盖原工程 29 项模型、109 个源文件。核对时这 109 个文件与 `assets/closeup/models.json` 的 SHA-256 一致，143 张交付贴图与 `Base/manifest.json` 一致。哈希可验证文件对应关系，不能证明授权。
 

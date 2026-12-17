@@ -32,7 +32,7 @@ svd(common + ["--import-assets", "--limit", "3"])
 
 ## 3. 用 Base 确认方向和比例
 
-按 [Base 说明](Base/README.md) 用 **File → Import Into Level** 导入 `Load_01_City.gltf`，保留场景节点变换。Base 和 Detail 使用同一个旧版米制世界。请勿给 Base 再加分块原点。
+按 [Base 说明](Base/README.md) 用 **File → Import Into Level** 导入 `Load_01_City.gltf`，保留场景节点变换。Base 和 Detail 使用同一个滨水版米制城区。请勿给 Base 再加分块原点。
 
 Blender 向东、向北、向上的米值记作 `(x,y,z)`，GLB 顶点已变为 `(x,z,-y)`。UE 使用左手系、Z 向上，默认 1 米对应 100 厘米。Epic 的公开导入说明未给出跨版本固定的水平轴符号。下表列出保持竖直、水平轴不斜转的四种候选。**参数只转换清单平移，不改 UE 已导入的顶点。**
 

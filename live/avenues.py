@@ -10,6 +10,7 @@ from urban_utils import Urban, mat
 # bus trajectories are offset. Keep the shelter and its approaches clear.
 _BUS = {'arch': (974, 1131, 1356, 1666, 1804),
         'market street': (677, 940, 1049, 1196, 1530)}
+_BAY_RADIUS = 2.55
 
 
 class _Axis:
@@ -81,14 +82,56 @@ def _nearby(axes):
     return overlaps
 
 
-def _light(m, colors, x, y, nx, ny, side):
+def _headroom(data):
+    """Conservative underside Z over a fixture's footprint, in world metres."""
+    riverfront = data.get('riverfront',{})
+    if not riverfront.get('approaches'):
+        return lambda x,y,radius: float('inf')
+
+    from riverfront.approaches import _approaches
+    grid = defaultdict(list)
+
+    def reserve(points,margin,z):
+        xs,ys = zip(*points)
+        left,right = min(xs)-margin,max(xs)+margin
+        bottom,top = min(ys)-margin,max(ys)+margin
+        # Include the largest query radius (the bench / bicycle bay).
+        for i in range(floor((left-_BAY_RADIUS)/32),floor((right+_BAY_RADIUS)/32)+1):
+            for j in range(floor((bottom-_BAY_RADIUS)/32),floor((top+_BAY_RADIUS)/32)+1):
+                grid[i,j].append((left,right,bottom,top,z))
+
+    for code,arm in _approaches(data).items():
+        depth = riverfront['bridges'][code[:2]]['deckThickness']
+        # Use the model's tapered edges and flat ends. A round end buffer
+        # would extend through the junction onto the opposite pavement.
+        for a,b in zip(arm.ts,arm.ts[1:]):
+            edges = [arm.pt(s,side*arm.width(s))[:2] for s in (a,b) for side in (-1,1)]
+            reserve(edges,.02,min(arm.frame(a)[2],arm.frame(b)[2])-depth)
+        for support in arm.data['supports']:
+            s,pads = support['s'],support['pads']
+            # Crossheads extend beyond the deck to the outside columns.
+            reserve([arm.pt(s,0)[:2],*pads],1.,arm.frame(s)[2]-depth)
+            for pad in pads:
+                reserve([pad],.8,0.)
+
+    def ceiling(x,y,radius):
+        limit = float('inf')
+        for a,b,c,d,z in grid.get((floor(x/32),floor(y/32)),()):
+            if a-radius <= x <= b+radius and c-radius <= y <= d+radius:
+                limit = min(limit,z)
+        return limit
+    return ceiling
+
+
+def _light(m, colors, x, y, nx, ny, side, height=6.10):
     steel,brass,light = colors
     # Sweep a slender tapered post into a constant-radius curved arm.
-    profile = [(0.,.12,.101,0.),(0.,.68,.095,0.),(0.,5.16,.064,0.)]
+    bend = height-.94
+    profile = [(0.,.12,.101,0.),(0.,.68,.095,0.),(0.,bend,.064,0.)]
     for j in range(1,6):
         angle = pi*j/10
-        profile.append((.94*(1-cos(angle)),5.16+.94*sin(angle),.064,angle))
-    profile.append((1.51,6.10,.056,pi/2))
+        profile.append((.94*(1-cos(angle)),bend+.94*sin(angle),.064,angle))
+    profile.append((1.51,height,.056,pi/2))
     verts,faces = [],[]
     n = 6
     for i,(reach,z,r,angle) in enumerate(profile):
@@ -106,8 +149,8 @@ def _light(m, colors, x, y, nx, ny, side):
     m.cyl(x,y,.57,.101,.101,.076,brass,6)
     x,y = x-1.675*side*nx,y-1.675*side*ny
     yaw = atan2(ny,nx)
-    m.box(x,y,6.10,.74,.314,.128,steel,yaw)
-    m.box(x,y,6.008,.605,.247,.060,light,yaw)
+    m.box(x,y,height,.74,.314,.128,steel,yaw)
+    m.box(x,y,height-.092,.605,.247,.060,light,yaw)
 
 
 def _amenity(m, palette, frame, bike):
@@ -162,10 +205,13 @@ def build_avenues(data, amenities=None):
     axes = [_Axis(r) for r in data['roads']]
     junctions = data.get('junctions') or []
     overlaps = _nearby(axes)
+    ceiling = _headroom(data)
     river = data.get('river',[])
     byname = {}
     reserved = defaultdict(list)
-    entrances = (-455,-210,-118,-45,13,164,338,444)
+    entrances = data.get('bankLinks')
+    if entrances is None:
+        entrances = dict.fromkeys(('west bank','east bank'),(-455,-210,-118,-45,13,164,338,444))
 
     def paint(road, start, end, lo, hi, color, z=.086):
         if end-start < .015:
@@ -238,7 +284,7 @@ def build_avenues(data, amenities=None):
             k = min(len(river)-1, max(0,bisect_left(river,y,key=lambda v:v[1])))
             if river[k][0]-16<x<river[k][2]+16:
                 return None
-        if road.name in ('west bank','east bank') and any(abs(y-e)<clearance+3.6 for e in entrances):
+        if road.name in entrances and any(abs(y-e)<clearance+3.6 for e in entrances[road.name]):
             return None
         if any(a-clearance<s<b+clearance for a,b in reserved[road]):
             return None
@@ -298,8 +344,17 @@ def build_avenues(data, amenities=None):
         while s<road.length-3:
             frame = site(road,s,side,.38,1.35)
             if frame:
-                _light(m,(steel,brass,light),*frame,side)
-                reserved[road].append((s-1,s+1))
+                x,y,nx,ny = frame
+                # Enclose the full arm and head, including lamps whose foot
+                # is outside the deck. Leave 0.30 m above the housing.
+                z = ceiling(x-.95*side*nx,y-.95*side*ny,1.35)
+                max_height = z-.064-.30
+                if max_height >= 5.50:
+                    if max_height >= 6.10:
+                        _light(m,(steel,brass,light),*frame,side)
+                    else:
+                        _light(m,(steel,brass,light),*frame,side,height=5.50)
+                    reserved[road].append((s-1,s+1))
             s+=spacing
             side=-side
 
@@ -315,8 +370,8 @@ def build_avenues(data, amenities=None):
         for d in (4.,-4.,7.,-7.):
             if not 3<s+d<road.length-3:
                 continue
-            frame = site(road,s+d,side,road.sw-.50,2.55)
-            if frame:
+            frame = site(road,s+d,side,road.sw-.50,_BAY_RADIUS)
+            if frame and ceiling(*frame[:2],_BAY_RADIUS) >= 2.:
                 x,y,nx,ny = frame
                 frame=(x,y,nx*side,ny*side)
                 if amenities:

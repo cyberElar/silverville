@@ -13,6 +13,7 @@ from mathutils import Matrix
 ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/'live/closeup'),str(ROOT/'live'),str(ROOT/'blender')]
 from street_export import export_city, read
+from riverfront.farms import FARM_PREFIX
 
 scene=bpy.context.scene
 assert scene.name=='01 • Silverville | Floodplain'
@@ -172,7 +173,7 @@ def write_parts(path):
 
 def wetlands():
     """Transfer original lowland pools and hedgerows without duplicating dense foliage."""
-    plain=next(c for c in scene.collection.children if c.name.startswith('Floodplain | '))
+    plain=scene.collection.children['Floodplain | meadow, oxbows and fields']
     trees=[]
     pools=[]
     for obj in plain.objects:
@@ -198,7 +199,18 @@ def wetlands():
                     h=np.linalg.norm(pts[0]-p)/.023
                     trees.append([round(float(v),2) for v in (p[0],p[2],-p[1],h)])
     assert len(pools)==24*32
-    data=json.dumps(dict(trees=trees,pools=pools),separators=(',',':')).encode()
+    # Studio replaces Live's static meshes with district.gz. Carry the two
+    # farm meshes with the landscape, outside the building face/use table.
+    farms=[]
+    for group in scene.collection.children:
+        if group.name.startswith(FARM_PREFIX):
+            for obj in group.objects:
+                xyz,rgba,tri=primitive(obj.data,obj.matrix_world)
+                mm=np.rint(xyz[:,[0,2,1]]*[1000,1000,-1000]).astype(np.int32)
+                rgb=np.rint(rgba[:,:3]**(1/2.2)*255).astype(np.uint8)
+                farms.append(dict(name=obj.name,positions=mm.ravel().tolist(),
+                                  colors=rgb.ravel().tolist(),indices=tri.ravel().tolist()))
+    data=json.dumps(dict(trees=trees,pools=pools,farms=farms),separators=(',',':')).encode()
     (out/'wetlands.gz').write_bytes(gzip.compress(data,mtime=0))
     print(len(trees),'buffer trees,',len(pools)//32,'pools')
 

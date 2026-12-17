@@ -1,29 +1,29 @@
 {
   "ok": true,
-  "gltf_files": 111,
+  "gltf_files": 110,
   "totals": {
-    "meshes": 180,
-    "nodes": 12178,
-    "materials": 2258,
-    "textures": 1284,
+    "meshes": 182,
+    "nodes": 11907,
+    "materials": 2044,
+    "textures": 1221,
     "image_files": 143,
-    "vertices": 13143077,
+    "vertices": 13614026,
     "zero_area": 0,
     "near_zero_area": 0,
-    "primitives": 2354,
-    "unique_triangles": 7308011,
-    "instanced_triangles": 159897184,
-    "mesh_instances": 12178,
-    "module_bytes": 529518661,
+    "primitives": 2159,
+    "unique_triangles": 7474208,
+    "instanced_triangles": 154207230,
+    "mesh_instances": 11907,
+    "module_bytes": 554841375,
     "texture_bytes": 122621343,
-    "payload_bytes": 652140004,
-    "payload_files": 365,
-    "distinct_material_names": 466
+    "payload_bytes": 677462718,
+    "payload_files": 363,
+    "distinct_material_names": 478
   },
   "aabb_gltf_m": [
     [
       -8534.8623046875,
-      -4.179999828338623,
+      -5.650000095367432,
       -8500.0
     ],
     [
@@ -36,7 +36,7 @@
     [
       -8534.8623046875,
       -8500.0,
-      -4.179999828338623
+      -5.650000095367432
     ],
     [
       8534.8623046875,
@@ -53,14 +53,14 @@
       "materials": 6,
       "textures": 8,
       "image_files": 8,
-      "vertices": 48231,
+      "vertices": 48475,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 6,
-      "unique_triangles": 23906,
-      "instanced_triangles": 23906,
+      "unique_triangles": 24032,
+      "instanced_triangles": 24032,
       "mesh_instances": 1,
-      "module_bytes": 2415466,
+      "module_bytes": 2428411,
       "aabb_gltf_m": [
         [
           -778.4442138671875,
@@ -131,14 +131,14 @@
       "materials": 6,
       "textures": 8,
       "image_files": 8,
-      "vertices": 47189,
+      "vertices": 47537,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 6,
-      "unique_triangles": 23554,
-      "instanced_triangles": 23554,
+      "unique_triangles": 23726,
+      "instanced_triangles": 23726,
       "mesh_instances": 1,
-      "module_bytes": 2353741,
+      "module_bytes": 2370901,
       "aabb_gltf_m": [
         [
           -773.8992309570312,
@@ -170,14 +170,14 @@
       "materials": 2,
       "textures": 3,
       "image_files": 3,
-      "vertices": 738,
+      "vertices": 736,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 2,
       "unique_triangles": 396,
       "instanced_triangles": 396,
       "mesh_instances": 1,
-      "module_bytes": 41426,
+      "module_bytes": 41330,
       "aabb_gltf_m": [
         [
           -764.9004516601562,
@@ -209,14 +209,14 @@
       "materials": 2,
       "textures": 3,
       "image_files": 3,
-      "vertices": 2228,
+      "vertices": 2240,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 2,
       "unique_triangles": 1224,
       "instanced_triangles": 1224,
       "mesh_instances": 1,
-      "module_bytes": 117921,
+      "module_bytes": 118497,
       "aabb_gltf_m": [
         [
           -1351.00927734375,
@@ -365,14 +365,14 @@
       "materials": 6,
       "textures": 8,
       "image_files": 8,
-      "vertices": 54180,
+      "vertices": 54014,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 6,
-      "unique_triangles": 26778,
-      "instanced_triangles": 26778,
+      "unique_triangles": 26694,
+      "instanced_triangles": 26694,
       "mesh_instances": 1,
-      "module_bytes": 2707409,
+      "module_bytes": 2699034,
       "aabb_gltf_m": [
         [
           -1.569732666015625,
@@ -443,14 +443,14 @@
       "materials": 6,
       "textures": 8,
       "image_files": 8,
-      "vertices": 41083,
+      "vertices": 40809,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 6,
-      "unique_triangles": 20482,
-      "instanced_triangles": 20482,
+      "unique_triangles": 20342,
+      "instanced_triangles": 20342,
       "mesh_instances": 1,
-      "module_bytes": 2053078,
+      "module_bytes": 2039662,
       "aabb_gltf_m": [
         [
           -7.357421875,
@@ -677,23 +677,23 @@
       "materials": 47,
       "textures": 22,
       "image_files": 22,
-      "vertices": 45016,
+      "vertices": 46423,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 47,
-      "unique_triangles": 22521,
-      "instanced_triangles": 22521,
+      "unique_triangles": 23217,
+      "instanced_triangles": 23217,
       "mesh_instances": 1,
-      "module_bytes": 2166235,
+      "module_bytes": 2225300,
       "aabb_gltf_m": [
         [
           -517.9161376953125,
           0.1599999964237213,
-          -6.858428955078125
+          -8.894287109375
         ],
         [
           -6.4409637451171875,
-          69.34249877929688,
+          89.00760650634766,
           518.8176879882812
         ]
       ],
@@ -705,8 +705,8 @@
         ],
         [
           -6.4409637451171875,
-          6.858428955078125,
-          69.34249877929688
+          8.894287109375,
+          89.00760650634766
         ]
       ]
     },
@@ -755,35 +755,35 @@
       "materials": 48,
       "textures": 22,
       "image_files": 22,
-      "vertices": 237771,
+      "vertices": 120612,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 48,
-      "unique_triangles": 118919,
-      "instanced_triangles": 118919,
+      "unique_triangles": 60349,
+      "instanced_triangles": 60349,
       "mesh_instances": 1,
-      "module_bytes": 10839285,
+      "module_bytes": 5607768,
       "aabb_gltf_m": [
         [
-          -518.03662109375,
+          -520.68505859375,
           0.1599999964237213,
-          -515.9025268554688
+          -518.23388671875
         ],
         [
           -3.2160491943359375,
           166.0,
-          6.50262451171875
+          7.889739990234375
         ]
       ],
       "aabb_blender_m": [
         [
-          -518.03662109375,
-          -6.50262451171875,
+          -520.68505859375,
+          -7.889739990234375,
           0.1599999964237213
         ],
         [
           -3.2160491943359375,
-          515.9025268554688,
+          518.23388671875,
           166.0
         ]
       ]
@@ -794,14 +794,14 @@
       "materials": 38,
       "textures": 16,
       "image_files": 16,
-      "vertices": 15287,
+      "vertices": 12987,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 38,
-      "unique_triangles": 7662,
-      "instanced_triangles": 7662,
+      "unique_triangles": 6510,
+      "instanced_triangles": 6510,
       "mesh_instances": 1,
-      "module_bytes": 771299,
+      "module_bytes": 663669,
       "aabb_gltf_m": [
         [
           -514.728759765625,
@@ -809,47 +809,47 @@
           -935.5401611328125
         ],
         [
-          -63.48162841796875,
-          64.62329864501953,
-          -506.8611755371094
+          -132.2950439453125,
+          35.0,
+          -511.4579162597656
         ]
       ],
       "aabb_blender_m": [
         [
           -514.728759765625,
-          506.8611755371094,
+          511.4579162597656,
           0.1599999964237213
         ],
         [
-          -63.48162841796875,
+          -132.2950439453125,
           935.5401611328125,
-          64.62329864501953
+          35.0
         ]
       ]
     },
     "SVB_City_m02_m01.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 38,
-      "textures": 16,
-      "image_files": 16,
-      "vertices": 14412,
+      "materials": 43,
+      "textures": 22,
+      "image_files": 22,
+      "vertices": 57468,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 38,
-      "unique_triangles": 7222,
-      "instanced_triangles": 7222,
+      "primitives": 43,
+      "unique_triangles": 28746,
+      "instanced_triangles": 28746,
       "mesh_instances": 1,
-      "module_bytes": 731079,
+      "module_bytes": 2652875,
       "aabb_gltf_m": [
         [
           -1027.9722900390625,
           0.1599999964237213,
-          1.724395751953125
+          -12.27703857421875
         ],
         [
-          -509.5830993652344,
-          37.93230056762695,
+          -503.5294494628906,
+          118.0,
           512.9125366210938
         ]
       ],
@@ -860,9 +860,9 @@
           0.1599999964237213
         ],
         [
-          -509.5830993652344,
-          -1.724395751953125,
-          37.93230056762695
+          -503.5294494628906,
+          12.27703857421875,
+          118.0
         ]
       ]
     },
@@ -908,17 +908,17 @@
     "SVB_City_m02_p00.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 38,
-      "textures": 16,
-      "image_files": 16,
-      "vertices": 16625,
+      "materials": 41,
+      "textures": 22,
+      "image_files": 22,
+      "vertices": 34953,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 38,
-      "unique_triangles": 8330,
-      "instanced_triangles": 8330,
+      "primitives": 41,
+      "unique_triangles": 17494,
+      "instanced_triangles": 17494,
       "mesh_instances": 1,
-      "module_bytes": 835094,
+      "module_bytes": 1666110,
       "aabb_gltf_m": [
         [
           -1018.1365356445312,
@@ -926,21 +926,21 @@
           -522.0142211914062
         ],
         [
-          -503.3852233886719,
-          38.106300354003906,
-          -13.705825805664062
+          -507.84344482421875,
+          161.7664031982422,
+          10.4122314453125
         ]
       ],
       "aabb_blender_m": [
         [
           -1018.1365356445312,
-          13.705825805664062,
+          -10.4122314453125,
           0.1599999964237213
         ],
         [
-          -503.3852233886719,
+          -507.84344482421875,
           522.0142211914062,
-          38.106300354003906
+          161.7664031982422
         ]
       ]
     },
@@ -1067,14 +1067,14 @@
       "materials": 47,
       "textures": 22,
       "image_files": 22,
-      "vertices": 38290,
+      "vertices": 43256,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 47,
-      "unique_triangles": 19167,
-      "instanced_triangles": 19167,
+      "unique_triangles": 21655,
+      "instanced_triangles": 21655,
       "mesh_instances": 1,
-      "module_bytes": 1861842,
+      "module_bytes": 2079647,
       "aabb_gltf_m": [
         [
           13.388595581054688,
@@ -1083,7 +1083,7 @@
         ],
         [
           523.1986083984375,
-          49.62484359741211,
+          75.33650207519531,
           505.4737548828125
         ]
       ],
@@ -1096,7 +1096,7 @@
         [
           523.1986083984375,
           8.504302978515625,
-          49.62484359741211
+          75.33650207519531
         ]
       ]
     },
@@ -1145,14 +1145,14 @@
       "materials": 47,
       "textures": 22,
       "image_files": 22,
-      "vertices": 61581,
+      "vertices": 60791,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 47,
-      "unique_triangles": 30815,
-      "instanced_triangles": 30815,
+      "unique_triangles": 30434,
+      "instanced_triangles": 30434,
       "mesh_instances": 1,
-      "module_bytes": 2921026,
+      "module_bytes": 2885719,
       "aabb_gltf_m": [
         [
           114.64126586914062,
@@ -1160,8 +1160,8 @@
           -521.724365234375
         ],
         [
-          516.4042358398438,
-          71.0,
+          518.55810546875,
+          109.5093994140625,
           6.8359375
         ]
       ],
@@ -1172,26 +1172,26 @@
           0.1599999964237213
         ],
         [
-          516.4042358398438,
+          518.55810546875,
           521.724365234375,
-          71.0
+          109.5093994140625
         ]
       ]
     },
     "SVB_City_p00_p01.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 38,
-      "textures": 16,
-      "image_files": 16,
-      "vertices": 12697,
+      "materials": 40,
+      "textures": 22,
+      "image_files": 22,
+      "vertices": 13402,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 38,
-      "unique_triangles": 6370,
-      "instanced_triangles": 6370,
+      "primitives": 40,
+      "unique_triangles": 6721,
+      "instanced_triangles": 6721,
       "mesh_instances": 1,
-      "module_bytes": 649030,
+      "module_bytes": 686226,
       "aabb_gltf_m": [
         [
           40.156341552734375,
@@ -1223,14 +1223,14 @@
       "materials": 38,
       "textures": 16,
       "image_files": 16,
-      "vertices": 14200,
+      "vertices": 14624,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 38,
-      "unique_triangles": 7132,
-      "instanced_triangles": 7132,
+      "unique_triangles": 7350,
+      "instanced_triangles": 7350,
       "mesh_instances": 1,
-      "module_bytes": 722741,
+      "module_bytes": 742879,
       "aabb_gltf_m": [
         [
           508.3721923828125,
@@ -1298,39 +1298,39 @@
     "SVB_City_p01_p00.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 37,
-      "textures": 16,
-      "image_files": 16,
-      "vertices": 11598,
+      "materials": 46,
+      "textures": 22,
+      "image_files": 22,
+      "vertices": 62926,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 37,
-      "unique_triangles": 5808,
-      "instanced_triangles": 5808,
+      "primitives": 46,
+      "unique_triangles": 31470,
+      "instanced_triangles": 31470,
       "mesh_instances": 1,
-      "module_bytes": 598671,
+      "module_bytes": 2914072,
       "aabb_gltf_m": [
         [
-          511.1770324707031,
+          503.4483337402344,
           0.1599999964237213,
           -512.4818115234375
         ],
         [
           981.8219604492188,
-          38.63140106201172,
+          122.0,
           0.800994873046875
         ]
       ],
       "aabb_blender_m": [
         [
-          511.1770324707031,
+          503.4483337402344,
           -0.800994873046875,
           0.1599999964237213
         ],
         [
           981.8219604492188,
           512.4818115234375,
-          38.63140106201172
+          122.0
         ]
       ]
     },
@@ -1452,41 +1452,41 @@
       ]
     },
     "SVB_Crossings.gltf": {
-      "meshes": 2,
-      "nodes": 2,
-      "materials": 25,
-      "textures": 12,
-      "image_files": 12,
-      "vertices": 164606,
+      "meshes": 4,
+      "nodes": 4,
+      "materials": 33,
+      "textures": 15,
+      "image_files": 15,
+      "vertices": 709273,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 25,
-      "unique_triangles": 82152,
-      "instanced_triangles": 82152,
-      "mesh_instances": 2,
-      "module_bytes": 7892591,
+      "primitives": 46,
+      "unique_triangles": 284696,
+      "instanced_triangles": 284696,
+      "mesh_instances": 4,
+      "module_bytes": 35884801,
       "aabb_gltf_m": [
         [
           -1580.126708984375,
-          -0.18199999630451202,
+          -5.650000095367432,
           -450.63018798828125
         ],
         [
           1570.8634033203125,
-          39.801761627197266,
-          336.1517639160156
+          46.975093841552734,
+          371.3305358886719
         ]
       ],
       "aabb_blender_m": [
         [
           -1580.126708984375,
-          -336.1517639160156,
-          -0.18199999630451202
+          -371.3305358886719,
+          -5.650000095367432
         ],
         [
           1570.8634033203125,
           450.63018798828125,
-          39.801761627197266
+          46.975093841552734
         ]
       ]
     },
@@ -1529,9 +1529,48 @@
         ]
       ]
     },
+    "SVB_Farms.gltf": {
+      "meshes": 2,
+      "nodes": 2,
+      "materials": 6,
+      "textures": 0,
+      "image_files": 0,
+      "vertices": 1003,
+      "zero_area": 0,
+      "near_zero_area": 0,
+      "primitives": 12,
+      "unique_triangles": 506,
+      "instanced_triangles": 506,
+      "mesh_instances": 2,
+      "module_bytes": 36687,
+      "aabb_gltf_m": [
+        [
+          -724.0,
+          -0.03999999910593033,
+          -491.0
+        ],
+        [
+          -611.0,
+          0.7400000095367432,
+          -355.0
+        ]
+      ],
+      "aabb_blender_m": [
+        [
+          -724.0,
+          355.0,
+          -0.03999999910593033
+        ],
+        [
+          -611.0,
+          491.0,
+          0.7400000095367432
+        ]
+      ]
+    },
     "SVB_Fixtures.gltf": {
       "meshes": 11,
-      "nodes": 213,
+      "nodes": 210,
       "materials": 23,
       "textures": 29,
       "image_files": 29,
@@ -1540,9 +1579,9 @@
       "near_zero_area": 0,
       "primitives": 34,
       "unique_triangles": 417979,
-      "instanced_triangles": 11297674,
-      "mesh_instances": 213,
-      "module_bytes": 22206973,
+      "instanced_triangles": 11084411,
+      "mesh_instances": 210,
+      "module_bytes": 22206129,
       "aabb_gltf_m": [
         [
           -447.446983640017,
@@ -1574,14 +1613,14 @@
       "materials": 2,
       "textures": 3,
       "image_files": 3,
-      "vertices": 13229,
+      "vertices": 13183,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 4,
-      "unique_triangles": 7943,
-      "instanced_triangles": 7943,
+      "unique_triangles": 7949,
+      "instanced_triangles": 7949,
       "mesh_instances": 4,
-      "module_bytes": 688141,
+      "module_bytes": 685984,
       "aabb_gltf_m": [
         [
           -1750.0,
@@ -1613,14 +1652,14 @@
       "materials": 15,
       "textures": 3,
       "image_files": 3,
-      "vertices": 350471,
+      "vertices": 346605,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 30,
-      "unique_triangles": 131523,
-      "instanced_triangles": 131523,
+      "unique_triangles": 130005,
+      "instanced_triangles": 130005,
       "mesh_instances": 2,
-      "module_bytes": 12770315,
+      "module_bytes": 12645091,
       "aabb_gltf_m": [
         [
           -76.35516357421875,
@@ -1648,7 +1687,7 @@
     },
     "SVB_Hedges.gltf": {
       "meshes": 4,
-      "nodes": 5370,
+      "nodes": 5334,
       "materials": 5,
       "textures": 0,
       "image_files": 0,
@@ -1657,30 +1696,30 @@
       "near_zero_area": 0,
       "primitives": 20,
       "unique_triangles": 3600,
-      "instanced_triangles": 4833000,
-      "mesh_instances": 5370,
-      "module_bytes": 1736697,
+      "instanced_triangles": 4800600,
+      "mesh_instances": 5334,
+      "module_bytes": 1730738,
       "aabb_gltf_m": [
         [
-          -592.1998894762922,
-          0.1256431347302538,
-          -193.48335176926443
+          -299.5681874838447,
+          0.13111019643126554,
+          -556.8146923022341
         ],
         [
-          621.1107425952039,
+          273.6138951321099,
           31.623721322021574,
-          460.72821055074337
+          452.4170675355317
         ]
       ],
       "aabb_blender_m": [
         [
-          -592.1998894762922,
-          -460.72821055074337,
-          0.1256431347302538
+          -299.5681874838447,
+          -452.4170675355317,
+          0.13111019643126554
         ],
         [
-          621.1107425952039,
-          193.48335176926443,
+          273.6138951321099,
+          556.8146923022341,
           31.623721322021574
         ]
       ]
@@ -1688,390 +1727,273 @@
     "SVB_Houses_m01_m01.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 53,
+      "materials": 55,
       "textures": 36,
       "image_files": 36,
-      "vertices": 44681,
+      "vertices": 91460,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 53,
-      "unique_triangles": 22247,
-      "instanced_triangles": 22247,
+      "primitives": 55,
+      "unique_triangles": 45544,
+      "instanced_triangles": 45544,
       "mesh_instances": 1,
-      "module_bytes": 2281519,
+      "module_bytes": 4592611,
       "aabb_gltf_m": [
         [
-          -389.7073059082031,
+          -305.62445068359375,
           -0.017999999225139618,
-          -1.644439697265625
+          3.3286895751953125
         ],
         [
-          -181.00714111328125,
-          36.071617126464844,
-          384.94622802734375
+          -146.95347595214844,
+          35.87827682495117,
+          384.7842712402344
         ]
       ],
       "aabb_blender_m": [
         [
-          -389.7073059082031,
-          -384.94622802734375,
+          -305.62445068359375,
+          -384.7842712402344,
           -0.017999999225139618
         ],
         [
-          -181.00714111328125,
-          1.644439697265625,
-          36.071617126464844
+          -146.95347595214844,
+          -3.3286895751953125,
+          35.87827682495117
         ]
       ]
     },
     "SVB_Houses_m01_m02.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 50,
+      "materials": 53,
       "textures": 36,
       "image_files": 36,
-      "vertices": 25806,
+      "vertices": 38300,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 50,
-      "unique_triangles": 12826,
-      "instanced_triangles": 12826,
+      "primitives": 53,
+      "unique_triangles": 19072,
+      "instanced_triangles": 19072,
       "mesh_instances": 1,
-      "module_bytes": 1340390,
+      "module_bytes": 1962454,
       "aabb_gltf_m": [
         [
-          -292.2518310546875,
+          -288.045166015625,
           -0.017999999225139618,
-          381.6561279296875
+          381.4939270019531
         ],
         [
-          -161.65325927734375,
-          9.453880310058594,
-          438.8912048339844
+          -138.03903198242188,
+          12.082988739013672,
+          456.8808288574219
         ]
       ],
       "aabb_blender_m": [
         [
-          -292.2518310546875,
-          -438.8912048339844,
+          -288.045166015625,
+          -456.8808288574219,
           -0.017999999225139618
         ],
         [
-          -161.65325927734375,
-          -381.6561279296875,
-          9.453880310058594
+          -138.03903198242188,
+          -381.4939270019531,
+          12.082988739013672
         ]
       ]
     },
     "SVB_Houses_m01_p00.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 29,
-      "textures": 30,
-      "image_files": 30,
-      "vertices": 21784,
+      "materials": 54,
+      "textures": 36,
+      "image_files": 36,
+      "vertices": 96224,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 29,
-      "unique_triangles": 10892,
-      "instanced_triangles": 10892,
+      "primitives": 54,
+      "unique_triangles": 47958,
+      "instanced_triangles": 47958,
       "mesh_instances": 1,
-      "module_bytes": 1127324,
+      "module_bytes": 4833540,
       "aabb_gltf_m": [
         [
-          -383.20440673828125,
+          -186.023193359375,
           -0.017999999225139618,
-          -195.5310516357422
+          -385.8557434082031
         ],
         [
-          -273.5391540527344,
+          -6.2418060302734375,
           36.845420837402344,
-          3.8208770751953125
+          -35.788330078125
         ]
       ],
       "aabb_blender_m": [
         [
-          -383.20440673828125,
-          -3.8208770751953125,
+          -186.023193359375,
+          35.788330078125,
           -0.017999999225139618
         ],
         [
-          -273.5391540527344,
-          195.5310516357422,
+          -6.2418060302734375,
+          385.8557434082031,
           36.845420837402344
         ]
       ]
     },
-    "SVB_Houses_m02_m01.gltf": {
+    "SVB_Houses_m01_p01.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 54,
+      "materials": 52,
       "textures": 36,
       "image_files": 36,
-      "vertices": 60906,
+      "vertices": 58818,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 54,
-      "unique_triangles": 30316,
-      "instanced_triangles": 30316,
+      "primitives": 52,
+      "unique_triangles": 29308,
+      "instanced_triangles": 29308,
       "mesh_instances": 1,
-      "module_bytes": 3081538,
+      "module_bytes": 2973406,
       "aabb_gltf_m": [
         [
-          -600.6449584960938,
+          -173.62619018554688,
           -0.017999999225139618,
-          -3.486663818359375
+          -556.538330078125
         ],
         [
-          -379.5482482910156,
-          32.42161560058594,
-          350.2192077636719
+          -19.647674560546875,
+          11.932726860046387,
+          -383.0089111328125
         ]
       ],
       "aabb_blender_m": [
         [
-          -600.6449584960938,
-          -350.2192077636719,
+          -173.62619018554688,
+          383.0089111328125,
           -0.017999999225139618
         ],
         [
-          -379.5482482910156,
-          3.486663818359375,
-          32.42161560058594
-        ]
-      ]
-    },
-    "SVB_Houses_m02_p00.gltf": {
-      "meshes": 1,
-      "nodes": 1,
-      "materials": 42,
-      "textures": 36,
-      "image_files": 36,
-      "vertices": 11401,
-      "zero_area": 0,
-      "near_zero_area": 0,
-      "primitives": 42,
-      "unique_triangles": 5687,
-      "instanced_triangles": 5687,
-      "mesh_instances": 1,
-      "module_bytes": 622115,
-      "aabb_gltf_m": [
-        [
-          -585.5430908203125,
-          -0.017999999225139618,
-          -37.11445617675781
-        ],
-        [
-          -453.2789306640625,
-          9.044476509094238,
-          4.332275390625
-        ]
-      ],
-      "aabb_blender_m": [
-        [
-          -585.5430908203125,
-          -4.332275390625,
-          -0.017999999225139618
-        ],
-        [
-          -453.2789306640625,
-          37.11445617675781,
-          9.044476509094238
+          -19.647674560546875,
+          556.538330078125,
+          11.932726860046387
         ]
       ]
     },
     "SVB_Houses_p00_m01.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 54,
+      "materials": 48,
       "textures": 36,
       "image_files": 36,
-      "vertices": 158967,
+      "vertices": 53428,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 54,
-      "unique_triangles": 79299,
-      "instanced_triangles": 79299,
+      "primitives": 48,
+      "unique_triangles": 26648,
+      "instanced_triangles": 26648,
       "mesh_instances": 1,
-      "module_bytes": 7930604,
+      "module_bytes": 2709898,
       "aabb_gltf_m": [
         [
-          101.2070083618164,
+          15.4024658203125,
           -0.017999999225139618,
-          13.896713256835938
+          0.70843505859375
         ],
         [
-          387.2951965332031,
-          35.87827682495117,
-          384.72100830078125
+          210.2683868408203,
+          35.60438919067383,
+          163.28416442871094
         ]
       ],
       "aabb_blender_m": [
         [
-          101.2070083618164,
-          -384.72100830078125,
+          15.4024658203125,
+          -163.28416442871094,
           -0.017999999225139618
         ],
         [
-          387.2951965332031,
-          -13.896713256835938,
-          35.87827682495117
-        ]
-      ]
-    },
-    "SVB_Houses_p00_m02.gltf": {
-      "meshes": 1,
-      "nodes": 1,
-      "materials": 50,
-      "textures": 36,
-      "image_files": 36,
-      "vertices": 33032,
-      "zero_area": 0,
-      "near_zero_area": 0,
-      "primitives": 50,
-      "unique_triangles": 16480,
-      "instanced_triangles": 16480,
-      "mesh_instances": 1,
-      "module_bytes": 1702855,
-      "aabb_gltf_m": [
-        [
-          141.39256286621094,
-          -0.017999999225139618,
-          382.85601806640625
-        ],
-        [
-          317.9503479003906,
-          9.431273460388184,
-          465.7930908203125
-        ]
-      ],
-      "aabb_blender_m": [
-        [
-          141.39256286621094,
-          -465.7930908203125,
-          -0.017999999225139618
-        ],
-        [
-          317.9503479003906,
-          -382.85601806640625,
-          9.431273460388184
+          210.2683868408203,
+          -0.70843505859375,
+          35.60438919067383
         ]
       ]
     },
     "SVB_Houses_p00_p00.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 26,
+      "materials": 51,
+      "textures": 36,
+      "image_files": 36,
+      "vertices": 90261,
+      "zero_area": 0,
+      "near_zero_area": 0,
+      "primitives": 51,
+      "unique_triangles": 44998,
+      "instanced_triangles": 44998,
+      "mesh_instances": 1,
+      "module_bytes": 4537005,
+      "aabb_gltf_m": [
+        [
+          130.21751403808594,
+          -0.017999999225139618,
+          -386.0965270996094
+        ],
+        [
+          288.4741516113281,
+          36.071617126464844,
+          -10.27520751953125
+        ]
+      ],
+      "aabb_blender_m": [
+        [
+          130.21751403808594,
+          10.27520751953125,
+          -0.017999999225139618
+        ],
+        [
+          288.4741516113281,
+          386.0965270996094,
+          36.071617126464844
+        ]
+      ]
+    },
+    "SVB_Houses_p00_p01.gltf": {
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 25,
       "textures": 33,
       "image_files": 33,
-      "vertices": 12228,
+      "vertices": 3608,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 26,
-      "unique_triangles": 6114,
-      "instanced_triangles": 6114,
+      "primitives": 25,
+      "unique_triangles": 1804,
+      "instanced_triangles": 1804,
       "mesh_instances": 1,
-      "module_bytes": 647422,
+      "module_bytes": 214894,
       "aabb_gltf_m": [
         [
-          322.0570068359375,
+          163.17311096191406,
           -0.017999999225139618,
-          -142.01126098632812
+          -406.72467041015625
         ],
         [
-          348.8268127441406,
-          34.90459442138672,
-          -111.63231658935547
+          180.89938354492188,
+          7.034999847412109,
+          -380.0083312988281
         ]
       ],
       "aabb_blender_m": [
         [
-          322.0570068359375,
-          111.63231658935547,
+          163.17311096191406,
+          380.0083312988281,
           -0.017999999225139618
         ],
         [
-          348.8268127441406,
-          142.01126098632812,
-          34.90459442138672
-        ]
-      ]
-    },
-    "SVB_Houses_p01_m01.gltf": {
-      "meshes": 1,
-      "nodes": 1,
-      "materials": 46,
-      "textures": 36,
-      "image_files": 36,
-      "vertices": 11336,
-      "zero_area": 0,
-      "near_zero_area": 0,
-      "primitives": 46,
-      "unique_triangles": 5638,
-      "instanced_triangles": 5638,
-      "mesh_instances": 1,
-      "module_bytes": 623606,
-      "aabb_gltf_m": [
-        [
-          381.4381408691406,
-          -0.017999999225139618,
-          -1.98516845703125
-        ],
-        [
-          582.9924926757812,
-          8.761954307556152,
-          228.9289093017578
-        ]
-      ],
-      "aabb_blender_m": [
-        [
-          381.4381408691406,
-          -228.9289093017578,
-          -0.017999999225139618
-        ],
-        [
-          582.9924926757812,
-          1.98516845703125,
-          8.761954307556152
-        ]
-      ]
-    },
-    "SVB_Houses_p01_p00.gltf": {
-      "meshes": 1,
-      "nodes": 1,
-      "materials": 55,
-      "textures": 36,
-      "image_files": 36,
-      "vertices": 53581,
-      "zero_area": 0,
-      "near_zero_area": 0,
-      "primitives": 55,
-      "unique_triangles": 26653,
-      "instanced_triangles": 26653,
-      "mesh_instances": 1,
-      "module_bytes": 2715619,
-      "aabb_gltf_m": [
-        [
-          451.697998046875,
-          -0.017999999225139618,
-          -163.31549072265625
-        ],
-        [
-          622.7775268554688,
-          12.09464168548584,
-          1.9928741455078125
-        ]
-      ],
-      "aabb_blender_m": [
-        [
-          451.697998046875,
-          -1.9928741455078125,
-          -0.017999999225139618
-        ],
-        [
-          622.7775268554688,
-          163.31549072265625,
-          12.09464168548584
+          180.89938354492188,
+          406.72467041015625,
+          7.034999847412109
         ]
       ]
     },
@@ -2081,14 +2003,14 @@
       "materials": 18,
       "textures": 16,
       "image_files": 16,
-      "vertices": 61768,
+      "vertices": 61764,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 18,
       "unique_triangles": 30330,
       "instanced_triangles": 30330,
       "mesh_instances": 1,
-      "module_bytes": 2355968,
+      "module_bytes": 2355788,
       "aabb_gltf_m": [
         [
           -390.63430853531804,
@@ -2120,14 +2042,14 @@
       "materials": 14,
       "textures": 15,
       "image_files": 15,
-      "vertices": 31014,
+      "vertices": 31013,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 14,
       "unique_triangles": 14881,
       "instanced_triangles": 14881,
       "mesh_instances": 1,
-      "module_bytes": 1369492,
+      "module_bytes": 1369456,
       "aabb_gltf_m": [
         [
           141.30630595128832,
@@ -2153,20 +2075,59 @@
         ]
       ]
     },
+    "SVB_Landmark_E3_Microstation.gltf": {
+      "meshes": 1,
+      "nodes": 1,
+      "materials": 5,
+      "textures": 9,
+      "image_files": 9,
+      "vertices": 3664,
+      "zero_area": 0,
+      "near_zero_area": 0,
+      "primitives": 5,
+      "unique_triangles": 1412,
+      "instanced_triangles": 1412,
+      "mesh_instances": 1,
+      "module_bytes": 191202,
+      "aabb_gltf_m": [
+        [
+          55.97351498901844,
+          0.0,
+          387.07088761776686
+        ],
+        [
+          104.02648501098156,
+          14.999999538064003,
+          424.92911238223314
+        ]
+      ],
+      "aabb_blender_m": [
+        [
+          55.97351498901844,
+          -424.92911238223314,
+          0.0
+        ],
+        [
+          104.02648501098156,
+          -387.07088761776686,
+          14.999999538064003
+        ]
+      ]
+    },
     "SVB_Landmark_hospital.gltf": {
       "meshes": 1,
       "nodes": 1,
       "materials": 26,
       "textures": 13,
       "image_files": 13,
-      "vertices": 166380,
+      "vertices": 166382,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 26,
       "unique_triangles": 81338,
       "instanced_triangles": 81338,
       "mesh_instances": 1,
-      "module_bytes": 6681218,
+      "module_bytes": 6681326,
       "aabb_gltf_m": [
         [
           183.469962214338,
@@ -2195,17 +2156,17 @@
     "SVB_Landmark_industry.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 21,
+      "materials": 16,
       "textures": 12,
       "image_files": 12,
-      "vertices": 51835,
+      "vertices": 35926,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 21,
-      "unique_triangles": 25154,
-      "instanced_triangles": 25154,
+      "primitives": 16,
+      "unique_triangles": 17604,
+      "instanced_triangles": 17604,
       "mesh_instances": 1,
-      "module_bytes": 2564786,
+      "module_bytes": 1749420,
       "aabb_gltf_m": [
         [
           488.38871273349423,
@@ -2237,14 +2198,14 @@
       "materials": 27,
       "textures": 13,
       "image_files": 13,
-      "vertices": 264946,
+      "vertices": 264954,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 27,
       "unique_triangles": 127496,
       "instanced_triangles": 127496,
       "mesh_instances": 1,
-      "module_bytes": 12658661,
+      "module_bytes": 12659057,
       "aabb_gltf_m": [
         [
           -220.23735081194707,
@@ -2276,14 +2237,14 @@
       "materials": 27,
       "textures": 13,
       "image_files": 13,
-      "vertices": 512618,
+      "vertices": 512619,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 27,
       "unique_triangles": 246020,
       "instanced_triangles": 246020,
       "mesh_instances": 1,
-      "module_bytes": 20928457,
+      "module_bytes": 20928517,
       "aabb_gltf_m": [
         [
           -159.75225563557592,
@@ -2315,14 +2276,14 @@
       "materials": 11,
       "textures": 13,
       "image_files": 13,
-      "vertices": 49309,
+      "vertices": 49310,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 11,
       "unique_triangles": 23548,
       "instanced_triangles": 23548,
       "mesh_instances": 1,
-      "module_bytes": 2191221,
+      "module_bytes": 2191281,
       "aabb_gltf_m": [
         [
           87.35220597599209,
@@ -2354,14 +2315,14 @@
       "materials": 13,
       "textures": 12,
       "image_files": 12,
-      "vertices": 59163,
+      "vertices": 59165,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 13,
       "unique_triangles": 28415,
       "instanced_triangles": 28415,
       "mesh_instances": 1,
-      "module_bytes": 2917285,
+      "module_bytes": 2917393,
       "aabb_gltf_m": [
         [
           370.0731531483143,
@@ -2439,7 +2400,7 @@
       "unique_triangles": 24396,
       "instanced_triangles": 24396,
       "mesh_instances": 2,
-      "module_bytes": 2230634,
+      "module_bytes": 2230646,
       "aabb_gltf_m": [
         [
           -63.8881721496582,
@@ -2468,17 +2429,17 @@
     "SVB_Plain_m01_m01.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 17,
+      "materials": 9,
       "textures": 0,
       "image_files": 0,
-      "vertices": 733568,
+      "vertices": 726346,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 17,
-      "unique_triangles": 404598,
-      "instanced_triangles": 404598,
+      "primitives": 9,
+      "unique_triangles": 400896,
+      "instanced_triangles": 400896,
       "mesh_instances": 1,
-      "module_bytes": 22376891,
+      "module_bytes": 22174241,
       "aabb_gltf_m": [
         [
           -4200.07470703125,
@@ -2507,17 +2468,17 @@
     "SVB_Plain_m01_m02.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 16,
+      "materials": 8,
       "textures": 0,
       "image_files": 0,
-      "vertices": 36890,
+      "vertices": 32954,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 16,
-      "unique_triangles": 19440,
-      "instanced_triangles": 19440,
+      "primitives": 8,
+      "unique_triangles": 17472,
+      "instanced_triangles": 17472,
       "mesh_instances": 1,
-      "module_bytes": 1016893,
+      "module_bytes": 903533,
       "aabb_gltf_m": [
         [
           -4198.14990234375,
@@ -2546,17 +2507,17 @@
     "SVB_Plain_m01_m03.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 11,
+      "materials": 3,
       "textures": 0,
       "image_files": 0,
-      "vertices": 1196,
+      "vertices": 908,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 11,
-      "unique_triangles": 598,
-      "instanced_triangles": 598,
+      "primitives": 3,
+      "unique_triangles": 454,
+      "instanced_triangles": 454,
       "mesh_instances": 1,
-      "module_bytes": 42469,
+      "module_bytes": 27689,
       "aabb_gltf_m": [
         [
           -4032.800537109375,
@@ -2585,17 +2546,17 @@
     "SVB_Plain_m01_p00.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 17,
+      "materials": 18,
       "textures": 0,
       "image_files": 0,
-      "vertices": 695665,
+      "vertices": 694741,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 17,
-      "unique_triangles": 383572,
-      "instanced_triangles": 383572,
+      "primitives": 18,
+      "unique_triangles": 383062,
+      "instanced_triangles": 383062,
       "mesh_instances": 1,
-      "module_bytes": 21216857,
+      "module_bytes": 21192523,
       "aabb_gltf_m": [
         [
           -4200.81201171875,
@@ -2702,17 +2663,17 @@
     "SVB_Plain_m02_m01.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 14,
+      "materials": 6,
       "textures": 0,
       "image_files": 0,
-      "vertices": 53610,
+      "vertices": 45800,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 14,
-      "unique_triangles": 27854,
-      "instanced_triangles": 27854,
+      "primitives": 6,
+      "unique_triangles": 23948,
+      "instanced_triangles": 23948,
       "mesh_instances": 1,
-      "module_bytes": 1466901,
+      "module_bytes": 1248921,
       "aabb_gltf_m": [
         [
           -8313.5185546875,
@@ -2741,17 +2702,17 @@
     "SVB_Plain_m02_m02.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 14,
+      "materials": 6,
       "textures": 0,
       "image_files": 0,
-      "vertices": 17972,
+      "vertices": 14036,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 14,
-      "unique_triangles": 9044,
-      "instanced_triangles": 9044,
+      "primitives": 6,
+      "unique_triangles": 7076,
+      "instanced_triangles": 7076,
       "mesh_instances": 1,
-      "module_bytes": 498631,
+      "module_bytes": 385293,
       "aabb_gltf_m": [
         [
           -8308.13671875,
@@ -2780,17 +2741,17 @@
     "SVB_Plain_m02_m03.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 9,
+      "materials": 1,
       "textures": 0,
       "image_files": 0,
-      "vertices": 1248,
+      "vertices": 960,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 9,
-      "unique_triangles": 624,
-      "instanced_triangles": 624,
+      "primitives": 1,
+      "unique_triangles": 480,
+      "instanced_triangles": 480,
       "mesh_instances": 1,
-      "module_bytes": 42114,
+      "module_bytes": 27364,
       "aabb_gltf_m": [
         [
           -8307.8486328125,
@@ -2799,7 +2760,7 @@
         ],
         [
           -4019.377685546875,
-          1.3615704774856567,
+          1.3282190561294556,
           8500.0
         ]
       ],
@@ -2812,24 +2773,24 @@
         [
           -4019.377685546875,
           -8200.0,
-          1.3615704774856567
+          1.3282190561294556
         ]
       ]
     },
     "SVB_Plain_m02_p00.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 14,
+      "materials": 15,
       "textures": 0,
       "image_files": 0,
-      "vertices": 53686,
+      "vertices": 52258,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 14,
-      "unique_triangles": 27904,
-      "instanced_triangles": 27904,
+      "primitives": 15,
+      "unique_triangles": 27190,
+      "instanced_triangles": 27190,
       "mesh_instances": 1,
-      "module_bytes": 1469021,
+      "module_bytes": 1431359,
       "aabb_gltf_m": [
         [
           -8307.3505859375,
@@ -2936,17 +2897,17 @@
     "SVB_Plain_m03_m01.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 9,
+      "materials": 1,
       "textures": 0,
       "image_files": 0,
-      "vertices": 3174,
+      "vertices": 1908,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 9,
-      "unique_triangles": 1588,
-      "instanced_triangles": 1588,
+      "primitives": 1,
+      "unique_triangles": 954,
+      "instanced_triangles": 954,
       "mesh_instances": 1,
-      "module_bytes": 94110,
+      "module_bytes": 52956,
       "aabb_gltf_m": [
         [
           -8534.8623046875,
@@ -2975,17 +2936,17 @@
     "SVB_Plain_m03_m02.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 8,
+      "materials": 1,
       "textures": 0,
       "image_files": 0,
-      "vertices": 1520,
+      "vertices": 864,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 8,
-      "unique_triangles": 760,
-      "instanced_triangles": 760,
+      "primitives": 1,
+      "unique_triangles": 432,
+      "instanced_triangles": 432,
       "mesh_instances": 1,
-      "module_bytes": 48544,
+      "module_bytes": 24765,
       "aabb_gltf_m": [
         [
           -8534.7666015625,
@@ -3014,17 +2975,17 @@
     "SVB_Plain_m03_m03.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 3,
+      "materials": 1,
       "textures": 0,
       "image_files": 0,
-      "vertices": 96,
+      "vertices": 48,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 3,
-      "unique_triangles": 48,
-      "instanced_triangles": 48,
+      "primitives": 1,
+      "unique_triangles": 24,
+      "instanced_triangles": 24,
       "mesh_instances": 1,
-      "module_bytes": 5708,
+      "module_bytes": 2718,
       "aabb_gltf_m": [
         [
           -8526.6552734375,
@@ -3032,8 +2993,8 @@
           8200.0
         ],
         [
-          -8264.1591796875,
-          0.5834193825721741,
+          -8267.359375,
+          0.5494193434715271,
           8500.0
         ]
       ],
@@ -3044,9 +3005,9 @@
           0.1011832132935524
         ],
         [
-          -8264.1591796875,
+          -8267.359375,
           -8200.0,
-          0.5834193825721741
+          0.5494193434715271
         ]
       ]
     },
@@ -3056,14 +3017,14 @@
       "materials": 8,
       "textures": 0,
       "image_files": 0,
-      "vertices": 3260,
+      "vertices": 3056,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 8,
-      "unique_triangles": 1630,
-      "instanced_triangles": 1630,
+      "unique_triangles": 1528,
+      "instanced_triangles": 1528,
       "mesh_instances": 1,
-      "module_bytes": 95550,
+      "module_bytes": 90041,
       "aabb_gltf_m": [
         [
           -8532.7802734375,
@@ -3170,17 +3131,17 @@
     "SVB_Plain_p00_m01.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 17,
+      "materials": 9,
       "textures": 0,
       "image_files": 0,
-      "vertices": 639018,
+      "vertices": 631690,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 17,
-      "unique_triangles": 352350,
-      "instanced_triangles": 352350,
+      "primitives": 9,
+      "unique_triangles": 348648,
+      "instanced_triangles": 348648,
       "mesh_instances": 1,
-      "module_bytes": 19483027,
+      "module_bytes": 19277826,
       "aabb_gltf_m": [
         [
           -99.17919921875,
@@ -3209,17 +3170,17 @@
     "SVB_Plain_p00_m02.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 16,
+      "materials": 8,
       "textures": 0,
       "image_files": 0,
-      "vertices": 44404,
+      "vertices": 40468,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 16,
-      "unique_triangles": 23598,
-      "instanced_triangles": 23598,
+      "primitives": 8,
+      "unique_triangles": 21630,
+      "instanced_triangles": 21630,
       "mesh_instances": 1,
-      "module_bytes": 1222166,
+      "module_bytes": 1108815,
       "aabb_gltf_m": [
         [
           -192.89404296875,
@@ -3248,17 +3209,17 @@
     "SVB_Plain_p00_m03.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 11,
+      "materials": 3,
       "textures": 0,
       "image_files": 0,
-      "vertices": 1300,
+      "vertices": 1012,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 11,
-      "unique_triangles": 650,
-      "instanced_triangles": 650,
+      "primitives": 3,
+      "unique_triangles": 506,
+      "instanced_triangles": 506,
       "mesh_instances": 1,
-      "module_bytes": 45275,
+      "module_bytes": 30506,
       "aabb_gltf_m": [
         [
           -6.276611328125,
@@ -3287,17 +3248,17 @@
     "SVB_Plain_p00_p00.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 17,
+      "materials": 18,
       "textures": 0,
       "image_files": 0,
-      "vertices": 745941,
+      "vertices": 745017,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 17,
-      "unique_triangles": 411368,
-      "instanced_triangles": 411368,
+      "primitives": 18,
+      "unique_triangles": 410858,
+      "instanced_triangles": 410858,
       "mesh_instances": 1,
-      "module_bytes": 22755477,
+      "module_bytes": 22731135,
       "aabb_gltf_m": [
         [
           -208.152587890625,
@@ -3404,17 +3365,17 @@
     "SVB_Plain_p01_m01.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 14,
+      "materials": 6,
       "textures": 0,
       "image_files": 0,
-      "vertices": 52520,
+      "vertices": 44712,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 14,
-      "unique_triangles": 27256,
-      "instanced_triangles": 27256,
+      "primitives": 6,
+      "unique_triangles": 23350,
+      "instanced_triangles": 23350,
       "mesh_instances": 1,
-      "module_bytes": 1437161,
+      "module_bytes": 1219231,
       "aabb_gltf_m": [
         [
           3992.502197265625,
@@ -3443,17 +3404,17 @@
     "SVB_Plain_p01_m02.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 13,
+      "materials": 5,
       "textures": 0,
       "image_files": 0,
-      "vertices": 17948,
+      "vertices": 14012,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 13,
-      "unique_triangles": 9030,
-      "instanced_triangles": 9030,
+      "primitives": 5,
+      "unique_triangles": 7062,
+      "instanced_triangles": 7062,
       "mesh_instances": 1,
-      "module_bytes": 497100,
+      "module_bytes": 383743,
       "aabb_gltf_m": [
         [
           3984.420654296875,
@@ -3482,17 +3443,17 @@
     "SVB_Plain_p01_m03.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 9,
+      "materials": 1,
       "textures": 0,
       "image_files": 0,
-      "vertices": 1248,
+      "vertices": 960,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 9,
-      "unique_triangles": 624,
-      "instanced_triangles": 624,
+      "primitives": 1,
+      "unique_triangles": 480,
+      "instanced_triangles": 480,
       "mesh_instances": 1,
-      "module_bytes": 42118,
+      "module_bytes": 27363,
       "aabb_gltf_m": [
         [
           4019.377685546875,
@@ -3501,7 +3462,7 @@
         ],
         [
           8307.8486328125,
-          1.3615704774856567,
+          1.3282190561294556,
           8500.0
         ]
       ],
@@ -3514,24 +3475,24 @@
         [
           8307.8486328125,
           -8200.0,
-          1.3615704774856567
+          1.3282190561294556
         ]
       ]
     },
     "SVB_Plain_p01_p00.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 14,
+      "materials": 15,
       "textures": 0,
       "image_files": 0,
-      "vertices": 52168,
+      "vertices": 50740,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 14,
-      "unique_triangles": 27068,
-      "instanced_triangles": 27068,
+      "primitives": 15,
+      "unique_triangles": 26354,
+      "instanced_triangles": 26354,
       "mesh_instances": 1,
-      "module_bytes": 1427580,
+      "module_bytes": 1389920,
       "aabb_gltf_m": [
         [
           3977.634765625,
@@ -3638,17 +3599,17 @@
     "SVB_Plain_p02_m01.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 9,
+      "materials": 1,
       "textures": 0,
       "image_files": 0,
-      "vertices": 3172,
+      "vertices": 1908,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 9,
-      "unique_triangles": 1588,
-      "instanced_triangles": 1588,
+      "primitives": 1,
+      "unique_triangles": 954,
+      "instanced_triangles": 954,
       "mesh_instances": 1,
-      "module_bytes": 94064,
+      "module_bytes": 52957,
       "aabb_gltf_m": [
         [
           8075.541015625,
@@ -3677,17 +3638,17 @@
     "SVB_Plain_p02_m02.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 9,
+      "materials": 1,
       "textures": 0,
       "image_files": 0,
-      "vertices": 1516,
+      "vertices": 860,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 9,
-      "unique_triangles": 758,
-      "instanced_triangles": 758,
+      "primitives": 1,
+      "unique_triangles": 430,
+      "instanced_triangles": 430,
       "mesh_instances": 1,
-      "module_bytes": 49323,
+      "module_bytes": 24658,
       "aabb_gltf_m": [
         [
           8082.791015625,
@@ -3716,17 +3677,17 @@
     "SVB_Plain_p02_m03.gltf": {
       "meshes": 1,
       "nodes": 1,
-      "materials": 3,
+      "materials": 1,
       "textures": 0,
       "image_files": 0,
-      "vertices": 96,
+      "vertices": 48,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 3,
-      "unique_triangles": 48,
-      "instanced_triangles": 48,
+      "primitives": 1,
+      "unique_triangles": 24,
+      "instanced_triangles": 24,
       "mesh_instances": 1,
-      "module_bytes": 5710,
+      "module_bytes": 2719,
       "aabb_gltf_m": [
         [
           8267.359375,
@@ -3735,7 +3696,7 @@
         ],
         [
           8526.6552734375,
-          0.5834193825721741,
+          0.5494193434715271,
           8500.0
         ]
       ],
@@ -3748,7 +3709,7 @@
         [
           8526.6552734375,
           -8200.0,
-          0.5834193825721741
+          0.5494193434715271
         ]
       ]
     },
@@ -3758,14 +3719,14 @@
       "materials": 8,
       "textures": 0,
       "image_files": 0,
-      "vertices": 3260,
+      "vertices": 3056,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 8,
-      "unique_triangles": 1630,
-      "instanced_triangles": 1630,
+      "unique_triangles": 1528,
+      "instanced_triangles": 1528,
       "mesh_instances": 1,
-      "module_bytes": 95550,
+      "module_bytes": 90056,
       "aabb_gltf_m": [
         [
           8078.8935546875,
@@ -3872,17 +3833,17 @@
     "SVB_Riverbanks.gltf": {
       "meshes": 3,
       "nodes": 3,
-      "materials": 14,
-      "textures": 23,
-      "image_files": 23,
-      "vertices": 205434,
+      "materials": 15,
+      "textures": 26,
+      "image_files": 26,
+      "vertices": 203214,
       "zero_area": 0,
       "near_zero_area": 0,
-      "primitives": 14,
-      "unique_triangles": 89138,
-      "instanced_triangles": 89138,
+      "primitives": 15,
+      "unique_triangles": 88406,
+      "instanced_triangles": 88406,
       "mesh_instances": 3,
-      "module_bytes": 10593165,
+      "module_bytes": 10485210,
       "aabb_gltf_m": [
         [
           -1379.333740234375,
@@ -4148,14 +4109,14 @@
       "materials": 3,
       "textures": 9,
       "image_files": 9,
-      "vertices": 94245,
+      "vertices": 95502,
       "zero_area": 0,
       "near_zero_area": 0,
       "primitives": 5,
-      "unique_triangles": 37756,
-      "instanced_triangles": 37756,
+      "unique_triangles": 38319,
+      "instanced_triangles": 38319,
       "mesh_instances": 5,
-      "module_bytes": 4758408,
+      "module_bytes": 4822125,
       "aabb_gltf_m": [
         [
           -1379.333740234375,
@@ -4222,7 +4183,7 @@
     },
     "SVB_Trees.gltf": {
       "meshes": 11,
-      "nodes": 6202,
+      "nodes": 5968,
       "materials": 34,
       "textures": 0,
       "image_files": 0,
@@ -4231,31 +4192,31 @@
       "near_zero_area": 0,
       "primitives": 44,
       "unique_triangles": 197702,
-      "instanced_triangles": 124070426,
-      "mesh_instances": 6202,
-      "module_bytes": 16731872,
+      "instanced_triangles": 118459938,
+      "mesh_instances": 5968,
+      "module_bytes": 16668082,
       "aabb_gltf_m": [
         [
-          -1544.1117075695852,
+          -1543.9650215954607,
           0.0,
-          -1454.0554647634071
+          -1454.2980337255087
         ],
         [
-          1542.7207337035723,
-          24.01731795892306,
-          1363.9814731522533
+          1542.7358880247416,
+          24.015160415081482,
+          1363.383868259161
         ]
       ],
       "aabb_blender_m": [
         [
-          -1544.1117075695852,
-          -1363.9814731522533,
+          -1543.9650215954607,
+          -1363.383868259161,
           0.0
         ],
         [
-          1542.7207337035723,
-          1454.0554647634071,
-          24.01731795892306
+          1542.7358880247416,
+          1454.2980337255087,
+          24.015160415081482
         ]
       ]
     },

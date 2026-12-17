@@ -4,6 +4,9 @@ const port=Number(process.env.PORT||5177);
 const pages = new Map([
   ['/','Silverville-3D.html'],
   ['/Silverville-3D.html','Silverville-3D.html'],
+  ['/Silverville-Riverfront.html','output/Silverville-Riverfront.html'],
+  ['/Silverville-Bridges.html','output/Silverville-Bridges.html'],
+  ['/Silverville-Capacity.html','Silverville-Capacity.html'],
   ['/Silverville-Details.html','output/Silverville-Details.html'],
   ['/Silverville-A2.html','Silverville-A2.html'],
   ['/Silverville-Live.html','output/live/Silverville-Live.html'],

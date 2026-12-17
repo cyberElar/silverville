@@ -17,8 +17,13 @@ const plots = {
   campus: {S1:[[367,369]], S2:[[370,372]]},
   sports: {S3:[[401,403]]},
   utility: {E1:[[69,69]], E2:[[75,75]], G1:[[78,90]]},
-  industry: {B3:[[155,160],[164,164]], E3:[[128,129]], E4:[[139,139],[142,150]]},
+  industry: {B3:[[155,160],[164,164]], E4:[[139,139],[142,150]]},
 };
+
+// Remove the old yard, BOTH complete tanks (including their footings),
+// three branches, three supports and the shared main. Keep the CHP yard at 137.
+const retired = new Map([[127,12],[128,680],[129,680],[133,96],[134,96],[136,32]]);
+const originalIndustry = process.argv[2] === '--industry';
 
 Error.stackTraceLimit = 40;
 function trace() {
@@ -31,8 +36,9 @@ function trace() {
 function siteFor(name, [file, line, primitive]) {
   const energy = name === 'utility' || name === 'industry';
   assert.equal(file, energy ? 'energy' : 'civic');
-  // Omit concrete footings inside the turbine, PV, transformer and digester helpers.
-  if (energy && [10,41,51,96].includes(primitive)) return null;
+  if (name === 'industry' && retired.has(line)) return 'retired';
+  // Omit concrete footings inside the turbine, PV and transformer helpers.
+  if (energy && [10,41,51].includes(primitive)) return null;
   const sites = Object.entries(plots[name]).filter(([,ranges]) =>
     ranges.some(([lo,hi]) => lo <= line && line <= hi));
   assert(sites.length <= 1, 'Conflicting site rules for '+name+' at '+line);
@@ -68,10 +74,12 @@ function rotor(points) {
 
 const result = {};
 for (const [name,group] of Object.entries(replay())) {
+  if (originalIndustry && name !== 'industry') continue;
   const {x,z} = slots[initial.indexOf(name)];
   group.position.set(x,0,z);
   group.updateMatrixWorld(true);
   const points = [], sites = [];
+  const removed = new Map();
   const v = new T.Vector3(), matrix = new T.Matrix4();
   group.traverse(m => {
     if (!m.isMesh) return;
@@ -88,11 +96,19 @@ for (const [name,group] of Object.entries(replay())) {
         }
         if (new Set(tri.map(q=>q.join(','))).size<3) continue;
         if (name==='utility' && rotor(tri)) continue;
+        if (site === 'retired') {
+          const line = m.tags[i][1];
+          removed.set(line, (removed.get(line) ?? 0) + 1);
+          if (!originalIndustry) continue;
+        }
         points.push(tri);
         sites.push(site);
       }
     }
   });
+  if (name === 'industry') {
+    assert.deepEqual(removed, retired, 'Unexpected geometry from the former biogas yard');
+  }
   result[name] = {points,sites};
 }
 process.stdout.write(JSON.stringify(result));

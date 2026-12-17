@@ -1,6 +1,6 @@
 """Run only from Blender in factory background mode. One unit equals one model mm."""
 import bpy, bmesh
-import json, math
+import json, math, sys
 from pathlib import Path
 from mathutils import Matrix, Vector
 from hashlib import sha256
@@ -14,6 +14,10 @@ data=json.loads(source)
 kit=json.loads((ROOT/'live/board/workshop.json').read_text(encoding='utf8'))
 assert sha256(source.encode()).hexdigest()==kit['layout']
 forms=json.loads((BUILD/'forms.json').read_text(encoding='utf8'))
+approach_data=json.loads((BUILD/'approaches.json').read_text(encoding='utf8'))
+assert approach_data['source']==data['approaches'],'Rebuild approach geometry with solids.meshes()'
+ramps=approach_data['meshes']
+assert set(ramps)=={r['id'] for r in data['approaches']}=={'T2W','T2E','T5W','T5E'}
 parts=[p for p in data['blocks'] if 'row' not in p]+data['strips']
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
@@ -49,6 +53,8 @@ detail=group('03 • 可选打印件')
 parks=group('04 • 草地与树丛')
 bridges=group('05 • 桥面')
 studio=group('06 • 镜头与日光')
+approaches=group('07 • 两岸引道与横垫')
+screens=group('08 • T6 住宅侧声屏障（可选纸条）')
 
 def mat(name,rgb):
     m=bpy.data.materials.new(name)
@@ -75,6 +81,16 @@ green=mat('短绒草地',(.3,.53,.132))
 edge=mat('板边',(.645,.525,.355))
 red=mat('医院十字',(.74,.083,.045))
 board=mat('定位图',(.86,.85,.72))
+asphalt=mat('车道',(.107,.19,.214))
+divider=mat('分向线',(.99,.59,.108))
+stripe=mat('车道线与箭头',(.98,.97,.88))
+verge=mat('隔离带',(.21,.49,.323))
+walk=mat('桥侧步道',(.86,.75,.528))
+# Keep the recessed print legible in the upper deck's deep shadow.
+for paint in (divider,stripe):
+    inputs=paint.node_tree.nodes.get('Principled BSDF').inputs
+    inputs['Emission Color'].default_value=paint.diffuse_color
+    inputs['Emission Strength'].default_value=.15
 
 # A little fibre relief on the raised turf, in model mm across both panels.
 nodes=green.node_tree.nodes
@@ -126,18 +142,107 @@ def polygon(c,name,pts,lo,hi,material):
 def rect(x,y,w,d):
     return [(x-w/2,y-d/2),(x+w/2,y-d/2),(x+w/2,y+d/2),(x-w/2,y+d/2)]
 
+# One folded card per run. Both view layers share it, independent of the
+# removable span and the inventory of buildings and printable components.
+violet=mat('声屏障 • 折面',(.087,.063,.216))
+lavender=mat('声屏障 • 粘脚',(.701,.672,.831))
+for strip in data['noiseScreens']:
+    t,h,d=strip['thickness'],strip['h'],strip['foot']
+    sign=1 if strip['side']=='N' else -1
+    profile=[(0,0),(d,0),(d,t),(t,t),(t,h),(0,h)]
+    pts=[(x,sign*y,z) for x in (0,strip['length']) for y,z in profile]
+    faces=[list(reversed(range(6))),list(range(6,12))]
+    faces.extend([j,(j+1)%6,(j+1)%6+6,j+6] for j in range(6))
+    if sign<0:faces=[f[::-1] for f in faces]
+    card=mesh(strip['id'],pts,faces,violet)
+    card.materials.append(lavender)
+    for j in (2,3,4):card.polygons[j].material_index=1
+    ob=obj(screens,strip['id'],card)
+    ob.location=(strip['x1']-380,285-strip['y'],0)
+    ob['展开尺寸 mm']=[strip['length'],h+d]
+
 footbridges=[b for b in data['bridges'] if b.get('access')=='walk']
+roads=[b for b in data['bridges'] if b.get('lanes')]
+assert {b['id'] for b in roads}=={'T2','T5'} and kit['bridges']==data['bridges']
+road_materials=(edge,asphalt,walk,verge,divider,stripe,timber)
+
+def road_bridge(b):
+    # Both view layers share one connected mesh. Colour the engraved faces
+    # directly, without coplanar overlays or paint protruding into the gap.
+    code=b['id']
+    vs,faces=forms['Deck_'+code]
+    pts=[(x-b['w']/2,b['d']/2-y,z) for x,y,z in vs]
+    m=mesh(code,pts,[f[::-1] for f in faces],edge)
+    for material in road_materials[1:]:
+        m.materials.append(material)
+    for face in m.polygons:
+        _,y,z=face.center
+        if face.normal.z<.99:
+            if b['deckThickness']<z<b['deckRise']:face.material_index=6
+            continue
+        if abs(y)>b['d']/2-b['walkWidth']:
+            face.material_index=2
+        elif abs(y)>2*b['laneWidth']:
+            face.material_index=3
+        elif min(abs(z-top) for top in (b['deckThickness'],b['h']))<.001:
+            face.material_index=1
+        else:
+            face.material_index=4 if abs(y)<.26 else 5
+    ob=obj(bridges,code,m)
+    ob.location=(b['x']-380,285-b['y'],0)
+    ob.rotation_euler.z=b['a']
+    ob['Lanes per deck']=b['lanesPerDeck']
+    ob['Clear height mm']=b['clearHeight']
+    lines=[line for (line,_),path in zip(data['services'],data['bus'],strict=True)
+           if any(abs(y-b['y'])<.001 and abs(v-b['y'])<.001 and min(x,u)<b['x']<max(x,u)
+                  for (x,y),(u,v) in zip(path,path[1:]))]
+    assert lines and b['upperBus'] and b['upperConnected'] and b['lowerAccess']=='bank',code
+    ob['Upper deck']='直行及跨河公交 '+' / '.join(lines)
+    ob['Lower deck']='沿河道路及两岸本地交通'
+
+# The ink belongs to the display card in both view layers. Keep the original
+# printable solids, their dimensions and the four transverse pads unchanged.
+def painted_card(card,r):
+    paint=data['rampPaint']
+    x,y,_=r['points'][-1]
+    sign=1 if x>r['points'][0][0] else -1
+    first=len(card['vertices'])
+    return dict(vertices=card['vertices']+[[x+sign*u,y+sign*v,z] for u,v,z in paint['vertices']],
+                faces=card['faces']+[[first+i for i in face] for face in paint['faces']],
+                slots=card['slots']+[paint['slot']]*len(paint['faces']))
+
+# Keep the cards and spacers independent of the five removable bridge groups.
+for r in data['approaches']:
+    code=r['id']
+    ramps[code]['card']=painted_card(ramps[code]['card'],r)
+    for kind,name in [('card',code),('pad',code+' 横垫')]:
+        shape=ramps[code][kind]
+        pts=[(x-380,285-y,z) for x,y,z in shape['vertices']]
+        m=mesh(name,pts,[f[::-1] for f in shape['faces']],edge)
+        for material in road_materials[1:]:m.materials.append(material)
+        for face,slot in zip(m.polygons,shape['slots'],strict=True):face.material_index=slot
+        ob=obj(approaches,name,m)
+        ob['Approach']=code
+        ob['Part']=kind
+        if kind=='card':
+            ob['展开长 mm']=r['sheetLength']
+            ob['折线距桥端 mm']=r['flat']
+            ob['坡度']=r['grade']
+
 for i in range(2):
     polygon(land,['西板','东板'][i],rect(180+400*i,285,399.92,600),-6,-1.04,chalk)
     # The packed plan depicts a deck too. Sample the adjacent water in the
     # submerged strip so a second painted deck cannot show beneath the real one.
-    b=next(b for b in footbridges if int(b['x']>380)==i)
-    half=b['d']/2+.45
-    north,south=b['y']-half,b['y']+half
-    for j,(y0,y1) in enumerate([(0,north),(north,south),(south,570)]):
+    spans=roads+[b for b in footbridges if int(b['x']>380)==i]
+    cuts=[0]
+    for b in sorted(spans,key=lambda b:b['y']):
+        half=b['d']/2+.45
+        cuts.extend((b['y']-half,b['y']+half))
+    cuts.append(570)
+    for j,(y0,y1) in enumerate(zip(cuts,cuts[1:])):
         water=polygon(land,'河面 %d-%d'%(i,j),rect(190+380*i,(y0+y1)/2,379.96,y1-y0),-1.04,-1,board)
-        if j==1:
-            for uv in water.data.uv_layers.active.data:uv.uv.y=1-(north-.5)/570
+        if j%2:
+            for uv in water.data.uv_layers.active.data:uv.uv.y=1-(y0-.5)/570
 for j,p in enumerate(kit['panels']):polygon(land,'岸与岛 %d'%j,p,-1,0,board)
 # Shared by both view layers. The kit already includes the turn of each bench.
 fittings=kit['details']
@@ -147,7 +252,8 @@ assert len(fittings)==12 and set(fittings)==walks|{b['id'] for b in data['ecolog
 assert all(fittings[b['id']]['kind']==b['kind'] for b in data['ecology']['fittings'])
 for b in data['bridges']:
     if b['id'] in walks:continue
-    polygon(bridges,b['id'],rect(b['x'],b['y'],b['w'],b['d']),0,b['h'],board)
+    if b in roads:road_bridge(b)
+    else:polygon(bridges,b['id'],rect(b['x'],b['y'],b['w'],b['d']),0,b['h'],board)
 for i,item in fittings.items():
     kind=item['kind']
     vs,faces=item['mesh']
@@ -253,6 +359,12 @@ camera('河心岛',(-100,-390,390),(0,13,3),247)
 island_camera='林荫步桥'
 camera(island_camera,(10,-181,102),(0,12,1),112.5)
 camera('西南风光场',(-239,-540,230),(-218,-222,8),359)
+for b in roads:
+    target=Vector((b['x']-380,285-b['y'],b['h']/2))
+    camera(b['id']+' • 双层桥侧视',target+Vector((28,-240,54)),target,93)
+    # Keep the entire route visible past the apartment roofs. The separate
+    # low side camera shows the gap, card thickness and transverse spacers.
+    camera(b['id']+' • 两岸引道',target+Vector((0,-12,570)),target,(b['w']+2*b['approachLength'])*1.1)
 sun=bpy.data.lights.new('柔光','SUN')
 sun.energy=2.3
 sun.angle=.115
@@ -277,11 +389,13 @@ scene.render.use_single_layer=True
 bpy.context.window.view_layer=paper_layer
 bpy.context.preferences.filepaths.save_version=0
 bridge_group=bridges.name
+approach_group=approaches.name
 bpy.ops.wm.save_as_mainfile(filepath=str(FILE),compress=True)
 bpy.ops.wm.open_mainfile(filepath=str(FILE))
 s=bpy.context.scene
 assert s['Plan SHA256']==kit['layout']
 assert {o.name for o in s.collection.children[bridge_group].objects}=={b['id'] for b in data['bridges']}
+assert len(s.collection.children[approach_group].objects)==8
 for prefix,layer in zip(['','3D-'],s.view_layers):
     objects=[ob for ob in layer.objects if 'Code' in ob]
     assert len(objects)==267 and sum(o['Households'] for o in objects)==600
@@ -291,6 +405,35 @@ for prefix,layer in zip(['','3D-'],s.view_layers):
         assert abs(ob.rotation_euler.z-b['a'])<.0001
         assert max(abs(u-b[v]) for u,v in zip(ob.dimensions,'wdh'))<.001,(ob.name,ob.dimensions)
     assert all(b['id'] in layer.objects for b in data['bridges'])
+    for strip in data['noiseScreens']:
+        ob=layer.objects[strip['id']]
+        dims=(strip['length'],strip['foot'],strip['h'])
+        assert (ob.dimensions-Vector(dims)).length<.001
+        assert (ob.location-Vector((strip['x1']-380,285-strip['y'],0))).length<.001
+    for r in data['approaches']:
+        code=r['id']
+        for kind,name in [('card',code),('pad',code+' 横垫')]:
+            ob=layer.objects[name]
+            shape=ramps[code][kind]
+            assert ob['Approach']==code and ob['Part']==kind
+            dims=(r['flat']+r['run'],r['width'],r['points'][0][2]) if kind=='card' else r['padSize']
+            assert max(abs(u-v) for u,v in zip(ob.dimensions,dims))<.001,name
+            for v,(x,y,z) in zip(ob.data.vertices,shape['vertices'],strict=True):
+                assert (ob.matrix_world @ v.co-Vector((x-380,285-y,z))).length<.001,name
+            for f,tri,slot in zip(ob.data.polygons,shape['faces'],shape['slots'],strict=True):
+                assert list(f.vertices)==tri[::-1] and f.material_index==slot,name
+    for b in roads:
+        ob=layer.objects[b['id']]
+        vs,faces=forms['Deck_'+b['id']]
+        assert max(abs(u-b[v]) for u,v in zip(ob.dimensions,'wdh'))<.001,b['id']
+        assert len(ob.data.polygons)==len(faces)
+        for vertex,(x,y,z) in zip(ob.data.vertices,vs,strict=True):
+            target=Vector((b['x']-380+x-b['w']/2,285-b['y']+b['d']/2-y,z))
+            assert (ob.matrix_world @ vertex.co-target).length<.001,b['id']
+        assert all(list(f.vertices)==t[::-1] for f,t in zip(ob.data.polygons,faces))
+        for top in (b['deckThickness'],b['h']):
+            slots={f.material_index for f in ob.data.polygons if abs(f.center.z-top+.2)<.001}
+            assert {3,4,5}<=slots,b['id']
     assert {o.name for o in layer.objects if 'Fitting' in o}==set(fittings)
     for i,item in fittings.items():
         ob=layer.objects[i]
@@ -304,6 +447,9 @@ for prefix,layer in zip(['','3D-'],s.view_layers):
           len(fittings)-len(walks),'park fittings OK')
 assert all(im.packed_file for im in bpy.data.images if im.source=='FILE')
 assert len(s.view_layers)==2 and s.camera
+if '--' in sys.argv and '--no-render' in sys.argv[sys.argv.index('--')+1:]:
+    print('Saved and verified both view layers. Rendering skipped.')
+    sys.exit(0)
 s.render.resolution_percentage=100
 (OUT/'images').mkdir(exist_ok=True)
 s.render.filepath=str(OUT/'images/Silverville-1200.png')

@@ -4,6 +4,21 @@ import math as _m
 from bisect import bisect_right as _right
 
 
+# 供基础桥体和精修共用。里程从下层桥面西端算起，横距从道路中心算起。
+SPRING = 5.35
+BRACES = (.205, .34, .49, .64, .80)
+
+
+def station(length, t):
+    return SPRING + (length - 2*SPRING)*t
+
+
+def crown(point, length, half, t, side):
+    f = 4*t*(1-t)
+    z = 1.02 + (36.8 if side > 0 else 25.8)*f*(1-side*.43*(2*t-1))
+    return point(station(length, t), side*(half+.16-2.86*f*f), z)
+
+
 def _add(a, b, scale=1):
     return tuple(x + y * scale for x, y in zip(a, b))
 
@@ -105,13 +120,9 @@ def _flange(k, origin, axis):
 
 
 def _bracing(k, point, length, half):
-    def crown(t, side):
-        f = 4*t*(1-t)
-        z = .8 + (36.8 if side > 0 else 25.8)*f*(1-side*.43*(2*t-1))
-        return point(.95+(length-1.9)*t, side*(half-.29-2.41*f*f), z)
-
-    for t in (.205, .34, .49, .64, .80):
-        a, b, c = crown(t, -1), crown(t, 1), crown(t+.071, 1)
+    for t in BRACES:
+        a, b, c = (crown(point, length, half, u, side)
+                   for u, side in ((t, -1), (t, 1), (t+.071, 1)))
         main, tie = _unit(a, b), _unit(a, c)
         # The two members diverge by as little as 17 degrees. Keep the
         # southern splice past their fork, with a web in the actual V plane.
@@ -129,6 +140,20 @@ def _bracing(k, point, length, half):
                        .132, '#db7438', n=12, tier=2)
 
 
+def _pin_heads(k, point, length, half, side):
+    # The exposed face of the 1.10 m bearing plate is 830 mm outboard.
+    for t in (0, 1):
+        x, y, z = crown(point, length, half, t, side)
+        s = station(length, t)
+        axis = _unit(point(s, 0, 0), point(s, side, 0))
+        along = (axis[1], -axis[0], 0)
+        for i in range(12):
+            angle = _m.tau*i/12
+            p = _add((x, y, z+.47*_m.sin(angle)), along, .47*_m.cos(angle))
+            k.beam(_add(p, axis, .82), _add(p, axis, .851), .045, 'iron', n=12, tier=1)
+            k.beam(_add(p, axis, .845), _add(p, axis, .896), .033, 'steel', n=6, tier=2)
+
+
 def _scupper(k, point, knots, half, side, s):
     # Follow the chord of the extruded fascia, including its mitred end.
     i = _right(knots, s)-1
@@ -140,7 +165,7 @@ def _scupper(k, point, knots, half, side, s):
     angle = _m.atan2(u[1], u[0])
 
     def p(x, y, z):
-        return (*_add(_add(root, u, x), v, y)[:2], z)
+        return (*_add(_add(root, u, x), v, y)[:2], root[2]+z)
 
     # Existing fascia is solid. Dark backing behind the removable strainer,
     # open trough falling 60 mm, and a turned drip clear of the light below.
@@ -163,10 +188,10 @@ def _scupper(k, point, knots, half, side, s):
 
 def _parapet(k, point, length, half, side):
     n = _m.ceil(length/2.32)
-    seats = [.95+(length-1.9)*j/20 for j in range(21)]
+    seats = [station(length, j/20) for j in range(1, 20)]
     for j in range(1, n):
         s = length*j/n
-        if min(abs(s-t) for t in seats) < .38:
+        if min(abs(s-t) for t in seats) < .38 or min(abs(s-t) for t in (SPRING, length-SPRING)) < 1.65:
             continue
 
         def p(x, inward, z):
@@ -200,7 +225,7 @@ def _parapet(k, point, length, half, side):
 def _lamp(k, point, s, half, side):
     # Coordinates relative to the foot of the battered mast, y towards road.
     def p(x, y, z):
-        return point(s+x, side*(half-.63-y), z)
+        return point(s+x, side*(half-1.43-y), z)
 
     ux, uy, _ = _unit(p(0, 0, 0), p(.1, 0, 0))
     angle = _m.atan2(uy, ux)
@@ -269,10 +294,17 @@ def _lamp(k, point, s, half, side):
 def build(k):
     if k.code != 'T2':
         return
-    point, knots, half = _alignment(k.plan)
+    base, knots, half = _alignment(k.plan)
+    bridge = k.plan.get('riverfront', {}).get('bridges', {}).get('T2', {})
+    rise = bridge.get('deckRise', 6.96)
+
+    def point(s, v, z):
+        return base(s, v, z+rise)
+
     length = knots[-1]
     _bracing(k, point, length, half)
     for side in (-1, 1):
+        _pin_heads(k, point, length, half, side)
         _parapet(k, point, length, half, side)
         for i in range(4):
             _lamp(k, point, length*(i+.52)/4, half, side)

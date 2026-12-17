@@ -62,7 +62,8 @@ class Batch:
     finish: np.ndarray
 
 
-def batches(raw):
+def batches(raw, protected=None):
+    groups = {}
     pos = 0
     seen = set()
     while pos < len(raw):
@@ -82,11 +83,20 @@ def batches(raw):
         require(faces.max() < n, f'Invalid vertex index in {name}')
         finish = codes[faces]
         require((finish == finish[:, :1]).all(), f'Mixed triangle finishes in {name}')
+        if protected is not None and name.startswith(('Trackside | Noise screens',
+                                                       'Silverville | Silver Creek crossings')):
+            key = name + ('/glass' if info['glass'] else '/opaque')
+            require(not info['surface'] and not info['baked'] and key not in groups,
+                    f'Duplicate or invalid transport batch {key}')
+            require(np.all((codes == 24) == bool(info['glass'])), f'Unexpected glazing in {key}')
+            groups[key] = [count, digest(xyz[faces].tobytes())]
         if info['glass'] or info['surface']:
             continue
         require(name not in seen, f'Duplicate opaque batch {name}')
         seen.add(name)
         yield Batch(name, xyz, rgba, faces, finish[:, 0])
+    if protected is not None:
+        require(groups == protected, 'Bridge or noise screen geometry mismatch')
 
 
 def encode(batch, labels, tags):
@@ -96,11 +106,7 @@ def encode(batch, labels, tags):
     vertex[f.ravel()] = labels.repeat(3)
     require((vertex[f] == labels[:, None]).all(), f'Shared vertex conflict in {batch.name}')
     keep = labels >= 0
-    grass = (batch.finish == 19) & keep
-    if grass.any():
-        require(batch.name == 'industry' and grass.sum() == 232 and
-                all(tags[i] == 'E3' for i in labels[grass]),
-                f'Grass outside digester domes in {batch.name}')
+    require(not (batch.finish[keep] == 19).any(), f'Grass selected in {batch.name}')
     require(not np.isin(batch.finish[keep], [1,2,3,6,17,18,20,21,22,23,24]).any(),
             f'Ground, planting, sign or glazing selected in {batch.name}')
     require(not batch.rgba[f[keep], 3].any(), f'Emissive face selected in {batch.name}')

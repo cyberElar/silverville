@@ -1,4 +1,5 @@
 import {build} from 'esbuild';
+import {currentComparison} from '../riverfront/compare/compose.mjs';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {gunzipSync,gzipSync} from 'node:zlib';
@@ -68,6 +69,7 @@ const compile = entry=>build({entryPoints:[entry],bundle:true,minify:true,write:
 if(blocks.length!==348)throw Error('The street model needs the matching 348-address atlas.');
 const result=await compile('live/main.js');
 const paper=board;
+const comparison=currentComparison(routes,Buffer.from(paper));
 const json = value => JSON.stringify(value).replaceAll('<','\\u003c');
 const resources=await Promise.all(['assets/closeup/surfaces.gz','assets/pbr/rooms.jpg','assets/pbr/press.png','assets/closeup/items.gz','assets/closeup/contact.jpg','assets/closeup/wetlands.gz']
   .map(async(path,i)=>'<script type="application/octet-stream" id="'+['surfaceData','roomData','pressData','itemData','contactImage','wetlandData'][i]+
@@ -77,6 +79,7 @@ const studio = resources.join('')+
   '<script id="detailSpots" type="application/json">'+json(spots)+'</script>'+
   '<script id="useData" type="application/octet-stream">'+faceData.toString('base64')+'</script>'+'<script id="surveyData" type="application/json">'+
   json({blocks,categories,zones,strips,traffic,photos})+'</script>'+
+  '<script id="riverfrontData" type="application/json">'+json(comparison)+'</script>'+
   '<script id="paperData" type="application/json">'+json(paper)+'</script>';
 const html = template
   .replace('水面倒影','水面与湿路倒影')
@@ -88,4 +91,5 @@ const html = template
   .replace('<script>/* APPLICATION */',()=>studio+'<script>'+result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'))
   .replace('</html>',()=>'<!-- Three.js license\n'+license+'-->\n</html>');
 await writeFile(process.argv[2]||'Silverville-3D.html',html);
+if(!process.argv[2])await writeFile('output/Silverville-Riverfront.html',comparison);
 console.log('Silverville-3D.html',Buffer.byteLength(html),'bytes');

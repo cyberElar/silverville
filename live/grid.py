@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "tmp" / "live"
 sys.path.insert(0, str(ROOT / "tmp" / "live-py"))
 
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
 from shapely.ops import substring
 
 
@@ -51,13 +51,16 @@ def network(plan):
     def industry(x, z):
         return site(factory, x, z)
 
-    # Middle turbine base, centre PV rack, west digester and CHP engine hall.
+    # E3 is a separate downstream site, not a local offset on the CHP plot.
+    plant = plan["riverfront"]["nuclear"]
+    assert plant["id"] == "E3" and plant["road"] == "east bank"
+    nuclear = plant["x"], plant["y"]
     wind, solar = utility(0, -22), utility(-12.4, 9.7)
-    bio, gas = industry(-29, -18.5), industry(20, -13.35)
+    gas = industry(20, -13.35)
     sources = [
         marker("E1", "Wind", wind),
         marker("E2", "Solar PV", solar),
-        marker("E3", "Biogas", bio),
+        marker("E3", "Nuclear microreactor", nuclear),
         marker("E4", "Natural gas CHP", gas),
     ]
 
@@ -71,7 +74,8 @@ def network(plan):
     junction = east.intersection(arch).coords[0]
     clinic_turn = east.intersection(clinic).coords[0]
     hospital = project(clinic, site(sites["hospital"], 0, 0))
-    downtown = arch.intersection(roads["east bank"]).coords[0]
+    bank = roads[plant["road"]]
+    downtown = arch.intersection(bank).coords[0]
     west_turn = arch.intersection(west).coords[0]
     homes = west.intersection(school).coords[0]
     campus = project(school, site(sites["campus"], 0, 0))
@@ -93,11 +97,11 @@ def network(plan):
                 coords.append(xy(p))
         lines.append(dict(kind=kind, pts=coords))
 
-    # The factory's two supplies leave through the service lane. Both
-    # campuses share the modelled transformer yard on the utility plot.
+    # E3 joins G5 on the east bank and shares G5–G3–G1 with the existing
+    # network. Only the gas plant uses the industrial tie at G2.
     connect("source", wind, utility(0, -12.5), utility(30, -12.5), sub)
     connect("source", solar, utility(-12.4, 16), utility(17.5, 16), sub)
-    connect("source", bio, industry(-40.5, -18.5), gate)
+    connect("source", nuclear, *along(bank, nuclear, downtown))
     connect("source", gas, industry(1.5, -13.35), industry(1.5, .45), gate)
     connect("source", gate, utility(41, -34.5), utility(41, 15.2), sub)
     connect("trunk", sub, entry, *along(east, main, junction))
@@ -117,6 +121,9 @@ def verify(plan, grid):
     water = Polygon([(x, y) for x, y, _ in plan["river"]] +
                     [(x, y) for _, y, x in reversed(plan["river"])])
     roads = {r["name"]: LineString(r["points"]) for r in plan["roads"]}
+    plant = plan["riverfront"]["nuclear"]
+    assert points["E3"] == tuple(xy((plant["x"], plant["y"])))
+    assert points["E3"][1] < 0 < points["G1"][1]
     span = roads["arch"].intersection(water)
     crossings = []
     for line in grid["lines"]:
@@ -125,12 +132,29 @@ def verify(plan, grid):
         a, b = route.coords[0], route.coords[-1]
         graph[a].add(b)
         graph[b].add(a)
+        if points["E3"] in (a, b):
+            assert line["kind"] == "source" and (a, b) == (points["E3"], points["G5"])
+            bank = roads["east bank"]
+            street = substring(bank, bank.project(Point(a)), bank.project(Point(b)))
+            assert LineString(route.coords[1:]).hausdorff_distance(street) < .5
         if route.intersects(water):
             crossing = water.intersection(route)
             assert line["kind"] == "trunk" and crossing.geom_type == "LineString"
             assert crossing.hausdorff_distance(span) < .5
             crossings.append(crossing)
     assert len(crossings) == 1
+    assert points["G3"] in graph[points["G5"]] and points["G1"] in graph[points["G3"]]
+    # Lot dimensions already include scale. Check the final polylines against
+    # rotated footprints, allowing connections inside the two original yards.
+    lines = MultiLineString([line["pts"] for line in grid["lines"]])
+    for i, lot in enumerate(plan["lots"]):
+        if lot["type"] in ("utility", "industry"):
+            continue
+        c, s = cos(lot["a"]), sin(lot["a"])
+        w, d = lot["w"]/2, lot["d"]/2
+        footprint = Polygon([(lot["x"] + u*c - v*s, lot["y"] + u*s + v*c)
+                             for u, v in ((-w,-d), (w,-d), (w,d), (-w,d))])
+        assert lines.disjoint(footprint), f"Grid crosses lots[{i}]"
     assert all(len(graph[points[p["id"]]]) == 1 for p in grid["sources"])
     visited, todo = set(), [points["G1"]]
     while todo:

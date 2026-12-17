@@ -50,10 +50,10 @@ async function run(){
   const table=$('surveyData')?JSON.parse($('surveyData').textContent):null;
   if(faceData&&surfaces&&table)surfaces.uses=assignBuildingUses(objects,model,table,JSON.parse(new TextDecoder().decode(faceData)).batches);
   if(detailData&&surfaces)surfaces.details=readDetails(detailData);
-  const {scene,camera,renderer,materials,setTime,setSun,quality,resize,draw,setUses,details}=renderSystem(canvas,objects,model,surfaces);
+  const {scene,camera,renderer,materials,setTime,setSun,setFog,quality,resize,draw,setUses,details}=renderSystem(canvas,objects,model,surfaces);
   await paint(66,'放置车辆、列车和行人…');
   const sim=simulation(scene,objects.filter(q=>q.kind===1),model.motion,materials);
-  const sound=soundscape();
+  const sound=soundscape(model.railScreens,model.rail);
   const map=mapLayer($('radar'),model);
   let mode=0,t=6,dirty=true,clock=1,paused=false,step=1,volume=false,tier=innerWidth<=650?0:1;
   const rate=[.5,1,2,4],labels=[];
@@ -166,6 +166,11 @@ async function run(){
   on('hide',hide);on('reveal',hide);on('full',full);
   forAll('[data-go]',b=>b.onclick=()=>choose(Number(b.dataset.go)));
   forAll('[data-light]',b=>b.onclick=()=>light(Number(b.dataset.light)));
+  forAll('[data-fog]',b=>b.onclick=()=>{
+    setFog(b.dataset.fog);
+    forAll('[data-fog]',item=>item.setAttribute('aria-pressed',item===b));
+    dirty=true;
+  });
   forAll('[data-tier]',b=>b.onclick=()=>{
     autoTier=false;
     tier=Number(b.dataset.tier);
@@ -220,6 +225,7 @@ async function run(){
   hub = table ? studio({
     table,setUses,details,
     model, scene, camera, rig, light, setSun, timeOfDay:()=>clock,
+    seek:seconds=>{t=seconds;then=0;dirty=true},
     invalidate:()=>dirty=true, refresh:()=>{resize();dirty=true}
   }) : null;
   await paint(88,'调整镜头和日落光线…');
@@ -251,7 +257,7 @@ async function run(){
     if(!stamp)stamp=now;
     const startDraw=performance.now();
     sim.update(t,camera,tier);
-    draw(t,sim,force);dirty=false;lastDraw=now;
+    draw(t,sim,force);hub?.drawGuide();dirty=false;lastDraw=now;
     if(now-lastMap>100||force){
       if(!$('hud').hidden&&!hub?.survey)drawMap();
       lastMap=now;

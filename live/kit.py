@@ -1,6 +1,7 @@
 """Classroom build kit. Vector map and nine physical transfer sheets. No raster map rescaling."""
 from pathlib import Path
-import json,sys,math,collections,random
+import json,math
+from tempfile import TemporaryDirectory
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.units import mm
@@ -8,9 +9,9 @@ from reportlab.pdfbase import pdfmetrics as fm
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.pagesizes import A4,landscape
 from reportlab.pdfbase.pdfmetrics import stringWidth as tw
-from reportlab.lib.utils import simpleSplit
-from reportlab.pdfbase.ttfonts import TTFont
 from pypdf import PdfReader
+from shapely.geometry import LineString,Polygon
+from shapely.ops import substring
 root=Path(__file__).resolve().parents[1]
 tmp=root/'tmp/live'
 for key,font in [('CN','msyh.ttc'),('CB','msyhbd.ttc'),('R','arial.ttf'),('B','arialbd.ttf')]:
@@ -18,16 +19,36 @@ for key,font in [('CN','msyh.ttc'),('CB','msyhbd.ttc'),('R','arial.ttf'),('B','a
 def get(name):return json.loads((tmp/f'{name}.json').read_text(encoding='utf8'))
 plan,study,moves=get('plan'),get('study'),get('movement')
 lots=plan['lots'];home={h['index']:h for h in study['homes']}
-sites=study['sites'];site={s['id']:s for s in sites};grid=study['grid']
+site={s['id']:s.copy() for s in study['sites']};grid=study['grid']
+front=plan['riverfront'];plant=front['nuclear']
+assert all(abs(plant[k]-site['E3'][k])<.01 for k in ('x','y')), 'Rebuild grid and study for E3'
+assert any(math.dist(link['pts'][0],(plant['x'],plant['y']))<.01 for link in grid['lines'])
+def pin(code,name,point):
+    x,y=point.coords[0]
+    tile='ABC'[int((615-y)//375)]+str(1+int((x+750)//500))
+    site.setdefault(code,dict(id=code,x=x,y=y,tile=tile))['en']=name
+# Match the Live bridge abutments, including the bend in each road.
+water=Polygon([(l,y) for l,y,r in plan['river']]+[(r,y) for l,y,r in reversed(plan['river'])])
+bridges={}
+for code,name,title in [('T2','arch','North double-decker'),('T5','south bridge','South double-decker')]:
+    spec=front['bridges'][code]
+    assert spec.get('road',name)==name and (spec['decks'],spec['lanesPerDeck'])==(2,4)
+    path=LineString(next(r['points'] for r in plan['roads'] if r['name']==name))
+    a,b=sorted(path.project(pt) for pt in path.intersection(water).boundary.geoms)
+    bridges[code]=substring(path,a-6,b+6)
+    pin(code,title,bridges[code].interpolate(.5,normalized=True))
+for farm in front['farms']:
+    pin(farm['id'],'Upstream farm',Polygon(farm['points']).centroid)
+sites=list(site.values())
 stats=study['stats']
 DARK='#153744';TEAL='#086c65';DIM='#486573';W='#ffffff';LINE='#c8d7d7';BG='#f1f6f5'
-INK={'C':'#185377','B':'#984b25','E':'#b45100','T':'#773f96','P':'#2f7146','S':'#9f5613','G':'#a83f28'}
+INK={'C':'#185377','B':'#984b25','E':'#b45100','T':'#773f96','P':'#2f7146','S':'#9f5613','G':'#a83f28','F':'#566a1c'}
 PAINT={'D':'#e9a568','R':'#bd5b48','A':'#526dab'}
 labels={'D':'Single-family','R':'Townhome','A':'Apartment block'}
 nrows=['A','B','C']
 names=[a+str(i+1) for a in nrows for i in range(3)]
 paper=root/'output/live/Silverville-Field-Kit.pdf'
-c=canvas.Canvas(str(paper),pagesize=landscape(A4),pageCompression=1,invariant=True)
+c=canvas.Canvas(None,pagesize=landscape(A4),pageCompression=1,invariant=True)
 c.setTitle('Silverville | River district • APES model and transfer plans')
 c.setAuthor('Silverville team • AI-assisted design study')
 def col(t):return HexColor(t)
@@ -83,6 +104,50 @@ def plot(points,color,width,dashed=None):
 def marker(x,y,s,r=3.05):
     circle(x,y,r,INK[s[0]],W,.36)
     txt(x,y-r*.268,s,r*2.12,'B',W,'c',r*1.58)
+def farmland(farm):
+    ring=[project(*v) for v in farm['points']]
+    poly(ring,'#e8ce82','#8e753c',.24)
+    a,b,d,e=ring
+    if math.dist(a,b)>math.dist(b,d):a,b,d,e=b,d,e,a
+    n=round(math.dist(a,b)/1.35)
+    for i in range(n):
+        t=(i+.5)/n
+        def at(u):return tuple(x+t*(y-x)+u*(z-x) for x,y,z in zip(a,b,e))
+        line(*at(.035),*at(.965),['#789840','#c19f31','#658c48'][i//3%3],.94)
+def bridge(code,span):
+    # At 1:2500 the decks coincide. Mark the four lanes on plan and show both
+    # levels in the sheet margin. Route colours sit outside the carriageway.
+    c.saveState();c.setLineCap(0)
+    plot(span.coords,DARK,6.8 if code=='T5' else 7.6)
+    plot(span.coords,'#eee6cd',6.2 if code=='T5' else 7.0)
+    plot(span.coords,'#475963',4.8)
+    plot(span.coords,'#ffdb74',.2)
+    for side in (-1,1):
+        plot(span.offset_curve(side*3).coords,W,.13,[1.4,1])
+        if code=='T2':
+            plot(span.offset_curve(side*7.65).coords,INK['T'] if side>0 else '#d45a13',
+                 .54,None if side>0 else [1.7,.85])
+    for t in (.24,.76):
+        a,b=[span.interpolate(t*span.length+i) for i in (-1,1)]
+        c.saveState();c.translate(*project(*span.interpolate(t,normalized=True).coords[0]))
+        c.rotate(math.degrees(math.atan2(b.y-a.y,b.x-a.x)))
+        for v in (.6,1.8):
+            for s in (-1,1):
+                line(s,v*s,-s*.4,v*s,W,.16)
+                poly([(-s*1.15,v*s),(-s*.28,v*s-.36),(-s*.28,v*s+.36)],W)
+        c.restoreState()
+    c.restoreState()
+def deck_key(code):
+    txt(221,57.5,code+'  双层车桥  /  每桥 8 条机动车道',8.2,'CB',DARK,fit=63)
+    for y,label in [(52.5,'上层'),(47.8,'下层')]:
+        txt(221,y,label,8,'CN',DIM)
+        box(230,y-.8,32,3.9,DARK)
+        for i in range(4):
+            x=234+i*8;s=-1 if i<2 else 1
+            line(x-1.9*s,y+1,x+1.2*s,y+1,W,.27)
+            poly([(x+2.2*s,y+1),(x+s*.7,y+1.9),(x+s*.7,y+.1)],W)
+            if i<3:line(x+4,y-.8,x+4,y+3.1,'#ffdb74' if i==1 else W,.2)
+        txt(264,y,'双向各 2 条',8,'CN',DIM)
 def plotmap():
     # One shared vector form means there is no rounding drift between sheets.
     c.beginForm('live',0,0,600,450);c.saveState()
@@ -98,6 +163,8 @@ def plotmap():
         plot(linepts,'#d4be86',2.56);plot(linepts,'#fff6c8',1.65)
     for rd in plan['roads']:plot(rd['points'],'#f9f7ef',.4*(rd['w']+2*rd['sw']))
     for rd in plan['roads']:plot(rd['points'],'#939f9e',.4*rd['w'])
+    if 'entrance' in plant:
+        plot([plant['entrance'],(plant['x'],plant['y'])],'#939f9e',.4*plant['driveWidth'])
     for rd in plan['roads'][:10]:plot(rd['points'],'#ffffff',.16,[1.9,2])
     for i in (2,4):plot(plan['roads'][i]['points'],'#7c3f97',.95)
     plot(plan['walkEnds'],'#ac8254',2.62);plot(plan['walkEnds'],'#f0cf94',1.88)
@@ -118,11 +185,18 @@ def plotmap():
             rect(x,y,w,d,a,['#c68357','#c68357','#65a5be','#65a5be','#f3ca6b','#f3ca6b','#f7b141','#d58b4f'][i],DARK,.31)
             for lx,ly,ww,dd in {2:[(0,13,26,19),(-29,6,18,16),(29,11,18,17)],
                     4:[(-20,14,32,14),(21,16,31,20)],5:[(-6,23,50,12),(0,-9,68,33)],
-                    6:[(0,22,69,4),(-12,-10,47,30)],7:[(-19,18,38,17),(20,13,31,10),(-19,-17,38,16)]}.get(i,[]):
+                    6:[(0,22,69,4),(-12,-10,47,30)],7:[(20,13,31,10),(-19,-17,38,16)]}.get(i,[]):
                 k=l['scale']*.4
                 rect(x+k*(lx*math.cos(a)-ly*math.sin(a)),y+k*(lx*math.sin(a)+ly*math.cos(a)),k*ww,k*dd,a,None,DARK,.19)
+            if i==6:
+                c.saveState();c.translate(x,y);c.rotate(math.degrees(a))
+                for u in range(5):
+                    for v in range(3):
+                        box(-14.32+u*3.82,-11.1+v*4.65,3.44,3.8,'#335990',W,.13)
+                c.restoreState()
         else:
             rect(x,y,w*.91,d*.91,a,'#d1d6cd','#a5b1aa',.13)
+    for farm in front['farms']:farmland(farm)
     for key,color in [('site','#68a170'),('pitch','#39834f'),('court','#16878e')]:
         x,y,w,d,a=study['park'][key]
         rect(*project(x,y),.4*w,.4*d,a,color,W,.24)
@@ -130,9 +204,23 @@ def plotmap():
         plot(link['pts'],'#fffbdc',1.17);plot(link['pts'],'#d45a13',.56,[1.7,.85])
     for node in grid['nodes']:
         circle(*project(node['x'],node['y']),1.55,'#b64b12',W,.24)
+    for code,span in bridges.items():bridge(code,span)
+    c.saveState();c.translate(*project(plant['x'],plant['y']));c.rotate(math.degrees(plant['a']))
+    rect(0,0,.4*plant['w'],.4*plant['d'],0,'#ffdb85',DARK,.26)
+    box(-4.8,-4.8,9.6,12,'#335990',W,.2)
+    box(-4.3,-7.68,8.6,2.88,'#eaa138',W,.2)
+    stroke(W,.19);c.translate(0,1.2)
+    for i in range(3):
+        c.ellipse(-3,-1.1,3,1.1);c.rotate(60)
+    circle(0,0,.48,'#ffdb74');c.restoreState()
     for s in sites:
         x,y=project(s['x'],s['y'])
-        marker(x,y,s['id'],2.22)
+        code=s['id']
+        dx,dy={'T2':(-3,10),'T5':(-2,-10),'E3':(12,-8),'E2':(-5,15)}.get(code,(0,0))
+        if dx or dy:
+            line(x,y,x+dx,y+dy,W,.62);line(x,y,x+dx,y+dy,INK[code[0]],.24)
+            circle(x,y,.49,INK[code[0]],W,.15)
+        marker(x+dx,y+dy,code,2.22)
     c.restoreState();c.endForm()
 def plan_view(x,y,zoom,dx=0,dy=0,w=200,h=150):
     c.saveState();path=c.beginPath();path.rect(x,y,w,h);c.clipPath(path,stroke=0)
@@ -150,7 +238,7 @@ def scale(x,y):
 def tally(name):
     return [sum(1 for e in home.values() if e['tile']==name and e['id'].startswith(k))for k in 'DRA']
 plotmap()
-page(1,'Silverville   银溪河谷','全城索引   /   右上地块   /   课堂模型')
+page(1,'Silverville   银溪河谷','精细城区   /   1:2500   /   600 × 450 mm   /   不与实体首期纸样混用')
 plan_view(12,29,1/3)
 for i in (1,2):
     c.setDash(1.2,1.55);line(12+i*200/3,29,12+i*200/3,179,DARK,.28)
@@ -161,7 +249,9 @@ for i,n in enumerate(names):
     txt(x+5,y-4.35,n,8,'B',W,'c')
 # Enlarged leader labels remain legible at one-third size.
 for code,caption,dx,dy in [
-    ('E1','E1–E2   G1',-12,-9),('E4','E3–E4   B3',13,0),
+    ('E1','E1',1,-10),('E2','E2',-8,7),('G1','G1',-10,-5),
+    ('E4','E4',9,5),('B3','B3',12,-6),('E3','E3',10,-6),
+    ('F1','F1',1,13),('F2','F2',9,5),('T5','T5',-5,-9),
     ('C1','C1–C3',12,7),('C4','C4',14,-8),
     ('T1','T1',-4,12),('T2','T2',-5,8),('T3','T3',2,-8),('T4','T4',-6,9),
     ('S1','S1–S2',-11,-6),('S3','S3',9,2),('P2','P2',0,-8),
@@ -176,7 +266,7 @@ for code,caption,dx,dy in [
 txt(12,21,'A row at top   /   Water flows down ↓     风向朝上 ↑     橙色虚线为配电示意，紫色实线为公交，灰色楼块为背景。',8.7,'CN',DIM)
 txt(220,174,'图例索引',12,'CB',DARK);txt(285,174,'底图页号',8,'CN',DIM,'r')
 for i,s in enumerate(sites):
-    y=165-6.45*i
+    y=165-5.88*i
     marker(223,y+.78,s['id'],2.57);txt(228,y,s['en'],8.6,'R',DARK,fit=42)
     txt(285,y,f"{s['tile']}  /  {7+names.index(s['tile']):02}",8,'B',DIM,'r')
 done()
@@ -209,35 +299,37 @@ body(149,39,['复核位置和距离可查 Silverville-Housing.csv。坐标从底
 done()
 
 page(3,'四种能源如何接入城市','Power and mobility   /   设计示意，不代表已验证的供电能力')
-txt(12,174,'从 A3 能源区追踪至两岸',13,'CB')
+txt(12,174,'从东北 A3 和南端 C2 追踪至两岸',13,'CB')
 # White background and a much quieter base than the cutting sheets.
-x0,y0=12,34
-k=.147
-def diagram(x,y):return (x0+80+k*x,y0+33+k*y)
+def diagram(x,y):return (93.5+.106*x,93.5+.106*y)
 c.saveState();clip=c.beginPath();clip.rect(12,31,163,136);c.clipPath(clip,stroke=0)
 box(12,31,163,136,'#f0f4ef')
 for bank,f in [(plan['river'],'#97d5df'),(plan['island'],'#7cb178')]:
     poly([diagram(x,y)for x,y,z in bank]+[diagram(z,y)for x,y,z in reversed(bank)],f)
 for rd in plan['roads']:poly([diagram(x,y)for x,y in rd['points']],None,'#bdc9c8',1.2,False)
+for farm in front['farms']:
+    poly([diagram(*p) for p in farm['points']],'#acbb64',INK['F'],.24)
+txt(31,138,'F1 / F2   上游农田',8.8,'CB',INK['F'])
+line(29,139,25,139,INK['F'],.26)
 for link in grid['lines']:
     poly([diagram(*p) for p in link['pts']],None,'#fffdf2',1.87,False)
     poly([diagram(*p) for p in link['pts']],None,'#b64e16',.83,False)
 for i,s in enumerate(grid['sources']+grid['nodes']):
     x,y=diagram(s['x'],s['y']);circle(x,y,1.02,'#b64e16')
-    p={'E1':(143,157),'E2':(145,142),'E3':(161,156),'E4':(169,160),'G1':(137,133),'G2':(169,129),
-       'G3':(138,98),'G4':(141,53),'G5':(113,98),'G6':(59,49),'G7':(34,54)}[s['id']]
+    p={'E1':(146,134),'E2':(130,158),'E3':(117,42),'E4':(164,158),'G1':(121,142),'G2':(161,139),
+       'G3':(137,112),'G4':(136,74),'G5':(101,121),'G6':(75,60),'G7':(44,70)}[s['id']]
     line(x,y,*p,DARK,.26)
     marker(*p,s['id'],3.64)
-txt(18,157,'Wind ↑',10,'CB',DARK);txt(18,149,'Water ↓',10,'CB','#15677c')
-txt(18,138,'Upper bank',8.2,'B',TEAL)
-txt(23,124,'Station',8.7,'B',DIM);line(35,123,*diagram(-175,247),DIM,.23)
-txt(21,87,'Bus bridge',9,'B',DIM);line(42,86,*diagram(56,109),DIM,.22)
+txt(18,157,'Wind ↑     Water ↓',10,'CB',DARK)
+txt(23,121,'T2   北桥',9,'CB',DIM);line(40,122,*diagram(site['T2']['x'],site['T2']['y']),DIM,.22)
+txt(23,44,'T5   南桥',9,'CB',DIM);line(40,45,*diagram(site['T5']['x'],site['T5']['y']),DIM,.22)
+txt(123,41,'下游概念选址',9,'CB',INK['E'])
 c.restoreState()
 for i,(s,t) in enumerate([
     ('E1  Wind','用三台风机标出风能。风向可读，风速尚未给出。'),
     ('E2  Solar PV','蓝色倾斜阵列代表光伏，并接入同一座变电站。'),
-    ('E3  Biogas','消化罐对应生物质能，气体送到热电联产机组。'),
-    ('E4  Natural gas','另设天然气供给。展示时分开解释两种气源。')]):
+    ('E3  Nuclear microreactor','南端下游的微型核电概念选址，沿东岸接入 G5。'),
+    ('E4  Natural gas CHP','东北工业区保留天然气热电联产，经 G2 接入 G1。')]):
     y=171-i*18
     txt(183,y,s,11,'B','#a44b0d')
     txt(183,y-6.8,t,9.2,'CN',DARK,fit=100)
@@ -246,7 +338,7 @@ txt(183,95,'线路图例',11.5,'CB',TEAL)
 for j,(a,b) in enumerate([('G1 / G2','变电站与工业接入点'),('G3 / G4','东岸分支和医院附近'),('G5','市政区分支，电缆随拱桥过河'),('G6 / G7','西岸住宅区与学校附近')]):
     txt(183,86-j*7,a,9,'B',DARK);txt(204,86-j*7,b,9,'CN',DIM)
 txt(183,54,'汇报前需要核实',10.6,'CB',TEAL)
-body(183,46,['模型没有气象、负荷、燃料供应或成本实测数据。','不能据此声称自给、零排放或全年稳定供电。','确认老师允许的能源清单及汇报需要深讲的能源。'],size=9.3,w=100)
+body(183,46,['E3 选址仍需与公共供水部门和下游社区协调。','上游农田径流也会影响下游，需讨论水质监测。','模型未验证供电能力、排放量或选址安全性。'],size=9.3,w=100)
 txt(12,22,'图中仅示意主要连接，未绘制每户支线。风向、水流取自 Unit 6 课件第 12–13 页。',8.9,'CN',DIM)
 done()
 
@@ -254,12 +346,12 @@ page(4,'剪下标牌，按图定位','Cut-out labels   /   背面贴纸条或牙
 cards=[(s['id'],s['en'],s['tile'],INK[s['id'][0]])for s in sites]
 cards+=[('D','200 single-family homes','2–8 people per home',PAINT['D']),('R','100 townhomes','1–4 people per home',PAINT['R']),('A','300 apartments','6 buildings × 50 homes',PAINT['A'])]
 for i,(code,en,t,clr) in enumerate(cards):
-    x=12+55*(i%5);y=157-24.3*(i//5)
-    box(x,y,52.8,21.4,W,'#84999b',.18);box(x,y,2.2,21.4,clr)
-    txt(x+5,y+13.2,code,10.8,'B',DARK)
-    if i<22:txt(x+49,y+13.4,'Sheet '+t,7.2,'R',DIM,'r')
-    else:txt(x+49,y+13.1,t,7.4,'B',DARK,'r',37)
-    txt(x+5,y+4.7,en,10.4,'B',DARK,fit=46)
+    x=12+55*(i%5);y=161-20.5*(i//5)
+    box(x,y,52.8,18.6,W,'#84999b',.18);box(x,y,2.2,18.6,clr)
+    txt(x+5,y+11.6,code,10.8,'B',DARK)
+    if code in site:txt(x+49,y+11.8,('2 × 4 lanes    /    ' if code in bridges else '')+'Sheet '+t,7.2,'R',DIM,'r')
+    else:txt(x+49,y+11.5,t,7.4,'B',DARK,'r',37)
+    txt(x+5,y+4,en,10.4,'B',DARK,fit=46)
 for j in range(6):
     x=12+46*j
     box(x,36,43,18,W,DIM,.2)
@@ -285,8 +377,8 @@ body(151,165,[
     '联排用 3–4 mm 宽的长条，按红格分户画门和屋脊，每组不超过 5 户。',
     '公寓用 6 个同类纸盒，每个约 10 × 8 × 14 mm，画 10 层窗带。',
     '办公楼和车站可用叠纸盒。量图后再裁，楼高可按需要示意性放大。',
-    '球场画出边线和球门，绿地种树。用弯曲卡纸和棉线做拱桥。',
-    '风机用纸管和叶片，光伏用网格纸，沼气用圆筒，燃气机组用纸盒。',
+    'T2、T5 各叠两层卡纸，每层双向各 2 条机动车道，每桥共 8 条。',
+    '河心岛步行桥和铁路另做。光伏用蓝网格纸，E3 用蓝顶纸盒。',
     '沿橙色线描电网，标明桥下电缆。最后装图例，检查耐搬运性。'
 ],size=9.65,step=6.3,w=133)
 line(12,119.3,285,119.3)
@@ -295,7 +387,7 @@ txt(285,111,'剪下以下三条，依次首尾相接。若采用 60 cm 主板，
 for j,(head,cols) in enumerate([
     ('SILVERVILLE',[('D   200 houses',PAINT['D']),('R   100 townhomes',PAINT['R']),('A   300 apartments',PAINT['A'])]),
     ('City map',[('C   Public services',INK['C']),('S   Schools',INK['S']),('B   Work & shops',INK['B'])]),
-    ('Connections',[('Transit',INK['T']),('Power',INK['E']),('Parks',INK['P']),('River','#3d99bd')])
+    ('Connections',[('Transit',INK['T']),('Power',INK['E']),('Parks',INK['P']),('River','#3d99bd'),('Farms',INK['F'])])
 ]):
     x=12;y=83-26*j
     box(x,y,150,20,W,DIM,.17)
@@ -309,8 +401,8 @@ for i,(name,dirn,cc) in enumerate([('Wind flow',1,TEAL),('Water flow',-1,'#14768
     line(x+27.5,78,x+27.5,98,cc,1.2)
     y=98 if dirn==1 else 78
     poly([(x+27.5,y),(x+23,y-6*dirn),(x+32,y-6*dirn)],cc)
-txt(171,56,'右上地块的水流和风向',10,'CB',TEAL)
-body(171,47,['剪下箭头，按总图方向摆放。水流朝下，风吹向上游。','把工厂放在图上方的下风侧。仍需解释河水污染的风险，','以及为何必须保护下游社区及河岸自然带。'],9.3,6.3,113)
+txt(171,56,'按河流方向定位',10,'CB',TEAL)
+body(171,47,['水流向南，风吹向北。西北上游 F1、F2 沿田垄上色。','东北保留风机、光伏和天然气，南端 C2 放 E3 概念模型。','球场画边线和球门，保留河心岛公园与滨河步道。'],9.3,6.3,113)
 done()
 page(6,'展示核对单','Part 2  /  15–20 min  /  PPT 或教育视频  /  60 分')
 txt(12,175,'按课件配套项目书第 3–4 页的顺序作答',11,'CB',TEAL)
@@ -380,19 +472,27 @@ for index,name in enumerate(names):
         txt(236,yy,f'{n} {item}',9,'CN',DIM)
     txt(221,86,f'合计 {D+R+50*A} 户',10,'CB')
     line(221,81,285,81)
-    txt(221,74,'本页标牌',10.4,'CB',TEAL)
+    txt(221,75,'本页标牌',10.4,'CB',TEAL)
     tags=[s['id'] for s in sites if s['tile']==name]
     if tags:
-        for j in range(0,len(tags),6):txt(221,66-6*(j//6),'   '.join(tags[j:j+6]),9.5,'B')
+        for j in range(0,len(tags),6):txt(221,69-5*(j//6),'   '.join(tags[j:j+6]),9.5,'B')
     else:txt(221,66,'按图连接道路和绿地',9,'CN',DIM)
-    txt(221,47,'先量校准尺，再粘贴',9.4,'CB',DARK)
+    for code in bridges:
+        if code in tags:deck_key(code)
+    if not any(code in tags for code in bridges):
+        txt(221,47,'先量校准尺，再粘贴',9.4,'CB',DARK)
     scale(221,38)
     txt(221,24,'地面比例为图上 1 mm 对应 2.5 m。',8.4,'CN',DIM,fit=63)
     done()
-c.save()
-test=PdfReader(str(paper))
-assert len(test.pages)==15
-assert all(abs(float(p.mediabox.width)/mm-297)<.05 for p in test.pages)
+# Validate before replacing the directory entry, even in a hard-linked build tree.
+with TemporaryDirectory(dir=paper.parent) as work:
+    proof=Path(work)/paper.name
+    proof.write_bytes(c.getpdfdata())
+    test=PdfReader(str(proof))
+    assert len(test.pages)==15
+    assert all(abs(float(p.mediabox.width)/mm-297)<.05 and
+               abs(float(p.mediabox.height)/mm-210)<.05 for p in test.pages)
+    proof.replace(paper)
 print('Generated',paper.name,paper.stat().st_size,len(test.pages),'A4 pages')
 
 

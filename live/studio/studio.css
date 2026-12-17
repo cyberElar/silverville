@@ -230,3 +230,26 @@ body:not([data-mode=plan]) #paintMode{display:none}
 html:lang(en) #options{width:258px}
 body:not(.surveying) #hud:has(#detailNav) #fps{top:calc(var(--m) + 116px)}
 @media(max-width:1050px){#detailNav{top:127px}body:not(.surveying) #hud:has(#detailNav) #fps{top:174px}}
+#routeDiagram{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+#routeDiagram canvas{display:block;width:100%;height:100%}
+#routeDiagram i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border:3px solid #132e39;box-shadow:0 0 0 2px #fff,0 3px 11px #0b273d99;border-radius:50%;background:#ffac41}
+#hud #routeDiagram>div{position:absolute;right:var(--m);top:calc(var(--m) + 65px);width:min(295px,27vw);padding:13px 16px 14px;pointer-events:none}
+#routeDiagram strong{display:block;font-size:14px;color:#8bffdc}
+#routeDiagram p{margin:5px 0 0;font-size:13px;line-height:1.5;color:#f5fbff}
+#detailNav #explainRoute{color:#ffde9d}
+#detailNav #explainRoute[aria-pressed=true]{background:#ffe2a2;color:#12313e}
+.pilot #routeDiagram,.surveying #routeDiagram,body:has(#options:not([hidden])) #routeDiagram>div{display:none}
+#riverDialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;margin:0;padding:0;background:var(--deep);color:var(--light);overflow:hidden;border-radius:0}
+#riverDialog iframe{display:block;width:100%;height:calc(100% - 46px);border:0;background:#f6f8f7}
+#riverActions,#riverActions>div{display:flex;align-items:center;gap:6px}
+#riverActions{justify-content:space-between;padding:0 var(--m);height:46px;overflow-x:auto}
+#riverActions>div>span{margin-right:6px;color:#acd2d6;font-size:12px;white-space:nowrap}
+#riverActions button{min-height:32px;font-size:13px;padding:7px 10px}
+#riverActions button[data-river-view]{background:#244552}
+#riverActions button:hover{background:#366371}
+#riverBack,#riverPlan,#riverCompare{color:var(--accent)}
+#riverCompare{margin-left:3px}
+body:not([data-mode=plan]) #riverPlan{display:none}
+#riverActions button{white-space:nowrap}
+@media(max-width:1530px){#riverActions>div>span{display:none}#riverActions button{padding-inline:7px;font-size:12px}}
+@media(max-width:1280px){#riverActions{padding-inline:9px}#riverActions>div{gap:4px}#riverPlan svg{display:none}#riverActions button{padding-inline:6px;font-size:11px}}

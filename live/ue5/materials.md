@@ -1,6 +1,6 @@
 # Closeup 静态材质导出
 
-本模块读取旧高模 `output/models/Silverville-Closeup.blend` 的内嵌图像与节点，不依赖原素材目录。入口为 `Materials(out_dir).get(mat, has_uv)`，输出稳定的 ASCII 材质名和 glTF 2.0 金属度／粗糙度材质描述。每个纹理引用先给出相对路径 `Textures/…`，交由同目录的 `gltf.py` 编制本文件的纹理索引。纹理按实际使用写出，重复内容共享文件。保留目录结构一起搬运。
+本模块读取滨河版 `output/models/Silverville-Closeup.blend` 的内嵌图像与节点，不依赖原素材目录。入口为 `Materials(out_dir).get(mat, has_uv)`，输出稳定的 ASCII 材质名和 glTF 2.0 金属度／粗糙度材质描述。每个纹理引用先给出相对路径 `Textures/…`，交由同目录的 `gltf.py` 编制本文件的纹理索引。纹理按实际使用写出，重复内容共享文件。请按本次 `manifest.json` 保留文件名和目录结构。源工程的 166 张内嵌图像经静态筛选、通道转换与去重后，对应 143 张共享贴图。
 
 ## 映射规则
 

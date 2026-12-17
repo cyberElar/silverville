@@ -6,6 +6,7 @@ import bpy
 
 from urban_utils import Urban, mat
 from quayside import replace_collection
+from riverfront.farms import build_farms
 
 
 def banks(y, river):
@@ -61,6 +62,7 @@ def floodplain(scene, data):
     fields=[meadow('Parcel '+str(i),code) for i,code in enumerate(
         ('687345','72843c','95814b','526d3e','867955','6c7c4b','83874f','6c6639'))]
     green=meadow('Sedge','5f7939')
+    grass=meadow('Flood meadow','687e48')
     clay=meadow('Silt','594d31')
     willow=[mat('Plain / willow '+v,v,.93) for v in ('344b32','465d2d','476547','59723b')]
     trunk=mat('Plain / poplar trunk','4a4436')
@@ -117,10 +119,12 @@ def floodplain(scene, data):
                     x1,z1=b[j]
                     if rng.random()<step/350:
                         batch[j]=rng.choice(fields)
-                    edge=green if j==0 else fields[4] if j==1 else batch[j]
+                    # Keep consuming the same random stream on both banks so
+                    # the groves, wet margins and backwaters never move.
+                    edge=green if j==0 else grass if y<1020 else fields[4] if j==1 else batch[j]
                     u.face([(x,y,z),(a[j+1][0],y,a[j+1][1]),
                             (b[j+1][0],y+step,b[j+1][1]),(x1,y+step,z1)][::side],edge)
-                    if j>=2 and j%3==0:
+                    if y>=1020 and j>=2 and j%3==0:
                         u.face([(x,y,z+.034),(x+3.2,y,z+.034),(x1+3.2,y+step,z1+.034),
                                 (x1,y+step,z1+.034)],lane)
                     if max(abs(x),abs(y))>4300:
@@ -164,7 +168,7 @@ def floodplain(scene, data):
                         grove(x+side*(r+2),y,.0,rng.uniform(.37,.89))
                     for t in (-1,1):
                         u.cyl(x+t*(r+.79),y,.56,2.7,1.29,1.08,rng.choice(willow),6)
-    # Orchard and hedgerow boundaries are separated from both riverbanks.
+    # Shelterbelts are separated from both riverbanks.
     for _ in range(175):
         side=rng.choice((-1,1))
         x=side*rng.uniform(175,2050)
@@ -180,6 +184,7 @@ def floodplain(scene, data):
         coords.uv.foreach_set('vector',[val for loop in mesh.loops for val in mesh.vertices[loop.vertex_index].co[:2]])
     result=u.finish()
     result.hide_viewport=True
+    build_farms(scene,data)
     # Keep a long atmospheric transition over level ground. This leaves
     # architecture at street distances and the HDR sky essentially untouched.
     fog=scene.world.mist_settings

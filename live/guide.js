@@ -1,19 +1,27 @@
 // Classroom atlas. Coordinates, sheet IDs and route lines come from the same
 // source as the nine printable tiles; only the rendering scale changes.
 export function atlas(model,visit,standalone=false,table=null){
-  const data=model.study;
+  const data={...model.study,sites:[...model.study.sites]};
+  const add=site=>{if(!data.sites.some(s=>s.id===site.id))data.sites.push(site)};
+  if(model.riverfront){
+    add({id:'T5',x:-78,y:-318,cn:'南双层桥',en:'South double-deck bridge',kind:'travel'});
+    for(const f of model.riverfront.farms){
+      const mid=i=>f.points.reduce((n,p)=>n+p[i],0)/f.points.length;
+      add({id:f.id,x:mid(0),y:mid(1),cn:'上游农田',en:'Upstream farm',kind:'nature'});
+    }
+  }
   const counts=data.stats;
   const groups=[
     ['home','住宅','600 户住宅','独栋每户可住 2–8 人，联排每户 1–4 人。每栋公寓 10 层，每层 5 套。白灰色楼块表示周围街区。'],
     ['services','社区','基本服务和学校','法院、市政厅和监狱共用市政广场。小学和初中分设两栋校舍，高中与运动场相邻。'],
-    ['energy','能源','四种能源与配电','橙色线路从能源区接入变电站，沿街布置，随拱桥过河。沼气与天然气是两种燃料。供电量尚未测算。'],
-    ['travel','交通','公交和步行','两条公交线路各设 5 对站点。按地块中心沿模型路网到最近公交站计算，'+counts.access400+' 户在 400 m 内，500 m 内为 '+counts.access500+' 户。'],
-    ['nature','生态','河岸与公园','银溪向南流经开阔平原。两岸保留草甸、湿地和林带，河心岛设步道，东岸有足球场和篮球半场。']
+    ['energy','能源','四种能源与配电','风电、光伏、微型核电和天然气接入 G1 变电站。南端下游的 E3 沿东岸接线，西岸线路经北拱桥过河。E3 仅为概念选址，需与供水部门和下游社区协调。供电量尚未测算。'],
+    ['travel','交通','公交和步行','两桥上下各 4 车道，四端接地。两条公交线各有 5 对站点。按地块中心沿模型路网到最近公交站计算，'+counts.access400+' 户在 400 m 内，500 m 内为 '+counts.access500+' 户。'],
+    ['nature','生态','河岸与公园','银溪自北向南。上游分布 F1、F2 两块农田，南端下游为 E3。两岸保留公共步道、草甸和湿地。']
   ];
   const $=id=>document.getElementById(id);
   const atlas=$('atlas'),map=$('guideMap'),label=$('guideTags'),list=$('guideList');
   let category=standalone?3:0,focus=null,hover=null,metric=false;
-  const colors={D:'#dd8e35',R:'#b74c46',A:'#415eaa',S:'#986012',C:'#205476',P:'#18664e',E:'#ac500d',G:'#9d431b',B:'#8b5128',T:'#72518e'};
+  const colors={F:'#805d15',D:'#dd8e35',R:'#b74c46',A:'#415eaa',S:'#986012',C:'#205476',P:'#18664e',E:'#ac500d',G:'#9d431b',B:'#8b5128',T:'#72518e'};
   // Match the merged viewer's directory while retaining standalone colours.
   const ids=new Map(table?.blocks.map(b=>[b.id,b.key]));
   const palette=new Map(table?.categories.map(c=>[c.key,c.color]));
@@ -53,6 +61,17 @@ export function atlas(model,visit,standalone=false,table=null){
       g.restore()
     };
     for(const [i,l]of model.lots.entries())lot(l,i<8?['#c58d64','#cd9168','#6fa6c2','#709ebb','#eec372','#eec372','#eda443','#e39e4a'][i]:'#c6cfc7');
+    if(model.riverfront){
+      if(category===2||category===4)lot(model.riverfront.nuclear,'#eda443','#ac500d');
+      for(const f of model.riverfront.farms){
+        g.fillStyle='#d5ba73';g.strokeStyle='#876724';g.lineWidth=1.6;
+        g.beginPath();for(const [x,y]of f.points)g.lineTo(x,y);g.closePath();g.fill();g.stroke();
+      }
+      if(category===3)for(const arm of Object.values(model.riverfront.approaches?.arms||{})){
+        line(arm.line.map(r=>r.slice(1,3)),'#58707e',11);
+        line(arm.line.map(r=>r.slice(1,3)),'#ffffff',1.7,[9,6]);
+      }
+    }
     for(const [j,key]of ['site','pitch','court'].entries()){
       const [x,y,w,d,a]=data.park[key];lot({x,y,w,d,a},['#6aa670','#417f54','#288987'][j])
     }
@@ -92,7 +111,7 @@ export function atlas(model,visit,standalone=false,table=null){
     labels.forEach(m=>{
       const btn=document.createElement('button');
       const x=k*(m.x+750),y=k*(615-m.y);
-      const delta={E1:[-33,6],E2:[-12,-28],E3:[20,15],E4:[36,-18],G1:[-60,31],C1:[38,0],C2:[22,-25],C3:[14,26],C4:[19,4],S1:[22,7],S2:[-23,-14],B3:[6,14],P2:[14,6]}[m.id]||[0,0];
+      const delta={E1:[-33,6],E2:[-12,-28],F1:[-14,-22],F2:[27,18],E3:[20,15],E4:[36,-18],G1:[-60,31],C1:[38,0],C2:[22,-25],C3:[14,26],C4:[19,4],S1:[22,7],S2:[-23,-14],B3:[6,14],P2:[14,6]}[m.id]||[0,0];
       const X=Math.max(17,Math.min(w-17,x+delta[0])),Y=Math.max(15,Math.min(h-14,y+delta[1]));
       const c=colorFor(m.id);
       g.beginPath();g.moveTo(X,Y);g.lineTo(x,y);g.strokeStyle=c;g.lineWidth=1.8;g.stroke();
