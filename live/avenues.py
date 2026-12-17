@@ -149,7 +149,7 @@ def _amenity(m, palette, frame, bike):
     m.box(*axle(.30,1.072),.046,.49,.043,steel,yaw)
 
 
-def build_avenues(data):
+def build_avenues(data, amenities=None):
     m = Urban('Avenues • road paint, luminaires and furniture')
     chalk = mat('Street / White paint','f3f2ec',.84)
     ivory = mat('Street / Ivory divider','f5dda0',.78)
@@ -318,7 +318,11 @@ def build_avenues(data):
             frame = site(road,s+d,side,road.sw-.50,2.55)
             if frame:
                 x,y,nx,ny = frame
-                _amenity(m,(steel,wood,brass,turquoise,tire),(x,y,nx*side,ny*side),bike)
+                frame=(x,y,nx*side,ny*side)
+                if amenities:
+                    amenities(m,frame,bike,index)
+                else:
+                    _amenity(m,(steel,wood,brass,turquoise,tire),frame,bike)
                 reserved[road].append((s+d-3.,s+d+3.))
                 break
     return m.finish()

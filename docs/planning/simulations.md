@@ -1,5 +1,7 @@
 # 银溪河谷的规划取舍与模拟｜Design & Simulations
 
+> **首期更新**　实体和教学模拟以 [1∶1200 互动沙盘](../../Silverville-A2.html)、[承载力试算](../../Silverville-Capacity.html) 与 [案例和协商表](../../output/pdf/Silverville-Capacity.pdf) 为准。首期 E3 为临水微型核电，四种电源均在板内。下文保留原漫游和早期研究的测量口径，站距、光伏面积和区外供电假设不能直接套用。
+
 **设计提案，待小组确认｜Proposal for team review**
 
 用一次热天放学后的出行检验城市。学生从东岸 A06 出门，去 S3 高中或 C4 医院，再与西岸的银溪站 T1 联系起来。每次换方案，都要能说出谁受益、谁仍不便、付出什么代价。 / Follow an east-bank resident on a hot afternoon. Compare trips from A06 to the high school, hospital and station. Identify who benefits, who still faces barriers and what each option costs.

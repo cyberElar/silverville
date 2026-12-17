@@ -97,7 +97,7 @@ def compute():
         'max':round(max(h['access']for h in homes),1)}}
     (folder/'study.json').write_text(json.dumps(study,ensure_ascii=False,separators=(',',':')),encoding='utf8')
     print(study['stats'],len(markers),'map labels')
-    with (root/'Silverville-Housing.csv').open('w',encoding='utf-8-sig',newline='') as f:
+    with (root/'output/live/Silverville-Housing.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f)
         w.writerow(['ID','Type','Units','Sheet','Centre X from left (mm)','Centre Y from top (mm)','Lot width (mm)','Lot depth (mm)','Angle counterclockwise (deg)','Model route to bus stop (m)'])
         for entry in homes:

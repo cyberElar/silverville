@@ -50,7 +50,7 @@ test('print plan and nine adjacent tiles use current order',()=>{
   assert.equal(html.match(/<article>/g).length,11);
 });
 test('embedded city includes indexed, compressed geometry',()=>{
-  const file=readFileSync('Silverville.html','utf8');
+  const file=readFileSync('output/legacy/Silverville.html','utf8');
   const b=gunzipSync(Buffer.from(file.match(/id="metro">([^<]+)</)[1],'base64'));
   let p=0,total=0;
   while(p<b.length){const n=b.readUInt32LE(p),t=b.readUInt32LE(p+4);total+=t;p+=8+10*n+12*t}

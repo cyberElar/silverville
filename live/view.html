@@ -2,20 +2,20 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>Silverville Live · 银溪河谷</title>
+<title>Silverville Live · 银溪平原</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#142733"><link rel="icon" href="data:,">
 <style>/* STYLE */</style>
 </head>
 <body>
-<canvas id="scene" tabindex="0" aria-label="银溪河谷三维城市。单击画面进入鼠标视角，按 Esc 释放。WASD 移动，双击空格切换飞行和步行。"></canvas>
+<canvas id="scene" tabindex="0" aria-label="银溪平原三维城市。单击画面进入鼠标视角，按 Esc 释放。WASD 移动，双击空格切换飞行和步行。"></canvas>
 <div id="reticle" hidden aria-hidden="true"></div>
 <div id="releaseTip" hidden><span id="pilotMode">飞行</span>　·　Esc 释放鼠标</div>
 <div id="hud">
 <header>
 <div class="signature">
 <svg viewBox="0 0 46 46" width="41" height="41" aria-hidden="true"><path d="M7 24 21 5h10l-9 11H37l-4 5H13L4 32H0z" fill="#fff"/><path fill="#6ee4bd" d="M37 23h8L26 42H14l9-11H9l4-5h20l-4 5z"/></svg>
-<div><div class="word">Silverville</div><div class="subtitle"><i></i><span id="location">银溪河谷</span></div></div>
+<div><div class="word">Silverville</div><div class="subtitle"><i></i><span id="location">银溪平原</span></div></div>
 </div>
 <nav class="tools glass" aria-label="显示设置">
 <button id="study" data-icon="map" aria-label="项目图例" title="项目图例 (G)"><span>项目图例</span></button>
@@ -48,7 +48,7 @@
 </div>
 </div>
 <nav id="views" aria-label="选择观察点" class="glass">
-<button data-go="0" data-icon="valley" aria-pressed="true">全景</button>
+<button data-go="0" data-icon="plain" aria-pressed="true">全景</button>
 <button data-go="1" data-icon="walk">河心岛</button>
 <button data-go="2" data-icon="bus">公交</button>
 <button data-go="3" data-icon="train">城铁</button>
@@ -95,7 +95,7 @@
 <p>这是一份城市设计演示，交通按编排的时刻表运行。需要实体制作尺寸时，请使用原版课堂沙盘。</p>
 </dialog>
 <div id="loading">
-<div class="word">Silverville</div><progress max="100" value="8"></progress><p id="loadingText">正在加载河谷和街道…</p>
+<div class="word">Silverville</div><progress max="100" value="8"></progress><p id="loadingText">正在加载平原和街道…</p>
 </div>
 <script id="meshData" type="application/octet-stream">@@MESH@@</script>
 <script id="routes" type="application/octet-stream">@@ROUTES@@</script>

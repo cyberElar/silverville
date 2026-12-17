@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "sourceSHA256": "91cc3c858cc1cfcdc3567614905b3dc827213df5eb908ca2b8900deaef8504de",
+  "frame": 121,
+  "sourceTransforms": 12090,
+  "maxMatrixError": 0.0,
+  "byRole": {
+    "ground": 4,
+    "water": 2,
+    "roads": 5,
+    "riverbanks": 3,
+    "connections": 2,
+    "parks": 2,
+    "landmarks": 8,
+    "rotors": 3,
+    "furniture": 213,
+    "shelters": 20,
+    "visitors": 28,
+    "park_fixtures": 42,
+    "displays": 184,
+    "greenery": 5370,
+    "woodland": 6202,
+    "habitat": 2
+  },
+  "geometrySamples": {
+    "residential": {
+      "verticesSampled": 256,
+      "largestDistanceM": 7.62939453125e-06,
+      "maxBoundsErrorM": 0.0
+    },
+    "commercial": {
+      "verticesSampled": 256,
+      "largestDistanceM": 1.0789593218788873e-05,
+      "maxBoundsErrorM": 0.0
+    },
+    "connections": {
+      "verticesSampled": 256,
+      "largestDistanceM": 0.0,
+      "maxBoundsErrorM": 0.0
+    },
+    "riverbanks": {
+      "verticesSampled": 256,
+      "largestDistanceM": 0.0,
+      "maxBoundsErrorM": 0.0
+    },
+    "roads": {
+      "verticesSampled": 256,
+      "largestDistanceM": 0.0,
+      "maxBoundsErrorM": 0.0
+    },
+    "water": {
+      "verticesSampled": 256,
+      "largestDistanceM": 0.0,
+      "maxBoundsErrorM": 0.0
+    },
+    "avenues": {
+      "verticesSampled": 256,
+      "largestDistanceM": 2.1579186437577746e-05,
+      "maxBoundsErrorM": 0.0
+    }
+  },
+  "instanceRows": 12059,
+  "unit": "metres"
+}

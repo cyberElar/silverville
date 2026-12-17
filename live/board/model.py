@@ -56,7 +56,7 @@ areas = {
     "B3": ("industry", -38, 0, -28, -4),
 }
 whole = {"B1": "market", "B2": "office", "C4": "hospital"}
-with bpy.data.libraries.load(str(ROOT / "Silverville.blend"), link=False) as (source, dest):
+with bpy.data.libraries.load(str(ROOT / "output/models/Silverville.blend"), link=False) as (source, dest):
     dest.objects = sorted({region[0] for region in areas.values()} | set(whole.values()))
 original = {o.name: o for o in dest.objects}
 
@@ -339,4 +339,4 @@ for screen in bpy.data.screens:
 bpy.context.preferences.filepaths.save_version = 0
 scene.render.filepath = "//Silverville-A2-preview"
 print("Verified matching address pairs:", len(models), flush=True)
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "Silverville-A2.blend"), compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "output/models/Silverville-A2.blend"), compress=True)

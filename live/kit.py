@@ -26,7 +26,7 @@ PAINT={'D':'#e9a568','R':'#bd5b48','A':'#526dab'}
 labels={'D':'Single-family','R':'Townhome','A':'Apartment block'}
 nrows=['A','B','C']
 names=[a+str(i+1) for a in nrows for i in range(3)]
-paper=root/'Silverville-Field-Kit.pdf'
+paper=root/'output/live/Silverville-Field-Kit.pdf'
 c=canvas.Canvas(str(paper),pagesize=landscape(A4),pageCompression=1,invariant=True)
 c.setTitle('Silverville | River district • APES model and transfer plans')
 c.setAuthor('Silverville team • AI-assisted design study')

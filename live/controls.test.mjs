@@ -5,7 +5,7 @@ import {gunzipSync} from 'node:zlib';
 import * as T from 'three';
 import {landSurvey,movement} from './firstperson.js';
 import {cameraRig} from './cameras.js';
-const source=readFileSync('Silverville-Live.html','utf8');
+const source=readFileSync('output/live/Silverville-Live.html','utf8');
 const payload=JSON.parse(gunzipSync(Buffer.from(source.match(/id="routes"[^>]*>([^<]+)/)[1],'base64')));
 
 test('bridge is walkable, open river and buildings are not',()=>{

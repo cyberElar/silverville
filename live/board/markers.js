@@ -1,4 +1,6 @@
+import { partName, t } from './boardlang.js';
 import { corners } from './scene.js';
+import { flatCraft } from './replica.js';
 
 function pathOf(points, closed = true) {
   const path = new Path2D();
@@ -27,16 +29,19 @@ function hull(points) {
 }
 
 const anchors = [
-  ['T1', '银溪站'], ['C1', '市政广场'], ['P1', '河心公园'], ['E1', '能源区'],
-  ['S2', '中小学校'], ['C4', '医院'], ['B1', '市集'], ['S3', '高中'],
-  ['P6', '林地公园'], ['B2', '办公园区'], ['P2', '球场'], ['B3', '工业区']
+  ['P1','河心公园','Island Park'], ['T1','银溪站','Silver Creek Station'],
+  ['E1B','西南风光场','Wind & solar'], ['E2D','东南光伏','Southeast solar'],
+  ['E3','微型核电','Nuclear microreactor'], ['P6','发展预留地','Future development'],
+  ['C1','市政广场','Civic plaza'], ['S2','中小学校','West campus'],
+  ['A06','河景公寓','Waterfront apartments'], ['E4','天然气','Gas power plant'],
+  ['C4','医院','Hospital'], ['S3','高中','High school'], ['B3','工业区','Industrial area']
 ];
 
 export function markers(canvas, data, images) {
   const g = canvas.getContext('2d');
   const palette = Object.fromEntries(data.categories.map(c => [c.key, c.color]));
   const items = new Map([...data.blocks, ...data.zones, ...data.strips].map(b => [b.id, b]));
-  const mapBox = [[0, 0], [840, 0], [840, 594], [0, 594]];
+  const mapBox = [[0, 0], [760, 0], [760, 570], [0, 570]];
   let hits = [], labels = [];
   const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
 
@@ -74,35 +79,6 @@ export function markers(canvas, data, images) {
     return found?.b;
   }
 
-  function flatView(view, p, shapes, active) {
-    g.save();
-    g.transform(...p.ground);
-    g.drawImage(images[view.finish ? 1 : 0], 0, 0, 840, 594);
-    g.restore();
-    for (const { b, path, roof } of shapes) {
-      const muted = active && b.key !== active;
-      const color = muted ? '#ced5ce' : palette[b.key];
-      paint(path, color);
-      paint(path, '#15383650');
-      paint(roof, color);
-      trace(roof, '#32473a60', .65);
-      if (view.finish && !muted) {
-        paint(roof, b.key === 'D' ? '#ad6547' : '#788e93');
-        const top = corners(b).map(([x,y]) => p.project(x,y,b.h));
-        line(top.slice(0, 3), '#fffdf3', .8);
-        if (p.k > 1.8) {
-          for (let z = b.h - 2; z > 0; z -= 2.5) {
-            const ring = corners(b).map(([x,y]) => p.project(x,y,z));
-            g.save();
-            g.clip(path);
-            trace(pathOf(ring), '#ebf2f2', .8);
-            g.restore();
-          }
-        }
-      }
-    }
-  }
-
   function feature(b, p, active, view) {
     const selected = active === b.key;
     const routes = b.key === 'grid' || b.key === 'bus';
@@ -126,6 +102,7 @@ export function markers(canvas, data, images) {
   }
 
   function label(b, value, p, focused, selected) {
+    if (window.parent !== window) value = window.silvervilleLabel?.(value) ?? value;
     const [x,y] = p.project(b.x, b.y, b.h || 0);
     if (x < -5 || x > p.width + 5 || y < -5 || y > p.height + 5) return;
     const size = p.width < 500 ? 11 : 12;
@@ -138,6 +115,8 @@ export function markers(canvas, data, images) {
     for (const [mx,my] of choices) {
       const u = x + mx, v = y + my;
       if (u < w/2 + 2 || u > p.width - w/2 - 2 || v < h/2 + 2 || v > p.height - h/2 - 2) continue;
+      // Keep the north control clear even after rotating or zooming the board.
+      if (u + w/2 > p.width - 65 && v - h/2 < 76) continue;
       if (labels.some(l => Math.abs(u-l.x) < (w+l.w)/2 + 4 && Math.abs(v-l.y) < (h+l.h)/2 + 4)) continue;
       spot = { x:u, y:v, w, h, b };
       break;
@@ -187,7 +166,7 @@ export function markers(canvas, data, images) {
       shapes.push({b, path:pathOf(hull(foot.concat(roof))), roof:pathOf(roof), depth:cy});
     }
     shapes.sort((l,r) => l.depth-r.depth);
-    if (fallback) flatView(view, p, shapes, active);
+    if (fallback) flatCraft(g,fallback,p,data,active);
     const boundary = pathOf(mapBox.map(([x,y]) => p.project(x,y)));
     if (active) {
       // Remove only the veil over the chosen shapes, preserving shaded facades.
@@ -199,11 +178,8 @@ export function markers(canvas, data, images) {
       }
       g.restore();
     }
-    const seam = [p.project(420,0),p.project(420,594)];
-    if (!view.finish) {
-      g.setLineDash([5,5]);
-      line(seam, '#254b4d86', 1);
-      g.setLineDash([]);
+    const seam = [p.project(380,0),p.project(380,570)];
+    if (!view.finish && view.labels) {
       for (const [x,y] of seam) dot(x,y,2.2,'#32574e');
     }
     for (const b of data.zones) feature(b, p, active, view);
@@ -235,7 +211,7 @@ export function markers(canvas, data, images) {
         highlight(strip,pathOf(hull(outline)),strip.id === focus || strip.members.includes(focus));
       }
     }
-    for (const item of shapes) {
+    for (const [index,item] of shapes.entries()) {
       const { b, path, roof } = item;
       hits.push(item);
       if (active === b.key) {
@@ -243,11 +219,16 @@ export function markers(canvas, data, images) {
         if (b.key !== 'R') highlight(b,path,b.id === focus);
         else if (!view.finish && p.k >= 1.5) trace(roof,b.id === focus ? '#0c473e' : '#fdffed',b.id === focus ? 2 : .9);
       }
-      const roofIds = !view.finish && (!active || active === 'D' || active === 'R') &&
+      const roofIds = !view.finish && ['D','R'].includes(b.key) &&
+        (!active || active === 'D' || active === 'R') &&
         !anchors.some(([id]) => id === b.id) && b.id !== focus;
       const room = p.k * Math.min(b.d,b.w) * p.v;
       if (view.labels && roofIds && (!active || b.key === active) && room >= (b.key === 'R' ? 16 : 24)) {
-        const [x,y] = p.project(b.x,b.y,b.h);
+        const [x,y] = p.project(b.x,b.y,b.h-.24);
+        // Don't print a house number across a taller building in front of it.
+        const hidden = shapes.some((other,j) => j>index && other.b.h>b.h &&
+          g.isPointInPath(other.path,x*ratio,y*ratio));
+        if (hidden) continue;
         g.save();
         g.clip(roof);
         g.fillStyle = ['D','A','R','E1','C4'].includes(b.key) ? '#263731' : 'white';
@@ -265,7 +246,7 @@ export function markers(canvas, data, images) {
     hits.reverse();
     if (focus) {
       const b = items.get(focus);
-      const value = b.members ? b.id + '  ' + b.w + ' mm' : b.cn ? b.id+'  '+b.cn : b.id;
+      const value = b.members ? b.id + '  ' + b.w + ' mm' : b.cn ? b.id+'  '+partName(b) : b.id;
       label(b,value,p,true,true);
     }
     if (active && view.labels) {
@@ -277,13 +258,21 @@ export function markers(canvas, data, images) {
       for (const b of [...selected, ...data.zones.filter(z => z.key === active)]) {
         if (b.id === focus) continue;
         if (b.key === 'D' || b.key === 'R') continue;
-        const title = b.key === 'S' || !b.h ? b.cn : b.id;
+        const title = data.waterfront.includes(b.id) ? b.id + t(' 临河', ' Waterfront') : b.key === 'S' || !b.h ? partName(b) : b.id;
         label(b,title,p,false,true);
       }
     } else if (view.labels) {
       const limit = p.width < 500 ? 4 : p.width < 820 ? 7 : 10;
-      for (const [id,name] of anchors.slice(0, p.k < 2 ? limit : anchors.length)) {
-        label(items.get(id),name,p,false,false);
+      const close = p.k > 2.2;
+      if(close){
+        for(const id of ['E1','E2','E2C','E3','E4','G1']){
+          const b=items.get(id);
+          label(b,partName(b),p,false,false);
+        }
+      }
+      for (const [id,zh,en] of anchors.slice(0, p.k < 2 ? limit : anchors.length)) {
+        if(close && ['E3','E4','E1B','E2D'].includes(id))continue;
+        label(items.get(id),t(zh,en),p,false,false);
       }
     }
   }

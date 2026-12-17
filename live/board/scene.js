@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { terrain } from './materials.js';
+import { buildings } from './replica.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { unpack, readModels } from '../webmotion.js';
 
@@ -10,8 +11,8 @@ export function projection(view, width, height) {
   const v = Math.cos(view.tilt), r = Math.sin(view.tilt);
   const a = Math.abs(c), b = Math.abs(s);
   const pad = width < 600 ? 22 : 60;
-  const fit = Math.min((width - pad) / (840 * a + 594 * b),
-                       (height - 26) / ((594 * a + 840 * b) * v + 44 * r));
+  const fit = Math.min((width - pad) / (800 * a + 600 * b),
+                       (height - 26) / ((600 * a + 800 * b) * v + 44 * r));
   const k = Math.max(.04, fit) * view.zoom;
   const project = (x, y, z = 0) => [
     width / 2 + k * ((x - view.x) * c - (y - view.y) * s),
@@ -30,8 +31,7 @@ export function corners(b, margin = 0) {
     [b.x + c*x + s*y, b.y - s*x + c*y]);
 }
 
-export async function makeScene(canvas, data, images, redraw) {
-  await Promise.all(images.map(image => image.decode()));
+export function makeScene(canvas, data, images, redraw, craft) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: true });
   if (!gl) return null;
   const renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: true, alpha: true });
@@ -39,40 +39,37 @@ export async function makeScene(canvas, data, images, redraw) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-420, 420, 297, -297, 1, 3600);
-  const sky = new THREE.HemisphereLight(0xfffefa, 0xe0e6e7, 1.91);
-  const sun = new THREE.DirectionalLight(0xfffdf3, 1.53);
-  sun.position.set(-260, 640, -310);
+  const camera = new THREE.OrthographicCamera(-380, 380, 285, -285, 1, 3600);
+  const sky = new THREE.HemisphereLight(0xfffdf7, 0xeee8d7, 2.05);
+  const sun = new THREE.DirectionalLight(0xfffaf1, 1.66);
+  sun.position.set(-440, 640, 245);
   const bounds = sun.shadow.camera;
   Object.assign(bounds, { left: -530, right: 530, top: 530, bottom: -530, near: 50, far: 1500 });
   bounds.updateProjectionMatrix();
-  sun.shadow.mapSize.set(2048, 2048);
+  const shadowSize=renderer.capabilities.maxTextureSize>=4096 && window.innerWidth>900?4096:2048;
+  sun.shadow.mapSize.set(shadowSize,shadowSize);
   sun.shadow.bias = -.00018;
   sun.shadow.normalBias = .18;
   sun.castShadow = true;
   scene.add(sun, sky, sun.target);
-  const sheets = images.map(image => {
+  function texture(image) {
     const map = new THREE.Texture(image);
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     map.needsUpdate = true;
     return map;
-  });
-  const board = new THREE.Mesh(new THREE.PlaneGeometry(840, 594), new THREE.MeshBasicMaterial({ map:sheets[0] }));
-  board.rotation.x = -Math.PI / 2;
-  scene.add(board);
-  const shadows = new THREE.Mesh(board.geometry, new THREE.ShadowMaterial({ color:0x182b38, opacity:.25 }));
-  shadows.rotation.x = -Math.PI / 2;
-  shadows.position.y = .01;
-  shadows.receiveShadow = true;
-  scene.add(shadows);
-  for (const [y, h, color] of [[-2.8,5.6,0xe9e6d9],[-6.2,1.2,0xb8ad94]]) {
-    const edge = new THREE.Mesh(new THREE.BoxGeometry(840, h, 594), new THREE.MeshLambertMaterial({ color }));
-    edge.position.y = y - .035;
-    scene.add(edge);
   }
-  const foam = new RoundedBoxGeometry(1, 1, 1, .042);
-  const transform = new THREE.Object3D();
+  const physical=terrain(data,craft.art,texture);
+  scene.add(physical.assembly);
+  for (const x of [-200,200]) {
+    let level=-data.kit.bank-.02;
+    for (const [h,color] of [[.26,0xf4f0df],[4.8,0xf4efde],[.82,0xaf9673]]) {
+      const edge=new THREE.Mesh(new THREE.BoxGeometry(399.78,h,600),new THREE.MeshLambertMaterial({color}));
+      edge.position.set(x,level-h/2,0);
+      scene.add(edge);
+      level-=h;
+    }
+  }
   const plain = new Map(), finished = new Map();
   const ghost = new THREE.MeshLambertMaterial({ color:0xd9dedb, side:THREE.DoubleSide, flatShading:true });
   const grouped = new Map();
@@ -87,19 +84,11 @@ export async function makeScene(canvas, data, images, redraw) {
     map.set(key, { mesh, normal:mesh.material });
     scene.add(mesh);
   }
-  for (const [key, entries] of grouped) {
-    const color = data.categories.find(c => c.key === key).color;
-    const material = new THREE.MeshLambertMaterial({ color });
-    const mesh = new THREE.InstancedMesh(foam, material, entries.length);
-    entries.forEach((b, i) => {
-      transform.position.set(b.x - 420, b.h / 2, b.y - 297);
-      transform.rotation.y = b.a;
-      transform.scale.set(b.w, b.h, b.d);
-      transform.updateMatrix();
-      mesh.setMatrixAt(i, transform.matrix);
-    });
-    attach(plain, key, mesh);
-  }
+  for(const [key,mesh] of buildings(craft,texture))attach(plain,key,mesh);
+  // The overlay fades the rest of the board. Retain the paper grain and
+  // paper markings instead of replacing unselected pieces with white boxes.
+  const mutedCraft=plain.get('D').normal.clone();
+  mutedCraft.color.setHex(0xc5c8c2);
   async function loadFinish() {
     const geometry = readModels(await unpack('models'));
     const models = new Map(geometry.filter(piece => !piece.name.startsWith('@'))
@@ -109,11 +98,6 @@ export async function makeScene(canvas, data, images, redraw) {
       const group = mergeGeometries(entries.map(b => models.get(b.id)));
       group.computeBoundingSphere();
       attach(finished, key, new THREE.Mesh(group, material));
-    }
-    for (const key of ['park','bridge']) {
-      const pieces = geometry.filter(piece => piece.name.startsWith('@' + key + ' '));
-      const mesh = new THREE.Mesh(mergeGeometries(pieces.map(piece => piece.geo)), material);
-      attach(finished, key, mesh);
     }
     for (const piece of geometry) piece.geo.dispose();
     redraw();
@@ -140,11 +124,10 @@ export async function makeScene(canvas, data, images, redraw) {
           for (const [key, entry] of map) {
             entry.mesh.visible = map === (mode ? finished : plain);
             const muted = active && key !== active && grouped.has(key);
-            entry.mesh.material = muted ? ghost : entry.normal;
+            entry.mesh.material = muted ? (map===plain ? mutedCraft : ghost) : entry.normal;
           }
         }
-        board.material.map = sheets[mode ? 1 : 0];
-        shadows.material.opacity = active ? .12 : .26;
+        physical.contact.material.opacity=active ? .15 : .32;
         renderer.shadowMap.needsUpdate = true;
       }
       camera.left = -p.width / (2 * p.k);
@@ -152,7 +135,7 @@ export async function makeScene(canvas, data, images, redraw) {
       camera.top = p.height / (2 * p.k);
       camera.bottom = -camera.top;
       camera.updateProjectionMatrix();
-      const target = new THREE.Vector3(view.x - 420, 0, view.y - 297);
+      const target = new THREE.Vector3(view.x - 380, 0, view.y - 285);
       camera.position.set(p.s * p.r, p.v, p.c * p.r).multiplyScalar(1600).add(target);
       camera.up.set(-p.s * p.v, p.r, -p.c * p.v);
       camera.lookAt(target);

@@ -1,11 +1,11 @@
 import * as T from 'three';
 
-const LEVEL = -2.6, WIDTH = 500, CAP = 840;
+const LEVEL = -2.6, WIDTH = 1024, CAP = 840;
 
 // A one-dimensional lookup of both shorelines, sampled at sub-metre intervals.
 // Channel order: left bank, right bank, island left, island right.
 function shoreTexture(river,island) {
-  const count=4096, data=new Uint16Array(count*4);
+  const count=8192, data=new Uint16Array(count*4);
   const sampler=edges=>{
     let k=0;
     return y=>{
@@ -182,6 +182,37 @@ function riverBounds(river){
   return boxes;
 }
 
+// Reflect the camera and clip geometry below the requested horizontal plane.
+export function horizontalMirror(){
+  const clip=new T.Vector4(),corner=new T.Vector4(),plane=new T.Plane();
+  const up=new T.Vector3(0,1,0),look=new T.Vector3();
+  return function project(camera,world,mirror,level,matrix){
+    mirror.position.setFromMatrixPosition(world);
+    if(mirror.position.y<=level+.001)return;
+    mirror.position.y=2*level-mirror.position.y;
+    mirror.up.setFromMatrixColumn(world,1).reflect(up);
+    look.setFromMatrixColumn(world,2).negate().reflect(up);
+    mirror.lookAt(look.add(mirror.position));
+    mirror.updateMatrixWorld();
+    mirror.layers.mask=camera.layers.mask;
+    mirror.near=camera.near;mirror.far=camera.far;
+    const projection=mirror.projectionMatrix.copy(camera.projectionMatrix);
+    // Change only the mirror near plane. Reject geometry beneath the surface and the
+    // underside of the terrain without modifying any world materials.
+    plane.set(up,-level-.004).applyMatrix4(mirror.matrixWorldInverse);
+    clip.set(plane.normal.x,plane.normal.y,plane.normal.z,plane.constant);
+    corner.set(Math.sign(clip.x),Math.sign(clip.y),1,1).applyMatrix4(camera.projectionMatrixInverse);
+    const distance=clip.dot(corner);
+    if(distance<=.00001)return;
+    clip.multiplyScalar(2/distance);
+    const e=projection.elements;
+    for(let i=0;i<4;i++)e[4*i+2]=clip.getComponent(i)-e[4*i+3];
+    mirror.projectionMatrixInverse.copy(projection).invert();
+    matrix.multiplyMatrices(projection,mirror.matrixWorldInverse);
+    return true;
+  };
+}
+
 export function makeWater(scene,renderer,river,island) {
   const low=river[0][1],high=river.at(-1)[1];
   const rt=new T.WebGLRenderTarget(1,1,{
@@ -211,8 +242,7 @@ export function makeWater(scene,renderer,river,island) {
   scene.add(surface);
   const size=new T.Vector2(), mirror=new T.PerspectiveCamera();
   const world=new T.Matrix4(),projView=new T.Matrix4(),previous=new T.Matrix4();
-  const clip=new T.Vector4(),corner=new T.Vector4(),plane=new T.Plane();
-  const up=new T.Vector3(0,1,0),look=new T.Vector3(),volumes=riverBounds(river);
+  const reflectView=horizontalMirror(),volumes=riverBounds(river);
   const frustum=new T.Frustum();
   let dirty=true,last=-Infinity,lastDay=-1;
   function resize(){
@@ -243,28 +273,7 @@ export function makeWater(scene,renderer,river,island) {
     u.mirrorWeight.value=0;
     frustum.setFromProjectionMatrix(projView);
     if(!volumes.some(box=>frustum.intersectsBox(box)))return;
-    mirror.position.setFromMatrixPosition(world);
-    if(mirror.position.y<=LEVEL+.001)return;
-    mirror.position.y=2*LEVEL-mirror.position.y;
-    mirror.up.setFromMatrixColumn(world,1).reflect(up);
-    look.setFromMatrixColumn(world,2).negate().reflect(up);
-    mirror.lookAt(look.add(mirror.position));
-    mirror.updateMatrixWorld();
-    mirror.layers.mask=camera.layers.mask;
-    mirror.near=camera.near;mirror.far=camera.far;
-    const projection=mirror.projectionMatrix.copy(camera.projectionMatrix);
-    // Change only the mirror near plane. Reject submerged geometry and the
-    // underside of the terrain without modifying any world materials.
-    plane.set(up,-LEVEL-.004).applyMatrix4(mirror.matrixWorldInverse);
-    clip.set(plane.normal.x,plane.normal.y,plane.normal.z,plane.constant);
-    corner.set(Math.sign(clip.x),Math.sign(clip.y),1,1).applyMatrix4(camera.projectionMatrixInverse);
-    const distance=clip.dot(corner);
-    if(distance<=.00001)return;
-    clip.multiplyScalar(2/distance);
-    const e=projection.elements;
-    for(let i=0;i<4;i++)e[4*i+2]=clip.getComponent(i)-e[4*i+3];
-    mirror.projectionMatrixInverse.copy(projection).invert();
-    u.mirrorVP.value.multiplyMatrices(projection,mirror.matrixWorldInverse);
+    if(!reflectView(camera,world,mirror,LEVEL,u.mirrorVP.value))return;
     const pending=renderer.shadowMap.needsUpdate,auto=renderer.shadowMap.autoUpdate;
     const target=renderer.getRenderTarget(),wasVisible=surface.visible;
     try{

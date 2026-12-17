@@ -6,7 +6,7 @@ from random import Random
 from urban_utils import Urban, mat
 
 
-def add_promenade(island, walkway, trees=None):
+def add_promenade(island, walkway, trees=None, details=None):
     m = Urban('Island • waterside promenade')
     rng = Random(811)
 
@@ -121,6 +121,11 @@ def add_promenade(island, walkway, trees=None):
     def person(x,y,z,s,seated=False,coat=None):
         skin=rng.choice(faces)
         coat=coat or rng.choice([poppy,teal,canvas,buff,denim,cedar])
+        if details:
+            # Consume the same random numbers as the two head ovals and torso.
+            for _ in range(3):rng.random()
+            details.visitor(x,y,z,s,seated)
+            return
         hip=.545 if seated else .91
         def p(u,v,h):
             return (x+s*u,y+v,z+h)
@@ -140,6 +145,13 @@ def add_promenade(island, walkway, trees=None):
         oval(*p(.047,0,hip+.763),.119,.115,.116,hair)
 
     def seat(x,y,base,s,occupied=True):
+        if details:
+            details.seat(x,y,base,s)
+            if occupied:
+                person(x,y-.32,base,s,True)
+                if rng.random()<.45:
+                    person(x,y+.42,base,s,True)
+            return
         # Standing backs are open below the top two timber rails.
         for u in [-.17,0,.17]:
             box(x+u,y,base+.421,.155,2.56,.075,plank)
@@ -179,6 +191,9 @@ def add_promenade(island, walkway, trees=None):
                     oval(x+u+.12,v,.978,.22,.23,.135,rng.choice(flowers),4)
 
     def lamp(x,y):
+        if details:
+            details.lamp(x,y)
+            return
         cyl(x,y,2.14,.084,.052,3.96,iron,7)
         cyl(x,y,.34,.153,.143,.36,iron,8)
         cyl(x,y,4.23,.14,.186,.37,lantern,8)
@@ -281,6 +296,14 @@ def add_promenade(island, walkway, trees=None):
         person(u(1.35),y-1.5,.252,s,False,canvas)
 
     def table(x,y,col,occupied):
+        if details:
+            details.table(x,y,col,occupied)
+            if occupied:
+                for s in (-1,1):
+                    rng.choice(faces)
+                    rng.choice([poppy,teal,canvas,buff,denim,cedar])
+                    for _ in range(3):rng.random()
+            return
         cyl(x,y,1.66,.033,.028,2.8,iron,6)
         cyl(x,y,.34,.32,.32,.16,iron,8)
         cyl(x,y,.951,.72,.72,.079,plank,12)

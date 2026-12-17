@@ -29,6 +29,15 @@ export function readModels(raw){
     g.setAttribute('position',new T.BufferAttribute(pos,3));
     g.setAttribute('color',new T.BufferAttribute(colors,3));
     g.setAttribute('lightSize',new T.BufferAttribute(lit,1));
+    if(info.street){
+      // Signed 1/1024 tile coordinates, or 1/32767 for the two artwork sheets.
+      g.setAttribute('surfaceUV',new T.BufferAttribute(new Int16Array(raw,p,n*2).slice(),2));p+=4*n;
+      g.setAttribute('finish',new T.BufferAttribute(new Uint8Array(raw,p,n).slice(),1));p+=4*Math.ceil(n/4);
+      if(info.baked){
+        g.setAttribute('localLight',new T.BufferAttribute(new Uint8Array(raw,p,n*2).slice(),2,true));
+        p+=4*Math.ceil(n/2);
+      }
+    }
     const ix=new Uint32Array(raw,p,tri*3);p+=12*tri;
     g.setIndex(new T.BufferAttribute(n<65536?Uint16Array.from(ix):ix.slice(),1));
     g.computeBoundingSphere();

@@ -5,7 +5,7 @@ import {gunzipSync} from 'node:zlib';
 import {position,readModels,simulation} from './webmotion.js';
 import {cameraRig} from './cameras.js';
 import * as T from 'three';
-const html=readFileSync('Silverville-Live.html','utf8');
+const html=readFileSync('output/live/Silverville-Live.html','utf8');
 const gzip=id=>gunzipSync(Buffer.from(html.match(new RegExp('<script id="'+id+'"[^>]*>([^<]+)</script>'))[1],'base64'));
 const payload=JSON.parse(gzip('routes'));
 const {study,lots,motion,river,island}=payload;

@@ -6,8 +6,9 @@
   "scripts": {
     "build": "node build.mjs",
     "build:a2": "node live/board/bundle.mjs",
+    "build:studio": "node live/studio/bundle.mjs",
     "start": "node serve.mjs",
-    "test": "node --test"
+    "test": "node --test \"*.test.js\" \"live/**/*.test.mjs\" live/test.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

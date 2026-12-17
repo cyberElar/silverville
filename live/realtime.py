@@ -328,4 +328,4 @@ if __name__ == '__main__':
     scene.frame_set(144)
     bpy.context.view_layer.update()
     bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / 'Silverville-Realtime.blend'), compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / 'output/models/Silverville-Realtime.blend'), compress=True)

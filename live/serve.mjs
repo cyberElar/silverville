@@ -7,7 +7,8 @@ const server=createServer(async(req,res)=>{
   if(!['/','/Silverville-Live.html','/Silverville-Atlas.html','/Silverville-A2.html'].includes(requestPath)){res.writeHead(404);res.end();return}
   try{
     const filename=requestPath==='/'?'Silverville-Live.html':requestPath.slice(1);
-    const html=await readFile(new URL('../'+filename,import.meta.url));
+    const folder=filename==='Silverville-A2.html'?'../':'../output/live/';
+    const html=await readFile(new URL(folder+filename,import.meta.url));
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(html)
     reviewed.add(filename);
     if(process.argv.includes('--once')||(process.argv.includes('--review')&&reviewed.size===2))server.close();

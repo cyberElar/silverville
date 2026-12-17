@@ -227,9 +227,9 @@ nt.links.new(out.inputs[0].links[0].from_socket,mist.inputs[6])
 nt.links.new(mist.outputs[2],out.inputs[0])
 for name,obj in views.items():
     scene.camera=obj
-    scene.render.filepath=str(root/('tmp' if draft else '.')/('Silverville-'+name+'.png'))
+    scene.render.filepath=str(root/('tmp' if draft else 'output/images')/('Silverville-'+name+'.png'))
     if name=='city' and not draft:
         bpy.context.preferences.filepaths.save_version=0
-        bpy.ops.wm.save_as_mainfile(filepath=str(root/'Silverville-City.blend'),compress=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(root/'output/models/Silverville-City.blend'),compress=True)
     bpy.ops.render.render(write_still=True)
 

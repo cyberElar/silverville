@@ -28,7 +28,7 @@ def _gate(v):
     return (dy*(x-3.0885)-dx*(y+201.6588)-5.55*hypot(dx,dy))/(dx*_S-dy*_C)
 
 
-def add_park(data, trees):
+def add_park(data, trees, bench=None):
     """Build fixed features; feed the surrounding trees into the shared forest."""
     from urban_utils import Urban, mat
     m = Urban('East bank • Community playing fields')
@@ -146,6 +146,9 @@ def add_park(data, trees):
         for k in range(30):
             line(loop(k),loop(k+1),.155,gold,7)
     for u,v in [(-28,16.25),(-13,16.25),(2,16.25),(-21,-17.3),(-6,-17.3),(25,-14)]:
+        if bench:
+            bench(pt(u,v,.188),_A if v>0 else _A+pi)
+            continue
         for offset in [-.18,0,.18]:
             block(u,v+offset,.61,2.9,.162,.092,wood)
         for offset in [-1,1]:

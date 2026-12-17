@@ -1,8 +1,13 @@
 import * as T from 'three';
 import {webTreeFactory} from '../src/webtrees.js';
-import {makeSky,duskSun} from './sky.js';
+import {makeSky,duskSun,extendRiver} from './sky.js';
 import {makeWater} from './water.js';
 import {viewCache} from './cache.js';
+import {streetMaterials,plantHedges,wetStreet} from './studio/surfaces.js';
+import {grove} from './studio/foliage.js';
+import {furnishings} from './studio/items.js';
+import {installDetails} from './studio/detail.js';
+import {createOutlinePass} from './studio/outlines.js';
 
 const vec=(...args)=>new T.Vector3(...args);
 const palette=[
@@ -11,7 +16,7 @@ const palette=[
   [0xffb269,0xd8e6ff,0xb1acc3,2.95,1.08,0xd4b7ae,.00067,.86,.66],
   [0x9eafff,0x9ebee8,0x435377,.59,.65,0x294358,.00082,1.03,.15]
 ];
-function makeMaterials(){
+function makeMaterials(surfaces){
   const illumination={value:0};
   const shadowTint={value:new T.Color(0x9caebb)};
   const sun={value:vec(0,1,0)};
@@ -70,7 +75,9 @@ function makeMaterials(){
     };
     return m;
   }
-  return {illumination,shadowTint,sun,city:surface(false,false),walk:surface(true,false),ground:surface(false,true)};
+  const textured=surfaces?streetMaterials(surfaces,{illumination,shadowTint,solar:sun},grain):{};
+  return {illumination,shadowTint,sun,city:surface(false,false),walk:surface(true,false),
+    ground:surface(false,true),...textured};
 }
 
 function vegetation(scene,trees){
@@ -100,17 +107,20 @@ function vegetation(scene,trees){
   }
 }
 
-export function renderSystem(canvas,geo,data){
+export function renderSystem(canvas,geo,data,surfaces){
   const scene=new T.Scene();
   const renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true,powerPreference:'high-performance'});
   renderer.info.autoReset=false;
   const camera=new T.PerspectiveCamera(43,1,.22,6200);
   camera.layers.enable(1);
   const cache=viewCache(renderer,scene,camera);
+  const outlines=surfaces?.uses?createOutlinePass(renderer,camera,surfaces.uses):null;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate=false;
-  const materials=makeMaterials(),rotors=[];
-  const sky=makeSky(scene);
+  const materials=makeMaterials(surfaces),rotors=[];
+  const details=installDetails(scene,surfaces?.details,materials.illumination);
+  const extended=extendRiver(data.river);
+  const sky=makeSky(scene,extended,surfaces?.wetlands);
   const key=new T.DirectionalLight(),hemi=new T.HemisphereLight();
   key.layers.enable(1);hemi.layers.enable(1);
   key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-580,right:580,top:560,bottom:-560,near:20,far:2400});
@@ -121,17 +131,24 @@ export function renderSystem(canvas,geo,data){
   let tier=1,light=1,reflect=true,shadow=true;
   for(const item of geo){
     if(item.kind===1)continue;
-    const mesh=new T.Mesh(item.geo,item.surface?materials.ground:materials.city);
+    const finish=item.street?(item.glass?materials.glass:item.baked?materials.shop:materials.facade):
+      (item.surface?materials.ground:materials.city);
+    const mesh=new T.Mesh(item.geo,finish);
     if(item.kind===2){
       mesh.position.set(item.x,item.y,item.z);mesh.scale.setScalar(item.k);
       mesh.rotation.order='YXZ';mesh.rotation.y=item.heading;
       mesh.layers.set(1);rotors.push(mesh)
     }
-    mesh.name=item.name;mesh.receiveShadow=true;mesh.castShadow=!item.surface;
+    mesh.name=item.name;mesh.receiveShadow=true;mesh.castShadow=!item.surface&&!item.glass;
     scene.add(mesh)
   }
-  vegetation(scene,data.trees);
-  const river=makeWater(scene,renderer,data.river,data.island);
+  if(surfaces){
+    grove(scene,data.trees);
+    plantHedges(scene,surfaces.hedges);
+  }else vegetation(scene,data.trees);
+  const street=surfaces?wetStreet(scene,renderer,surfaces):null;
+  const updateProps=surfaces?furnishings(scene,surfaces,materials.illumination):null;
+  const river=makeWater(scene,renderer,extended,data.island);
   const daySun=vec(-.451,.798,.399).normalize();
   function setTime(mode){
     cache.clear();
@@ -152,7 +169,7 @@ export function renderSystem(canvas,geo,data){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     const dpr=Math.min(window.devicePixelRatio||1,[.86,1.32,2][tier],Math.sqrt([940000,1980000,3800000][tier]/(w*h)));
     renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);
-    camera.aspect=w/h;camera.updateProjectionMatrix();river.resize();
+    camera.aspect=w/h;camera.updateProjectionMatrix();river.resize();street?.resize();
   }
   function quality(level,sh,refl){
     tier=level;
@@ -163,13 +180,31 @@ export function renderSystem(canvas,geo,data){
   function draw(time,model,force=false){
     renderer.info.reset();
     camera.updateMatrixWorld(true);
+    if(updateProps?.(camera,tier))cache.clear();
+    if(details?.update(camera,tier)){
+      cache.clear();
+      if(details.shadowsChanged&&shadow)renderer.shadowMap.needsUpdate=true;
+    }
     sky(camera,true,light!==0,light===2,time);
     rotors.forEach((o,i)=>o.rotation.z=time*(29+i)*Math.PI/60);
     const refresh=force||!reflect||Math.abs(time-lastMirror)>[.23,.22,.035][tier];
     river.update(time,camera,materials.sun.value,palette[light][8],model.wakes,reflect,refresh);
     if(refresh)lastMirror=time;
-    cache.draw(tier)
+    street?.update(time,camera,light,tier,reflect);
+    cache.draw(tier);
+    outlines?.draw()
   }
   resize();
-  return {renderer,scene,camera,materials,resize,draw,setTime,quality};
+  function setSun(minutes) {
+    // Equinox, 23° N. East is +X, north is -Z.
+    const hour = (minutes / 60 - 12) * Math.PI / 12;
+    const latitude = 23 * Math.PI / 180;
+    materials.sun.value.set(-Math.sin(hour), Math.cos(latitude) * Math.cos(hour),
+      Math.sin(latitude) * Math.cos(hour));
+    key.position.copy(materials.sun.value).multiplyScalar(1200);
+    renderer.shadowMap.needsUpdate = true;
+    cache.clear();
+  }
+  function setUses(mode,focus){outlines?.set(mode,focus)}
+  return {renderer,scene,camera,materials,resize,draw,setTime,setSun,quality,setUses,details};
 }

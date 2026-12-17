@@ -1,5 +1,7 @@
 # Silverville 城市漫游与规划平台｜City Walk & Planning Hub
 
+> **首期更新**　实体和教学模拟以 [1∶1200 互动沙盘](../../Silverville-A2.html)、[承载力试算](../../Silverville-Capacity.html) 与 [案例和协商表](../../output/pdf/Silverville-Capacity.pdf) 为准。首期 E3 为临水微型核电，四种电源均在板内。下文保留原漫游和早期研究的测量口径，站距、光伏面积和区外供电假设不能直接套用。
+
 **Silverville 的设计题**　一个高温、少风的上学日，怎样让 600 户家庭更容易到达学校、车站和医院，同时保住河道、降低暴晒并检验供电缺口？
 
 **Design question**　On a hot, calm school day, how can 600 households reach schools, transit and care while protecting the river, reducing sun exposure and testing energy shortfalls?

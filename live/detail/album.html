@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112e39">
+<link rel="icon" href="data:,">
+<title>Silverville · 街景对照 / Detail views</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#102a35;--sky:#d6e7e6;--foam:#f5fcfa;--sea:#85f4ce;--brass:#ffca78;--m:clamp(15px,2.1vw,42px);font:14px/1.5 "Segoe UI Variable","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--foam);background:var(--ink)}
+body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;overflow:hidden}
+[hidden]{display:none!important}
+header,footer,nav,.title,.controls,.page,.pair,.tools{display:flex;align-items:center}
+header{padding:0 var(--m);justify-content:space-between;height:clamp(59px,8.4vh,85px);position:relative;gap:12px}
+.title{gap:9px;font-size:23px;font-weight:680;letter-spacing:-.8px}
+.title span{font-size:13px;font-weight:500;letter-spacing:0;color:var(--sky);padding-left:14px;margin-left:5px;border-left:1px solid #b4d4d050}
+.title svg{width:32px;height:32px}
+button,a{border:0;background:transparent;cursor:pointer;text-decoration:none;color:inherit;font:inherit;font-weight:560;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:8px 10px;border-radius:6px;line-height:1.4}
+button:hover,a:hover{background:#ffffff15}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+button svg,a svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pair{gap:3px;background:#0b212b;border-radius:9px;padding:4px;position:absolute;left:50%;transform:translateX(-50%)}
+.pair button{padding:6px 17px;min-width:80px;color:#b6cfd1}
+.pair button[aria-pressed=true]{background:var(--sea);color:#123438}
+.pair svg{width:15px;height:15px}
+.tools{gap:4px;color:var(--sky)}
+#language{font-weight:500;font-size:13px}
+#focus[aria-pressed=true]{color:var(--sea)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(221px,19.6vw,350px);gap:var(--m);padding:0 var(--m);min-height:0}
+#well{display:grid;place-items:center;container-type:size;min-height:0;min-width:0;background:#0b222b;overflow:hidden}
+#stage{position:relative;width:min(100cqw,177.7778cqh);aspect-ratio:16/9;touch-action:none;user-select:none;--cut:50%;overflow:hidden;isolation:isolate;cursor:ew-resize}
+#stage[data-zoom=true]{cursor:grab}
+#stage[data-zoom=true]:active{cursor:grabbing}
+#stage[data-mode=base],#stage[data-mode=detail]{cursor:zoom-in}
+#stage img{display:block;position:absolute;width:100%;height:100%;inset:0;transform:translate(var(--dx,0),var(--dy,0)) scale(var(--zoom,1));pointer-events:none}
+#stage .layer{position:absolute;inset:0;overflow:hidden}
+#base{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.label{position:absolute;top:17px;left:18px;padding:5px 10px;display:flex;align-items:center;gap:8px;border-radius:4px;background:#0b212bd6;font-size:12px;font-weight:600;color:var(--foam);pointer-events:none}
+.label:before{background:var(--brass);content:"";width:7px;height:7px;border-radius:50%}
+#newLabel{left:auto;right:18px}
+#newLabel:before{background:var(--sea)}
+#split{position:absolute;top:0;bottom:0;left:var(--cut);transform:translateX(-50%);width:26px;cursor:ew-resize}
+#split:before{content:"";display:block;width:2px;height:100%;margin:auto;background:var(--foam);box-shadow:0 0 7px #00151a9c}
+#split svg{border:2px solid var(--foam);border-radius:50%;background:#143842e6;color:var(--foam);width:41px;height:41px;position:absolute;left:50%;top:69%;transform:translate(-50%,-50%);padding:8px;fill:none;stroke-width:2.2;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round}
+#scale{position:absolute;left:16px;bottom:16px;z-index:2;gap:1px;padding:3px;background:#102a35d9;border-radius:7px}
+#scale button{height:29px;padding:4px 8px;font-size:12px;font-variant-numeric:tabular-nums}
+#scale #fit{min-width:48px}
+#scale svg{width:15px}
+aside{display:flex;flex-direction:column;min-height:0;justify-content:center;overflow:auto;padding:6px 0 4px}
+.meta{display:flex;align-items:center;gap:10px;color:#a9c7ce;font-size:13px}
+#number{color:var(--sea);font-size:17px;font-weight:680;font-variant-numeric:tabular-nums}
+#lens{margin-left:auto}
+h1{margin:clamp(12px,2.2vh,35px) 0 1px;font-size:clamp(23px,2.1vw,39px);line-height:1.24;letter-spacing:-.03em;text-wrap:balance}
+#secondary{font-size:15px;color:#b2cdd1;margin-top:5px}
+#note{color:var(--sky);font-size:clamp(13px,1.06vw,17px);line-height:1.78;margin:clamp(12px,2.1vh,30px) 0 10px;max-width:34ch;min-height:5.4em}
+#plan{display:block;max-width:100%;height:clamp(103px,26vh,270px);flex-shrink:1;min-height:92px;width:100%;margin:2px 0 11px;cursor:crosshair}
+#hint{font-size:12px;color:#abc5cb;line-height:1.6}
+nav{gap:6px;margin-top:clamp(15px,3vh,50px)}
+nav button{padding:10px 12px;border:1px solid #a2cccd57;font-weight:530}
+nav button:last-child{color:var(--sea);border-color:#85f4ce5c}
+#count{margin:auto;color:#e1f4f2;font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{gap:10px;min-width:0;height:clamp(82px,13.5vh,133px);padding:10px var(--m) 12px}
+#frames{flex:1;min-width:0;display:flex;height:100%;gap:8px;overflow-x:auto;align-items:center;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#527784 transparent;padding:4px 3px}
+#frames button{padding:0;position:relative;flex:none;aspect-ratio:16/9;height:100%;overflow:hidden;background:#214550;border-radius:2px;opacity:.74}
+#frames canvas{width:100%;height:100%;display:block}
+#frames button:hover,#frames button[aria-current=true]{opacity:1}
+#frames button[aria-current=true]{outline:2px solid var(--sea);outline-offset:1px}
+#frames small{position:absolute;bottom:2px;left:3px;padding:1px 4px;font-size:11px;background:#0a242edb;border-radius:3px;color:white}
+#frames button[aria-current=true] small{color:#143842;background:var(--sea)}
+#frames button:focus-visible{outline-color:var(--brass)}
+#expand{position:absolute;top:12px;right:10px;z-index:4}
+body.focus{grid-template-rows:auto minmax(0,1fr) 0}
+body.focus main{grid-template-columns:1fr;padding:0}
+body.focus aside,body.focus footer{display:none}
+#status{position:fixed;inset:auto 0 15% 0;width:max-content;max-width:85vw;margin:auto;background:#112e39e8;padding:9px 17px;color:white;border-radius:6px}
+@media(max-height:700px){#plan{height:21vh;min-height:86px}nav{margin-top:12px}h1{margin-top:9px}#note{font-size:13px;margin-top:10px;line-height:1.6;min-height:5em}#hint{font-size:11px}#secondary{margin-top:1px}#frames{gap:6px}}
+@media(max-width:1050px){.title span,#download span{display:none}.tools{gap:0}.pair button{min-width:64px;padding:6px 11px}nav button{font-size:12px;padding:8px}}
+@media(max-width:780px){.title{font-size:0;gap:0}.pair{left:39%}.pair button{font-size:12px;padding-inline:6px;min-width:0}.pair svg{display:none}main{display:flex;flex-direction:column;gap:9px}#well{flex:1}aside{display:grid;grid-template-columns:1fr auto;gap:7px}aside .meta,aside #secondary,#hint,#plan{display:none}h1{font-size:21px}#note{min-height:0;margin:0;grid-column:1/-1;grid-row:2;font-size:12px;max-width:none}nav{margin:0}.tools button,.tools a{padding:6px}body.focus #well{height:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <svg aria-hidden="true" viewBox="0 0 46 46"><path d="M7 24 21 5h10l-9 11H37l-4 5H13L4 32H0z" fill="#fff"/><path fill="#85f4ce" d="M37 23h8L26 42H14l9-9h-8l4-5z"/></svg>
+    Silverville<span data-en="Detail views">街景对照</span>
+  </div>
+  <div class="pair" role="group" aria-label="View">
+    <button data-mode="base" data-en="Before">原景</button>
+    <button data-mode="split" aria-pressed="true"><svg viewBox="0 0 22 22"><rect x="2" y="4" width="18" height="14" rx="2"/><path d="M11 1v20M6 7v8"/></svg><span data-en="Compare">对照</span></button>
+    <button data-mode="detail" data-en="After">精修</button>
+  </div>
+  <div class="tools">
+    <a id="download" title="下载精修原图 / Download detailed render"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-en="Save image">保存原图</span></a>
+    <button id="focus" aria-pressed="false" title="专注看图 / Focus (F)"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+    <button id="language">English</button>
+  </div>
+</header>
+<main>
+  <div id="well">
+    <div id="stage" data-mode="split">
+      <div id="detail" class="layer"></div>
+      <div id="base" class="layer"></div>
+      <span class="label" id="oldLabel" data-en="Before">原景</span>
+      <span class="label" id="newLabel" data-en="After">精修</span>
+      <div id="split" tabindex="0" role="slider" aria-label="原景比例 / Before" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6"/></svg>
+      </div>
+      <div id="scale" class="controls">
+        <button id="out" aria-label="缩小 / Zoom out"><svg viewBox="0 0 20 20"><path d="M3 10h14"/></svg></button>
+        <button id="fit" title="复位 / Reset (0)">100%</button>
+        <button id="in" aria-label="放大 / Zoom in"><svg viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <aside>
+    <div class="meta"><b id="number"></b><span>·</span><span id="site"></span><span id="lens"></span></div>
+    <div aria-live="polite"><h1 id="name"></h1><div id="secondary"></div></div>
+    <p id="note"></p>
+    <canvas id="plan" aria-label="镜头在银溪的位置 / Camera in Silverville"></canvas>
+    <div id="hint" data-en="Drag to compare. Scroll to zoom. Use ← and → to change views.">拖动分界线对照，滚轮放大。按 ← → 切换机位。</div>
+    <nav aria-label="Views">
+      <button id="prev" title="←"><svg viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8"/></svg><span data-en="Prev">上一处</span></button>
+      <span id="count"></span>
+      <button id="next" title="→"><span data-en="Next">下一处</span><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></button>
+    </nav>
+  </aside>
+</main>
+<footer><div id="frames" role="group" aria-label="选择机位 / All views"></div></footer>
+<div id="status" role="status" hidden></div>
+<script id="data" type="application/json">@@VIEWS@@</script>
+<!-- PAIRED IMAGES -->
+<script>/* ALBUM */</script>
+</body>
+</html>

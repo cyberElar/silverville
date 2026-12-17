@@ -1,0 +1,58 @@
+[
+  {
+    "cite": "Hawaiian Electric. (n.d.). Power facts.",
+    "url": "https://www.hawaiianelectric.com/about-us/power-facts",
+    "place": "卡波莱，夏威夷",
+    "title": "功率和时长要一起报",
+    "spec": "185 MW / 565 MWh",
+    "story": "夏威夷电力公司把欧胡岛的卡波莱列为独立储能站。用能量除以功率，名义满功率时长约 3.05 小时，实际受可用电量和运行限制影响。",
+    "apply": "先查 19 点差多少 kW，再逐小时求缺口 kWh。只写一块电池有多大，无法说明它能扛多久。",
+    "preset": "storage"
+  },
+  {
+    "cite": "Austin Energy. (n.d.). District energy & cooling.",
+    "url": "https://austinenergy.com/commercial/commercial-services/district-energy-cooling",
+    "place": "奥斯汀，得克萨斯州",
+    "title": "把制冷挪到电力宽裕时",
+    "spec": "夜间制冷，白天供冷",
+    "story": "当地集中供冷在夜间制冰或制冷水，次日释放冷量，夏日高峰可停部分大型制冷设备。",
+    "apply": "本城拟利用正午日照预冷商场。把 18、19 点各 100 kWh 挪到 12、13 点，检验是否出现新高峰。需先确认可移负荷和冷库条件。",
+    "preset": "shift"
+  },
+  {
+    "cite": "Gore, V. (2019). Solar emergency microgrids for Fremont fire stations (CEC-500-2019-054). California Energy Commission.",
+    "url": "https://www.energy.ca.gov/publications/2019/solar-emergency-microgrids-fremont-fire-stations-demonstrating-energy-savings",
+    "place": "弗里蒙特，加利福尼亚州",
+    "title": "按关键设备分配备用电量",
+    "spec": "3 座消防站 · 约 4–6 小时",
+    "story": "项目在三座消防站配置光伏车棚、蓄电池和能源管理系统。报告给出停电时约 4–6 小时的清洁供电能力。",
+    "apply": "C4 医院单列关键回路。专用电量和逆变功率均从全城可用部分扣除。消防站的时长不能当作医院保障承诺。",
+    "preset": "hospital"
+  },
+  {
+    "cite": "Burlington Electric Department. (2026, June 1). Burlington Electric Department announces new hydroelectricity power purchase agreements with New England Reliable Hydropower Holdings subsidiary and Relevate Power.",
+    "url": "https://www.burlingtonelectric.com/hydropurchase-260601",
+    "place": "伯灵顿，佛蒙特州",
+    "title": "把跨城供电写成有边界的约定",
+    "spec": "10 年 · 约 10,600 MWh/年",
+    "story": "市电力局披露与 Relevate Power 的协议，2026 年 2 月生效，列出预计年电量、可再生能源凭证及容量。年电量不能保证某一小时有电。",
+    "apply": "和邻城谈清逐时上限、接口容量、优先负荷、限供通知和结算。两城都缺电时，不能各自把另一城的备用重复计入。",
+    "preset": "trade"
+  },
+  {
+    "cite": "World Health Organization. (n.d.). Humanitarian emergencies. Water, sanitation and health.",
+    "url": "https://www.who.int/teams/environment-climate-change-and-health/water-sanitation-and-health/environmental-health-in-emergencies/humanitarian-emergencies"
+  },
+  {
+    "cite": "Federal Highway Administration. (n.d.). Appendix: Sample methodologies. Capacity equation for signalized arterials.",
+    "url": "https://www.fhwa.dot.gov/Environment/air_quality/conformity/research/sample_methodologies/emismeth07.cfm"
+  },
+  {
+    "cite": "Westinghouse Electric Company. (n.d.). eVinci™ microreactor.",
+    "url": "https://westinghousenuclear.com/energy-systems/evinci-microreactor"
+  },
+  {
+    "cite": "Northern Power Systems. (n.d.). NPS 100C-21 [Product brochure].",
+    "url": "https://northernpower.com/wp/wp-content/uploads/2025/11/brochure-NPS-100C-21_ed2020_light_ENG.pdf"
+  }
+]

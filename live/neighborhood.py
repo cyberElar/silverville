@@ -32,8 +32,9 @@ def _palette():
 
 
 class _Lot:
-    def __init__(self, model, colors, lot):
+    def __init__(self, model, colors, lot, street=None):
         self.model, self.c = model, colors
+        self.street = street
         self.x, self.y = lot['x'], lot['y']
         self.w, self.d = lot['w'], lot['d']
         self.a = lot['a']
@@ -45,12 +46,18 @@ class _Lot:
         return (self.x + x*self.co - y*self.si, self.y + x*self.si + y*self.co, z+.16)
 
     def box(self, x, y, z, w, d, h, material):
+        if self.street and material in self.c['plant']:
+            self.street.hedge(self, x, y, z, w, d, h)
+            w, d, h = .79*w, .51*d, .68*h
         self.model.box(*self.pt(x, y, z), w, d, h, material, self.a)
 
     def face(self, material, *points):
         self.model.face([self.pt(*p) for p in points], material)
 
     def pad(self, x, y, w, d, material, z=.022):
+        if self.street and z < .1:
+            self.box(x,y,z-.10,w,d,.20,material)
+            return
         l, r, b, t = x-w/2, x+w/2, y-d/2, y+d/2
         self.face(material, (l,b,z), (r,b,z), (r,t,z), (l,t,z))
 
@@ -87,10 +94,19 @@ class _Lot:
                 self.face(trim,at(*u),at(*v),at(*v,.12),at(*u,.12))
             if entry:
                 plane(l,r,low,head,rng.choice(c['door']),.12)
+                if self.street:
+                    self.street.door(self, at, mid, low, head, width, tall)
             else:
                 # Each lit surface replaces a pane, never a second surface in front.
                 pane = rng.choice(c['lit'] if rng.random() < .28 else c['glass'])
-                if width > 1.32:
+                if self.street:
+                    # A single picture behind both halves of a divided window.
+                    plane(l,r,low,head,pane,.12)
+                    if width > 1.32:
+                        split = mid + (.07*width if j%2 else -.07*width)
+                        plane(split-.032,split+.032,low,head,trim,.067)
+                    self.street.sill(self, at, mid, low, head, width, dx, dy)
+                elif width > 1.32:
                     split = mid + (.07*width if j%2 else -.07*width)
                     plane(l,split-.04,low,head,pane,.12)
                     plane(split-.04,split+.04,low,head,trim,.12)
@@ -245,7 +261,8 @@ class _Lot:
                 self.box(x,y+face*depth/2,z+.055,width,depth,.21,trim)
                 lip = y+face*(depth-.08)
                 self.box(x,lip,z+1.18,width,.075,.09,c['frame'])
-                self.face(c['glass'][2],(x+face*width/2,lip,z+.16),(x-face*width/2,lip,z+.16),
+                self.face(self.street.rail if self.street else c['glass'][2],
+                          (x+face*width/2,lip,z+.16),(x-face*width/2,lip,z+.16),
                           (x-face*width/2,lip,z+1.10),(x+face*width/2,lip,z+1.10))
                 for side in [-1,1]:
                     ex = x+side*(width/2-.05)
@@ -276,11 +293,11 @@ class _Lot:
             self.box(side*span*.30,front-1.8,.44,span*.32,1.30,.87,rng.choice(c['plant']))
 
 
-def build_neighborhood(lots):
+def build_neighborhood(lots, street=None):
     model = Urban('Riverside | 河湾住宅')
     colors = _palette()
     for lot in lots:
-        home = _Lot(model, colors, lot)
+        home = _Lot(model, colors, lot, street)
         if lot['type'] == 'apartment':
             home.apartment()
         elif lot['type'] in ('row','detached'):

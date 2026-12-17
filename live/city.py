@@ -95,7 +95,7 @@ def land_strip(name,points,z,material):
 # Reuse only the individual public buildings. The enclosed urban plan and its
 # presentation board are not loaded. Each new location follows a different frontage.
 names=['office','market','city','hospital','sports','campus','utility','industry']
-with bpy.data.libraries.load(str(root/'Silverville.blend'),link=False) as (src,dst):
+with bpy.data.libraries.load(str(root/'output/models/Silverville.blend'),link=False) as (src,dst):
     dst.objects=list(names)
     dst.materials=['Meadow · a6cb73','Meadow · 97c665','Sandstone · e5decb','Water · water']
     dst.worlds=['Evening | 金色时刻','Valley daylight']
@@ -330,6 +330,6 @@ sc.frame_set(1)
 bpy.context.view_layer.update()
 print('LIVE animated objects',[(key,len(gr.objects))for key,gr in actors.items()],flush=True)
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(root/'Silverville-Live.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(root/'output/models/Silverville-Live.blend'),compress=True)
 
 

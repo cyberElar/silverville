@@ -1,0 +1,15 @@
+# The viewer embeds byte-for-byte copies of the classroom downloads.
+# Preserve those bytes, especially for offline use on Windows.
+Silverville-A2.html -text -diff
+Silverville-Capacity.html -text -diff
+output/pdf/Silverville-*.pdf binary
+output/Silverville-*.zip binary
+output/Silverville-*.docx binary
+output/Silverville-*.xlsx binary
+output/Silverville-*.csv text eol=crlf
+output/images/Silverville-*.png binary
+output/images/Silverville-*.jpg binary
+output/models/Silverville-1200.blend binary
+output/UE5/Detail/Silverville_Detail.glb filter=lfs diff=lfs merge=lfs -text
+output/Silverville-UE5.zip filter=lfs diff=lfs merge=lfs -text
+output/models/Silverville-Ultra.blend filter=lfs diff=lfs merge=lfs -text

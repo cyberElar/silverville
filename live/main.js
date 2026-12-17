@@ -6,6 +6,10 @@ import {mapLayer} from './minimap.js';
 import {soundscape} from './sound.js';
 import {icon} from './icons.js';
 import {atlas} from './guide.js';
+import {studio} from './studio/studio.js';
+import {assignBuildingUses} from './studio/uses.js';
+import {readDetails} from './studio/detail.js';
+import {loadSurfaces} from './studio/surfaces.js';
 
 const $=id=>document.getElementById(id), on=(id,callback)=>$(id).addEventListener('click',callback);
 const canvas=$('scene'),progress=document.querySelector('progress');
@@ -38,11 +42,15 @@ async function run(){
   }
   if(benchmark)await frameRate('浏览器空载');
   await paint(11,'加载建筑和水系…');
-  const [geometry,json]=await Promise.all([unpack('meshData'),unpack('routes')]);
+  const [geometry,json,surfaces,faceData,detailData]=await Promise.all([unpack('meshData'),unpack('routes'),loadSurfaces(),
+    $('useData')?unpack('useData'):null,$('detailData')?unpack('detailData'):null]);
   const model=JSON.parse(new TextDecoder().decode(json));
   await paint(34,'沿河岸铺设街道…');
   const objects=readModels(geometry);
-  const {scene,camera,renderer,materials,setTime,quality,resize,draw}=renderSystem(canvas,objects,model);
+  const table=$('surveyData')?JSON.parse($('surveyData').textContent):null;
+  if(faceData&&surfaces&&table)surfaces.uses=assignBuildingUses(objects,model,table,JSON.parse(new TextDecoder().decode(faceData)).batches);
+  if(detailData&&surfaces)surfaces.details=readDetails(detailData);
+  const {scene,camera,renderer,materials,setTime,setSun,quality,resize,draw,setUses,details}=renderSystem(canvas,objects,model,surfaces);
   await paint(66,'放置车辆、列车和行人…');
   const sim=simulation(scene,objects.filter(q=>q.kind===1),model.motion,materials);
   const sound=soundscape();
@@ -94,10 +102,12 @@ async function run(){
     rig.setSensitivity(Number($('lookSpeed').value)/100);
   };
   $('lookSpeed').oninput=setLook;
-  const locate=atlas(model,(x,y,name,range)=>{rig.inspect(x,y,name,range);dirty=true});
+  const locate=atlas(model,(x,y,name,range)=>{rig.inspect(x,y,name,range);dirty=true},false,table);
   function guide(){rig.unlock();rig.stop();locate()}
   on('study',guide);
   function choose(n){
+    if(hub&&n===5){hub.overview();return}
+    hub?.leaveTour();
     if(n>=2&&n<=4)t=[0,0,16.2,16,5][n];
     rig.view(n,t);dirty=true;canvas.focus({preventScroll:true});
     $('tips').style.opacity=0;
@@ -168,7 +178,9 @@ async function run(){
   document.addEventListener('pointerdown',e=>{
     if(!e.target.closest('#options,#quality'))$('options').hidden=true
   });
+  let hub;
   document.addEventListener('keydown',e=>{
+    if(hub?.survey || hub?.reading)return;
     if(e.altKey||e.metaKey||e.isComposing||$('instructions').open||$('atlas').open)return;
     if(e.target.tagName==='INPUT'&&!rig.locked&&e.code!=='Escape')return;
     if(e.ctrlKey&&!rig.locked)return;
@@ -178,8 +190,8 @@ async function run(){
     if(/^Digit[1-6]$/.test(e.code)){choose(Number(e.code.slice(-1))-1);return}
     switch(e.code){
       case 'KeyP':cycle();break;
-      case 'Digit7':rig.switchMode(true);if(!rig.locked)rig.lock();break;
-      case 'KeyF':rig.switchMode();break;
+      case 'Digit7':hub?.leaveTour();rig.switchMode(true);if(!rig.locked)rig.lock();break;
+      case 'KeyF':hub?.leaveTour();rig.switchMode();break;
       case 'KeyG':guide();break;
       case 'KeyT':light((clock+1)%3);break;
       case 'KeyH':hide();break;
@@ -205,6 +217,11 @@ async function run(){
   rig.view(0,t);
   sim.update(t,camera,tier);
   light(1);
+  hub = table ? studio({
+    table,setUses,details,
+    model, scene, camera, rig, light, setSun, timeOfDay:()=>clock,
+    invalidate:()=>dirty=true, refresh:()=>{resize();dirty=true}
+  }) : null;
   await paint(88,'调整镜头和日落光线…');
   if(benchmark){
     autoTier=false;
@@ -221,19 +238,22 @@ async function run(){
   }
   function tick(now){
     requestAnimationFrame(tick);
-    if(document.hidden||$('atlas').open||$('instructions').open){stamp=0;then=0;frames=0;drawMs=0;return}
+    if(document.hidden||hub?.reading||$('atlas').open||$('instructions').open){stamp=0;then=0;frames=0;drawMs=0;return}
     const dt=then?Math.min((now-then)/1000,1.5):.01;
     const force=dirty;
     if(!dirty&&now-lastDraw<(tier===0?31:15))return;
     then=now;
     if(!paused)t+=dt*rate[step];
-    if(!rig.update(t,Math.min(.1,dt))&&paused&&!dirty){stamp=now;frames=0;drawMs=0;$('fps').textContent='已暂停';return}
+    if(hub?.survey){
+      if(!dirty && paused)return;
+      hub.update();
+    }else if(!rig.update(t,Math.min(.1,dt))&&paused&&!dirty){stamp=now;frames=0;drawMs=0;$('fps').textContent='已暂停';return}
     if(!stamp)stamp=now;
     const startDraw=performance.now();
     sim.update(t,camera,tier);
     draw(t,sim,force);dirty=false;lastDraw=now;
     if(now-lastMap>100||force){
-      if(!$('hud').hidden)drawMap();
+      if(!$('hud').hidden&&!hub?.survey)drawMap();
       lastMap=now;
       if(volume)sound.update(camera,sim.inMotion,model.river,paused);
     }

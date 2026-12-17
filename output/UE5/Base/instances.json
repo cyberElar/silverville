@@ -1,0 +1,103 @@
+{
+  "cellM": 256,
+  "cells": 149,
+  "instances": 12059,
+  "libraries": {
+    "Library_Fixtures.gltf": {
+      "instances": 213,
+      "byMesh": {
+        "SVB_Fixtures_000_Detail_Drain": 52,
+        "SVB_Fixtures_001_Detail_Faded_hydrant": 34,
+        "SVB_Fixtures_002_Detail_Hydrant": 2,
+        "SVB_Fixtures_003_Detail_Quay_bench": 38,
+        "SVB_Fixtures_004_Detail_Sorting_station": 32,
+        "SVB_Fixtures_005_Detail_Touring_bicycle": 23,
+        "SVB_Fixtures_006_Detail_weed_plant_02_a_LOD0": 7,
+        "SVB_Fixtures_007_Detail_weed_plant_02_b_LOD0": 7,
+        "SVB_Fixtures_008_Detail_weed_plant_02_c_LOD0": 7,
+        "SVB_Fixtures_009_Detail_weed_plant_02_d_LOD0": 5,
+        "SVB_Fixtures_010_Detail_weed_plant_02_e_LOD0": 6
+      }
+    },
+    "Library_Transit.gltf": {
+      "instances": 20,
+      "byMesh": {
+        "SVB_Transit_000_Detail_Shelter_6A": 10,
+        "SVB_Transit_001_Detail_Shelter_6B": 10
+      }
+    },
+    "Library_Visitors.gltf": {
+      "instances": 28,
+      "byMesh": {
+        "SVB_Visitors_000_Detail_hiker_with_backpack": 1,
+        "SVB_Visitors_001_Detail_korean_man_in_casual_clothes": 1,
+        "SVB_Visitors_002_Detail_man_in_raincoat": 4,
+        "SVB_Visitors_003_Detail_man_sitting_on_chair": 4,
+        "SVB_Visitors_004_Detail_old_man_sitting_on_bench": 4,
+        "SVB_Visitors_005_Detail_tourist_with_camera": 2,
+        "SVB_Visitors_006_Detail_woman_with_shopping_bags": 4,
+        "SVB_Visitors_007_Reading_Burgundy": 4,
+        "SVB_Visitors_008_Reading_Ink": 4
+      }
+    },
+    "Library_Park_Furniture.gltf": {
+      "instances": 42,
+      "byMesh": {
+        "SVB_Park_Furniture_000_Detail_Parasol": 7,
+        "SVB_Park_Furniture_001_Detail_Quay_bench": 12,
+        "SVB_Park_Furniture_002_Detail_Terrace_setting": 7,
+        "SVB_Park_Furniture_003_Detail_street_lamp_01": 16
+      }
+    },
+    "Library_Displays.gltf": {
+      "instances": 184,
+      "byMesh": {
+        "SVB_Displays_000_Detail_Bibliography": 8,
+        "SVB_Displays_001_Detail_Breakfast_plate": 8,
+        "SVB_Displays_002_Detail_Latte": 40,
+        "SVB_Displays_003_Detail_Philodendron": 36,
+        "SVB_Displays_004_Detail_Reading_stack": 8,
+        "SVB_Displays_005_Detail_Sandwich_board": 2,
+        "SVB_Displays_006_Detail_Terrace_setting": 4,
+        "SVB_Displays_007_Detail_flower_gazania_c_LOD0": 6,
+        "SVB_Displays_008_Detail_flower_gazania_d_LOD0": 10,
+        "SVB_Displays_009_Detail_flower_gazania_e_LOD0": 1,
+        "SVB_Displays_010_Detail_flower_gazania_f_LOD0": 7,
+        "SVB_Displays_011_Detail_flower_gazania_g_LOD0": 4,
+        "SVB_Displays_012_Detail_flower_gazania_h_LOD0": 8,
+        "SVB_Displays_013_Detail_industrial_wall_lamp": 12,
+        "SVB_Displays_014_Detail_man_drinking_coffee": 2,
+        "SVB_Displays_015_Detail_street_lamp_02": 24,
+        "SVB_Displays_016_Detail_tourist_with_camera": 1,
+        "SVB_Displays_017_Detail_walking_pedestrian_man": 1,
+        "SVB_Displays_018_Detail_woman_in_raincoat": 1,
+        "SVB_Displays_019_Detail_woman_with_shopping_bags": 1
+      }
+    },
+    "Library_Hedges.gltf": {
+      "instances": 5370,
+      "byMesh": {
+        "SVB_Hedges_000_Privet_0": 1375,
+        "SVB_Hedges_001_Privet_1": 1367,
+        "SVB_Hedges_002_Privet_2": 1271,
+        "SVB_Hedges_003_Privet_3": 1357
+      }
+    },
+    "Library_Trees.gltf": {
+      "instances": 6202,
+      "byMesh": {
+        "SVB_Trees_000_Fir_01": 443,
+        "SVB_Trees_001_Fir_02": 413,
+        "SVB_Trees_002_Fir_03": 445,
+        "SVB_Trees_003_Fir_04": 413,
+        "SVB_Trees_004_Fir_05": 411,
+        "SVB_Trees_005_Street_Maple_01": 775,
+        "SVB_Trees_006_Street_Maple_02": 773,
+        "SVB_Trees_007_Street_Maple_03": 778,
+        "SVB_Trees_008_Street_Maple_04": 810,
+        "SVB_Trees_009_Street_Maple_05": 806,
+        "SVB_Trees_010_Street_Maple_06": 135
+      }
+    }
+  }
+}
