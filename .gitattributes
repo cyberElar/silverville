@@ -12,6 +12,9 @@ output/Silverville-*.csv text eol=crlf
 output/images/Silverville-*.png binary
 output/images/Silverville-*.jpg binary
 output/models/Silverville-1200.blend binary
+output/UE5/**/*.bin binary
+output/UE5/**/*.glb binary
+output/models/*.blend binary
 output/UE5/Detail/Silverville_Detail.glb filter=lfs diff=lfs merge=lfs -text
 output/Silverville-UE5.zip filter=lfs diff=lfs merge=lfs -text
 output/models/Silverville-Ultra.blend filter=lfs diff=lfs merge=lfs -text
