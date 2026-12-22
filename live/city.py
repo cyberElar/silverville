@@ -22,6 +22,7 @@ from crossings import build_crossings
 from avenues import build_avenues
 from pack_live import bake
 from valley import build_valley
+from riverfront.nuclear import add_station, retire_yard
 tmp=root/'tmp/live'
 data=json.loads((tmp/'plan.json').read_text())
 ground=json.loads((tmp/'ground.json').read_text())
@@ -95,7 +96,7 @@ def land_strip(name,points,z,material):
 # Reuse only the individual public buildings. The enclosed urban plan and its
 # presentation board are not loaded. Each new location follows a different frontage.
 names=['office','market','city','hospital','sports','campus','utility','industry']
-with bpy.data.libraries.load(str(root/'Silverville.blend'),link=False) as (src,dst):
+with bpy.data.libraries.load(str(root/'output/models/Silverville.blend'),link=False) as (src,dst):
     dst.objects=list(names)
     dst.materials=['Meadow · a6cb73','Meadow · 97c665','Sandstone · e5decb','Water · water']
     dst.worlds=['Evening | 金色时刻','Valley daylight']
@@ -112,6 +113,8 @@ for obj in dst.objects:
     for k in ['module_width_mm','module_depth_mm']:
         if k in obj:del obj[k]
     marks.append([obj.name,d['x'],d['y'],d['h']*d['scale']])
+retire_yard(bpy.data.objects['industry'])
+add_station(buildings,data)
 # Split rotor triangles from each turbine using connected strips behind its nose.
 def turbines():
     ob=bpy.data.objects['utility']
@@ -191,6 +194,8 @@ for contour,hi in [(river,0.),(island,.155)]:
             if contour==island:sign=-sign
             rim.face([(x1,y1,-4),(x2,y2,-4),(x2,y2,hi),(x1,y1,hi)][::sign],stone)
             if abs(y1)<560:rim.beam((x1,y1,hi-.12),(x2,y2,hi-.12),.19,white,5)
+# Flush, shallow service entry from the east-bank asphalt to the E3 apron.
+rim.face(ground['apronRamp'][::-1],pavement)
 for edges in ['edge','side']:
     for ring in ground[edges]:
         for (x1,y1),(x2,y2) in zip(ring,ring[1:]):
@@ -215,6 +220,10 @@ def pierclear(x,y,r):
     delta=rel-np.clip((rel*diff).sum(axis=1)/len2,0,1)[:,None]*diff
     return np.min((delta**2).sum(axis=1)-(seg[:,4]+r)**2)>0
 build_line(data['rail'],data['river'],pierclear)
+from riverfront.noise import add_noise, web_screens
+rail_noise=add_noise(data)
+assert data['railScreens']==web_screens(rail_noise), 'Rebuild plan.json before the city'
+(tmp/'rail-noise.json').write_text(json.dumps(rail_noise,ensure_ascii=False,indent=2),encoding='utf8')
 def detail_stops():
     m=Urban('06   Local transit   •   公交站')
     roof=mat('Stops • enamel','#00777e',.42,.35)
@@ -238,10 +247,12 @@ def detail_stops():
         piece(4.91,-.3,3.21,.52,.05,.246,light)
     return m.finish()
 detail_stops()
-from riparian import shore_detail,boatwake
+from riparian import shore_detail,boatwake,bank_clearance
+from riverfront.trees import tree_clearance
 shore_detail(data,ground['trees'])
 add_park(data,ground['trees'])
-ground['trees']=[t for t in ground['trees'] if not (abs(t[1]+45)<4 and -117<t[0]<74)]
+clear_tree=tree_clearance(data)
+ground['trees']=[t for t in ground['trees'] if not (abs(t[1]+45)<4 and -117<t[0]<74) and clear_tree(*t[:3])]
 (tmp/'plants.json').write_text(json.dumps(ground['trees'],separators=(',',':')))
 bpy.context.view_layer.update()
 library=prototypes()
@@ -255,7 +266,8 @@ for j in range(3350):
     d=math.hypot(x,y)
     if d<790 or abs(x)<140:continue
     if d<1220 and not pierclear(x,y,3):continue
-    forest.append((x,-y,rng.uniform(8,24),0,int(rng.random()<.77)))
+    h,style=rng.uniform(8,24),int(rng.random()<.77)
+    if clear_tree(x,y,h):forest.append((x,-y,h,0,style))
 # For street trees and far forestry use truly instanced high and low variants.
 woods=add_trees(forest)
 woods.hide_viewport=True
@@ -268,7 +280,7 @@ for x,y,h,g,style in forest:
     proxies.cyl(x,-y,.855*h,.17*h if style else .235*h,.036*h,.31*h,rng.choice(leaf),5)
 cheap=proxies.finish();cheap.hide_render=True
 # River-edge vegetation and stones.
-reeds=add_banks({'banks':[(x,-y,r)for x,y,r in river if abs(y)<310],'island':[(x,-y,r)for x,y,r in island]})
+reeds=add_banks({'banks':[(x,-y,r)for x,y,r in river if abs(y)<310],'island':[(x,-y,r)for x,y,r in island]},clear=bank_clearance(data))
 reeds.hide_viewport=True
 valley.hide_viewport=True
 ridge=add_landscape()
@@ -330,6 +342,6 @@ sc.frame_set(1)
 bpy.context.view_layer.update()
 print('LIVE animated objects',[(key,len(gr.objects))for key,gr in actors.items()],flush=True)
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(root/'Silverville-Live.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(root/'output/models/Silverville-Live.blend'),compress=True)
 
 

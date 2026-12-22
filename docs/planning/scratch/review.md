@@ -8,16 +8,16 @@
 
 | 时间 | 屏幕和动作 | 可以直接问老师的英文 |
 | --- | --- | --- |
-| 0:00–0:40 | **1 · Reading the river plain**。指西北 P6 和中间银溪。说明两人共同研究、搭建、整合和演示。 | *There are two of us. We plan to share the research, model building and presentation. Can we both use all three planning perspectives? What should each of us answer for Q12b, and how should we fill in the three role lines?* |
-| 0:40–1:25 | **4 · The morning trip**。从 A03 指到 C1，手指分别走过岛和南桥。老师想看证据再点 **Compare three routes**。 | *Walking takes us across the car-free island. Drivers use the south bridge. If it closes, the drive gets 192 metres longer. Is this the kind of comparison you want us to explain on the physical model?* |
-| 1:25–2:15 | **7 · What limits growth?** 指 G1 和 C4，说明 19 时缺 150 kW。若老师追问场址，回第 6 站。 | *Our four sources are wind, solar, a proposed nuclear microreactor and natural gas. May we use wind instead of coal? For Q1 through Q11, should we compare all four in each answer or focus on one and use the others for comparison?* |
+| 0:00–0:40 | **1 · Reading the river plain**。指西北 P6 草地、北部 F1/F2 农田和中间银溪。说明两人共同研究、搭建、整合和演示。 | *There are two of us. We plan to share the research, model building and presentation. Can we both use all three planning perspectives? What should each of us answer for Q12b, and how should we fill in the three role lines?* |
+| 0:40–1:25 | **4 · The morning trip**。从 A03 指到 C1，手指分别走过岛和南桥。老师想看证据再点 **A03 to C1 · Compare travel modes**。 | *Walking takes us across the car-free island. Drivers use the lower deck of the south bridge. If it closes, the drive gets about 191 metres longer. Is this the kind of comparison you want us to explain on the physical model?* |
+| 1:25–2:15 | **7 · What limits growth?** 指 G1 和 C4，说明 19 时缺 150 kW。追问 E3 与水源看第 5 站，风光选址看第 6 站。 | *Our four sources are wind, solar, a proposed nuclear microreactor and natural gas. May we use wind instead of coal? For Q1 through Q11, should we compare all four in each answer or focus on one and use the others for comparison?* |
 | 2:15–3:00 | 退出讲解，说明两板合并的名义外缘约 80 × 60 cm，图幅 76 × 57 cm。记下老师的原话。 | *The size limits on pages 2 and 5 differ. Which limit applies, and should we measure the outside edges of the joined boards? Could we also confirm the due date and presentation slot?* |
 
 **只剩一分钟**就停在第 1 站，直接问两人三视角、四种能源和外缘尺寸。等老师回答，不急着翻页。
 
-**老师想亲自试一次**，在第 4 站打开试算，核对起终点 A03 → C1、情景 **Phase one**。点 **Assumptions → Road bridges**，只关 T5，点 **Apply**。步行仍是 325.6 m，驾车从 335.8 m 变为 527.8 m。界面可能显示为 326、336、528 m。恢复两座车桥通行后点 **Back to model**，回到沙盘再用快捷键。若切换不顺，留在地图上手指两条路即可。
+**老师想亲自试一次**，在第 4 站打开试算，核对起终点 A03 → C1、情景 **Phase one**。点 **Assumptions → Road bridges**，只关 T5，点 **Apply**。步行仍是 325.6 m，驾车从 T5 下层 334.5 m 改为 T2 下层 525.6 m，多 191.1 m。口头讲解可取整为 326、335、526 m。U3 停运，公交改走 U1 经北桥上层。到最近运营公交站的 400 m 覆盖从 600 户降到 594 户。恢复两座车桥通行后点 **Back to model**，回到沙盘再用快捷键。若切换不顺，留在地图上手指两条路即可。
 
-**八站备查**　1 地形与选址 → 2 河景与公共步道 → 3 无车岛与护岸 → 4 通勤过桥 → 5 E3 与饮水 → 6 风光共址 → 7 人口与晚峰 → 8 邻城协商。第 8 站是提案，不能说已签协议。[讲解卡与站点](../../../live/board/tour.json)
+**八站备查**　1 地形与选址 → 2 河边住宅与外围办公 → 3 无车岛与护岸 → 4 通勤过桥 → 5 上游供水与 E3 下游水质 → 6 风光共址 → 7 人口与晚峰 → 8 邻城协商。第 8 站是提案，不能说已签协议。[讲解卡与站点](../../../live/board/tour.json)
 
 ## 正式展示｜Presentation · 60 分
 
@@ -30,7 +30,7 @@
 | Q3 · 2:30–3:15 | What changed? | 同一种来源作前后对比，例如风力直接抽水到带动发电机。 |
 | Q4 · 3:15–4:45 | Who pays what? | EIA 2025 年美国居民均价 17.23 美分/kWh。区分家庭账单、建设、燃料和运维，展示 J、kJ、BTU 换算。大型核电成本不能给 E3 报价。 |
 | Q5 · 4:45–6:15 | How efficient is it? | 同发 1 kWh 比热耗率。参考联合循环燃气 54.8%、煤电 39.5%，相差 15.3 个百分点。另解释全年容量因子。 |
-| Q6 · 6:15–7:15 | Where would it work? | 先给真实场址条件，再指 E1 西南三台风机、E2 五片地面光伏及 S3 屋顶、东北 E3 和 E4。说清哪项资源尚未核实。 |
+| Q6 · 6:15–7:15 | Where would it work? | 先给真实场址条件，再指 E1 西南三台风机、E2 五片地面光伏及 S3 屋顶、下游东岸的 E3 和北段铁路旁的 E4。说清哪项资源尚未核实。 |
 | Q7 · 7:15–8:15 | What improves, compared with what? | 给比较对象和受益者。说明替代煤电的条件，区分运行排放和生命周期排放。 |
 | Q8 · 8:15–9:30 | Who bears the risk? | 讲风机与鸟类、光伏占地、核废物、燃气排放。各给一项减缓措施和代价，指出北侧空气和南侧下游的暴露路径。 |
 | Q9 · 9:30–10:15 | What is still being tested? | 报机构、年份、进展与新用途。可用可回收叶片原型和微型核电试验，不能算成已投运。 |
@@ -59,15 +59,15 @@ Q1–Q11 对应展示评分前 11 行。**评分第 12 行是 APA 引用**，贯
 
 十项各 4 分。以下留待对着实物逐项检查。数字模型只能帮助定位。
 
-- [ ] **1 Housing**　200 户独栋、100 户联排、6 栋公寓每栋 50 套，共 600 户。联排 24 段仍有逐户分界。两岸各两栋临河公寓，共 200 套。
-- [ ] **2 Services**　指 B1 商场、B2 办公、B3 工业、C1 市政厅、C2 法院、C3 监狱和 C4 医院，解释可达性。
+- [ ] **1 Housing**　200 户独栋、100 户联排、6 栋公寓每栋 50 套，共 600 户。联排 24 段仍有逐户分界。两岸各三栋临河公寓，共 300 套。四栋有专用接驳小路，A01、A04 经邻街接入。
+- [ ] **2 Services**　指 B1 商场、站西 B2 和外围八栋 O 办公楼、B3 工业、C1 市政厅、C2 法院、C3 监狱和 C4 医院，解释可达性。
 - [ ] **3 Schools**　S1 小学、S2 初中在西岸，S3 高中在东岸。找两岸落客点 K1、K2，说明一次过街风险。
-- [ ] **4 Transport**　T1 车站、T6 铁路、U1–U3 公交可辨。T2/T5 桥面各宽 15 mm，实地对应 18 m，每座双向共四车道。T3W/T3E 仅步行，模型净宽各 3.2 mm。
+- [ ] **4 Transport**　T1 车站、T6 铁路、U1–U3 公交可辨。T2/T5 桥面各宽 15 mm，实地对应 18 m，每座两层，每层四车道、双向各两条。U1 经 T2 上层，U3 经 T5 上层，U2 走西岸。下层转入滨河路。上层四条直坡都接地，投影交叉处不能换层。首期步行到最近公交站户均 157.1 m，最远 302.4 m。T3W/T3E 仅步行，模型净宽各 3.2 mm。
 - [ ] **5 Energy**　四种能源和 G1 名称、图例与接线一致。指一项替代能源，解释电网示意的限制。
-- [ ] **6 Smart growth**　指车站周边住房与岗位、两岸街铺和开放岸线。西北 P6 约 0.93 ha，先保留公共草地，入住增加先查学位和供电。
-- [ ] **7 Parks & water**　P1 河心公园、P2/P2E 球场、P3 银溪、P4/P5 绿带和步道入口相接。南风向北，河水向南。
+- [ ] **6 Smart growth**　从 A01 步行到站西 B2 约 207 m，到外侧 O01 约 343 m。指两岸街铺和开放岸线。西北 P6 约 0.93 ha，先保留公共草地，入住增加先查学位和供电。
+- [ ] **7 Parks & water**　P1 河心公园、P2/P2E 球场、P3 银溪、P4/P5 绿带和步道入口相接。沿路网到上岛入口户均 174.8 m，596 户在 400 m 内。南风向北，河水向南。沿 W0 指向图外调查公共水源，查农田径流与 W1 工业区下游来水，再指向南界 W2，提议与邻城联测 E3 下游水质。
 - [ ] **8 Size & 3D**　比例 1∶1200，实量合板外缘 ______ × ______ cm。第 2 页上限 84 × 62 cm，第 5 页上限 2 × 2 ft（60.96 × 60.96 cm），请老师确认标准后再判定。
 - [ ] **9 Labels & key**　随机抽查英文图例与实物编号，双向都能找到，标牌能读清用途。
-- [ ] **10 Craftsmanship**　合板检查桥头、拼缝、翘边、遮字和牢固度。搬运后复查。
+- [ ] **10 Craftsmanship**　手工核对 5 组桥共 7 片桥面、8 个桥垫。另印 Ramps 一页 A4，剪四条 125.2 × 15 mm 引道，各折一次、各加一个底垫。查坡脚是否贴平，桥下岸路是否畅通。合板检查桥头、拼缝、翘边、遮字和牢固度。搬运后复查。
 
 **老师确认后私下记**　合同三行怎样填 ______　Q12b 个人范围 ______　四种能源与讲解深度 ______　尺寸口径 ______　截止与展示时间 ______。只在原表按实签字，不补第三人，不把个人资料放进公开仓库。加分准备可选一次单变量试算和一次共同修订的真实记录，计分方式见[评分核对稿](rubric-check.md)。

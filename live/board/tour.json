@@ -37,8 +37,8 @@
       ],
       [
         "E3",
-        "临水选址",
-        "Proposed site"
+        "下游候选地",
+        "Downstream site"
       ],
       [
         "E1B",
@@ -54,30 +54,35 @@
   },
   {
     "title": [
-      "下班后，谁能到河边？",
-      "A walk after work"
+      "住在河边，去哪上班？",
+      "Homes and jobs"
     ],
     "key": [
-      "四栋临河公寓，200 套住宅。",
-      "Four riverside buildings, 200 apartments."
+      "六栋公寓均临河，共 300 套。四栋有专用小路接入公共步道。",
+      "Six riverside buildings house 300 apartments. Four have direct paths to the public river walk."
     ],
     "body": [
-      "把住房、店铺和工作地连起来。河景可以吸引居民，步道和公园也要让没有河景房的人自由进入。租金和通勤成本仍需核实。",
-      "Homes, small shops and jobs share this route. A river view may attract new residents. Both banks stay open even to people who cannot afford a waterfront home. Rents and travel costs still need checking."
+      "住宅靠河，河心公园向大家开放。主街保留店铺，8 栋 O 编号办公楼在外围，B2 在银溪站以西。通勤可能变长，要把租金和路费一起与家庭收入比较。",
+      "Homes face the creek and Island Park stays public. Shops line Main Street. Eight offices sit on the outskirts and B2 is west of Silver Creek Station. Trips may be longer, so compare rent and travel costs with income."
     ],
     "ask": [
-      "怎样证明普通家庭也能享用这些公共空间？",
-      "What would show that the waterfront is accessible to all?"
+      "怎样核实两岸家庭都能负担房租和上班路费？",
+      "How can we check whether families on both banks can afford rent and travel?"
     ],
     "camera": [
-      383,
-      267,
-      370,
+      380,
       265,
-      -0.14,
-      0.65
+      740,
+      335,
+      0,
+      0.48
     ],
     "pins": [
+      [
+        "O10",
+        "东侧办公",
+        "East offices"
+      ],
       [
         "A02",
         "西岸住宅",
@@ -100,14 +105,19 @@
       ],
       [
         "P1",
-        "免费公园",
+        "公共公园",
         "Public park"
+      ],
+      [
+        "O01",
+        "西侧办公",
+        "West offices"
       ]
     ],
     "page": "living",
     "link": [
-      "看居住与学位",
-      "Housing and schools"
+      "核对住房与学位",
+      "Check homes and schools"
     ]
   },
   {
@@ -174,30 +184,35 @@
       "The morning trip"
     ],
     "key": [
-      "同一个起点，两条过河路线。",
-      "Same origin, different crossings."
+      "T2、T5 各有上下两层，每层 4 车道，双向各 2 条。",
+      "T2 and T5 each have two decks, 4 lanes per deck, 2 each way."
     ],
     "body": [
-      "从 A03 到市政厅，步行过岛约 326 米，开车经南桥约 336 米。南北车桥各为双向四车道。送学还要检查校门能否及时落客。",
-      "From A03 to City Hall, walking across the island takes about 326 m. Driving via the south bridge takes 336 m. Both road bridges have two lanes each way. The school drop-off can still back up."
+      "从 A03 到市政厅，步行过岛约 326 米，开车走南桥下层约 335 米。下层出桥左右转接滨河路。直行车和公交走上层，跨过滨河路后沿四条等长直坡接回板内市政路。路口限流，通行能力不能直接翻倍。",
+      "From A03 to City Hall, walk about 326 m via the island or drive about 335 m via the lower deck of T5. Lower exits turn onto river roads. Through traffic and buses cross above them and descend four identical ramps to city streets. Junctions still limit traffic."
     ],
     "ask": [
-      "比较桥头、公交和校门，还需要哪种早高峰证据？",
-      "What other rush-hour evidence should we collect?"
+      "把终点换成 O01 或 O10，通勤时间怎么变？",
+      "How does the trip change if we switch to O01 or O10?"
     ],
     "camera": [
-      382,
-      272,
-      405,
-      275,
-      0.02,
-      0.26
+      380,
+      270,
+      500,
+      335,
+      0,
+      0.42
     ],
     "pins": [
       [
+        "T1",
+        "银溪站",
+        "Station"
+      ],
+      [
         "T2",
-        "北桥",
-        "North bridge"
+        "上层 U1",
+        "U1 upper"
       ],
       [
         "A03",
@@ -211,8 +226,28 @@
       ],
       [
         "T5",
-        "南桥",
-        "South bridge"
+        "上层 U3",
+        "U3 upper"
+      ],
+      [
+        "T2W",
+        "西坡脚",
+        "West ramp"
+      ],
+      [
+        "T2E",
+        "东坡脚",
+        "East ramp"
+      ],
+      [
+        "T5W",
+        "西坡脚",
+        "West ramp"
+      ],
+      [
+        "T5E",
+        "东坡脚",
+        "East ramp"
       ],
       [
         "S1",
@@ -225,60 +260,70 @@
     "home": "A03",
     "dest": "C1",
     "link": [
-      "比较步行、公交与驾车",
-      "Compare three routes"
+      "A03 到 C1 · 比较三种出行方式",
+      "A03 to C1 · Compare travel modes"
     ]
   },
   {
     "title": [
-      "核电靠水，下游怎么办？",
-      "Protecting drinking water"
+      "沿银溪看供水与下游水质",
+      "Following Silver Creek"
     ],
     "key": [
-      "E3 是候选地。水向南流。",
-      "E3 is provisional. Water flows south."
+      "银溪向南流。北部是上游农田，东南下游是 E3 微堆候选地。",
+      "Water flows south from the northern farms toward the proposed E3 microreactor in the southeast."
     ],
     "body": [
-      "参考机型 eVinci 的冷却和运行无需取河水。上游水源仍须调查，净水检测后再用。工业径流单独收集，异常时通知下游。若洪水或水源保护条件不满足，就调整场址。",
-      "The eVinci concept needs no water for cooling or operation. We would assess an upstream source, treat and test supplies, contain industrial runoff and warn downstream users. Flood or source-water conflicts would move E3 inland."
+      "W0 指向图外上游的公共供水调查区，要查农田径流和水质。W1 核查北段工业区下游。拟在南界 W2 与邻城联测 E3 下游水质。选址仅作课堂讨论，若与防洪或水源保护冲突就调整。",
+      "W0 points upstream beyond the map to study public water supply and farm runoff. W1 checks water below industry. At W2 we propose joint testing with our neighbor downstream of E3. This classroom site may change after flood and water reviews."
     ],
     "ask": [
       "老师是否接受板外调查上游水源，并保留 E3 退让方案？",
       "Can we study an upstream source beyond the board and keep an inland alternative for E3?"
     ],
     "camera": [
-      448,
-      118,
-      305,
-      280,
-      0.015,
-      0.2
+      365,
+      285,
+      555,
+      590,
+      0,
+      0
     ],
     "pins": [
-      [
-        "W0",
-        "上游调查方向",
-        "Upstream study"
-      ],
-      [
-        "E3",
-        "微型核电候选地",
-        "Microreactor site"
-      ],
       [
         "B3",
         "工业区",
         "Industry"
       ],
       [
-        "W1",
-        "下游核查点",
-        "Water check"
+        "W0",
+        "供水调查方向",
+        "Water study"
       ],
       [
-        "C4",
-        "医院",
-        "Hospital"
+        "F1",
+        "西北农田",
+        "NW farm"
+      ],
+      [
+        "F2",
+        "东北农田",
+        "NE farm"
+      ],
+      [
+        "W1",
+        "工业区下游",
+        "Below industry"
+      ],
+      [
+        "W2",
+        "南界联测",
+        "Joint testing"
+      ],
+      [
+        "E3",
+        "微型核电候选地",
+        "Microreactor site"
       ]
     ],
     "page": "water",
@@ -432,8 +477,8 @@
       ],
       [
         "W2",
-        "下游联络",
-        "Downstream alert"
+        "下游联测",
+        "Joint testing"
       ],
       [
         "RG1",

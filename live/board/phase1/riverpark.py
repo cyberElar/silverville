@@ -44,7 +44,7 @@ def features(p):
     # is outside the board. The two sampling points do not imply safe water.
     water=[dict(id='W0',x=370,y=2,cn='上游水源调查方向',status='off_board'),
            dict(id='W1',x=400,y=150,cn='工业区下游核查点',status='proposal'),
-           dict(id='W2',x=367,y=556,cn='南界联络核查点',status='proposal')]
+           dict(id='W2',x=367,y=556,cn='南界电站下游联测点',status='proposal')]
     return dict(fittings=out,gardens=gardens,water=water,
                 gardenArea=round(sum(g['area']for g in gardens),1),
                 publicWalk=3.2,bankOffset=4,parkPath=3.2,loopWidth=2.45,

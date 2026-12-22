@@ -36,7 +36,7 @@
       <div class="search">
         <span data-icon="search"></span>
         <input type="text" inputmode="search" id="search" autocapitalize="off" autocomplete="off" spellcheck="false"
-          placeholder="搜索类别或编号，如 A01" data-en-placeholder="Search by type or ID" aria-label="搜索中文、英文类别或编号" data-en-aria-label="Search by Chinese or English name or ID">
+          placeholder="搜类别或编号，如 农田、T2" data-en-placeholder="Search farms, T2, A01…" aria-label="搜索中文、英文类别或编号" data-en-aria-label="Search by Chinese or English name or ID">
         <kbd>/</kbd><button id="erase" hidden aria-label="清除搜索" data-en-aria-label="Clear search" data-icon="x"></button>
       </div>
     </div>
@@ -51,7 +51,7 @@
       <div class="boardTitle"><strong data-en="Phase 1 · 1:1200">首期 · 1∶1200</strong><span>760 × 570 mm</span></div>
       <div class="closeups" role="group" aria-label="局部近看" data-en-aria-label="Close-up views">
         <span data-en="Close-ups">近看</span>
-        <button id="homes" data-en="Homes">河景房</button>
+        <button id="homes" data-en="Apartments">临河公寓</button>
         <button id="island" data-en="Island">河岸</button>
         <button id="powerSite" data-en="Wind &amp; solar">风光场</button>
       </div>
@@ -96,6 +96,10 @@
     <button class="file" id="downloadKit" data-icon="download" data-en="Workshop kit for two">双人手工包 <span data-en="Supplies, plans, guide and 3D files · ZIP">采购、图纸、指南与打印件 · ZIP</span></button>
     <button class="file" id="downloadGuide" data-icon="download" data-en="Bilingual guide">双语指南 <span data-en="Chinese / English">中文 / English</span></button>
     <button class="file" id="downloadSchool" data-icon="download" data-en="School model parts">学校小件包 <span data-en="Download">下载</span></button>
+    <button class="file" id="downloadBridges" data-icon="download" data-en="Bridge cut sheets">桥面与引道纸样 <span data-en="2 A4 pages">A4 两页</span></button>
+    <button class="file" id="downloadBridgeKit" data-icon="download" data-en="Bridge 3D prints">双层桥打印与装配 <span data-en="STL · 3MF · 3D viewer">STL · 3MF · 三维预览</span></button>
+    <button class="file" id="downloadNoiseScreen" data-icon="download" data-en="T6 noise barriers">T6 声屏障纸样 <span data-en="Optional · 1 A4 page">选印 · A4 一页</span></button>
+    <p data-en="The five purple lines beside homes already mark the barriers. For raised screens, cut five 5 mm strips. Fold up 3 mm and glue the 2 mm tabs toward the homes. Keep the station, crossings and bridge clear.">住宅侧的五段紫线可直接保留。想做立体效果，再剪五条宽 5 mm 的纸条。折起 3 mm，余下 2 mm 朝住宅粘贴。留空站台、道口和桥面。</p>
     <button class="file" id="downloadMap" data-icon="download" data-en="A2 plans">A2 定位底图 <span data-en="2-page PDF">2 页 PDF</span></button>
     <button class="file" id="downloadTiles" data-icon="download" data-en="A4 tiles">A4 拼贴底图 <span data-en="12-page PDF">12 页 PDF</span></button>
     <button class="file" id="downloadKey" data-icon="download" data-en="A4 key and signs">A4 图例与标牌 <span data-en="2-page PDF">2 页 PDF</span></button>
@@ -119,7 +123,9 @@
     </dl>
     <p data-en="Join the boards along their long edges. Measure from the top left of the printed plan, with X to the right and Y down. The plan is at 1:1200 scale. Building dimensions are simplified for the materials.">两张板沿长边拼合。坐标从有效图幅左上角量起，向右为 X，向下为 Y。底图比例 1∶1200，楼体宽深和高度按手工材料简化。</p>
     <p data-en="Open Capacity to explore travel, electricity, water, housing, trade with nearby cities and real-world examples. Select a home first to try a route from that address.">点「承载力」核算通勤、用电和用水，查看居住、邻城协作和真实案例。先选住宅编号再点击，可从这一户试走路线。</p>
-    <p data-en="The 3D model and printed plan share the same layout. Island Park is entirely pedestrian-only. Two footbridges connect it to the banks.">3D 沙盘与纸质底图采用同一份布局。河心公园全岛仅供步行，两座人行桥连接两岸。</p>
+    <p data-en="The 3D model and printed plan share one layout. Select T2 or T5 to compare decks. Each has 4 lanes above and 4 below. Through traffic and buses use the upper deck. Turn left or right at each lower exit. T3W and T3E lead to car-free Island Park. T6 carries trains.">3D 沙盘与纸质底图布局一致。点北桥 T2 或南桥 T5 对比上下层，每层各 4 车道。上层直行、通公交，下层出桥左右转接滨河路。T3W、T3E 通往全岛步行的河心公园，T6 走城铁。</p>
+    <p data-en="The five bridges use 7 decks and 8 spacers. Add 4 ramps and 4 pads. Search T2W, T2E, T5W or T5E to see the landing and fold. Each 125.2 × 15 mm paper strip folds once, 15 mm from the bridge end, for a 125 mm footprint.">5 组桥主体用 7 片桥面、8 个垫块，另外备 4 条引道、4 个底垫。搜 T2W、T2E、T5W 或 T5E 查看板内接路点和折法。每条裁 125.2 × 15 mm，从桥端量 15 mm 折一次，水平占长 125 mm。</p>
+    <p data-en="Search F1 and F2 for farmland printed on the north side, upstream. E3 is a proposed microreactor site in the southeast. Tour stop 5 covers public water supply and downstream coordination.">搜 F1、F2 查看北部上游农田，两块都印在底图上。E3 为东南下游微堆候选地。演示第 5 站讨论公共供水和下游协作。</p>
     <p data-en="The 600 homes include 200 detached houses, 100 townhomes in 24 rows and 50 apartments in each of six buildings. Use 13 grass templates and cover the creek with clear film. The banks rise about 1 mm. Water flows south and wind blows north.">共 600 户，含 200 户独栋、24 段共 100 户联排、6 栋各 50 套公寓。草皮按 13 块纸样放置，河面覆盖透明片，裸岸高约 1 mm。水向南流，风向北吹。</p>
   </div>
 </dialog>
@@ -150,6 +156,9 @@
 <script id="archive" type="application/octet-stream">@@ARCHIVE@@</script>
 <script id="models" type="application/octet-stream">@@MODELS@@</script>
 <script id="sheetTiles" type="application/octet-stream">@@TILES@@</script>
+<script id="bridgePackData" type="application/octet-stream">@@BRIDGEPACK@@</script>
+<script id="bridgeSheets" type="application/octet-stream">@@QUICKBRIDGE@@</script>
+<script id="noiseSheet" type="application/octet-stream">@@NOISESCREEN@@</script>
 <script id="sheetA2" type="application/octet-stream">@@TRANSFER@@</script>
 <script id="sheetA4" type="application/octet-stream">@@KEY@@</script>
 <img id="drawing" hidden alt="" src="data:image/png;base64,@@PLAIN@@">

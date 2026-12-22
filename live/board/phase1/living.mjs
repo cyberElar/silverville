@@ -40,7 +40,9 @@ export function homes(plan,u){
     const capacity=u['seats'+(i+1)];
     return {id,need,capacity,remaining:capacity-need};
   });
-  return {homes,pop,net,west,east:pop-west,per:net/pop,seats,
+  // Printed farmland has no assumed yield. It does not enlarge P6 or the park.
+  const farmArea=sum(plan.farms,f=>f.areaM2);
+  return {homes,pop,net,west,east:pop-west,per:net/pop,seats,farmArea,
     park:plan.parkArea/pop,reserve:plan.reserveArea/pop,workers:pop*u.workers/100,pupils:pop*u.pupils/100};
 }
 // Compare volumes only. The plan does not establish a drainage connection
@@ -51,7 +53,19 @@ export function rainBudget(plan,rain){
   const effectiveArea=gardenArea*effectiveShare;
   const storageLimit=effectiveArea*runoffDepth;
   const runoff=plan.addedPavement*rain/1000*(.9-.25);
-  return {runoff,gardenArea,effectiveArea,storageLimit,effectiveShare,runoffDepth,
+  // One exposed surface per stacked crossing. This is gross runoff to
+  // manage separately, not a second land take or a net increase over a
+  // previously exposed lower deck. No credit for diversion to RG1/RG2.
+  const upperDeckArea=sum(plan.bridges.filter(b=>b.lanes&&b.levels>1),
+    b=>b.w*b.d*(plan.scale/1000)**2);
+  const upperDeckRunoff=upperDeckArea*rain/1000*.9;
+  // Rain falls on the horizontal projection. This screening estimate
+  // includes ramp surfaces over existing streets, not new land take.
+  const rampArea=sum(plan.approaches??[],a=>a.width*a.points.slice(1).reduce((length,[x,y],i)=>
+    length+Math.hypot(x-a.points[i][0],y-a.points[i][1]),0))*(plan.scale/1000)**2;
+  const rampRunoff=rampArea*rain/1000*.9;
+  return {runoff,upperDeckArea,upperDeckRunoff,rampArea,rampRunoff,
+    gardenArea,effectiveArea,storageLimit,effectiveShare,runoffDepth,
     minimumUnstored:Math.max(0,runoff-storageLimit)};
 }
 export function resources(plan,pop,u){
@@ -73,7 +87,9 @@ export function resources(plan,pop,u){
   const {runoff}=rain;
   // Existing API: effective ponding area required, not the land footprint.
   const rainGarden=runoff/rain.runoffDepth;
-  return {dry,fresh,need,loads:Math.ceil(need/2000),grainDays,freshDays,lost,offer,accepted,residual,
+  // Survey and sampling markers do not establish a public water supply.
+  const waterPoints=plan.ecology.water;
+  return {dry,fresh,need,loads:Math.ceil(need/2000),grainDays,freshDays,lost,offer,accepted,residual,waterPoints,
     dryGap,freshGap,aid,room,storage,water:potable,domestic,waste,waterBackup:u.safeWater*1000/(15*pop),
     emergency:pop*.015,runoff,rainGarden,rain,waterShort:Math.max(0,potable-u.waterPlant),
     sewageShort:Math.max(0,waste-u.sewage),postDays:remain>0?Math.min(freshDays,grainDays)/remain:null};

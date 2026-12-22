@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silverville · 滨河街区 R2 · 实体沙盘与打印件</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#153938;--soft:#536b68;--paper:#fdfcf7;--teal:#006b64;--line:#d7ded8;--orange:#b65237}
+body{margin:0;background:#e4e7e1;color:var(--ink);font:14px/1.45 system-ui,"Microsoft YaHei",sans-serif;display:grid;grid-template-rows:auto 1fr;min-height:100vh;height:100dvh;overflow:hidden}
+header,nav,header>div,.switch,.actions,.row,.tools,.filters,.info,section,.below,.side-head{display:flex;align-items:center;gap:8px}
+button,input,a,select{font:inherit;color:inherit}
+button,a{text-decoration:none;cursor:pointer;border:0;padding:9px 13px;background:transparent;border-radius:7px;font-weight:580;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+button:hover,a:hover{background:#e6efea}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #4eb8ab;outline-offset:1px}
+button[aria-pressed=true]{background:#d6e7de;color:#035b53}
+svg{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+header{padding:13px 21px;background:var(--paper);border-bottom:1px solid var(--line);justify-content:space-between;gap:16px;position:relative;z-index:2}
+#brand{gap:11px;line-height:1.12}#brand strong{font:700 24px/1 Georgia,serif;letter-spacing:-.7px}
+#brand small{display:block;font-size:10px;letter-spacing:1.2px;color:var(--soft);margin-top:4px}
+#logo{width:38px;height:38px;fill:#075e56;stroke:none}
+#logo polyline{stroke:#fff7d2;stroke-width:2.6}
+nav{background:#eeefe9;padding:4px;border-radius:11px;gap:1px}
+nav button{font-size:13px;min-height:35px}
+nav button[aria-pressed=true]{background:#165f56;color:white;box-shadow:0 2px 5px #213d3220}
+header .meta{justify-content:end;font-weight:600;color:var(--soft);font-size:12px}
+.meta b{font:650 14px ui-monospace,Consolas,monospace;color:var(--ink);border-right:1px solid #c1ceca;padding-right:12px}
+main{min-height:0;display:grid;grid-template-columns:296px 1fr}
+aside{height:100%;min-height:0;display:flex;flex-direction:column;background:var(--paper);border-right:1px solid var(--line)}
+.side-head{justify-content:space-between;padding:19px 17px 12px;gap:0}
+.side-head h2{font-size:17px;margin:0}
+#amount{font:600 13px ui-monospace,Consolas,monospace;color:var(--soft)}
+.search{margin:0 14px;display:flex;align-items:center;background:#f4f5f1;padding:0 11px;border:1px solid var(--line);border-radius:8px;color:var(--soft)}
+input{min-width:0;width:100%;border:0;background:none;outline:0;padding:10px}
+.filters{padding:10px 12px;border-bottom:1px solid var(--line);gap:1px;justify-content:space-between}
+.filters{flex-wrap:wrap;justify-content:flex-start;gap:2px}
+.filters button{padding:6px 5px;font-size:12px}
+#list{overflow:auto;flex:1;min-height:0;padding:5px 10px 16px;scrollbar-width:thin}
+#list button{display:grid;grid-template-columns:60px 1fr auto;gap:8px;text-align:left;padding:10px 9px;width:100%;border-bottom:1px solid #dfe4db75;border-radius:6px}
+#list button b{font:600 13px/1.45 ui-monospace,Consolas,monospace}
+#list button span{overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#list button small{font-size:11px;color:var(--soft)}
+#list button[aria-current=true]{background:#dbebe1;color:#074f47}
+#list button[aria-current=true] b{color:#0a7566}
+.side-note{margin:0;padding:12px 18px;color:var(--soft);border-top:1px solid var(--line);font-size:12px}
+.stage{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:1fr auto;background:radial-gradient(ellipse at 60% 34%,#f5f5ef,#d8e0db)}
+#viewport{position:relative;min-height:0}
+#scene{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none}
+.tools{position:absolute;top:18px;right:18px;z-index:1;background:#fffef9f2;border:1px solid #e0e6df;border-radius:11px;gap:3px;padding:4px;box-shadow:0 3px 10px #1539330d}
+.tools button{padding:8px;min-width:35px}
+#top{text-align:center;font-size:12px}
+#hint{position:absolute;top:22px;left:18px;margin:0;padding:6px 9px;pointer-events:none;color:#355e57;background:#ffffffdc;border-radius:6px;font-size:12px}
+.info{justify-content:space-between;padding:15px 21px;background:var(--paper);gap:16px;border-top:1px solid var(--line)}
+.info h1{margin:0 0 3px;font-size:21px;letter-spacing:-.45px}.info p{margin:0;font-size:12px;color:var(--soft)}
+#unit{font:600 14px/1.45 ui-monospace,Consolas,monospace;letter-spacing:-.35px}
+#dim,#extra{margin-top:4px}
+#swatches{display:flex;gap:10px;margin-top:5px;flex-wrap:wrap;align-items:center}
+#swatches span{display:inline-flex;align-items:center;gap:5px;font-size:12px}
+#swatches i{width:13px;height:13px;border:1px solid #435c5533;border-radius:4px}
+#primary{background:var(--teal);color:white}
+#secondary{border:1px solid #b0c5ba}
+.actions{flex-wrap:wrap;gap:6px;justify-content:flex-end}
+#primary:hover{background:#00564e}
+#empty{color:var(--soft);font-size:13px;padding:18px}
+#loading{pointer-events:none;position:absolute;inset:0;display:grid;place-content:center;gap:8px;background:var(--paper);font-size:16px}
+#loading[hidden],[hidden]{display:none!important}
+#reading{font-size:12px;color:#097267}
+#crosshair{position:absolute;width:26px;height:26px;border:2px solid #bf4123;pointer-events:none;border-radius:100%;box-shadow:0 0 0 2px #fff9;transform:translate(-50%,-50%)}
+@media(max-width:1010px){header .meta{display:none}main{grid-template-columns:247px 1fr}.info{padding:11px 16px;flex-wrap:wrap;gap:10px}.info h1{font-size:18px}#hint{top:auto;bottom:8px;left:10px;font-size:11px}.tools{top:10px;right:10px}.info .actions{justify-content:start}.filters button{padding:7px 6px}}
+@media(max-width:690px){header{padding:8px 10px;flex-wrap:wrap;gap:8px}#brand strong{font-size:20px}#logo{width:27px;height:27px}#brand small{display:inline;margin-left:9px;font-size:10px}nav{width:100%;justify-content:space-between}nav button{font-size:12px;padding:6px 3px;min-height:28px;flex:1}nav button svg{display:none}main{display:flex;flex-direction:column}aside{height:131px;border:0}.side-head,.side-note{display:none}.search{margin:3px 10px}.search input{padding:7px 9px}.filters{padding:3px 9px;border:0}.filters button{padding:3px 9px}#list{display:flex;gap:6px;padding:1px 9px 6px;min-height:46px}#list button{display:flex;width:auto;padding:6px;background:#f4f5ef;flex-shrink:0}#list button small{display:none}.stage{flex:1}.tools{gap:1px;top:6px;right:6px}.tools button{padding:6px}.info{gap:6px;padding:10px 13px}.info h1{font-size:17px}.info .actions{justify-content:flex-start}.actions button,.actions a{font-size:12px;padding:7px 10px}#hint{font-size:10px}#unit{font-size:12px}#swatches{margin-top:3px}}
+.info>div:first-child{min-width:0}.actions{flex-shrink:0}
+#extra{max-width:670px}
+@media(max-width:1060px){.info{flex-wrap:wrap}.actions{max-width:100%}}
+@media(max-width:690px){.filters{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;gap:0}.filters button{padding:4px 6px}.filters button:first-child{margin-left:2px}.info{display:block}.actions{margin-top:6px}#extra{line-height:1.35}#list{scrollbar-width:none}}
+@media(max-height:620px){#brand small,#hint,.side-note{display:none}.info{padding-block:6px}.info h1{font-size:15px}.info #extra{font-size:11px}.filters button{padding-block:3px}header{padding-block:5px}}
+body{grid-template-columns:minmax(0,1fr)}
+main,aside,header,nav,#list,footer,#viewport{min-width:0;max-width:100%}
+@media(max-width:690px){header,main,aside,.stage{width:100%}.filters{display:flex;width:100%;max-width:100%}}
+</style></head>
+<body>
+<header>
+<div id="brand"><svg id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="9"/><polyline points="5,14 13,7 19,12 26,7 34,12"/><polyline points="5,21 14,14 20,19 26,14 34,19"/><polyline points="6,29 14,23 21,27 27,22 34,27"/></svg>
+<div><strong>Silverville</strong><small>ULTRA　/　实体装配</small></div></div>
+<nav><button data-mode="city">整板</button><button data-mode="single">看单件</button><button data-mode="bridge">桥梁与铁路</button><button data-mode="map">摆放底图</button><button data-mode="roads">路口</button></nav>
+<div class="meta"><b>1∶2000</b>760 × 570 mm</div></header>
+<main><aside>
+<div class="side-head"><h2 id="heading">零件目录</h2><span id="amount"></span></div>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="查找编号或名称" placeholder="编号、名称或联排门牌"></label>
+<div class="filters" id="tabs"></div>
+<div id="list"></div>
+<p class="side-note">每个编号对应一件。联排按整段打印，展开零件可查户号。彩色打印优先使用 3MF。</p></aside>
+<div class="stage"><div id="viewport">
+<canvas id="scene"></canvas><div id="crosshair" hidden></div>
+<div class="tools">
+<button id="explode" hidden>分解</button><button id="top">俯视</button>
+<button id="minus" title="缩小">−</button><button id="plus" title="放大">＋</button>
+<button id="fit" title="复位"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 8h10v8H7z"/></svg></button>
+</div>
+<p id="hint">拖动旋转 · 右键平移 · 滚轮缩放 · 点选零件</p>
+<div id="loading">正在装配 356 件彩色模型…</div>
+</div>
+<footer class="info"><div><h1 id="title">银溪平原</h1><div id="unit"></div><p id="extra"></p><div id="swatches"></div></div>
+<div class="actions"><button id="switch"></button><a id="secondary"></a><a id="primary"></a></div>
+</footer></div></main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>/* SCRIPT */</script>
+</body></html>

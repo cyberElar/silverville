@@ -1,20 +1,31 @@
 # 12 题证据自查与追问｜Energy Defense Audit
 
-> **首期更新**　实体和教学模拟以 [1∶1200 互动沙盘](../../Silverville-A2.html)、[承载力试算](../../Silverville-Capacity.html) 与 [案例和协商表](../../output/pdf/Silverville-Capacity.pdf) 为准。首期 E3 为临水微型核电，四种电源均在板内。下文保留原漫游和早期研究的测量口径，站距、光伏面积和区外供电假设不能直接套用。
+> **版本说明｜Model versions**　实体搭建和首期试算见 [1∶1200 互动沙盘](../../Silverville-A2.html)、[承载力试算](../../Silverville-Capacity.html) 与 [案例和协商表](../../output/pdf/Silverville-Capacity.pdf)。[大合并版](../../Silverville-3D.html)采用精细城区和 1∶1800 叠图。 / Use the 1:1200 board for construction and first-phase calculations. The combined demo uses the detailed Live district and its 1:1800 overlay.
 
-**结论与边界｜Working conclusion**　以高温日傍晚能否维持关键服务为检验，提议采用天然气联合循环、核能、太阳能光伏，另加陆上风电。选型是假设方案。课堂规则由同学确认。校方能否接受区外电源仍需核实。 / Test the proposed gas, nuclear, solar and onshore wind portfolio against a hot evening. Confirm whether grid imports qualify.
+**课堂结论｜Working conclusion**　两版地图均标出 E1 风电、E2 光伏、E3 微型核电、E4 天然气。光、核、气对应课堂清单，陆上风电为另选的替代能源。以 600 户在高温日傍晚的用电检验组合，四类齐全仍可能有缺口。 / Both maps show E1 wind, E2 solar PV, E3 micro nuclear and E4 natural gas. Solar, nuclear and gas are on the class list. Onshore wind is the additional alternative. Test whether these sources can meet demand for 600 households on a hot evening.
 
 这是一份备课核查表。每题先读英文问题，再用模型指出证据、解释局限并复算。题号按教师 PDF 第 3–4 页，评分看第 6–7 页。 / A rehearsal checklist. Use the model, explain the evidence and reproduce the calculations in your own words.
 
-# 现状和修订｜Current model and proposed revision
+# 两版地图与供电假设｜Maps and supply assumptions
 
-现有 E1 风、E2 光、E3 沼气、E4 天然气热电联产，清单内只有 E2 和 E4。拟将 E3 改为区域核电经 G1 接入的示意，E4 改标为区域天然气联合循环供电，E1 用区外风场示意，E2 展示本地屋顶光伏。东北角标出“区域电源示意，非等比例”，电网接入和屋顶为实际位置。 / Only two current sources meet the list rule. Use an off-board generation inset for E1 wind, E3 nuclear and E4 combined-cycle gas. Label the actual G1 connection and local PV roofs separately.
+**沿河定位｜Read the map**　银溪自北向南流。北端上游两块农田 F1、F2，首期共 10,252.8 m²，精细城区共 8,967 m²。南端下游 E3 微型核电站只表示课堂概念选址。公共供水、农田径流和下游水质监测仍需与供水部门和邻城协调。 / The creek flows south. Upstream farms F1 and F2 cover 10,252.8 m² in phase one and 8,967 m² in Live. E3 at the southern end is a conceptual downstream site. Coordinate public water supply, farm runoff and downstream monitoring with the utility and neighboring communities.
 
-**为什么先这样选｜Why this mix**　600 户是规划服务口径。没有理由把大型核电站按真实尺寸塞进住宅区。优先试算区域购电，保留可变风光与可调燃气。若老师要求四项均在本区实体发电，需重做选型和尺度论证。不能用同一份普通电网购电重复申报三种来源。 / Use separate, explicit supply allocations. A generic grid connection alone cannot establish three distinct sources. Revisit the scale if every plant must be on site.
+**分开读数｜Read the two calculations separately**　首期按 24 个一小时段计算，表中取 19 时平均功率。大合并版只看一个无光小时，按该小时送达的电量计。两列均为教学假设。 / The first-phase column shows average power at 19:00 in a 24-hour model. The combined demo shows energy delivered during one sunless hour. Both columns use classroom assumptions.
 
-**核算边界｜Accounting boundary**　E1、E3、E4 各列区域可分配出力和证据。三者的同时输入还受 G1 可用功率和线路约束。E2 本地屋顶发电单列。物理电流在电网中混合，分源来自假设的分时购电安排。 / Cap total imports at G1. Attribute each source only once through explicit hourly supply assumptions. Actual power on a shared grid mixes.
+| 项目 / Item | 首期板内出力 / Phase one, kW | 大合并版，G1 正常 / Combined demo, G1 online, kWh in 1 h |
+|---|---:|---:|
+| 需求 / Demand | 2,000 | 2,000 |
+| 风电 / Wind | E1 · 100 | 区域购电 / Imported · 100 |
+| 光伏 / Solar PV | E2 · 0 | 本地 / Local · 0 |
+| 核电 / Nuclear | E3 微核份额 / Microreactor allocation · 800 | 区域购电 / Imported · 800 |
+| 天然气 / Gas | E4 · 950（上限 / cap） | 区域购电 / Imported · 0–950 |
+| 缺口 / Shortfall | **150** | **150–1,100** |
 
-**替代项｜Alternatives**　与煤比较同样的发电量，燃气的生命周期排放基准较低，仍有甲烷与燃料价格风险。暂选风电的前提是假设能取得可核验的区域风电份额，当前没有有机废物流量、收集率和产气量。若地区风资源与购电证据不足，应重开比较。仅有河流不能证明水电可行，需流量与有效落差。 / Regional wind is an assumption. Compare wind and biogas again if feedstock or wind evidence changes. A river alone does not establish viable hydropower. [DOE hydropower](https://www.energy.gov/cmei/water/how-hydropower-works)
+**首期实体｜First-phase board**　四种电源都在板内，G1 配电上限假设为 2,500 kW。三台 100 kW 风机按三分之一出力。五片地面光伏与 S3 屋顶按面积和时段估算，19 时为零。E3 的 800 kW 是分给本区的份额，整站额定功率未给出。E4 按剩余需求供电，上限 950 kW。 / All four sources are on the board. G1 can distribute up to 2,500 kW in the model. Three 100 kW turbines run at one third of rating. Five ground arrays and the S3 roof produce zero at 19:00. E3 contributes an assumed local share of 800 kW. Gas fills the remaining demand up to 950 kW. [参数 / Inputs](../../live/board/phase1/living.mjs) · [逐时公式 / Hourly balance](../../live/board/phase1/power.mjs)
+
+**大合并版｜Combined demo**　[一小时试算](../../live/studio/research.js)只计经 G1 送达的三项区域购电和本地光伏。800 kWh 是该小时购入的核电量。地图上的 E3 只表示微堆概念选址，装机功率未定。板内风、核、气不再叠加。 / The [one-hour model](../../live/studio/research.js) counts three regional deliveries through G1 and local PV. The 800 kWh is nuclear energy purchased for that hour. E3 marks a proposed microreactor site with no specified rating. Local wind, nuclear and gas output is not added again.
+
+**替代项｜Alternatives**　与煤比较同样的发电量，燃气的生命周期排放基准较低，仍有甲烷与燃料价格风险。本地风资源和区域风电购电份额都需核实。若与旧版沼气比较，还需有机废物流量、收集率和产气量。仅有河流不能证明水电可行，需流量与有效落差。 / Verify local wind resources and regional allocations separately. Compare wind and biogas again if feedstock or wind evidence changes. A river alone does not establish viable hydropower. [DOE hydropower](https://www.energy.gov/cmei/water/how-hydropower-works)
 
 # 逐题核查｜Question by question
 
@@ -68,7 +79,7 @@ DOE 住宅光伏基准组件效率 20.4%。风轮捕获比例与整套系统净�
 
 ## 6　地点｜Where would we see these technologies?
 
-**有案例，缺场址调查｜Examples available.** 燃气站靠近输气和电力网络，核电站要有冷却与输电条件。光伏可设于校园屋面与停车棚，陆上风场优先调查开阔风带。课堂可指向区域电源图、G1 和 S3 屋顶。 / Locate gas near fuel and grid infrastructure, nuclear near cooling and transmission, PV on suitable built surfaces and wind in exposed areas. [TVA Allen near Memphis](https://www.tva.com/energy/our-power-system/natural-gas/allen-combined-cycle-plant)
+**有案例，缺场址调查｜Examples available.** 燃气站靠近输气和电力网络，核电站要有冷却与输电条件。光伏可设于校园屋面与停车棚，陆上风场优先调查开阔风带。课堂先指认板内 E1–E4、G1 和 S3 屋顶，再说明下游选址仍待评估。 / Point out E1–E4, G1 and the S3 roof. The downstream E3 location still needs a site assessment. [TVA Allen near Memphis](https://www.tva.com/energy/our-power-system/natural-gas/allen-combined-cycle-plant)
 
 **追问｜Challenge**　地图向北的箭头能证明发电量吗？ / Does an arrow prove viable wind output? 需轮毂高度的长期风速与机组功率曲线。实际参照可用德州 Comanche Peak 核电站、亚利桑那 Dysart 学区和 EIA 大平原风场基准。 [EIA Texas](https://www.eia.gov/nuclear/state/texas/) · [Dysart case](https://betterbuildingssolutioncenter.energy.gov/solutions-at-a-glance/public-private-partnership-results-solar-panels-arizona-school-district/printpdf)
 
@@ -100,19 +111,19 @@ DOE 住宅光伏基准组件效率 20.4%。风轮捕获比例与整套系统净�
 
 ## 11　城市选择｜Why this portfolio here?
 
-**有设计理由，供电仍待验证｜Justification pending load data.** 指向 C4 医院、S3 校舍、G1 和 B3。优先减少制冷与峰值负荷，屋顶光伏分担白天用电，傍晚用可用区域出力补齐。要验证区域资源、合同、供电可靠性和成本，才能声称方案优于备选。 / Show how the hospital, school roofs, substation and industry change the decision. Require hourly load and supply evidence before claiming adequacy.
+**首期逐时核对｜First-phase hourly check**　从 C4 医院、S3 校舍、G1 和 B3 说明关键服务与峰值需求。默认 1,650 人，G1 正常，无储能、移峰或邻城交易。18 时缺 148.1 kW，19 时缺 150 kW，各持续一小时，全天未供 **298.1 kWh**。优先比较降低制冷峰值和保护关键服务的方案。 / Use C4, S3, G1 and B3 to explain critical loads. The 1,650-person baseline assumes G1 online with no storage, load shifting or trading. Shortfalls of 148.1 kW at 18:00 and 150 kW at 19:00 each last one hour, leaving **298.1 kWh** unserved that day.
 
-**压力测试｜Stress test**　假设一个无光小时需求 2.00 MWh，区域风电 0.10、核电 0.80 MWh 均可送达，燃气实际供电量 g 介于 0 和 0.95 MWh。假设 G1 有足够接入能力，电量均按用户侧计，缺口 = 1.10 − g，范围 150 至 1,100 kWh。即使燃气足额供应仍缺 150 kWh。 / Even with full gas delivery, the illustrative hour has a 150 kWh deficit. Lower gas output widens it to as much as 1,100 kWh.
+**大合并版单小时｜Combined demo, one hour**　需求 2,000 kWh，光伏为零。G1 正常时，区域风电送达 100 kWh、核电 800 kWh。缺口为 1,100 kWh 减去燃气实供量。燃气从 0 调到 950 kWh，缺口从 1,100 降至 150 kWh（7.5%）。断开 G1 后三项购电均为零，模型缺 2,000 kWh。医院备用时长未知。 / Demand is 2,000 kWh and PV contributes zero. With G1 online, wind delivers 100 kWh and nuclear 800 kWh. Raising gas delivery from zero to 950 kWh cuts the gap from 1,100 to 150 kWh (7.5%). Losing G1 cuts all three imports, leaving 2,000 kWh unserved in the model. Hospital backup duration is unknown.
 
 若转移 150 kW 一小时，需核实可以推迟的具体负荷、小时内峰值及下一小时余量。医院关键负荷优先保护。 / Check peaks and rebound. Identify deferrable loads and protect essential hospital services.
 
-**追问｜Challenge**　假设 G1 是唯一外部接入点，若其断开，C4 还能运行多久？ / Can the hospital operate if all three regional imports stop? 当晚 E2 也为零，若没有备用和第二馈线，未削减的全城一小时缺口变成 2.00 MWh。白天并网光伏也需有可孤岛运行的设备。医院备用可用电量除以关键负荷才是简化时长上界，还要确认瞬时功率。当前时长未知。 [DOE microgrid](https://www.energy.gov/cmei/femp/articles/islanding-microgrid)
+**追问｜Challenge**　在大合并版例题中，假设 G1 是唯一外部接入点，若其断开，C4 还能运行多久？ / In the combined demo, can the hospital operate if all three regional imports stop? 当晚 E2 也为零，若没有备用和第二馈线，未削减的全城一小时缺口变成 2.00 MWh。白天并网光伏也需有可孤岛运行的设备。医院备用可用电量除以关键负荷才是简化时长上界，还要确认瞬时功率。当前时长未知。 [DOE microgrid](https://www.energy.gov/cmei/femp/articles/islanding-microgrid)
 
 ## 12　个人问答｜What can only you answer?
 
 **本人完成｜Personal evidence required.** 各用 1 分钟讲实际使用 AI 的环节、独立核查的一项结论、AI 给环境决策带来的好处和局限。再答自己的职业情境题，指出本人制作的模型部件和一次真实取舍。 / Each person explains actual AI use, a verification step and a limitation. Follow with the assigned role prompt, the part you built and one trade-off you made.
 
-- 交通角色向市长说明，组合站点如何缩短步行，如何查换乘、过街与无障碍通路，增加车次是否会抵消少开车的减排。 / Explain walking access, transfers, step-free crossings and the net emissions trade-off of extra bus service.
+- 交通角色向市长说明，首期 A03 到 C1 为什么步行经 T3 岛桥（325.6 m），驾车经 T5 下层接滨河路（334.5 m），坐 U3 则经 T5 上层。T2 上层走 U1。两桥每层 4 车道，每桥共 8 条，上下层都在板内接地。用[交通试算](simulations.md)比较车辆里程、载客率和增加班次的排放。精细版原公交走下层，上层 4 辆示意车不计作新增出行需求。 / Explain why the first-phase trip from A03 to C1 uses T3 on foot (325.6 m), the lower deck of T5 by car (334.5 m) and its upper deck by U3. U1 uses the upper deck of T2. Both bridges connect to streets on both levels with four lanes per deck, eight per bridge. Compare vehicle distance, occupancy and emissions from extra service. Live buses cross below. The four cars above illustrate movement and add no demand to the calculation.
 
 - 环境角色解释，树荫能改变日晒多久，如何检验夜间温差、空气质量和休闲功能。 / Explain shade, nighttime heat, air quality and recreation.
 

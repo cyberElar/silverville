@@ -1,6 +1,6 @@
 """Offline movement planning. Resolve crossing times, schedule stops and share clips
 between the realtime viewer and the Blender project. +X is local forward."""
-from plan import (np,sh,LineString,Point,obb,xy,dist,at,rn,roads,railLine,river,walkEnds,walkway,
+from plan import (np,sh,LineString,Point,obb,xy,dist,at,rn,roads,railLine,river,water,walkEnds,walkway,
                   isle,flows,channel,rounded,atan2,hypot,sin,cos,pi,intersections,out)
 import math, json,random,collections
 rng=random.Random(3419)
@@ -34,9 +34,62 @@ def lineTracks(line,start,end=None,speed=10.,brake=1.6,stops=(),safety=0,elevati
     return np.array(paths)
 def trackAt(path,t):
     return np.stack([np.interp(t,path[:,0],p) for p in path[:,1:].T],axis=-1)
+
+bridges=[r for r in roads if r['name'] in ('arch','south bridge')]
+def deckDistance(street,points):
+    # Match crossings._span: six metres of abutment beyond each bank.
+    axis=street['line']
+    banks=sh.get_parts(axis.intersection(water.boundary))
+    lo,hi=sorted(sh.line_locate_point(axis,banks))
+    s=sh.line_locate_point(axis,points)
+    return np.minimum(s-lo+6,hi+6-s)
+
+def shoulderHeight(street,inside,v):
+    # Cambered strip in crossings._shoulder, including the 8 m bank taper.
+    half=street['w']/2
+    taper=8*(6-half+.15)/(6-half+.32)
+    edge=np.interp(inside,[-8,-taper,0],[half-.22,half-.05,6.30])
+    rise=np.interp(inside,[-8,-taper],[.02,.08],left=0)
+    slope=np.clip((v-3.35)/(np.minimum(5.28,edge-.20)-3.35),0,1)
+    return .07+np.where(v<=edge,rise*slope,0)
+
+def lowerDeck(path,street,offset):
+    """Fit the baked poses to the outside lane without retiming the reserved trips."""
+    if street not in bridges:
+        return path
+    inside=deckDistance(street,sh.points(path[:,1:3]))
+    # Both tapers have zero slope and curvature at their ends. Ease out
+    # earlier on the arch to straighten the 12 m bus before the barrier.
+    if street['name']=='arch':
+        u=np.clip(-inside/26,0,1)
+        blend=1-u**5*(21-35*u+15*u*u)
+    else:
+        u=np.clip(-inside/20,0,1)
+        blend=1-u**3*(10-15*u+6*u*u)
+    shift=(4.5-offset)*blend
+    clip=path.copy()
+    clip[:,1]+=shift*np.sin(path[:,4])
+    clip[:,2]-=shift*np.cos(path[:,4])
+    clip[:,4]-=np.arctan2(np.gradient(shift),np.gradient(path[:,5]))
+    clip[:,3]=shoulderHeight(street,inside,offset+shift)
+    return clip
+
+def quayCrossings(clip):
+    # The promenade ends at the sidewalk. Keep the original XY and clock
+    # through the rail openings, descending to the at-grade road crossing.
+    points=sh.points(clip[:,1:3])
+    for street in bridges:
+        half=street['w']/2
+        v=sh.distance(street['line'],points)
+        crossing=v<=half+street['sw']
+        inside=deckDistance(street,points[crossing])
+        road=shoulderHeight(street,inside,v[crossing])
+        clip[crossing,3]=np.maximum(road,np.where(v[crossing]>=half,.12,.07))
+
 paths=[]
 actors=[]
 stops=[]
+quayRoutes=[]
 def store(path):
     paths.append(path.tolist())
     return len(paths)-1
@@ -68,16 +121,16 @@ def getStops(idx,sign,driving):
 # intersections; no cars need to teleport to turn or stop on the centre stage.
 traffic=[]
 for i,street in enumerate(roads[:10]):
-    length=street['line'].length
+    offset=street['w']*.236
     for sg in [1,-1]:
-        line=lane(street['line'] if sg==1 else street['line'].reverse(),-street['w']*.236)
+        line=lane(street['line'] if sg==1 else street['line'].reverse(),-offset)
         bays=getStops(i,sg,line)
         p=lineTracks(line,0,speed=10.15 if i in (2,3) else 8.35 if i<=1 else 9.6,step=2.75)
         t=np.interp(line.project(Point(55,110)),p[:,5],p[:,0])
-        traffic.append(dict(i=i,sg=sg,line=line,cp=p,id=store(p),bays=bays,t=t))
+        traffic.append(dict(i=i,sg=sg,line=line,cp=p,id=store(lowerDeck(p,street,offset)),bays=bays,t=t))
         if bays:
             bp=lineTracks(line,0,speed=10.15 if i==2 else 9.6,brake=1.38,stops=bays,safety=5,step=1.25)
-            traffic[-1].update(bus=bp,bid=store(bp))
+            traffic[-1].update(bus=bp,bid=store(lowerDeck(bp,street,offset)))
 def deliverySchedule():
     # A repeating 120 s departure schedule. Generate one train of vehicles per
     # lane and clone it by headway, from offstage to offstage.
@@ -132,10 +185,12 @@ def deliverySchedule():
     print('Vehicle departures',dict(collections.Counter(v['i'] for v in reservation)))
 deliverySchedule()
 
-def timedPath(line,asset,kind,count,cruise,z,offset=0,step=2,cycle=None):
+def timedPath(line,asset,kind,count,cruise,z,offset=0,step=2,cycle=None,quay=False):
     clip=lineTracks(line,0,speed=cruise,elevation=z,step=step)
+    if quay:quayCrossings(clip)
     if cycle is not None:clip[:,0]*=cycle/clip[-1,0]
     length=clip[-1,0];idx=store(clip)
+    if quay:quayRoutes.append(idx)
     for i in range(count):
         # At a boundary, wrap between two points outside the urban area.
         k=rng.uniform(.935,1.045) if asset=='person' else 1.
@@ -174,8 +229,8 @@ def transit():
     for side in (1,-1):
         for bank,path in enumerate(flows):
             c=lane(path if side>0 else path.reverse(),-.65)
-            timedPath(c,'person','foot',39,1.36,.193,3+side*8,step=4)
-            timedPath(lane(path if side>0 else path.reverse(),-1.85),'bike','bike',12,4.64,.193,4,step=4)
+            timedPath(c,'person','foot',39,1.36,.193,3+side*8,step=4,quay=True)
+            timedPath(lane(path if side>0 else path.reverse(),-1.85),'bike','bike',12,4.64,.193,4,step=4,quay=True)
         # More life along the high streets.
         for j in [0,1,2,4]:
             rd=roads[j]
@@ -215,15 +270,19 @@ def stats(data):
     print('Tracks',len(paths),'Population',groups,'Stops',len(stops))
     for k in (0,4,9,14,22,30,45,60):
         scene=[]
-        for a in actors:
-            p=np.array(paths[a['route']]);t=k+a['phase']
+        for a in data['actors']:
+            p=np.array(data['paths'][a['route']]);t=k+a['phase']
             if 'cycle' in a:t%=a['cycle']
             if t<0 or t>p[-1,0]:continue
             x,y,z,yaw,s=trackAt(p,t)
             if abs(x)<370 and abs(y)<370:scene.append(a['kind'])
         print('At',k,'s',dict(collections.Counter(scene)))
 if __name__=='__main__':
+    from riverfront.quay_timing import stagger
     data=rounded(dict(actors=actors,paths=paths,stops=stops,period=period))
+    crossingRoutes=[tr[key] for tr in traffic if roads[tr['i']] in bridges
+                    for key in ('id','bid') if key in tr]
+    stagger(data,quayRoutes,crossingRoutes,[r['line'] for r in bridges])
     stats(data)
     (out/'movement.json').write_text(json.dumps(data,separators=(',',':')),encoding='utf8')
 

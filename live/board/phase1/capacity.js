@@ -1,6 +1,6 @@
 import {renderEnglish} from './capacity-en.js';
 import {exportEnglish} from './exports-en.js';
-import {headings,titles,scenariosEN,phaseFields,options} from './capacity-lang.js';
+import {headings,titles,scenariosEN,phaseFields,options,officeAllocation,bridgeUse,deckControls,deckOverlay,tripLayer,tripOverlay,carSegments,tripLabel,homeWalk,approachProfiles,deckTable,bottleneck,layerName,busCrossing,bridgeRows,landRows,farmLabels} from './capacity-lang.js';
 import {base,scenarios,setting,assess,rainBudget} from './living.mjs';
 import {power,sum} from './power.mjs';
 import {journey} from './travel.mjs';
@@ -32,8 +32,8 @@ const flds=[
   ['seats1','S1 小学学位',1,600,1],['seats2','S2 初中学位',1,600,1],['seats3','S3 高中学位',1,600,1]
  ]],
  ['早高峰一小时',[
-  ['closed','桥梁状态',{open:'两桥通行',T2:'北桥封闭',T5:'南桥封闭'}],
-  ['traffic','单桥主方向外来车/时',0,2200],['green','桥头有效绿灯 %',15,80],['through','下游直行比例 %',25,100],
+  ['closed','桥梁应急情景',{open:'两桥通行',T2:'北桥整桥中断',T5:'南桥整桥中断'}],
+  ['traffic','单桥主方向外来车/时',0,2200],['green','桥头有效绿灯 %',15,80],['through','外来车直行及区域出口比例 %',25,100],
   ['walkSpeed','步速 km/h',2,6],['carBias','开车倾向倍数',.2,3],
   ['busSeats','每班可用人数',10,120,1],['U1','U1 班距 分钟',3,45,1],['U2','U2 班距 分钟',3,45,1],['U3','U3 班距 分钟',3,45,1],
   ['schoolWave','到校集中度（15 分钟 %）',25,100],['dwell','落客占位 秒',20,240]
@@ -63,6 +63,7 @@ const flds=[
 const context=new URLSearchParams(location.hash.slice(1));
 let en=context.get('lang')==='en'||location.hash==='#en';
 let tab=Object.hasOwn(pages,context.get('page'))?context.get('page'):'overview', u=setting('base'), stats, selected=19, origin=r.homes.some(h=>h[0]===context.get('home'))?context.get('home'):'A06',dest=Object.hasOwn(r.paths.open.ped.A03,context.get('dest'))?context.get('dest'):'T1',vehicle=context.get('dest')?'walk':'bus',partner=1;
+let deck='upper';
 const pageNames=Object.entries(pages);
 const act=(name,attr,primary=false)=>`<button ${attr} class="${primary?'primary':''}">${name}</button>`;
 const jump=(id,label=pages[id])=>act(label,`data-go="${id}"`);
@@ -143,10 +144,10 @@ function cityMap(overlay='',pins=[]){
   let plain=plan.blocks.map(b=>{
     if(b.key==='E1')return path([[b.x,b.y],[b.x,b.y-20]],'#335455',1.9)+[0,2.094,4.189].map(a=>path([[b.x,b.y-20],[b.x+Math.sin(a)*9,b.y-20-Math.cos(a)*9]],'#34566b',1.9)).join('');
     if(b.key==='E2')return Array.from({length:Math.round(b.d/7)},(_,j)=>path([[b.x-b.w/2+2,b.y-b.d/2+4+j*7],[b.x+b.w/2-2,b.y-b.d/2+4+j*7]],'#335e80',4)).join('');
-    const c=b.key==='A'?'#347a71':b.key==='E3'?'#bca15a':'#fffef7';
+    const c=b.key==='A'?'#347a71':b.key==='B2'?'#646ad5':b.key==='E3'?'#bca15a':'#fffef7';
     return `<rect transform="translate(${b.x} ${b.y}) rotate(${-b.a*180/Math.PI})" x="${-b.w/2}" y="${-b.d/2}" width="${b.w}" height="${b.d}" fill="${c}" stroke="#527572" stroke-width=".55"/>`;
   }).join('');
-  return `<div class="map"><img alt="银溪平原首期总图，北向上" src="${$('base').src}"><svg viewBox="0 0 760 570" aria-hidden="true">${plain}${overlay}</svg>${pins.map(([x,y,id,t,w])=>`<button class="pin ${w?'warn':''}" data-go="${id}" style="left:${x/7.6}%;top:${y/5.7}%">${t}</button>`).join('')}</div>`;
+  return `<div class="map"><img alt="银溪平原首期总图，北向上" src="${$('base').src}"><svg viewBox="0 0 ${plan.width} ${plan.height}" aria-hidden="true">${plain}${overlay}</svg>${pins.map(([x,y,id,t,w])=>`<button class="pin ${w?'warn':''}" data-go="${id}" style="left:${100*x/plan.width}%;top:${100*y/plan.height}%">${t}</button>`).join('')}</div>`;
 }
 function overview(){
   const {land:l,electric:e,goods:g,roads:t}=stats;
@@ -160,10 +161,12 @@ function overview(){
     ['trade',`每天需从区外采购 ${n(g.need/1000,2)} 吨食物`,
       `干粮可用 ${n(g.grainDays,1)} 天，鲜食 ${n(g.freshDays,1)} 天。${u.deal?'正在模拟邻城协议。':'邻城的口头意向未计入供应。'}`]
   ];
-  const overlay=plan.bridges.filter(b=>b.lanes).map(b=>path([[b.x-b.w/2,b.y],[b.x+b.w/2,b.y]],u.closed===b.id?'#b33a25':'#ffcb6a',5)).join('');
-  return top(`${n(l.pop,1)} 人的一天，哪里最吃紧？`,`固定 600 户，西岸 299 户，东岸 301 户。人数、通勤和用电均为情景估计。`,goEdit('改变入住人数',0))+
-    `<div class="layout"><figure>${cityMap(overlay,[[132,123,'living','住宅'],[381,177,'transport','北桥'],[380,358,'transport','南桥'],[481,83,'power','供电',e.worst.missing>.1],[264,373,'transport','校门',a.extra>0],[284,97,'trade','物资'],[602,489,'cases','光伏与储能']])}
-    <figcaption>点击图中标注查看对应问题。金色是车桥，河心公园的两段木桥只通行人。</figcaption></figure>
+  const e3=e.nuclearSite, bay=plan.bays.find(b=>b.id==='K1'), market=plan.blocks.find(b=>b.id==='B1');
+  const west=sum(plan.blocks.filter(b=>b.units&&b.x<plan.seam),b=>b.units);
+  const overlay=deckOverlay(plan,r);
+  return top(`${n(l.pop,1)} 人的一天，哪里最吃紧？`,`固定 600 户，西岸 ${west} 户，东岸 ${600-west} 户。人数、通勤和用电均为情景估计。`,goEdit('改变入住人数',0))+
+    `<div class="layout"><figure>${cityMap(overlay,[...farmLabels(plan).map(([x,y,id])=>[x,y-6,'living',id]),[264,231,'living','住宅'],...plan.bridges.filter(b=>b.lanes).map(b=>[b.x,b.y,'transport',bridge[b.id]]),[e3.x,e3.y,'power','E3 供电',e.worst.missing>.1],[bay.x,bay.y,'transport','落客',a.extra>0],[market.x,market.y,'trade','物资'],[602,489,'cases','光伏与储能']])}
+    <figcaption>点击标注查看详情。深绿是临河公寓，蓝紫是办公楼，多数在城区外侧。北侧上游是 F1、F2 农地，东南下游是 E3 概念场址。T2、T5 上层沿金色直坡接外侧道路，U1、U3 走上层。下层转接两岸滨河路。河心公园的木桥仅供步行。</figcaption></figure>
     <div>${part('本轮先核对这四件事',rows.map(([id,title,desc])=>`<div class="row"><div class="lead"><h3>${title}</h3><p>${desc}</p></div>${jump(id,'查看')}</div>`).join(''))}
     ${actions(preset('growth'),preset('storm'),preset('exchange'),jump('water'))}
     ${call('与邻城谈什么',`先验证本城用电和备用，再报逐小时余量。商谈食物到货、替代路线、跨城通勤和下游预警。当前${u.deal?'按假设的上限演算交换':'没有计入任何互供'}。`)}
@@ -175,7 +178,7 @@ function overview(){
 }
 
 
-const station=k=>r.stations[k][0];
+const station=k=>r.stations[k][0]+(k==='T1'?'公交站':'');
 const pinAt=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="10" fill="${c}" stroke="white" stroke-width="3"/>`;
 function tripMap(j){
   let overlay='';
@@ -193,53 +196,61 @@ function tripMap(j){
       const [,x,y]=r.stations[k];overlay+=`<circle cx="${x}" cy="${y}" r="5.5" fill="#fff" stroke="#174f99" stroke-width="3"/>`;
     }
   }else if(vehicle==='car'){
-    draw(j.car[2],'#ab5334');if(j.last)draw(j.last[2],'#175c44','6 6');
+    const {drive,access}=carSegments(plan,r,j);
+    draw(drive,'#ab5334');
+    if(access.length)draw(access,'#175c44','6 6');
+    if(j.last)draw(j.last[2],'#175c44','6 6');
   }else draw(j.ped[2],'#087866');
-  if(u.closed!=='open'){
-    const b=plan.bridges.find(x=>x.id===u.closed);
-    overlay+=path([[b.x-12,b.y-12],[b.x+12,b.y+12]],'#b73626',6)+path([[b.x-12,b.y+12],[b.x+12,b.y-12]],'#b73626',6);
-  }
+  const routeLayer=tripLayer(r,j,vehicle);
+  overlay=tripOverlay(plan,r,deck,routeLayer,overlay);
   overlay+=pinAt(...first,'#155249')+pinAt(...last,'#cd502d');
-  const location=(point,code,flip)=>`<text x="${Math.min(730,Math.max(35,point[0]))}" y="${point[1]+(flip?31:-18)}" font-size="21" font-weight="700" text-anchor="middle" fill="#103e3b" paint-order="stroke" stroke="white" stroke-width="5">${code}</text>`;
-  overlay+=location(first,origin,first[1]>last[1])+location(last,dest,first[1]<=last[1]);
-  return cityMap(overlay);
+  const location=([x,y,code,size])=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="#103e3b" paint-order="stroke" stroke="white" stroke-width="5">${code}</text>`;
+  overlay+=location(tripLabel(plan,first,origin,first[1]>last[1]))+location(tripLabel(plan,last,dest,first[1]<=last[1]));
+  return deckControls(deck,routeLayer)+cityMap(overlay);
 }
 const homeSelect=()=>r.homes.slice().sort((a,b)=>a[0].localeCompare(b[0])).map(([i,t])=>opt(i,i+' '+labels[t],i===origin)).join('');
 function transport(){
   const t=stats.roads,j=journey(r,u,origin,dest),b=j.bus;
+  const office=officeAllocation(plan,r.work);
   if(!b&&vehicle==='bus')vehicle='walk';
-  const route=b?b.trips.map(x=>x.line+' '+station(x.from)+' 至 '+station(x.to)).join('，换乘'):'无可用衔接';
+  const route=b?b.trips.map(x=>x.line+' '+station(x.from)+' 至 '+station(x.to)+busCrossing(r,x)).join('，换乘'):'无可用衔接';
   const options=[['walk','步行',j.foot,n(j.ped[0])+' m，'+(bridge[j.ped[1]]||'同岸步行')],
     ['bus','公交',b?.time,b?`步行 ${n(b.walk)} m，候车与换乘 ${n(b.wait,1)} 分钟`:'两端需在站点 400 m 内'],
-    ['car','驾车',j.auto,`${n(j.car[0])} m，${bridge[j.car[1]]||'同岸行驶'}${j.last?'，落客后步行 '+n(j.last[0])+' m':''}`]];
+    ['car','驾车',j.auto,`${j.carWalk?'先步行 '+n(j.carWalk,1)+' m 到上车点，再':''}行车 ${n(j.car[0]-j.carWalk,1)} m，${j.car[1]?bridge[j.car[1]]+' '+layerName(j.car[3]):'同岸行驶'}${j.last?'，落客后步行 '+n(j.last[0])+' m':''}`]];
   const best=options.filter(x=>x[2]!==undefined).sort((a,b)=>a[2]-b[2])[0];
-  const w=t.worst,hot=t.hot;
+  const w=t.worst;
   return top('从家门到目的地',`${n(t.journeys.work)} 人上班，${n(t.journeys.pupil)} 人上学。约 ${n(t.journeys.paired)} 位司机送学后继续上班，按一条出行链计。`,
-    goEdit('改班次与路口',1)+download('transport','导出客流'))+
+    goEdit('改班次与路口',1)+download('transport','导出客流与桥梁'))+
     `<div class="splitControls"><label>从<select id="origin">${homeSelect()}</select></label><label>到<select id="dest">${Object.entries(r.facilities).filter(([i])=>!i.startsWith('K')).map(([i,b])=>opt(i,i+' '+b[2],dest===i)).join('')}</select></label>
     ${['walk','bus','car'].map((v,i)=>act(options[i][1],`data-trip="${v}" aria-pressed="${vehicle===v}" ${!b&&v==='bus'?'disabled':''}`)).join('')}</div>
-    <div class="layout"><figure>${tripMap(j)}<figcaption>${vehicle==='bus'?'蓝线为乘车段，虚线为站前和下车后的步行段。':vehicle==='car'?'棕线代表行车。送学车停在校外落客区，最后一段步行进校。':'绿色为步行路径。允许经过河心岛，车辆须绕行南桥或北桥。'} 绿点出发，橙点到达。</figcaption></figure>
+    <div class="layout"><figure>${tripMap(j)}<figcaption>${vehicle==='bus'?'蓝线为乘车段，虚线为步行段。U1 走 T2 上层，U3 走 T5 上层。':vehicle==='car'?'棕线为行车，绿虚线为坡旁步行接驳或落客后步行进校。':'绿色为步行路径。允许经过河心岛，车辆须绕行南桥或北桥。'} 绿点出发，橙点到达。蓝紫色为办公楼。</figcaption></figure>
     <div>${part('这趟路怎样走',options.map(([id,label,time,desc])=>`<div class="row"><div class="lead"><h3>${label}${id===best[0]?'　·　预计最快':''}</h3><p>${desc}</p></div><b>${time==null?'—':n(time,1)+' 分'}</b></div>`).join(''))}
     ${call('可选公交',route+(b?'。车内约 '+n(b.run,1)+' 分钟，站前与下车后的步行合计 '+n(b.walk*60/(1000*u.walkSpeed),1)+' 分钟。':''))}
     ${note(`${n(t.coverage)} / 600 户能沿步行网络在 400 m 内到站。户均 ${n(t.avgStop)} m，最远 ${t.far.i} 约 ${n(t.far.m)} m。到站近，等车久，短途仍可能步行更快。`)}
     ${u.closed==='open'?'':call(bridge[u.closed]+' 中断','对应跨河公交全线暂时停运。外来车转另一座桥，步行可走河心公园。',true)}
     ${actions(preset('rush'),preset('storm'),preset('base'))}</div></div>`+
-    `<section>${part('桥上通得过，路口放得走吗？',table(['方向','早峰车流','最忙 15 分钟折小时','原双向两车道','现双向四车道','负荷率','积车估计'],t.bridges.map(a=>[direction(a),n(a.vph),n(a.peak),n(a.before),n(a.cap),number(per(a.ratio),a.ratio>1),n(a.queued)+' 辆'])))}
-    ${note(`单位为当量小客车/小时。四车道每方向两条，${direction(w)} 的桥面能力约 ${n(w.deck)}，路口放行约 ${n(w.signal)}，下游直行出口折合约 ${n(w.exit)}。取三者最小值，约束在${w.limit}。`)}
-    ${call('别让校门的队列倒灌',`在最忙的 15 分钟，西侧 K1 约 ${n(t.bays.K1.arrivals,1)} 辆到达，${n(t.bays.K1.capacity,1)} 辆能完成落客。东侧 K2 到达 ${n(t.bays.K2.arrivals,1)} 辆，可接 ${n(t.bays.K2.capacity,1)} 辆。${t.bays.K1.extra+t.bays.K2.extra>.01?'将不同年级到校时间错开，安排步行接力，校门前不加临停位。':'保留 K1 四个、K2 三个路外落客位，主线上不停车。'}`,t.bays.K1.extra+t.bays.K2.extra>.01)}
+    call('办公楼外移，通勤会更远吗？',`在“到”里切换 B2 和外围的 O 编号办公楼，比较同一住址的路程。试算把早峰上班人次的 ${per(office.share)} 分给 ${office.count} 栋办公楼。假设层高和单位面积岗位数相同，按底面积 × 楼高分摊。实际岗位待调查。${Object.hasOwn(r.work,dest)?`当前终点 ${dest} 占全部上班人次的 ${per(r.work[dest])}。`:''}`)+
+    `<section>${part('桥上通得过，路口放得走吗？',table(['方向','早峰车流','最忙 15 分钟折小时','双向两车道对照','双层合计上限','负荷率','积车估计','瓶颈'],t.bridges.map(a=>[direction(a),n(a.vph),n(a.peak),n(a.before),n(a.cap),number(per(a.ratio),a.ratio>1),n(a.queued)+' 辆',bottleneck(a)])))}
+    ${call('双层车桥怎样通车？',bridgeUse(r))}
+    ${approachProfiles(plan)}
+    ${part('上下层各走多少车？',deckTable(t,table,n,per))}
+    ${note(`除公交班次外，流量和上限均为单向当量小客车/小时。每层取桥面、进口、信号与出口的最小值。按各层高峰流量占比折算整桥上限，再与共享区域支路比较。以 ${direction(w)} 为例，支路上限约 ${n(w.regionalCap)}，整桥约 ${n(w.cap)}，瓶颈为${bottleneck(w)}。`)}
+    ${call('别让校门的队列倒灌',`在最忙的 15 分钟，西侧 K1 约 ${n(t.bays.K1.arrivals,1)} 辆到达，${n(t.bays.K1.capacity,1)} 辆能完成落客。东侧 K2 到达 ${n(t.bays.K2.arrivals,1)} 辆，可接 ${n(t.bays.K2.capacity,1)} 辆。${t.bays.K1.extra+t.bays.K2.extra>.01?'将不同年级到校时间错开，安排步行接力，校门前不加临停位。':`保留 K1 的 ${t.bays.K1.places} 个和 K2 的 ${t.bays.K2.places} 个路外落客位，主线上不停车。`}`,t.bays.K1.extra+t.bays.K2.extra>.01)}
     </section>
     <div class="pair">${part('最满的一段公交',table(['线路','从站到站','15 分钟乘客','可用位','负荷率'],r.lines.map(([id])=>{
       const a=t.legs.filter(x=>x.line===id).sort((a,b)=>b.crowd-a.crowd)[0];
-      const closed=(id==='U1'&&u.closed==='T2')||(id==='U3'&&u.closed==='T5');
-      return closed?[id,'停运','—','—','—']:[id,station(a.from)+' 至 '+station(a.to),n(a.wave,1),n(a.cap/4,1),number(per(a.crowd),a.crowd>1)];
+      const closed=t.suspended.includes(id);
+      const cross=r.legs.find(l=>l.line===id&&l.bridge);
+      const line=cross?id+' · '+cross.bridge+' '+layerName(cross.layer):id;
+      return closed?[line,'停运','—','—','—']:[line,station(a.from)+' 至 '+station(a.to),n(a.wave,1),n(a.cap/4,1),number(per(a.crowd),a.crowd>1)];
     }))+note('每班可用 '+u.busSeats+' 个位置，15 分钟容量按均匀班距折算。实际发车可能扎堆，换乘须以时刻表复核。'))}
     ${part('谁在用这些路线',cell('步行 / 乘公交 / 乘汽车',`${n(t.journeys.foot)} / ${n(t.journeys.transit)} / ${n(t.journeys.driver)} 人`)+cell('城铁站最忙 15 分钟所需席位',Math.ceil(t.journeys.railWave)+' 个')+cell('经公园步行过河',n(t.journeys.viaPark)+' 人')+note('城铁需求是到站换乘的假设人数。与邻组协调发车时，应从列车容量扣掉已有乘客。'))}</div>`+
     detail('怎样算路线、出行选择与容量',
     '道路按交点和站点拆分，再沿街网找最短路。住宅中心用避开其他楼和水面的短线接街，铁路按有专用过街设施处理。未模拟真实出入口、单行限制、红灯逐次等待、坡度和无障碍条件。',
-    '人口按住宅类型加权。就业者 72%、学生 95% 在早峰出发。就业者按城铁外出 34%、办公 21%、购物 10%、医院 11%、市政 9%、工业 15% 分配。小学、初中、高中比例为 50%、25%、25%。',
-    '步速可调，公交按 18 km/h，每个中间站加 0.35 分钟，平均等半个班距，最多换乘一次另加 2 分钟。驾车按 20 km/h，过桥加 0.75 分钟，停车步行加 5 分钟，送学改为 3 分钟加落客后步行。',
+    `人口按住宅类型加权。就业者 72%、学生 95% 在早峰出发。假设上班目的地分布为城铁外出 ${per(r.work.T1)}、办公 ${per(office.share)}、商场 ${per(r.work.B1)}、医院 ${per(r.work.C4)}、市政 ${per(r.work.C1)}、工业 ${per(r.work.B3)}。小学、初中、高中比例为 50%、25%、25%。`,
+    `步速可调，公交按 18 km/h，每个中间站加 0.35 分钟，平均等半个班距，最多换乘一次另加 2 分钟。驾车按 ${n(r.carMetresPerMinute*.06,1)} km/h，过桥下层加 ${n(r.bridgeDelayMin.lower,2)} 分钟，上层加 ${n(r.bridgeDelayMin.upper,2)} 分钟。停车步行加 5 分钟，送学改为 3 分钟加落客后步行。`,
     '三种方式权重取 exp(−分钟/3)，汽车再乘开车倾向，送学乘 0.65，归一化后分流。普通车 1.15 人，送学车 1.25 名学生，送学司机从直达通勤人口扣除。短时超载会排队，试算不反复迭代拥堵后的改道。',
-    '桥头参考 '+link(5,'FHWA 信号路口方法')+'。取每车道 1,900 辆/绿灯小时，综合折减 0.85，乘车道数和绿信比。下游单车道口按 50% 有效绿灯折算，再除以直行比例。双车道对照每向一条，需求相同。公交每车折 2 辆小客车。积车为最忙 15 分钟净超额，未计红灯周期内短队。',
+    '桥头参考 '+link(5,'FHWA 信号路口方法')+'。取每车道 1,900 辆/绿灯小时，综合折减 0.85，乘车道数和绿信比。外来车中的直行部分走上层，其余走下层。共享区域出口按单车道、50% 有效绿灯折算，再除以直行比例。双车道对照每向一条，需求相同。公交每车折 2 辆小客车。积车为最忙 15 分钟净超额，未计红灯周期内短队。',
     '北桥向西、南桥向东采用所填外来流量，反向取 65%。通勤及外来车 28% 集中在最忙 15 分钟，送学按可调到校比例。落客按车位数 × 900 秒 ÷ 停留秒数 × 0.85。其余系数均为对照假设。');
 }
 
@@ -308,7 +319,7 @@ function electric(){
     `<div class="layout wide"><figure>
     <div class="chart"><div id="plot">${chart(e)}</div>${legend([[colors.nuclear,'核电分配'],[colors.wind,'风电'],[colors.pv,'光伏'],[colors.gas,'燃气调度'],['#133e42','需求实线'],['#8b273b','送达虚线'],[colors.gap,'缺口']])}
     <div class="timeline"><label for="hour">选时刻</label><input type="range" min="0" max="23" step="1" value="${selected}" id="hour"><output class="time" for="hour">${hr(selected)}</output></div></div>
-    <figcaption>柱高表示本地可用风光核加实际调度燃气，含未消纳部分。送达量另计电池和互供。点柱或拖动查看各小时。</figcaption>
+    <figcaption>柱高表示本地可用风光核加实际调度燃气，含未消纳部分。送达量另计电池和互供。点柱或拖动查看各小时。东南下游 E3 为概念选址，分配给本区的功率仍按情景假设计算。</figcaption>
     ${actions(preset('base'),preset('shift'),preset('safe'),preset('trade'),preset('calm'))}
     </figure><div id="ledger">${ledger(e.rows[selected])}</div></div>`+
     `<section>${figures([
@@ -338,8 +349,9 @@ function electric(){
 const meter=(title,used,max,units,caption='')=>`<div class="bar"><div class="row" style="border:0;padding:0"><span>${title}</span><span>${number(n(used,1)+' / '+n(max,1)+' '+units,used>max)}</span></div><div class="meter"><i style="width:${Math.min(100,100*used/Math.max(max,.001))}%;background:${used>max?'#bf5239':'#118675'}"></i></div>${note(caption)}</div>`;
 function living(){
   const {land:l,goods:g}=stats;
-  return top(`人均 ${n(l.per,1)} m²，谁家更挤？`,'面积按模型底面折算，扣除假设的公共与非使用部分。人均指标按全体居民加权。',goEdit('改户均人数和面积',0)+goEdit('改库存和用水',3))+
+  return top(`人均 ${n(l.per,1)} m²，谁家更挤？`,'面积按模型底面折算，扣除假设的公共与非使用部分。人均指标按全体居民加权。',goEdit('改户均人数和面积',0)+goEdit('改库存和用水',3)+download('land','导出土地与水源'))+
   figures(l.homes.map(h=>[labels[h.key]+' · '+n(h.count)+' 户',number(n(h.per,1)+' m²/人',!h.pass),`户均 ${n(u[h.key],1)} 人，可用 ${n(h.perHome,1)} m²`]).concat([['河心公园',n(l.park,1)+' m²/人','不含西北预留地和球场']]))+
+  call('临河住宅，公共岸线','六栋公寓在模型中朝河的视线均无遮挡。A02、A03、A05、A06 有专用小路直通公共步道。A01 靠近银溪站站楼，A04 靠近高中。单户河景、防洪安全和家庭能否负担租金与通勤费仍需核实。')+
   `<section>${part('户型压力测试',table(['户型','假设层数','户均建筑面积','可用比例','每户可用','按目标最多住','压力情景'],l.homes.map(h=>{
     const max={D:8,R:4,A:4}[h.key];
     return [labels[h.key],h.floor,n(h.gross/h.count,1)+' m²',n(h.key==='A'?u.flat:u.net)+'%',n(h.perHome,1)+' m²',h.limit+' 人',max+' 人时 '+number(n(h.perHome/max,1)+' m²/人',h.perHome/max<u.goal)];
@@ -347,14 +359,15 @@ function living(){
   ${note(`目标 ${u.goal} m²/人是小组选用的比较线。独栋 2–8 人、联排 1–4 人来自项目书，公寓住 4 人仅作压力测试。户均情况不能说明每户都达标。`)}
   ${actions(preset('growth'),preset('base'))}</section>
   <div class="pair">${part('入学与开放空间',l.seats.map((b,i)=>meter(['小学','初中','高中'][i],b.need,b.capacity,'人',b.remaining<0?'约需补 '+n(Math.ceil(-b.remaining))+' 个学位':'按本轮假设剩余约 '+n(b.remaining)+' 个学位')).join('')+
-  call('先看学位，再动用预留地',`西北约 0.93 公顷目前是开放草地，相当于每人 ${n(l.reserve,1)} m²。若缺学位，先核实各年级人数和教室余量，再讨论扩校，保持公共岸线连续。`))}
+  call('先看学位，再动用预留地',`西北 P6 约 ${n(plan.reserveArea/10000,2)} 公顷目前是开放草地，相当于每人 ${n(l.reserve,1)} m²。若缺学位，先核实各年级人数和教室余量，再讨论扩校，保持公共岸线连续。`))}
   ${part('居民食物从哪里来',cell('每天干粮',n(g.dry,1)+' kg')+cell('每天鲜食',n(g.fresh,1)+' kg')+cell('干粮 / 鲜食能撑',n(g.grainDays,1)+' / '+n(g.freshDays,1)+' 天')+
   meter('仓储面积需求',g.storage,g.room,'m²','B1 商场暂划 100 m²，拟另将短期周转品分至两岸街铺。')+
-  note('板内没有计产的农田，市场按区外采购安排。按每车可运 2 t，每天约 '+g.loads+' 车次，建议避开上学高峰和步行主街。'))}</div>
+  cell('北侧上游农地 F1 + F2',n(l.farmArea,2)+' m²')+
+  note(plan.farms.map(f=>`${f.id} ${n(f.areaM2,2)} m²`).join('，')+'，共 '+(l.farmArea/10000).toFixed(5)+' 公顷。面积含田间作业面，产量尚未核实，食物仍按全部区外采购安排。按每车可运 2 t，每天约 '+g.loads+' 车次，建议避开上学高峰和步行主街。'))}</div>
   <div class="pair">${part('净水与污水分别算',meter('净水需求',g.water,u.waterPlant,'m³/日','家庭生活 '+n(g.domestic,1)+' m³/日，另留 20% 公建用水。')+meter('污水处理',g.waste,u.sewage,'m³/日','暂按供水量的 80% 回流。超出能力时先落实扩容或协议处理。')+
     call('应急净水约 '+n(g.waterBackup,1)+' 天',`按 ${link(4,'WHO 紧急供水参考')} 每人每天 15 L，需 ${n(g.emergency,2)} m³/日。该量级用于应急，平日按 ${n(u.water)} L/人·日另算。`))}
   ${part('加宽车道的下游代价',cell('新增陆上硬化带约',n(plan.addedPavement)+' m²')+cell(n(u.rain)+' mm 降雨新增径流',n(g.runoff,1)+' m³')+
-    cell('按 '+g.rain.runoffDepth+' m 深折算所需有效面积',n(g.rainGarden)+' m²')+note('比较两座桥及引道拓宽前后，扣除河面和原有路口的重叠面积。原、现径流系数暂设 0.25 和 0.90。')+
+    cell('按 '+g.rain.runoffDepth+' m 深折算所需有效面积',n(g.rainGarden)+' m²')+note('比较两座桥及引道拓宽前后，扣除河面和原有路口的重叠面积。上下层投影重合处只算一次。原、现径流系数暂设 0.25 和 0.90。')+
     call('先截流，后分段排放','仅对适宜清洁径流考虑下凹绿地。车道初期雨水和工业地块独立收集处理。要向下游组通报排水时刻、流量和水质。')+actions(jump('water','核对雨水花园容量')))}</div>`+
   detail('哪些量还要量实物或问邻组','独栋、联排按板面宽 × 深 × 1.44 × 层数。公寓 6 栋，每栋 10 层、每层 5 套。没有户内图，墙体、楼梯、设备和公摊按比例估算。学校容量取可调班额假设，未从白模直接推断。','干粮与鲜食按储存和运输重量假设做物流预算，未评估营养或热量。仓储按干粮每平方米 250 kg、鲜食 125 kg，再乘 1.5 留出通道。占地、承重、保质期和冷链都要核实。净水厂、污水厂、冷库和储能均为待落实能力，板上没有虚构新建筑。');
 }
@@ -371,12 +384,13 @@ function riverMap(){
       text(end,y+dy-6,title,right?'end':'start');
   };
   const [north,check,south]=['W0','W1','W2'].map(id=>water.find(w=>w.id===id));
-  const bank=plan.blocks.filter(b=>plan.waterfront.includes(b.id));
+  const bank=plan.blocks.filter(b=>b.key==='A');
   const sites=plan.blocks.filter(b=>['B3','E3'].includes(b.id));
   const walk=plan.zones.filter(z=>z.key==='trail').map(z=>
     z.lines.map(pts=>path(pts,'#fffdf2',z.width)).join('')).join('');
   const marker=({x,y,id})=>`<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#155c7c" stroke-width="3" ${id==='W0'?'stroke-dasharray="5 3"':''}/>`;
-  return `<figure class="river-map"><svg viewBox="178 -16 404 602" role="img" aria-label="银溪自北向南。W0 指向板外，经过东岸 E3 和 W1，流经无车岛、两岸公寓与南桥，再到南界 W2。">
+  return `<figure class="river-map"><svg viewBox="178 -16 404 602" role="img" aria-label="银溪自北向南。W0 指向北界外，沿途经过上游农地、工业区下游 W1、无车岛、两岸公寓与南桥，再经东南 E3 至南界 W2。">
+    ${plan.farms.map(f=>polygon(f.points,'#e3d08c')).join('')}
     ${area('P4','#9dcca4')+area('P5','#9dcca4')+area('P3','#acddea')+area('P1','#93c99a')}
     ${['T2','T5'].map(id=>area(id,'#b0c3bf')).join('')}
     ${walk+area('T3','#a16b38')}
@@ -384,17 +398,18 @@ function riverMap(){
     ${fittings.map(f=>polygon(f.points,f.kind==='seat'?'#974718':'#536875')).join('')}
     ${[...bank,...sites].map(b=>`<rect x="${b.x-b.w/2}" y="${b.y-b.d/2}" width="${b.w}" height="${b.d}" fill="${b.units?'#398b7e':'#efc06d'}" stroke="#39655a"/>`).join('')}
     ${[[373,60],[385,112],[389,466],[376,514]].map(([x,y])=>`<path d="M${x} ${y-17}v27m-7-8 7 8 7-8" stroke="#206885" stroke-width="3" fill="none"/>`).join('')}
-    ${label(north,'W0  板外候选',false,25)+label(check,'W1  拟监测',true,11)+label(south,'W2  南界',false)}
+    ${label(north,'W0  板外调查',false,13)+label(check,'W1  拟监测',true,11)+label(south,'W2  南界',false)}
     ${water.map(marker).join('')}
+    ${farmLabels(plan).map(p=>text(...p)).join('')}
     ${text(199,81,'北端上游','start')+text(199,105,'水向南流 ↓','start')}
     ${sites.map(s=>text(s.x,s.y+s.d/2+19,s.id==='E3'?'E3  微型核电':'B3  工业区')).join('')}
-    ${plan.bridges.filter(b=>b.lanes).map(b=>text(199,b.y+5,b.id+'  车桥','start')).join('')}
-    ${bank.map(b=>text(b.x,b.y<zone('T3').y?b.y+25:b.y-15,b.id)).join('')}
+    ${plan.bridges.filter(b=>b.lanes).map(b=>text(199,b.y+5,b.id+'  双层车桥','start')).join('')}
+    ${bank.map(b=>text(b.x+(b.x<plan.seam?-34:34),b.y+5,b.id)).join('')}
     ${plan.bridges.filter(b=>b.access==='walk').map(b=>label({x:b.x,y:b.y},b.id+'  步行',b.x>plan.seam)).join('')}
     ${text(380,245,'无车岛')}
     ${gardens.map(g=>label(g,g.id+'  花园',g.x>plan.seam)+polygon(g.points,'#4bbd8a','#00634a',2)).join('')}
     ${text(559,501,'向下游预警','end')}
-  </svg><figcaption>总图局部，北向上。深绿矩形为临河公寓，灰色石脚 RP1–8 和树荫座椅 BK1–2 沿步道布置。圆圈标示调查方向或拟议点位。</figcaption></figure>`;
+  </svg><figcaption>总图局部，北向上。黄色地块是上游农地 F1、F2。六栋深绿公寓均临河，其中 A02、A03、A05、A06 有专用小路接入公共步道。灰色石脚 RP1–8 和树荫座椅 BK1–2 沿步道布置。圆圈标示调查方向或拟议点位。</figcaption></figure>`;
 }
 
 function rainfall(g){
@@ -413,18 +428,19 @@ function rainfall(g){
       ${call(result,'按雨前空置、雨中不外排也不下渗比较。只让核实可接入且水质适宜的雨水入园。车道初期雨水先截流，工业区单独收集处理。',minimumUnstored>0)}
     </div>
     ${note(`车桥及引道新增陆上硬化 ${n(plan.addedPavement,2)} m² × 雨深 ${n(u.rain,2)} mm ÷ 1,000 × 径流系数差 (0.90 − 0.25)。只算拓宽增量。`)}
+    ${note(`两桥上层桥面 ${n(g.rain.upperDeckArea,1)} m²，本场径流约 ${n(g.rain.upperDeckRunoff,1)} m³。四条引道按水平投影 ${n(g.rain.rampArea,1)} m² 另计约 ${n(g.rain.rampRunoff,1)} m³。两项均为表面径流总量，单列处理，不加到陆上增量，也未分给雨水花园。`)}
     ${note(`两园占地 ${n(gardenArea,2)} m² × 有效比例 ${per(effectiveShare)} ≈ ${n(effectiveArea,1)} m²，再乘 ${runoffDepth} m 暂蓄深度。尚未核实高程、进水口和溢流路径。`)}`;
 }
 
 function water(){
   const {goods:g,land:l}=stats;
   const steps=[
-    ['W0','北端上游 · 板外候选水源',`本轮需净水 ${n(g.water,1)} m³/日。先到工业区上游查原水水质、枯水流量和下游生态需水，再谈取水许可。`],
-    ['W1','E3 与工业区下游 · 拟监测','eVinci 不靠河水冷却，E3 可向内陆退让。雨前雨后对比上游与 W1 的浊度和电导率。发现异常先截留可疑排水、复采查源并通知下游。'],
+    ['W0','北端上游 · 板外供水调查',`本轮需净水 ${n(g.water,1)} m³/日。先调查公共水源、枯水流量和下游生态需水，核查 F1、F2 农田径流与取水点的关系。取水仍需许可。`],
+    ['W1','北部工业区下游 · 拟监测','雨前雨后对比上游与 W1 的浊度和电导率。发现异常先截留可疑排水、复采查源并通知下游。'],
     ['T3','居住岸线 · 无车岛','两岸保留公共步道，T3W、T3E 只供步行。块石保护易冲刷的岸脚，其余岸段保留植被。南桥附近两座花园拟暂存部分雨水。'],
-    ['W2','南界 · 下游协商',`本场新增 ${n(g.runoff,1)} m³ 径流，抵达 W2 的时间和水量待测。先确认同一支流及对方取水时段，再约定错峰排水、水质复核和停排通知。`]
+    ['W2','南界 · 邻城联测',`拟与邻城联测 E3 下游水质。本场新增 ${n(g.runoff,1)} m³ 径流，抵达 W2 的时间和水量待测。先确认同一支流及对方取水时段，再约定错峰排水、水质复核和停排通知。`]
   ];
-  return top('上游取水，下游会受什么影响？','水向南流。上游取水会减少下游可用水，硬化地面又会加快雨水汇流。取水、处理和调蓄工程均未建，图上点位待验证。',goEdit('改用水与降雨',3)+jump('trade','讨论下游协作'))+
+  return top('上游取水，下游会受什么影响？','水向南流。上游取水会减少下游可用水，硬化地面又会加快雨水汇流。取水、处理和调蓄工程均未建，图上点位待验证。',goEdit('改用水与降雨',3)+jump('trade','讨论下游协作')+download('land','导出土地与水源'))+
     `<div class="river-layout">${riverMap()}
       <ol class="river-steps">${steps.map(([id,title,body])=>`<li><span>${id}</span><div><h3>${title}</h3><p>${body}</p></div></li>`).join('')}</ol>
       ${part('雨量翻倍，两座花园能接住吗？',rainfall(g))}
@@ -433,8 +449,8 @@ function water(){
       ${part('从原水到污水 · '+n(l.pop,1)+' 人',note('原水须经处理和水质检验才能供给居民。W0 可取量、制水损失和管网漏损未知，不能用净水需求倒推已获准取水量。')+
         meter('净水需求',g.water,u.waterPlant,'m³/日',`生活用水每人每天 ${n(u.water,1)} L，公建另加 20%。${g.waterShort?'拟定能力还差 '+n(g.waterShort,1)+' m³/日。':'仍需验证枯水期原水供应。'}`)+
         meter('污水处理需求',g.waste,u.sewage,'m³/日',`按净水需求的 80% 回流。${g.sewageShort?'处理能力还差 '+n(g.sewageShort,1)+' m³/日。':''}污水处理达标后再谈回用或排放，单场雨量另计。`))}
-      ${part('E3 为什么可以向内陆退让？',`<p>东北 E3 临水布置。${link(6,'eVinci 微型核电概念')}不靠河水冷却，临河并非冷却要求。场地防洪、施工排水和工业用水仍需核查。</p>`+
-        call('退让备选 · 保留连续河岸','若洪泛或岸坡风险无法排除，比较将 E3 移至经勘察的内陆高地，原岸线留作植被缓冲带。重新核算接电与道路成本，W1 继续监测工业地块下游。'))}
+      ${part('E3 在谁的下游？',`<p>东南侧 E3 位于住宅区下游、南界 W2 上游。${link(6,'微型核电')}仅作概念选址。河流继续向南，仍需和供水方及邻城核对取水位置、用水需求和水质。</p>`+
+        call('保留连续河岸和内陆备选地','场址尚未论证。核查洪泛、岸坡和施工排水影响，再与内陆备选地比较。W1 只跟踪北部工业区下游，E3 下游另看 W2。'))}
     </div>`;
 }
 const peers=[
@@ -442,7 +458,7 @@ const peers=[
   ['东南河谷',361,233,'下游预警','提前通报暴雨径流、污水异常和施工时段，协商错峰排水。','请对方告知取水口、洪峰时间和道路中断，确认是否同一支流。'],
   ['西北山地',63,82,'调峰互助','报出正午可外送的电量和联络线限制。','询问傍晚可调电量与检修计划，先核实是否有电网互联。'],
   ['西南片区',65,237,'粮食备援','提供 B1 的临时分拨和合并订单，讨论两岸街铺代售。','核实粮源、每天可送吨数和运输时效。地图不能证明这里有农业产能。'],
-  ['南部河口',205,288,'替代运输','分享道路封闭和列车余位信息，协调错峰收货。','询问可绕行通道、冷链和装卸时间，不能由海岸位置推定港口存在。']
+  ['南部河口',205,288,'替代运输','分享道路通行和列车余位信息，协调错峰收货。','询问可绕行通道、冷链和装卸时间，不能由海岸位置推定港口存在。']
 ];
 function regional(){
   const shapes=['M130 106 Q201 57 275 99 L290 174 228 217 162 191 124 160Z','M312 166 L413 152 442 254 356 288 294 230Z','M9 45 Q58 -3 138 34 L137 96 109 149 21 130Z','M20 185 L109 160 142 241 61 288 9 257Z','M155 242 L227 221 286 272 246 312 154 312 127 274Z'];
@@ -473,15 +489,15 @@ function depot(){
     return path(pts,'#fbfffa',9)+path(pts,c,5,dashes)+pinAt(...pts.at(-1),c);
   };
   const mark=paint(backup,'#9f4825','7 5')+paint(west,'#176858')+paint(east,'#235b99');
-  return `<div class="pair"><figure>${cityMap(mark)}
+  return `<div class="pair"><figure>${cityMap(deckOverlay(plan,r,backup[3])+mark)}
     ${legend([['#176858','北口至 B1'],['#235b99','东口至 M03'],['#9f4825','东口至 B1 备选']])}
     <figcaption>图内是候选分拨路径。边界外的公路、货源和装卸许可仍待邻组确认。第三条是替代路径，不能计作一份额外供货。</figcaption></figure>
     ${part('让两岸分别收货',table(['图内路径','距离','常规安排'],[
       ['北口至 B1',n(west[0])+' m','西岸 '+n(westKg)+' kg/日'],
       ['东口至 M03',n(east[0])+' m','东岸 '+n(eastKg)+' kg/日'],
-      ['东口至 B1',n(backup[0])+' m','改走'+bridge[backup[1]]]])+
+      ['东口至 B1',n(backup[0])+' m','改走'+bridge[backup[1]]+' '+layerName(backup[3])]])+
       call('先保鲜，再决定分给谁',`北口断路时，可从东口改送 B1。${u.closed==='T2'?'北桥同时中断，需经南桥绕行并避开校门。':'北桥可用时，优先避开南侧学校。'} 建议 10–15 时错峰卸货，街铺仅短暂停靠与周转。`)+
-      note('按两岸人口分配日常净重。需核实 B1 冷库、M03 卸货空间和车辆转弯半径。跨城车辆排班、食物冷藏和伙伴库存都需要单独确认。')+actions(goEdit('设置断桥',1),preset('storm'),preset('base')))}
+      note('按两岸人口分配日常净重。需核实 B1 冷库、M03 卸货空间和车辆转弯半径。跨城车辆排班、食物冷藏和伙伴库存都需要单独确认。')+actions(goEdit('试算交通中断',1),preset('storm'),preset('base')))}
   </div>`;
 }
 function trade(){
@@ -532,8 +548,9 @@ function save(kind){
     const lines=['银溪平原与'+p[0]+'的协作提案（未签署）','议题　'+p[3],'可以讨论　'+p[4],'请对方确认　'+p[5],
       '本轮假设人口 '+n(l.pop,1)+'。以下均为全城上限，多个伙伴须合计，须扣除已签约量。',
       '最多外送 '+n(e.best.offer,1)+' kW，发生在 '+hr(e.best.h)+'。拟 09–16 时按小时送电，18–22 时按小时受电，请附分时表。希望调入上限 '+n(Math.max(...e.rows.map(a=>a.inlet)),1)+' kW。',
+      '上游农地 F1、F2 共 '+n(l.farmArea,2)+' m²，产量未计入。拟在南界 W2 联测 E3 下游水质，并共同核对公共供水取水点。',
       '正常采购干粮 '+n(g.dry,1)+' kg/日、鲜食 '+n(g.fresh,1)+' kg/日。若常规物流中断 '+u.delivery+'%，替代到货需求 '+n(g.lost,1)+' kg/日。',
-      '计划日常从北口进 B1、东口进 M03，10–15 时卸货。北口中断时东口至 B1 经'+bridge[r.paths[u.closed].freight.backup[1]]+'，图内约 '+n(r.paths[u.closed].freight.backup[0])+' m，图外待对接。',
+      '计划日常从北口进 B1、东口进 M03，10–15 时卸货。北口中断时东口至 B1 经'+bridge[r.paths[u.closed].freight.backup[1]]+' '+layerName(r.paths[u.closed].freight.backup[3])+'，图内约 '+n(r.paths[u.closed].freight.backup[0])+' m，图外待对接。',
       '早高峰 15 分钟城铁希望安排 '+Math.ceil(t.journeys.railWave)+' 人。水系和路口连通性、风向和下游排水影响需共同确认。',
       '对方现有余量 ______　交付地点与方式 ______　承诺时段 ______　计价与分摊 ______',
       '发生中断时先保护本地关键服务。减供应提前多少时间通知 ______　备用方案 ______',
@@ -542,15 +559,19 @@ function save(kind){
   }
   let rows;
   if(kind==='transport'){
-    rows=[['桥与方向','小时当量','高峰折小时','原通行上限','现通行上限','负荷率','积车'],
+    rows=[['桥与方向','小时当量','高峰折小时','双向两车道对照（当量小客车/时）','双层合计上限（当量小客车/时）','负荷率','积车'],
       ...t.bridges.map(b=>[direction(b),b.vph,b.peak,b.before,b.cap,b.ratio,b.queued]),
-      [],['线路','出发站','到达站','小时乘客','最忙15分钟','折算15分钟位置'],
-      ...t.legs.map(b=>[b.line,station(b.from),station(b.to),b.passengers,b.wave,(b.line==='U1'&&u.closed==='T2'||b.line==='U3'&&u.closed==='T5')?0:b.cap/4]),
-      [],['住址','户数','最近站','步行米'],...t.access.map(a=>[a.i,a.units,station(a.nearest),a.m])];
+      [],['线路','出发站','到达站','小时乘客','最忙15分钟','折算15分钟位置','跨河桥','所用桥层'],
+      ...t.legs.map(b=>[b.line,station(b.from),station(b.to),b.passengers,b.wave,t.suspended.includes(b.line)?0:b.cap/4,r.legs[b.i].bridge,layerName(r.legs[b.i].layer)]),
+      [],['住址','户数','最近站','到站步行（m）','沿坡步行至上车点（m）'],...t.access.map(a=>[a.i,a.units,station(a.nearest),a.m,homeWalk(r,t,a.i)]),
+      [],['上班目的地','早峰上班人次占比（假设，%）'],...Object.entries(r.work).map(([id,share])=>[id,100*share])];
+    rows.push([],...bridgeRows(plan,r,t));
+  }else if(kind==='land'){
+    rows=landRows(plan,stats);
   }else if(kind==='trade'){
     rows=[['时段','可外送kW','希望调入kW','试算外送kW','试算调入kW','缺口kW','协议状态'],...e.rows.map(a=>[hr(a.h),a.offer,a.inlet,a.sell,a.buy,a.missing,u.deal?'假设签约':'未签'])];
   }else{
-    rows=[['时段','原需求kW','前移净变化kW','需求kW','风kW','光kW','核分配kW','气实际kW','电池充电kW','公用放电kW','医院放电kW','外送kW','调入kW','未消纳kW','送达kW','缺kW','公用存量kWh','医院存量kWh','G1实际kW','G1上限kW'],
+    rows=[['时段','原需求kW','前移净变化kW','需求kW','风kW','光kW','东南下游 E3 核电分配kW','气实际kW','电池充电kW','公用放电kW','医院放电kW','外送kW','调入kW','未消纳kW','送达kW','缺kW','公用存量kWh','医院存量kWh','G1实际kW','G1上限kW'],
       ...e.rows.map(a=>[hr(a.h),a.baseline,a.change,a.need,a.wind,a.pv,a.nuclear,a.gas,a.charge,a.discharge,a.hospital,a.sell,a.buy,a.spill,a.serving,a.missing,a.soc,a.reserve,a.gridUse,a.g1])];
   }
   rows.push([],['情景人口',l.pop],['假设（非实测）','值']);
@@ -602,7 +623,7 @@ function show(){
   for(const b of nav.children){
     if(b.dataset.go===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   }
-  if(en)return renderEnglish({plan,r,sources,u,stats,tab,origin,dest,vehicle,selected,partner,scenario:$('scenario').value,actions:englishAction});
+  if(en)return renderEnglish({plan,r,sources,u,stats,tab,origin,dest,vehicle,deck,selected,partner,scenario:$('scenario').value,actions:englishAction});
   main.innerHTML=({overview,transport,power:electric,living,water,trade,cases})[tab]();
 }
 function compute(){
@@ -619,6 +640,12 @@ document.addEventListener('click',ev=>{
   const btn=ev.target.closest('[data-hour],button');
   if(!btn)return;
   const d=btn.dataset;
+  if(d.deck){
+    deck=d.deck;
+    show();
+    main.querySelector('[data-deck="'+deck+'"]').focus({preventScroll:true});
+    return;
+  }
   if(d.hour!==undefined)changeHour(d.hour);
   if(d.go){
     tab=d.go;show();window.scrollTo(0,0);

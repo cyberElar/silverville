@@ -48,5 +48,5 @@ for(let group of world.children){
 mkdirSync('tmp',{recursive:true});
 writeFileSync('tmp/geometry.json',JSON.stringify({meshes,trees,banks,island}));
 const base=makeModel();move(base.groups,base.world);
-writeFileSync('Silverville.glb',new Uint8Array(await exportGLB(base.world)));
+writeFileSync('output/models/Silverville.glb',new Uint8Array(await exportGLB(base.world)));
 console.log(meshes.length,'district pieces',trees.length,'trees',meshes.reduce((n,m)=>n+m.faces.length,0),'triangles before trees');

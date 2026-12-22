@@ -1,8 +1,22 @@
 # Silverville 银溪平原
 
-**同学和老师看一台笔记本时，打开 [互动沙盘](Silverville-A2.html)，按 L 切英文，按 T 开始八站讲解。** N 下一站，P 上一站，Esc 返回。短会可从下拉框选第 1、4、7 站。下载后离线打开，推荐 Chrome 或 Edge。
+**滨河街区 R2**　[看新旧位置](output/Silverville-Riverfront.html)或在 [3D 漫游](Silverville-3D.html)按 `V`。16 栋写字楼移到滨河住宅后方，600 户保留原位。按打印底面外缘测量，高楼到最近住宅的净距中位数从 265.8 m 降到 48.6 m。模型件和商家包沿用上版，地面图请认准第一张左上角的“滨河街区 R2”。[下载纸张店用的三页 A2](output/Silverville-Ultra-Print/Silverville-Paper-2000.zip) · [查位置和角度](output/Silverville-Ultra-Print/Maps/Office-Moves.csv) · [新版精修 Blender](output/Silverville-Ultra-Print/Silverville-Ultra-Civic.blend) · [日景](output/Silverville-Ultra-Print/Preview/15-RiverDay.jpg)
 
-**Laptop check-in.** Open the model, press L for English and T for the tour. Use N and P to move between stops. Open the evidence for a stop, then press Esc to return. The three planning roles are perspectives on one shared project.
+**本轮 1∶2000 彩色打印**　按 Ultra 街区制作，C3 已迁到医院以东，旧址改成市政广场。打开 [装配预览](output/Silverville-Ultra-Print/Silverville-Print-Studio.html) 查单件或分解桥梁。[给拓竹商家的 11 盘工程](output/Silverville-Ultra-Print/Silverville-Bambu-2000.zip)含 356 件正式件和 28 件备用，报价时只发这一套。纸张店另用 [沿岸裁切的三页 A2](output/Silverville-Ultra-Print/Maps/Banks_A2_x3.pdf)，单面彩印 100%，先量 50 mm 标尺。有效图幅 760 × 570 mm。
+
+[装配指南](output/Silverville-Ultra-Print/Assembly-Guide.pdf) · [分盘认件](output/Silverville-Ultra-Print/Sorting.pdf) · [路口复核](output/Silverville-Ultra-Print/Maps/Junctions.pdf) · [两岸分工](output/Silverville-Ultra-Print/Teams/) · [打印版的来源和重建](live/board/ultraprint/README.md)。下方 1∶1200 手工方案采用另一套位置和桥长，零件与图纸请分套使用。
+
+**漫游与沙盘合并演示**　打开 [Silverville-3D.html](Silverville-3D.html)，按 `V` 看[新旧布局对照](output/Silverville-Riverfront.html)，选桥梁、立交或铁路机位后按 `J` 看图解，按 `K` 看建筑特写，`U` 对比精修前后，`C` 切换轮廓。另有 [24 组高清对照](output/Silverville-Details.html)及 [UE5 试导包](output/Silverville-UE5.zip)。
+
+**学校可以打印时**　打开[双层桥三维装配](output/Silverville-Bridges.html)，可旋转整桥、分解、平放和看两岸引道。[桥梁打印包](output/Silverville-Bridges-3D.zip)含独立单色、三色 3MF 和原始 STL。先试 23 mm 小样，两座正式桥共四件。四条引道可以用纸做。仅北桥可加装[高低双拱](output/pdf/Silverville-T2-Arches.pdf)，用透明片描或选印 [06 盘](output/bridges/06_T2_Arches.3mf)。
+
+**只做桥时打印 [两页 A4 纸样](output/pdf/Silverville-Bridges.pdf)**，按 100% 单面打印，先量 50 mm 校准线。每座车桥叠两片桥面，上下各四车道。把四条相同的坡道剪成 125.2 × 15 mm 直条，从桥端量 15 mm 各折一次。胶带连接桥头，收板时拆开。纸样与 Water 第 5 页和 Ramps 页相同，避免重复打印。
+
+**住宅侧铁路隔音**　按底图上的五段紫线描画即可。想立起来就用 [T6 声屏障纸样](output/pdf/Silverville-NoiseScreen.pdf)。裁 5 mm 宽，折起 3 mm，余下 2 mm 作粘脚。避开站台出入口、道口、河跨和板缝。
+
+**1∶1200 首期实体方案**　打开 [互动沙盘](Silverville-A2.html)，按 L 切英文，按 T 开始八站讲解。 N 下一站，P 上一站，Esc 返回。短会可从下拉框选第 1、4、7 站。下载后离线打开，推荐 Chrome 或 Edge。
+
+**Physical model check-in.** Open Silverville-A2.html, press L for English and T for the tour. Use N and P to move between stops. Open the evidence for a stop, then press Esc to return. The three planning roles are perspectives on one shared project.
 
 [整套课堂文件](output/Silverville-Teacher.zip) · [双语操作与反馈页](output/pdf/Silverville-Demo.pdf) · [可编辑 Word 草稿](output/Silverville-Scratch.docx) · [三视角研究笔记](docs/planning/scratch/README.md)
 
@@ -12,9 +26,33 @@
 | 做实体模型 | [双人手工包](output/Silverville-Workshop.zip) · [制作指南](output/pdf/Silverville-Workshop.pdf) · [采购表](output/Silverville-Supplies.xlsx) |
 | 查首期规划 | [展示总图](output/Silverville-Overview.png) · [带实物参照的渲染](output/images/Silverville-Desk.jpg) · [首期 Blender](output/models/Silverville-1200.blend) |
 | 核对承载力 | [互动试算](Silverville-Capacity.html) · [案例与邻城协商表](output/pdf/Silverville-Capacity.pdf) · [计算口径](live/board/phase1/README.md) |
-| 完整城市历史演示 | [精细版](Silverville-Live.html) · [视频](Silverville-Live.mp4) · [原 Blender 工程](Silverville-Live.blend) |
+| 演示街景与沙盘 | [合并网页](Silverville-3D.html) · [双语规划与模拟](docs/planning/README.md) · [早期 1080p 短片](output/live/Silverville-Live.mp4) |
+| 编辑模型 | [Blender 和 GLB 文件](output/models/) · [机位与重建步骤](live/README.md) |
+| 找图片或旧版 | [渲染图](output/images/) · [Live 漫游、图例和旧图纸](output/live/) · [早期网页](output/legacy/) |
 
-在 GitHub 文件页点 **Download raw file** 下载单个网页或压缩包。请先将课堂包解压到本地目录。首次核对优先读 Word 第 1 页和双语指南第 3 页。所有教学数字需区分图纸量算、课堂假设和现场实测。
+在 GitHub 上先点 **Download raw file** 下载网页。若本地缺少 3D 网页，按下方[本地开发](#本地开发)步骤生成。
+
+## 3D 演示
+
+**需要同时演示街景和沙盘时，直接打开 [Silverville-3D.html](Silverville-3D.html)。** 按 `V` 看滨水布局、两座双层桥、上游农田和下游微堆。按 `C` 开关建筑用途彩色轮廓，按 `K` 进入 24 处实时特写，`Shift + K` 返回上一处，`U` 在同一机位对比原景和精修。按 `1` 回到全景，按 `H` 隐藏界面。右上角齿轮可切换 English。
+
+**建议的三步演示**　齿轮里选「漫游远景雾 → 清晰」，可改为「薄雾」或「无雾」。按 `V` 选「北双层桥」后按 `J` 指出拱脚。再用 `V` 切到[北桥立交](output/images/Silverville-Interchange-North.png)或[南桥立交](output/images/Silverville-Interchange-South.png)，按 `J` 跟车看换层。最后选[铁路隔音](output/images/Silverville-Rail-Barriers.png)，指出吸声下板与透光上板。按 `P` 暂停或继续。点扬声器听模拟效果。可用[双语讲解卡](docs/planning/transport-demo.md)排练。
+
+**Show the teacher**　Press `V` to choose a bridge, a ramp or Rail barriers. Press `J` to show the diagram and start the traffic example. Press `P` to pause or resume. Settings → City Walk haze → Clear keeps the city visible from above.
+
+**City Walk & City Atlas** share one offline file. Press `V` for the before-and-after plans and river viewpoints, `C` for colour outlines, `K` and `Shift + K` for detail views, `U` to compare the original and detailed models, and `1` for the panorama.
+
+[Blender 精修工程](output/models/Silverville-Ultra.blend)的场景选择器里有「Ultra • 24 特写 | Detail tour」。[UE5 试导包](output/Silverville-UE5.zip)包含基础城区、精修层和简化分块。先读[导入指引](output/UE5/README.md)。[详细操作与重建](live/detail/README.md)列出了文件版本、适用范围和检查方法。
+
+住宅靠河、写字楼以外围为主，河岸仍是公共步道。F1、F2 位于上游，E3 位于南端下游。北桥 T2 和南桥 T5 各有上下两层，每层双向各两车道。精细版四条引道在距桥端约 198–262 m 的街道落地，上下层经同岸街道换层。手搭版保留四条直坡。河心岛只通过步行桥连接。
+
+两个模型共用选址方向与住房总量。1∶1200 首期使用直坡、343 个地址或设施编号，作为下料和课堂通勤计算依据。精细漫游按更大范围的 348 个编号展示弯曲路网。按住宅户数加权，建筑中心到最近外岸的直线距离中位数分别为 55.8 m 和 55.5 m。旧版 MP4、实时版工程和 legacy 归档记录早期方案。
+
+城市漫游、三维沙盘、公交和供电情景、热岛与遮阴、雨后摄影集及双 A2 工具均已内嵌。
+
+在「三维沙盘」搜索 `A06`，点「到这里」进入街景。漫游时按 Esc 释放鼠标，点击「摄影集」里的「全部机位」浏览 24 张 2560 × 1440 的雨后照片。点击照片查看原尺寸，拖动平移，左右方向键换图，右上角可下载当前原图。选择「进入这个机位」可回到相近的三维视角。右上角 A2 提供手工版、CSV 和打印图纸。
+
+**Blender 特写版**使用本地生成的 `output/models/Silverville-Closeup.blend`。第 121 帧看长椅和分类桶，第 601 帧看咖啡桌，第 1081 帧看开阔的河流平原。见[全部机位和重建步骤](live/closeup/README.md)及[素材来源](assets/closeup/SOURCES.md)。
 
 ## 实体搭建
 
@@ -22,7 +60,7 @@
 
 实测底板每张约 40 × 60 cm，短边与长边各预留 ±1 cm 误差，两板竖放长边相接。实际图幅 76 × 57 cm，代表 912 × 684 m。每半幅 38 × 57 cm，从中缝向外对齐。按 **100% 实际大小，单面** 打印，先量 50 mm 校准线。A2 是出纸尺寸，A4 方案可拼出同样大小。
 
-[互动沙盘](Silverville-A2.html) 可在手工与可选打印件之间切换并保留镜头、选区。搜索 `Apartments` 同时高亮六栋公寓，搜索 `R073` 找到 L18 段。选择任一住宅再点「承载力」可从该户比较上学与上班路线，另可导出逐时电力和邻城协商提案。600 户、343 个地址或设施号，对应 267 件主体，另做 5 件桥面。两段木桥各 17 × 4.8 mm，只通行人。8 段护脚和 2 组座椅可用底图表示，或用学校小件盘替换。
+[互动沙盘](Silverville-A2.html) 可在手工与可选打印件之间切换并保留镜头、选区。搜索 `Apartments` 同时高亮六栋公寓，搜索 `R073` 找到 L18 段。选择任一住宅再点「承载力」可从该户比较上学与上班路线，另可导出逐时电力和邻城协商提案。600 户、343 个地址或设施号，对应 267 件主体，桥梁共 5 组，手工做 7 片桥面和 8 个桥垫，另剪 4 条坡道和 4 个底垫。两段木桥各 17 × 4.8 mm，只通行人。8 段护脚和 2 组座椅可用底图表示，或用学校小件盘替换。
 
 ## 图纸与模型
 
@@ -31,13 +69,22 @@
 | 贴到底板上的定位图，二选一 | [2 页 A2](output/pdf/Silverville-A2.pdf) · [12 页 A4](output/pdf/Silverville-Tiles.pdf) |
 | 查编号和尺寸 | [全幅定位图](output/pdf/Silverville-Master.pdf) · [逐件下料](output/Silverville-Parts.csv) · [逐户对照](output/Silverville-Addresses.csv) · [模板汇总](output/Silverville-Cutlist.csv) |
 | 切白模、风光设施和草皮 | [原大纸样](output/pdf/Silverville-Patterns.pdf) · [图例与标牌](output/pdf/Silverville-Key.pdf) |
-| 做河岸与跨河桥 | [水面与五段桥](output/pdf/Silverville-Water.pdf) · [高差剖面](output/Silverville-River.png) · [桥面位置](output/Silverville-Bridges.csv) |
+| 做河岸与跨河桥 | [水面与五组桥](output/pdf/Silverville-Water.pdf) · [高差剖面](output/Silverville-River.png) · [桥面与直坡纸样](output/pdf/Silverville-Bridges.pdf) · [桥面位置](output/Silverville-Bridges.csv) |
 | 选用 3D 打印 | [模板与排盘](output/Silverville-Print.zip) · [首期 Blender 双视图](output/models/Silverville-1200.blend) |
 | 与漫游组对齐 | [首期总图数据](output/Silverville-Plan.json) · [坐标及构建说明](live/board/phase1/README.md) |
+| 展示平原城区与街具特写 | [全部照片预览](assets/closeup/contact.jpg) · [平原上的城市](assets/closeup/plates/D6.jpg) · [沿街长椅](assets/closeup/plates/D1.jpg) · [露台早餐](assets/closeup/plates/D3.jpg) |
+| 重建特写版的基础工程 | [原雨后摄影版](output/models/Silverville-After-Rain.blend)，保留旧版地形 |
+| 在 Blender 中实时看城区 | [日间实时版](output/models/Silverville-Realtime.blend)，按 Z 选择「渲染」，空格播放 |
+| 展示完整城区 | [精细 Blender 母版](output/models/Silverville-Live.blend) · [1080p 短片](output/live/Silverville-Live.mp4) · [离线漫游](output/live/Silverville-Live.html) |
 
+历史双 A2 版为 840 × 594 mm，早期 Field Kit 和 Housing 为 600 × 450 mm。首期图纸、CSV、模型已改用 760 × 570 mm 图幅。
 
-## 历史工程与本地开发
+## 本地开发
 
-根目录的 [早期 Blender 沙盘](Silverville-A2.blend)、早期 Field Kit、Live 漫游和视频保留原场景、坐标与能源标注，供历史参考。当前实体请使用 [新版 1∶1200 Blender](output/models/Silverville-1200.blend)。区域外围精细街景仍需其他会话迁移。
+- 一体化演示在 `live/studio/`，沙盘在 `live/board/`，精细城区与视频见 [Live 构建说明](live/README.md)。
+- `src/` 和 `blender/` 保存早期源码。`npm run build` 生成 [早期网页](output/legacy/Silverville.html)。
+- `assets/` 存放素材，`output/` 存放成品及部分重建所需的源模型，请保留。教师课件放在本地 `private/`，临时数据放在 `tmp/`，两者均不提交。
 
-使用 Node 22 或更新版本。在项目根目录运行 `npm ci`、`npm start`，打开 [localhost:5177](http://localhost:5177)。调试英文导览可直接使用 [英文讲解](http://localhost:5177/#en-tour)。单独重打包用 `npm run build:a2`。全库检查用 `npm test`。图纸、打印与课堂资料重建见 [首期说明](live/board/phase1/README.md)，历史漫游见 [Live 说明](live/README.md)。
+运行 `npm ci` 安装依赖，`npm run build:studio` 重建合并网页，`npm start` 打开本地服务，`npm test` 核对地址、几何和交互。网页入口为 [localhost:5177](http://localhost:5177)。
+
+只改沙盘网页时执行 `npm run build:a2`。修改总图、纸样、承载力模型或 Blender 文件时，按 [首期重建说明](live/board/phase1/README.md) 操作。旧版 `live/board/layout.py`、`paper.py`、`model.py` 和 `schoolkit/` 保留用于历史版本。

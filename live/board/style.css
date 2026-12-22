@@ -112,6 +112,36 @@ kbd { border:1px solid var(--rule);border-radius:4px;padding:0 5px;background:wh
 #detail .line button { min-height:26px;padding:0 3px }
 #detail .chips { display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:5px;margin-top:9px }
 #detail .chips.six { grid-template-columns:repeat(3,1fr) }
+#detail .chips.bridges { grid-template-columns:repeat(5,minmax(0,1fr)) }
+#detail .chips.bridges button { padding-inline:2px }
+#detail .chips.ramps { display:flex;align-items:center;color:var(--jade);font-size:12px;gap:4px }
+#detail .chips.ramps button { flex:1;padding-inline:2px;min-width:36px }
+#detail .profile { margin:7px 0;padding:6px 8px;background:#fff;border-radius:6px;color:#175849;font-size:12px }
+#detail .profile figcaption { display:flex;justify-content:space-between }
+#detail .profile svg { display:block;width:100%;height:40px;fill:none;stroke:var(--jade);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round }
+#detail .profile small { display:block;text-align:center;color:var(--quiet);font-size:11px;line-height:1.25 }
+/* Free the toolbar space used by close-ups during the tour. The pin
+   collision check in tour.js measures the rendered size of each label. */
+body.sv-touring main .closeups { display:none }
+@media (max-width:950px) {
+  body.sv-touring main #stage { margin-bottom:0 }
+  body.sv-touring #tourNotes div span { font-size:11.5px;padding:2px 4px;line-height:1.25 }
+  body.sv-touring #tourNotes div b { margin-right:1px }
+}
+@media (max-width:760px) {
+  body.sv-touring #tourPanel { position:relative;gap:8px;padding:9px 12px }
+  body.sv-touring #tourPanel h2 { display:none }
+  body.sv-touring #tourPanel p { font-size:14px;line-height:1.4 }
+  body.sv-touring #tourPanel .tour-top { position:absolute;top:9px;right:12px }
+  body.sv-touring #tourPanel .tour-top b { display:none }
+  body.sv-touring #tourPanel .tour-buttons { margin-right:88px }
+}
+#detail .decks { display:grid;gap:3px;margin-top:6px;font-size:12px;color:#173e36 }
+#detail .decks div { display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:8px;
+  background:#fff;border-left:3px solid #ae8254;padding:5px 7px;line-height:1.3 }
+#detail .decks div:last-child { border-color:var(--jade) }
+#detail .decks span:last-child { text-align:right }
+#detail summary { cursor:pointer;color:var(--jade);font-weight:600;font-size:12.5px;padding:5px 0 }
 #detail .chips button { font-weight:600;font-size:12px;min-height:26px;border:1px solid #c2d5c9;padding:0 7px;background:white;border-radius:5px }
 #detail .chips button[aria-pressed=true] { color:white;background:var(--jade);border-color:var(--jade) }
 #detail .spec { font-weight:650;color:#125946;font-size:13px;margin-top:6px }
@@ -223,6 +253,9 @@ td .sample { width:20px;height:20px;margin-right:6px;vertical-align:middle }
   .actions { gap:3px }
 }
 @media (max-width:760px) {
+  header { grid-template-columns:auto 1fr auto }
+  .brand span { display:none }
+  .switch { justify-self:center }
   .sample { width:20px;height:20px }
   .row:has(.sample) { gap:5px }
   .closeups { position:absolute;bottom:49px;left:50%;transform:translateX(-50%);z-index:1;gap:3px }
@@ -255,6 +288,7 @@ td .sample { width:20px;height:20px;margin-right:6px;vertical-align:middle }
   #list { min-height:36px;font-size:12px;padding:0 8px;gap:4px }
   #listCount,#list span:last-child { display:none }
   #detail { grid-column:1/-1;grid-row:2;margin:1px 12px 6px;max-height:16dvh;padding:6px 10px }
+  #detail:has(.chips.bridges) { max-height:min(25dvh,210px) }
   #detail p { font-size:12px;margin-top:1px }
   #detail .chips,#detail .chips.six { display:flex;flex-wrap:wrap;gap:4px;margin-top:5px }
   .totals label { font-size:12px;padding:0 12px }
@@ -317,8 +351,20 @@ td .sample { width:20px;height:20px;margin-right:6px;vertical-align:middle }
 @media (max-width:930px){.actions{gap:4px}.actions button{padding-inline:7px}#capacity{padding-inline:8px}}
 @media (max-width:520px){.brand svg{display:none}.switch button,#capacity{font-size:12px;padding:0 6px}.actions #help{padding-inline:2px}}
 @media (max-width:375px){.brand b{font-size:14px}.switch button,#capacity{font-size:11px;padding:0 4px}.actions button{padding-inline:4px;min-width:0}.actions{gap:2px}header{padding:0 3px}}
+@media (max-width:620px) {
+  header { grid-template-columns:auto 1fr;row-gap:3px;padding-block:4px;min-height:86px }
+  .switch { grid-row:2;grid-column:1/-1;width:100% }
+  .switch button { flex:1 }
+  #lang,#tour { min-height:32px;padding-inline:7px;gap:4px }
+}
+@media (max-width:360px) {
+  header { grid-template-columns:1fr }
+  .brand { display:none }
+  .actions { justify-self:stretch;justify-content:space-between }
+}
 /* Reserve space for both rows of apartment IDs in a normal laptop window. */
 @media(min-width:900px){
+  #detail:has(.chips.bridges){max-height:min(385px,62%)}
   #detail:has(.chips.six){max-height:min(310px,59%);padding:10px 12px}
   #detail:has(.chips.six) p{line-height:1.42}
   #detail:has(.chips.six) .chips{margin-top:6px}

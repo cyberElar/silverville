@@ -4,10 +4,11 @@ from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import lib3mf
+import manifold3d as m
 import numpy as np
 import trimesh
 
-from solids import PRINT as PARTS, STYLES as GROUPS, geometry
+from solids import PRINT as PARTS, STYLES as GROUPS, ROAD_DECKS, geometry
 from plan import side, savecsv as write_csv
 
 
@@ -33,7 +34,28 @@ def stl(path, xyz, triangles):
             f.write(struct.pack("<12fH", *normal,*face.ravel(),0))
     # Reopen the actual binary. Welding is essential because STL has no index buffer.
     result=trimesh.load_mesh(path, file_type="stl",process=True)
-    assert result.is_volume and result.euler_number==2 and result.is_winding_consistent, path
+    # Four connecting pads create three independent through holes (Euler 2−2g).
+    genus = 3 if path.stem in ROAD_DECKS else 0
+    assert result.is_volume and result.euler_number==2-2*genus and result.is_winding_consistent, path
+    assert result.unique_faces().all(),path
+    solid=m.Manifold(m.Mesh64(np.ascontiguousarray(result.vertices),
+                              np.ascontiguousarray(result.faces,dtype=np.uint64)))
+    assert solid.status()==m.Error.NoError and len(solid.decompose())==1, path
+    if genus:
+        # Measure the welded STL, including the gap and all four support footprints.
+        scale=result.extents[0]/ROAD_DECKS[path.stem]['w']
+        bridge=solid.scale(1/scale)
+        levels=np.unique(np.round(result.vertices[:,2]/scale,4))
+        assert np.array_equal(levels,[0,.6,.8,5.8,6.4,6.6]),path
+        for z in (.4,6.2):
+            assert abs(bridge.slice(z).area()-78*15)<.001,path
+        for z in (.7,6.5):
+            # Two plain walks and two carriageways, each with 16 dashes and 4 arrows.
+            bands=sorted(bridge.slice(z).decompose(),key=lambda p:p.bounds()[1])
+            assert [p.num_contour() for p in bands]==[1,21,21,1],path
+        pads=sorted(part.bounds() for part in bridge.slice(3.3).decompose())
+        assert np.allclose(pads,[(x,y,x+4,y+1.5) for x in (.5,73.5) for y in (0,13.5)],
+                           rtol=0,atol=1e-4),path
     assert len(result.faces)==len(triangles) and result.nondegenerate_faces().all(),path
     assert np.allclose(result.triangles,pts,atol=1e-5,rtol=0),path
     assert np.allclose(result.bounds, [xyz.min(0),xyz.max(0)],atol=1e-5)
@@ -92,6 +114,10 @@ def write_plate(path,spots,meshes,labels,bed):
     model=ET.Element("model",{"unit":"millimeter","xml:lang":"en-US",
                               "xmlns":"http://schemas.microsoft.com/3dmanufacturing/core/2015/02"})
     ET.SubElement(model,"metadata",name="Title").text="Silverville / "+path.stem
+    if any(labels[i] in ROAD_DECKS for i in spots):
+        ET.SubElement(model,"metadata",name="Description").text=(
+            "T2 / T5: support the upper deck across the 69 mm gap or rotate onto "
+            "the long edge and check adhesion and the 5 mm spans in the slicer.")
     resources=ET.SubElement(model,"resources")
     build=ET.SubElement(model,"build")
     for num,(i,(x,y,w,d)) in enumerate(spots.items(),1):
@@ -154,7 +180,9 @@ def generate(folder,s):
     for name,ids in groups.items():
         placed=plate(plates/(name+".3mf"),ids,s)
         for i,coords in placed.items():
-            rows.append([name+".3mf",i,shape(PARTS[i]),*[round(c,3) for c in coords],
-                         "试印重复件" if name.startswith("00") else "正式件"])
+            use="试印重复件" if name.startswith("00") else "正式件"
+            if shape(PARTS[i]) in ROAD_DECKS:
+                use+="（整桥，上层下方需支撑，或绕长轴侧放 90° 后检查附着与 5 mm 跨空）"
+            rows.append([name+".3mf",i,shape(PARTS[i]),*[round(c,3) for c in coords],use])
     write_csv(folder/"排盘位置.csv",["3MF","件号","款式","左下Xmm","左下Ymm","宽mm","深mm","用途"],rows)
     return volume/1000

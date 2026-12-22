@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silverville · 滨河住宅与办公 | Riverfront homes and offices</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <rect x="1" y="1" width="42" height="42" rx="12" fill="#163654"/>
+      <path fill="#9de2e6" d="M14 1h7c19 13-7 14 1 23s16 9 7 19H19c17-14-20-14-6-29q8-6 1-13"/>
+      <path d="M5 28l5-4 5 4v7H5z" fill="#ffab5e"/><path d="M29 10h4v11h-4zm6-3h3v14h-3z" fill="white"/>
+    </svg>
+    Silverville
+  </div>
+  <h1>滨河住宅与办公<small>Riverfront homes and offices</small></h1>
+  <nav aria-label="切换方案 · Plan">
+    <button id="print">打印版 <span>1∶2000</span></button>
+    <button id="live">精细城区 <span>Live</span></button>
+    <button id="board">首期存档 <span>1∶1200</span></button>
+  </nav>
+  <button id="report"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.5h13v11h-13zm0 4h13m-13 3.5h13M6 6.5v7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>分类数据 <span>Data</span></button>
+</header>
+<section id="atlas" aria-label="鸟瞰对照 · Plan comparison">
+  <figure><figcaption></figcaption><div class="plate"></div></figure>
+  <figure><figcaption></figcaption><div class="plate"></div></figure>
+</section>
+<div class="tools">
+  <div id="legend" role="group" aria-label="筛选图层 · Filter map"></div>
+  <div class="controls">
+    <select id="tower" aria-label="查看写字楼 · Office building"></select>
+    <button id="band" aria-pressed="true"></button>
+    <button id="minus" aria-label="缩小 Zoom out">−</button>
+    <button id="reset" aria-label="复位 Reset view">100%</button>
+    <button id="plus" aria-label="放大 Zoom in">+</button>
+  </div>
+</div>
+<div class="readout">
+  <div id="scale"><b>↑ N</b><i></i><span></span></div>
+  <div id="inspect" aria-live="polite"></div>
+  <span class="key">F1/F2 农地 Farms　 E3 核电 Nuclear　 T2/T5 立交 Bridges　 <b>━ 隔音屏 Barriers</b></span>
+</div>
+<footer>从建筑中心量到较近河岸，按直线计算。<span>Straight-line distance to the nearer mainland bank. Walking routes may be longer.</span></footer>
+</main>
+<dialog aria-labelledby="detail-title">
+  <div class="dialogTitle">
+    <h2 id="detail-title"></h2><button id="close">关闭 Close ×</button>
+  </div>
+  <p id="rule"></p>
+  <div class="scroll"><table></table></div>
+  <p id="notes"></p>
+</dialog>
+<script type="application/json" id="plans">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

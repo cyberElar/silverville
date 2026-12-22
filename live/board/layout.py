@@ -5,6 +5,7 @@ import json
 import math
 import random
 import sys
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -15,6 +16,7 @@ sys.path.insert(0, str(ROOT / "tmp/live-py"))
 
 import shapely as sh
 from shapely.geometry import LineString, Polygon, Point, box
+from shapely.ops import polylabel
 
 
 def read(name):
@@ -22,6 +24,7 @@ def read(name):
 
 
 plan = read("plan")
+riverfront = plan["riverfront"]
 study = read("study")
 sites = {s["id"]: s for s in study["sites"]}
 lots = plan["lots"]
@@ -56,28 +59,29 @@ def legend():
     group("公共服务", "C4", "医院", "Hospital", "f279ac", "在屋顶画一个白色十字，沿东岸主路留出入口。", "医疗 综合医院 clinic")
     group("公共服务", "C1", "市政厅", "City hall", "9968db", "市政广场中间最高的楼，钟楼可以画在正面。", "政府 市政府 government town hall")
     group("公共服务", "C2", "法院", "Courthouse", "b64994", "放在市政厅北面，正面朝广场。", "法庭 court house")
-    group("商业与产业", "B2", "办公楼", "Offices", "646ad5", "按高度分批切块，较高的商务楼集中在银溪站周边。", "办公园区 写字楼 商务 天际线 高楼 towers office park skyscrapers")
+    group("商业与产业", "B2", "办公楼", "Offices", "646ad5", "按高度分批切块，按底图上的 B2 和 O 编号定位办公楼。", "办公园区 写字楼 商务 天际线 高楼 towers office park skyscrapers")
     group("商业与产业", "B1", "商业区", "Shopping", "d98a09", "社区商场用一块大积木，街边店铺用小块，沿道路放置。", "商店 市集 商场 shops market shopping district retail")
     group("商业与产业", "H", "酒店", "Hotels", "b88362", "沿主路和车站附近放置，窄面与底图对应。", "旅馆 宾馆")
-    group("商业与产业", "B3", "工业区", "Industry", "657182", "厂房放在东北角，和沼气、热电联产设施分别标记。", "工厂 厂房 industrial factory")
+    group("商业与产业", "B3", "工业区", "Industry", "657182", "东北厂房和 E4 天然气热电联产设施分别标记。", "工厂 厂房 industrial factory")
+    group("商业与产业", "farm", "农田", "Farmland", "b49a38", "银溪自北向南流。上游的 F1、F2 农田用底图表示，无需下料。", "农地 农业 农场 耕地 北部 上游 farms agriculture cropland upstream")
     group("能源与电网", "E1", "风电", "Wind", "21bbda", "在底座上插一根 25 mm 的纸棒，顶端贴一片三叶风轮剪影。", "风力 风能 风车 turbine power")
     group("能源与电网", "E2", "光伏", "Solar PV", "234790", "深蓝色薄片画白色细格，表示太阳能电池阵列。", "太阳能 光电 solar panels")
-    group("能源与电网", "E3", "沼气", "Biogas", "889e29", "用一个矮圆柱代替发酵罐，直径与底图短边相同。", "生物质 生物能 发酵 biomass digester")
-    group("能源与电网", "E4", "天然气", "Gas CHP", "a76140", "与沼气罐分开，侧面标明热电联产。", "燃气 热电联产 natural gas combined heat power")
+    group("能源与电网", "E3", "微型核电", "Micro nuclear", "889e29", "南端下游的 E3 用独立方块表示。仅为课堂概念选址，公共供水和下游水质监测仍需与邻城协调。", "微堆 核电站 核能 南部 下游 microreactor nuclear power downstream")
+    group("能源与电网", "E4", "天然气", "Gas CHP", "a76140", "放在东北工业区，侧面标明热电联产。", "燃气 热电联产 natural gas combined heat power")
     group("能源与电网", "G1", "变电站", "Substation", "c15c16", "四种能源在此接入配电干线，沿街过桥。", "电力 transformer")
     group("交通", "T1", "银溪站", "Rail station", "265e75", "车站长边沿东西向铁轨放置。铁路线可直接使用底图。", "火车站 地铁站 城铁 railway train transit")
     group("绿地与河流", "park", "公园与绿带", "Green spaces", "78b75d", "两侧河岸各铺一条绿带，河心岛和两座公园各用一整片。", "park parks green space 河心岛 绿化 自然 滨河 堤岸 植被 生态 woodland island riverside banks")
     group("绿地与河流", "field", "社区球场", "Ball fields", "328d64", "整片绿色卡纸上画足球场和篮球半场，球门用白笔画。", "足球 篮球 运动场 sports pitch basketball")
     group("绿地与河流", "river", "银溪", "Silver Creek", "54b9df", "蓝色水系沿河谷向图下方流，保留中央河心岛。", "河流 河道 水源 natural water river flow")
-    group("交通线路", "bridge", "跨河桥梁", "Bridges", "ae8254", "北桥通公交，中央步行桥接河心岛，南桥连通住宅区。用底图或薄卡纸。", "步行桥 人行桥 公交桥 南桥 crossing footbridge")
+    group("交通线路", "bridge", "跨河桥梁", "Bridges", "ae8254", "北桥 T2、南桥 T5 上下各 4 车道，每层每方向 2 条，每桥共 8 条。沿底图剪四条上层引道，垫高圆点处，坡尾贴到东西两岸的道路上。公交走北桥。T3 只供步行和骑行，城铁另行过河。", "北桥 公交桥 南桥 双层桥 四车道 步行桥 人行桥 上层引道 T2W T2E T5W T5E double decker double-decker 4 lanes ramps approaches crossing footbridge")
     group("交通线路", "trail", "滨河步道", "River walks", "43845c", "沿两岸画出步行与骑行路线，接入河心岛。", "绿道 散步 自行车 path trail cycling")
     group("交通线路", "bus", "公交", "Bus routes", "00786e", "两条主线各设 5 对站点。实心环标记站牌位置。", "巴士 公共交通 车站 stops transit")
-    group("交通线路", "rail", "城铁", "Railway", "41586d", "保留一条跨河轨道线，经过银溪站。", "铁路 火车 train")
+    group("交通线路", "rail", "城铁", "Railway", "41586d", "T6 经银溪站跨河。蓝色短墙沿住宅侧轨道和站台设置，站台出口留空。", "铁路 火车 隔音屏 声屏障 train noise barrier rail screens")
     group("能源与电网", "grid", "配电线", "Power grid", "e47619", "橙色虚线示意电源、变电站和用电区的连接。供电容量需另行核算。", "电网 供电 电线 electricity distribution")
     return categories
 
 
-def buildings():
+def buildings(row_ids=None):
     blocks = []
     homes = {h["index"]: h for h in study["homes"]}
 
@@ -91,18 +95,23 @@ def buildings():
     for index, home in homes.items():
         lot = lots[index]
         if lot["type"] == "row":
-            rows[lot["a"], lot["w"], lot["d"]].append(index)
+            group = row_ids[index] if row_ids is not None else (lot["a"], lot["w"], lot["d"])
+            rows[group].append(index)
             continue
         code = home["id"]
         size = (13, 10, 25) if code.startswith("A") else (4, 5, 5)
         place(code, code[0], (lot["x"], lot["y"]), lot["a"], size, source=index, units=home["units"])
 
-    for i, ((angle, _, _), members) in enumerate(rows.items(), 1):
+    for i, (group, members) in enumerate(rows.items(), 1):
+        row = group if row_ids is not None else f"L{i:02d}"
+        angle = lots[min(members)]["a"]
+        if any(abs(lots[j]["a"] - angle) > 1e-6 for j in members):
+            raise ValueError(f"{row} 内存在不同朝向")
         centre = [sum(lots[j][k] for j in members) / len(members) for k in ("x", "y")]
         for n, j in enumerate(sorted(members)):
             offset = (n - (len(members) - 1) / 2) * 3 / scale
             point = centre[0] + offset * math.cos(angle), centre[1] + offset * math.sin(angle)
-            place(homes[j]["id"], "R", point, angle, (3, 5, 6), source=j, units=1, row=f"L{i:02d}")
+            place(homes[j]["id"], "R", point, angle, (3, 5, 6), source=j, units=1, row=row)
 
     # Only the inhabited and labelled part of Live is transferred. Repeated
     # silhouettes are made from a short list of common foam-strip sections.
@@ -129,7 +138,7 @@ def buildings():
         ("C4", 3, 35, 26, 18), ("B1", 1, 26, 20, 10), ("B2", 0, 30, 24, 40),
         ("S1", 4, 16, 9, 8), ("S2", 4, 16, 11, 12), ("S3", 5, 20, 7, 10),
         ("E1", 6, 12, 8, 25), ("E2", 6, 25, 15, 2), ("G1", 6, 9, 10, 6),
-        ("E3", 7, 11, 11, 8), ("E4", 7, 19, 12, 15), ("B3", 7, 22, 12, 10),
+        ("E4", 7, 19, 12, 15), ("B3", 7, 22, 12, 10),
         ("T1", None, 60, 14, 10),
     ]
     for code, index, w, d, h in specs:
@@ -137,6 +146,12 @@ def buildings():
         a = lots[index]["a"] if index is not None else 0
         place(code, "S" if code[0] == "S" else code, (site["x"], site["y"]), a, (w, d, h),
               cn=site["cn"], en=site["en"])
+    # E3 是独立的概念地块，中心和朝向均与东北工业区无关。
+    site = riverfront["nuclear"]
+    assert site["id"] == "E3" and site["y"] < 0
+    size = tuple(round(site[k] * scale, 1) for k in ("w", "d", "h"))
+    place("E3", "E3", (site["x"], site["y"]), site["a"], size,
+          cn="微型核电", en="Micro nuclear")
     return sorted(blocks, key=lambda b: b["id"])
 
 
@@ -162,13 +177,21 @@ def callouts(data):
     prohibited = sh.union_all(shapes).buffer(.5)
     routes = [LineString(r["points"]).buffer(r["w"]/2) for r in data["streets"]]
     for zone in data["zones"]:
+        for screen in zone.get("railScreens", []):
+            prohibited = prohibited.union(LineString(screen["points"]).buffer(.7))
         if zone["width"]:
             routes += [LineString(coords).buffer(zone["width"]/2) for coords in zone["lines"]]
+        elif zone["key"] == "farm":
+            prohibited = prohibited.union(box(zone["x"]-12, zone["y"]-4, zone["x"]+12, zone["y"]+4))
     roads = sh.union_all(routes)
     sh.prepare(roads)
     sh.prepare(prohibited)
     seam = box(417, 0, 423, 594)
-    placed = []
+    placed = [box(a["label"][0]-8, a["label"][1]-3.5, a["label"][0]+8, a["label"][1]+3.5)
+              for z in data["zones"] for a in z.get("arms", [])]
+    for z in data["zones"]:
+        for arm in z.get("arms", []):
+            placed.append(arm_outline(arm))
     output = []
     labels = [b for b in data["blocks"] if b["key"] == "A" or "cn" in b]
     for b in labels + data["strips"]:
@@ -242,6 +265,105 @@ def precincts(blocks, streets, river):
     return groups
 
 
+def arm_outline(arm):
+    sides = [[(x + sign * nx * half, y + sign * ny * half)
+              for x, y, z, nx, ny, half in arm["sections"]] for sign in (-1, 1)]
+    return Polygon(sides[0] + sides[1][::-1])
+
+
+def approach(code, source, deck, roads):
+    """按原里程保留坡度。断面为板面中心 XYZ、右法向和半宽，长度单位 mm。"""
+    line = source["line"]
+    assert line[0][0] == 0 and all(a[0] < b[0] for a, b in zip(line, line[1:])), code
+    sign = -1 if code.endswith("W") else 1
+    sections = []
+    for i, (s, x, y, z) in enumerate(line):
+        if i == 0:
+            # 主桥用直卡纸，两端的截面与这块卡纸完全重合。
+            nx, ny = sign * math.sin(deck["a"]), sign * math.cos(deck["a"])
+        else:
+            a, b = line[i-1], line[min(i+1, len(line)-1)]
+            dx, dy = b[1]-a[1], a[2]-b[2]
+            length = math.hypot(dx, dy)
+            nx, ny = -dy / length, dx / length
+        half = 7.5 * scale + (deck["d"]/2 - 7.5 * scale) * max(0, 1-s/30)
+        sections.append([*project(x, y), z*scale, nx, ny, half])
+    assert abs(sections[0][2] - deck["ground"] - deck["rise"]) < .001, code
+    assert abs(sections[-1][2] - deck["ground"]) < .001, code
+    assert all(a[2] >= b[2] >= deck["ground"] - .001 for a, b in zip(sections, sections[1:])), code
+    road = roads[source["road"]]
+    assert path(road["points"]).distance(Point(sections[-1][:2])) < .001, code
+
+    # 从原柱位中选取间距约 35 mm 的几组，保留坡上的最后一组。
+    supports = []
+    stations = [p[0] for p in line]
+    last = source["supports"][-1]
+    for support in source["supports"]:
+        s = support["s"]
+        if support is not last and supports and (s - supports[-1]["s"] < 60 or last["s"] - s < 36):
+            continue
+        pads = [project(*p) for p in support["pads"]]
+        # 先拼板再贴引道。T5E 的第一对柱脚分居中缝两侧，含描边半径 1.01 mm。
+        if any(abs(x-420) <= 1.01 for x, y in pads):
+            continue
+        assert 0 < s < stations[-1] and (not supports or s > supports[-1]["s"]), (code, s)
+        i = bisect_left(stations, s)
+        if stations[i] != s:
+            # 支点未必在整米桩号上。按里程插入断面，保留原柱脚位置（含斜交横梁）。
+            t = (s-stations[i-1]) / (stations[i]-stations[i-1])
+            row = [a + t*(b-a) for a, b in zip(sections[i-1], sections[i])]
+            length = math.hypot(*row[3:5])
+            row[3:5] = [row[3]/length, row[4]/length]
+            stations.insert(i, s)
+            sections.insert(i, row)
+        supports.append(dict(s=s, index=i, pads=pads))
+    return dict(id=code, road=source["road"], sections=sections, supports=supports)
+
+
+def landing_labels(zones, streets, blocks):
+    arms = [a for z in zones for a in z.get("arms", [])]
+    obstacles = sh.union_all([polygon(b) for b in blocks] + [arm_outline(a) for a in arms])
+    pavement = sh.union_all([LineString(s["points"]).buffer(s["w"]/2) for s in streets])
+    for arm in arms:
+        x, y = arm["sections"][-1][:2]
+        candidates = []
+        for dx in (-12, 0, 12):
+            for dy in (-10, 0, 10):
+                u, v = x+dx, y+dy
+                rect = box(u-8, v-3.5, u+8, v+3.5)
+                if frame.buffer(-1).covers(rect) and not obstacles.intersects(rect):
+                    candidates.append((pavement.intersection(rect).area + math.hypot(dx,dy), u, v))
+        assert candidates, arm["id"]
+        arm["label"] = min(candidates)[1:]
+
+
+def rail_details(zone, blocks, streets, river):
+    """各跨顶标高与底标高都从板面量起。保留站台缺口及每一跨的实际端点。"""
+    screens = []
+    for source in plan["railScreens"]:
+        pts = [project(*p) for p in source["points"]]
+        base = source["base"] * scale
+        tops = [z * scale for z in source["tops"]]
+        assert len(pts) == len(tops) + 1 and min(tops) > base
+        assert source["mount"] in ("platform", "deck", "parapet") and source["side"] in (-1, 1)
+        assert frame.covers(LineString(pts))
+        screens.append(dict(points=pts, base=base, tops=tops, mount=source["mount"], side=source["side"]))
+
+    # 旧板原本只印轨道。给成品版补简化高架，避开站房、河道、道路和拼缝落柱。
+    track, = zone["lines"]
+    line = LineString(track)
+    avoid = sh.union_all([river, box(419, 0, 421, 594), *map(polygon, blocks),
+                          *[LineString(r["points"]).buffer(r["w"]/2) for r in streets]])
+    piers = []
+    for s in range(4, int(line.length)-2, 26):
+        for shift in (0, -3, 3, -6, 6, -9, 9):
+            point = line.interpolate(s+shift)
+            if 1 < s+shift < line.length-1 and point.distance(avoid) > 1:
+                piers.append(point.coords[0])
+                break
+    zone.update(railScreens=screens, railBase=min(s["base"] for s in screens), piers=piers)
+
+
 def infrastructure(blocks):
     streets = []
     for i, road in enumerate(plan["roads"]):
@@ -269,10 +391,25 @@ def infrastructure(blocks):
         zone(f"P{i + 4}", "park", ["西岸绿带", "东岸绿带"][i],
              ["West riverbank", "East riverbank"][i], shape)
 
+    # 农田沿用原始地界，编号只用于查找底图分区，不进入建筑或下料表。
+    farms = []
+    for farm in riverfront["farms"]:
+        shape = Polygon([project(*p) for p in farm["points"]])
+        assert shape.is_valid and shape.area > 0, farm["id"]
+        farms.append(shape)
+        centre = shape.centroid
+        if not shape.covers(box(centre.x - 10, centre.y - 3.1, centre.x + 10, centre.y + 3.1)):
+            centre = polylabel(shape, tolerance=.2)
+        code = farm["id"]
+        zones.append(dict(id=code, key="farm", cn=f"上游农田 {code}", en=f"Upstream farm {code}",
+                          x=centre.x, y=centre.y, width=0, lines=[list(shape.exterior.coords)],
+                          areaM2=farm["areaM2"]))
+
     # Fit large, single-piece parks inside the old street boundaries.
     barriers = [LineString(r["points"]).buffer(r["w"] / 2 + 1.5) for r in streets]
     barriers += [polygon(b).buffer(2) for b in blocks]
     barriers += [path(plan["rail"]).buffer(4), river]
+    barriers += [farm.buffer(1) for farm in farms]
     open_space = frame.buffer(-3).difference(sh.union_all(barriers))
     paths = [points(path(plan["walkway"]))]
     for code, seed, cn, en in [("P6", (-450, 447), "西北林地公园", "Woodland park"),
@@ -293,9 +430,35 @@ def infrastructure(blocks):
     px, py = project(x, y)
     zone("P2", "field", "社区球场", "Ball fields",
          polygon(dict(x=px, y=py, w=w * scale, d=d * scale, a=angle)))
-    for code, label, en, index in [("T2", "北侧公交桥", "Bus bridge", 2), ("T5", "南桥", "South bridge", 3)]:
-        road = plan["roads"][index]
-        zone(code, "bridge", label, en, path(road["points"]).intersection(river.buffer(2)), True, 8)
+    roads = {r["name"]: r for r in plan["roads"]}
+    arms = riverfront["approaches"]["arms"]
+    assert set(arms) == {"T2W", "T2E", "T5W", "T5E"}
+    for code, label, en, name in [("T2", "北桥", "North", "arch"), ("T5", "南桥", "South", "south bridge")]:
+        road = roads[name]
+        spec = riverfront["bridges"][code]
+        assert spec.get("road", name) == name, code
+        levels, lanes = spec["decks"], spec["lanesPerDeck"]
+        assert (levels, lanes) == (2, 4), (code, spec)
+        assert 0 < spec["deckThickness"] < spec["deckRise"], (code, spec)
+        # 主桥两头延伸到上层引道首断面，避免沿旧河岸裁切时留下两段空隙。
+        ends = [code + side for side in "WE"]
+        span = path([arms[k]["line"][0][1:3] for k in ends])
+        zone(code, "bridge", label + " · 双层各 4 车道", en + " double-decker · 4 lanes per deck",
+             span, True, (road["w"] + 2 * road["sw"]) * scale)
+        bridge = zones[-1]
+        (x, y), *_, (u, v) = bridge["lines"][0]
+        deck = dict(x=(x+u)/2, y=(y+v)/2, w=math.hypot(u-x, v-y), d=bridge["width"],
+                    a=math.atan2(y-v, u-x), thickness=spec["deckThickness"] * scale,
+                    rise=spec["deckRise"] * scale, ground=.07 * scale, lane=spec["laneWidth"] * scale)
+        bridge["arms"] = [approach(k, arms[k], deck, roads) for k in ends]
+        if code == "T2":
+            # 双拱的四只支座与拱肋端点同轴，桥面外侧落到板面。
+            off = deck["d"]/2 - .21
+            bridge["archFeet"] = [[cx + sign*off*math.sin(deck["a"]), cy + sign*off*math.cos(deck["a"])]
+                                  for cx, cy in ((x, y), (u, v)) for sign in (-1, 1)]
+        bridge.update(road=name, deck=deck, decks=levels, lanesPerDeck=lanes,
+                      lanesPerDirection=lanes // 2, totalLanes=levels * lanes)
+    landing_labels(zones, streets, blocks)
     zone("T3", "bridge", "步行与骑行桥", "Footbridge", path(plan["walkEnds"]), True, 4)
     for i in range(2):
         zone(["T4", "T4E"][i], "trail", ["西岸步道", "东岸步道"][i],
@@ -305,6 +468,7 @@ def infrastructure(blocks):
         zone("U" + str(i + 1), "bus", ["东西公交线", "南北公交线"][i],
              ["East-west bus", "North-south bus"][i], line, True, 1.4)
     zone("T6", "rail", "河谷城铁", "Valley rail", path(plan["rail"]).intersection(frame), True, 3.2)
+    rail_details(zones[-1], blocks, streets, river)
     zones.append(dict(id="G", key="grid", cn="配电干线", en="Power grid", x=560, y=246, width=1.4,
                       lines=[points(path(line["pts"])) for line in study["grid"]["lines"]]))
     stops = [project(*row) for row in read("movement")["stops"]]
@@ -325,6 +489,9 @@ def landscape(data):
     for z in data["zones"]:
         if z["key"] in ("bridge", "rail", "trail"):
             ways += [LineString(line).buffer(z["width"] / 2 + .65) for line in z["lines"]]
+            ways += [arm_outline(a).buffer(.65) for a in z.get("arms", [])]
+            ways += [Point(p).buffer(1.1) for a in z.get("arms", [])
+                     for group in a["supports"] for p in group["pads"]]
     preserve = sh.union_all(ways)
     results = {}
     for z in data["zones"]:
@@ -373,13 +540,18 @@ def verify(data):
     zones = data["zones"]
     by_id = {item["id"]: item for item in blocks + zones}
     assert len(by_id) == len(blocks) + len(zones)
+    assert len(blocks) == 348
     assert set(sites).issubset(by_id)
     assert {k["key"] for k in data["categories"]} == {b["key"] for b in by_id.values()}
     assert sum(b.get("units", 0) for b in blocks) == 600
     assert all(by_id[h["id"]]["source"] == h["index"] for h in study["homes"])
-    assert len(data["strips"]) == 24
+    assert [s["id"] for s in data["strips"]] == [f"L{i:02d}" for i in range(1, 26)]
+    assert Counter(k for s in data["strips"] for k in s["members"]) == Counter(
+        b["id"] for b in blocks if b["key"] == "R")
     assert sum(s["units"] for s in data["strips"]) == 100
     for strip in data["strips"]:
+        assert all(by_id[k]["row"] == strip["id"] and
+                   abs(lots[by_id[k]["source"]]["a"] - strip["a"]) < 2e-6 for k in strip["members"])
         units = sh.union_all([polygon(by_id[k]) for k in strip["members"]])
         assert polygon(strip).symmetric_difference(units).area < .01
     shapes = [polygon(b) for b in blocks]
@@ -387,7 +559,26 @@ def verify(data):
     river = Polygon(by_id["P3"]["lines"][0])
     attached = [Polygon(z["lines"][0]) for z in zones if z["key"] in ("park", "field")]
     streets = [LineString(s["points"]).buffer(s["w"] / 2) for s in data["streets"]]
-    occupied = sh.union_all([river, *attached, *streets])
+    hard = sh.union_all([river, *streets, Polygon(by_id["P2"]["lines"][0])])
+    assert len(by_id["T2"]["archFeet"]) == 4
+    for xy in by_id["T2"]["archFeet"]:
+        assert frame.covers(Point(xy)) and abs(xy[0]-420) > 1 and Point(xy).distance(hard) > .75, xy
+    occupied = sh.union_all([hard, *attached])
+    for code in ("T2", "T5"):
+        bridge = by_id[code]
+        for end, arm in zip(bridge["lines"][0], bridge["arms"], strict=True):
+            assert end == arm["sections"][0][:2], arm["id"]
+            outline = arm_outline(arm)
+            feet = [Point(p).buffer(.55) for group in arm["supports"] for p in group["pads"]]
+            assert outline.is_valid and frame.covers(outline), (arm["id"], outline.bounds)
+            assert feet and all(frame.covers(p) and not p.intersects(hard) for p in feet), arm["id"]
+            occupied = sh.union_all([occupied, outline, *feet])
+    assert {z["id"] for z in zones if z["key"] == "farm"} == {"F1", "F2"}
+    for code in ("F1", "F2"):
+        farm = Polygon(by_id[code]["lines"][0])
+        assert frame.covers(farm) and farm.bounds[3] < project(0, 0)[1], (code, farm.bounds)
+        assert farm.intersection(occupied).area < .01, (code, "farm overlaps occupied land")
+        occupied = occupied.union(farm)
     sh.prepare(occupied)
     conflicts = []
     for i, shape in enumerate(shapes):

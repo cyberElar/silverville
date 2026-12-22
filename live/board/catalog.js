@@ -1,8 +1,39 @@
 import { t, countOf, englishCategory, englishPart, englishSection, partName } from './boardlang.js';
 
+// Distances along the plan, in mm. The tour pins the street end, where z = 0.
+function approachZone(ramp) {
+  const {id,bridge,points} = ramp;
+  const north = bridge === 'T2', west = id.endsWith('W');
+  const cn = (north ? '北桥' : '南桥') + (west ? '西' : '东') + '引道';
+  const en = (north ? 'North' : 'South') + ' Bridge · ' + (west ? 'west' : 'east') + ' approach';
+  const [x,y] = points.at(-1);
+  const distances = [0];
+  for (let i=1; i<points.length; i++) {
+    const [u,v] = points[i-1], [a,b] = points[i];
+    distances.push(distances.at(-1) + Math.hypot(a-u,b-v));
+  }
+  return {id,key:'bridge',x,y,cn,en,ramp,distances};
+}
+
 export function catalog(data) {
-  const parts = [...data.blocks, ...data.zones];
-  const byId = new Map([...parts, ...data.strips].map(item => [item.id, item]));
+  // T3 is one printed zone with two independent footbridges. T6 also names
+  // the whole rail line. Keep bridge dimensions out of the building inventory.
+  const zones = new Map(data.zones.map(z => [z.id,z]));
+  const farms = new Map((data.farms || []).map(f => [f.id,f]));
+  const approaches = (data.approaches || []).map(approachZone);
+  const mapZones = data.zones.filter(z => z.key !== 'bridge' && !approaches.some(a=>a.id===z.id)).map(z =>
+    z.key === 'farm' ? {...z,areaM2:farms.get(z.id).areaM2} : z);
+  for (const deck of data.bridges) {
+    const {id,x,y} = deck;
+    const {cn,en} = ({
+      T3W:{cn:'西侧上岛步行桥',en:'West island footbridge'},
+      T3E:{cn:'东侧上岛步行桥',en:'East island footbridge'},
+      T6:{cn:'东西城铁桥',en:'Rail bridge'}
+    })[id] || zones.get(id);
+    mapZones.push({id,key:'bridge',x,y,cn,en,deck,approaches:approaches.filter(b=>b.ramp.bridge===id)});
+  }
+  const parts = [...data.blocks, ...mapZones];
+  const byId = new Map([...data.zones, ...parts, ...data.strips, ...approaches].map(item => [item.id, item]));
   const categories = new Map();
   for (const type of data.categories) {
     const members = parts.filter(b => b.key === type.key);
@@ -10,6 +41,7 @@ export function catalog(data) {
     const west = blocks.filter(b => b.x < 380).length;
     const units = blocks.reduce((sum, b) => sum + (b.units || 0), 0);
     const term = [type.cn, type.en, type.aliases, type.section, englishCategory(type), englishSection(type.section),
+      ...members.flatMap(b => b.approaches || []).map(b => [b.id,b.cn,b.en].join(' ')),
       ...members.map(b => [b.cn,b.en,englishPart(b),b.row].join(' '))].join(' ').toLowerCase();
     categories.set(type.key, {...type, members, west, east:blocks.length-west, units, term});
   }
@@ -28,7 +60,8 @@ export function catalog(data) {
       || c.members.some(b => b.id.startsWith(id)));
     return { choices };
   }
-  return { categories, byId, search };
+  // Ramps are selectable parts of T2/T5, never additional bridge groups or buildings.
+  return { categories, byId, search, approaches, mapZones:mapZones.concat(approaches) };
 }
 
 export const sizeOf = b => [b.w,b.d,b.h].map(x=>+x.toFixed(2)).join(' × ');

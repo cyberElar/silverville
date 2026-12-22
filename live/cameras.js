@@ -4,7 +4,7 @@ const clamp=T.MathUtils.clamp;
 const position=(x,y,z)=>new T.Vector3(x,z,-y);
 const point=(p,along,left,height)=>position(p.x+Math.cos(p.a)*along-Math.sin(p.a)*left,
   p.y+Math.sin(p.a)*along+Math.cos(p.a)*left,p.z+height);
-const clipNames=['银溪河谷','河心公园','6A 路公交','银溪线列车','西汊小艇','城市总图'];
+const clipNames=['银溪平原','河心公园','6A 路公交','银溪线列车','西汊小艇','城市总图'];
 export function cameraRig(camera,canvas,model,ui,data={}){
   let mode=0,follow=-1,anchor=null,lastPinch=0,sensitivity=1,locked=false;
   let localLook=false,awaiting=false,borderX=0,borderY=0;
@@ -191,7 +191,9 @@ export function cameraRig(camera,canvas,model,ui,data={}){
     if(mode!==5){
       camera.position.x=clamp(camera.position.x,-1250,1250);
       camera.position.z=clamp(camera.position.z,-1230,1230);
-      camera.position.y=clamp(camera.position.y,mover.foot?1.2:1.65,1420)
+      // Street photography includes low viewpoints such as a seated observer.
+      // Walking still controls the eye height, even after visiting a photo.
+      camera.position.y=clamp(camera.position.y,mover.foot?1.2:.42,1420)
     }
     camera.updateMatrixWorld();
     return changed
@@ -201,7 +203,24 @@ export function cameraRig(camera,canvas,model,ui,data={}){
     aim(position(x+range*.19,y-range*.36,range),position(x,y,8));
     ui.onmode(-1,name);ui.redraw()
   }
-  return {view,active,update,stop,go,zoom,inspect,lock,unlock,switchMode,look,
+  function visit(x,y,name,heading=0){
+    unlock();stop();release();
+    camera.position.set(x,3,-y);
+    yaw=heading;pitch=.03;
+    mover.walk(true);
+    ui.onmode(-1,name);ui.redraw();
+  }
+  function photo(shot){
+    unlock();stop();release();
+    if(mover.foot)mover.walk(false);
+    camera.position.set(shot.x,shot.z,-shot.y);
+    yaw=shot.yaw;
+    pitch=shot.pitch;
+    frame(2*Math.atan(20.25/(2*shot.lens))*180/Math.PI);
+    camera.rotation.set(pitch,yaw,0,'YXZ');
+    ui.onmode(-1,shot.title);ui.redraw();
+  }
+  return {view,active,update,stop,go,zoom,inspect,visit,photo,lock,unlock,switchMode,look,
     setSensitivity(v){sensitivity=clamp(v,.2,2.5)},
     get locked(){return locked||localLook},get walking(){return mover.foot},get yaw(){return yaw},get pitch(){return pitch},get tracking(){return follow}};
 }

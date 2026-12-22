@@ -9,6 +9,8 @@ from parkforms import footbridge
 from plan import PARTS, GROUPS, BRIDGES, BLOCKS, SEAM, TEMP
 
 M = m.Manifold
+ROAD_DECKS = {'Deck_'+b['id']: b for b in BRIDGES if b['id'] in ('T2','T5')}
+GROOVE = .2  # One 0.2 mm layer, retaining at least 0.6 mm of deck.
 
 
 def block(x, y, z, w, d, h):
@@ -21,6 +23,39 @@ def cyl(x,y,z,r,h,top=None):
 
 def join(items):
     return M.batch_boolean(items, m.OpType.Add)
+
+
+def road_bridge(b):
+    """One printable crossing. Local X runs east, Y south, Z up, in mm."""
+    w,d,t,rise,clear = (b[k] for k in ('w','d','deckThickness','deckRise','clearHeight'))
+    lane,walk,buffer = (b[k] for k in ('laneWidth','walkWidth','separator'))
+    assert (b['levels'],b['lanes'],b['lanesPerDeck'],b['totalLanes']) == (2,4,4,8)
+    assert (w,d,t,clear,lane,walk,buffer) == (78,15,.8,5,2.75,1.5,.5)
+    assert rise == t+clear and b['h'] == rise+t and d == 4*lane+2*(walk+buffer)
+
+    # Use recesses, not raised paint, to keep both the envelope and clearance.
+    mid = d/2
+    cuts = [block(0,mid-.25,0,w,.5,t)]
+    arrow = m.CrossSection([(-2,-.25),(.5,-.25),(.5,-.75),(2,-.2),
+                            (2,.2),(.5,.75),(.5,.25),(-2,.25)]).extrude(t)
+    for sign in (-1,1):
+        cuts.append(block(0,mid+sign*(2*lane+buffer/2)-buffer/2,0,w,buffer,t))
+        for j in range(16):
+            cuts.append(block(1.5+j*4.8,mid+sign*lane-.225,0,3,.45,t))
+        # North pair westbound, south pair eastbound.
+        direction = arrow if sign>0 else arrow.rotate((0,0,180))
+        for x in (w/4,3*w/4):
+            for n in (.5,1.5):
+                cuts.append(direction.translate((x,mid+sign*n*lane,0)))
+    deck = block(0,0,0,w,d,t) - join(cuts).translate((0,0,t-GROOVE))
+    pw,pd,ph = b['padSize']
+    assert (pw,pd,ph)==(4,walk,clear) and len(b['pads'])==4
+    pads = [block((w-pw)/2+x,(d-pd)/2+y,t,pw,pd,ph) for x,y in b['pads']]
+    bridge = join([deck,deck.translate((0,0,rise)),*pads]).simplify(1e-6)
+    assert bridge.status()==m.Error.NoError and len(bridge.decompose())==1 and bridge.genus()==3
+    assert math.isclose(bridge.volume(),2*deck.volume()+len(pads)*pw*pd*ph,abs_tol=1e-6)
+    assert (bridge ^ block(0,mid-2*lane,t,w,4*lane,clear)).volume() < 1e-7
+    return bridge
 
 
 def loft(x,y,z,w,d,h,top_w,top_d,dx=0,dy=0):
@@ -136,6 +171,11 @@ for key in PRINT.keys()-PARTS.keys():
 def solid(model,key,w,d,h):
     if model in ('Deck_T3W', 'Deck_T3E'):
         return footbridge()
+    if model in ROAD_DECKS:
+        obj=road_bridge(ROAD_DECKS[model])
+        assert np.allclose(obj.bounding_box(),[0,0,0,w,d,h],rtol=0,atol=1e-7)
+        raw=obj.to_mesh64()
+        return np.round(raw.vert_properties[:,:3],5),np.array(raw.tri_verts,dtype=int)
     if key in ('A','R','D'):
         obj=housing(dict(key=key,w=w,d=d,h=h,model=model))
     elif key=='bridge':
@@ -158,7 +198,56 @@ def mesh(b):
 
 def geometry(code,s):
     pts,tris=mesh(PRINT[code])
+    if PRINT[code]['model'] in ROAD_DECKS:
+        # Paper Y points south, bed Y north. Preserve the arrow directions.
+        pts=pts.copy()
+        pts[:,1]=PRINT[code]['d']-pts[:,1]
+        tris=tris[:,[0,2,1]]
     return np.round(pts*s,5),tris
+
+
+def approach_meshes(data):
+    """Build the WebGL geometry once more for Blender, outside the print inventory."""
+    import json, subprocess
+    from pathlib import Path
+    source={k:data[k] for k in ('approaches','bridges','width','height','seam')}
+    script="""import {rampMeshes} from './rampforms.mjs';
+import {readFileSync} from 'node:fs';
+process.stdout.write(JSON.stringify(rampMeshes(JSON.parse(readFileSync(0,'utf8')))));"""
+    raw=subprocess.run(['node','--input-type=module','-e',script],
+                       cwd=Path(__file__).resolve().parent,input=json.dumps(source),
+                       stdout=subprocess.PIPE,check=True,text=True,encoding='utf8')
+    ramps=json.loads(raw.stdout)
+    def inspect(code,shape):
+        vs=np.array(shape['vertices'],dtype=float)
+        ts=np.array(shape['faces'],dtype=np.uint64)
+        slots=np.array(shape['slots'])
+        obj=M(m.Mesh64(vs,ts))
+        assert obj.status()==m.Error.NoError and obj.volume()>0 and obj.genus()==0,code
+        assert len(obj.decompose())==1 and obj.num_tri()==len(ts)==len(slots),code
+        a,b,c=vs[ts].transpose(1,0,2)
+        normals=np.cross(b-a,c-a)
+        assert np.all(np.linalg.norm(normals,axis=1)>1e-10),code
+        assert np.all(normals[(slots>0)&(slots<6),2]>0), (code,'folded road surface')
+        assert vs[:,2].min()==0,code
+        return obj,vs,set(slots)
+    for r in source['approaches']:
+        code=r['id']
+        card,vs,slots=inspect(code,ramps[code]['card'])
+        pad,_,_=inspect(code,ramps[code]['pad'])
+        assert {1,2,3,4,5}<=slots and (pad ^ card).volume()<1e-7,code
+        b=next(b for b in source['bridges'] if b['id']==r['bridge'])
+        # Verify the full sheet less the triangular wedge shaved at the toe.
+        t=b['deckThickness']
+        expected=r['width']*((r['flat']+r['run'])*t-t*t/(2*r['grade']))
+        assert math.isclose(card.volume(),expected,abs_tol=1e-5),code
+        assert math.isclose(pad.volume(),math.prod(r['padSize']),abs_tol=1e-5),code
+        deck=road_bridge(b).translate((b['x']-b['w']/2,b['y']-b['d']/2,0))
+        assert (card ^ deck).volume()<1e-7 and len((deck+card+pad).decompose())==1,code
+        for x,y,z in r['points']:
+            for dy in (-r['width']/2,r['width']/2):
+                assert np.linalg.norm(vs-[x,y+dy,z],axis=1).min()<1e-5,(code,x,y,z)
+    return ramps
 
 
 def meshes():
@@ -166,6 +255,8 @@ def meshes():
     import json,gzip,struct
     from plan import DATA, dump
     shapes={}
+    ramps=dict(source=DATA['approaches'],meshes=approach_meshes(DATA))
+    (TEMP/'approaches.json').write_text(dump(ramps),encoding='utf8')
     raw=bytearray()
     for b in BLOCKS:
         vs,faces=mesh(b)

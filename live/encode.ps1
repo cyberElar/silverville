@@ -12,7 +12,7 @@ if($LASTEXITCODE -ne 0){throw 'Encoding failed'}
 if($LASTEXITCODE -ne 0){throw 'Decode check failed'}
 $stream=ffprobe -v error -show_entries 'stream=codec_name,nb_frames,r_frame_rate,width,height,duration,channels,sample_rate' -of json 'tmp/live/verified.mp4' | ConvertFrom-Json
 if($stream.streams[0].nb_frames -ne $n -or $stream.streams[1].channels -ne 2 -or [Math]::Abs([double]$stream.streams[1].duration - ($n/24)) -gt 0.05) {throw 'Output not synchronized'}
-Copy-Item -LiteralPath 'tmp\live\verified.mp4' -Destination '.\Silverville-Live.mp4'
+Copy-Item -LiteralPath 'tmp\live\verified.mp4' -Destination '.\output\live\Silverville-Live.mp4'
 $stream.streams|Format-Table codec_name,nb_frames,width,height,r_frame_rate,duration,channels,sample_rate
-Get-FileHash -LiteralPath '.\Silverville-Live.mp4' -Algorithm SHA256|Format-List
+Get-FileHash -LiteralPath '.\output\live\Silverville-Live.mp4' -Algorithm SHA256|Format-List
 

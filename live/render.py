@@ -35,7 +35,7 @@ if not args or args[0] in ('draft','poster'):
         index=int(num)
         if index==6:resolution(*((2400,1728,18,.03) if final else (1080,784,4,.1)))
         switch(index,[9,60,30,156,97,1][index-1])
-        render(root/f'Silverville-Live-{index}.png' if final else tmp/f'proof{index}.png')
+        render(root/f'output/images/Silverville-Live-{index}.png' if final else tmp/f'proof{index}.png')
 
 if args and args[0]=='shots':
     sys.path.insert(0,str(root/'live'))
@@ -94,7 +94,7 @@ if args and args[0]=='school':
     for a in (sc,s):
         print(a.name,'Objects',len(a.objects),'frames',a.frame_start,a.frame_end,'Cameras',len([x for x in a.objects if x.type=='CAMERA']))
     print('Unpacked images',[p.name for p in bpy.data.images if p.filepath and p.source=='FILE' and not p.packed_file])
-    s.render.filepath=str(root/'Silverville-Classroom.png')
+    s.render.filepath=str(root/'output/images/Silverville-Classroom.png')
     s.cycles.samples=24
     bpy.ops.render.render(scene=s.name,write_still=True)
 

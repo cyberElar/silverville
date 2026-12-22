@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { terrain } from './materials.js';
-import { buildings } from './replica.js';
+import { buildings, paintedRamps, screenPanels } from './replica.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { unpack, readModels } from '../webmotion.js';
 
@@ -31,6 +31,92 @@ export function corners(b, margin = 0) {
     [b.x + c*x + s*y, b.y - s*x + c*y]);
 }
 
+// The same removable assembly remains visible when switching building sets.
+// Local +Z points south. BoxGeometry's top runs from north to south in the image.
+function roadBridge(b, art, texture) {
+  const {w,d,deckThickness:t,deckRise:rise,clearHeight:gap,walkWidth:walk,laneWidth:lane}=b;
+  const [pw,pd,ph]=b.padSize;
+  if (b.levels!==2 || b.lanesPerDeck!==4 || b.totalLanes!==8 ||
+      b.pads.length!==4 || ph!==gap || pd!==walk ||
+      Math.abs(rise-t-gap)>.0001 || Math.abs(b.h-rise-t)>.0001 ||
+      d!==4*lane+2*(walk+b.separator)) throw Error('Invalid double deck dimensions: '+b.id);
+  const group=new THREE.Group();
+  group.name=b.id;
+  group.position.set(b.x-380,0,b.y-285);
+  group.rotation.y=b.a;
+  const g=art.getContext('2d');
+  g.save();
+  g.setTransform(art.width/w,0,0,art.height/d,0,0);
+  // Align the dividers and lane markings with the embossed bridge and ramps.
+  g.fillStyle='#697f83';
+  g.fillRect(0,d/2-2*lane,w,4*lane);
+  g.fillStyle='#ffd18a';
+  g.fillRect(0,d/2-.25,w,.5);
+  g.fillStyle='#fffdf2';
+  for (const sign of [-1,1]) for (let j=0;j<16;j++) {
+    g.fillRect(1.5+j*4.8,d/2+sign*lane-.225,3,.45);
+  }
+  for (const sign of [-1,1]) for (const n of [.5,1.5]) for (const x of [w/4,3*w/4]) {
+    g.beginPath();
+    for (const [u,v] of [[-2,-.25],[.5,-.25],[.5,-.75],[2,-.2],[2,.2],[.5,.75],[.5,.25],[-2,.25]]) {
+      g.lineTo(x+sign*u,d/2+sign*n*lane+v);
+    }
+    g.closePath();
+    g.fill();
+  }
+  g.restore();
+  const card=new THREE.MeshLambertMaterial({color:0xd4b68e});
+  const top=new THREE.MeshLambertMaterial({map:texture(art)});
+  const timber=new THREE.MeshLambertMaterial({color:0x9c623c});
+  const deck=new THREE.BoxGeometry(w,t,d), pad=new THREE.BoxGeometry(pw,ph,pd);
+  function add(name,geo,material,x,y,z) {
+    const piece=new THREE.Mesh(geo,material);
+    piece.name=b.id+' '+name;
+    piece.position.set(x,y,z);
+    piece.castShadow=piece.receiveShadow=true;
+    group.add(piece);
+  }
+  for (const level of [0,1]) {
+    add(level?'upper':'lower',deck,[card,card,top,card,card,card],0,level*rise+t/2,0);
+  }
+  for (const [x,z] of b.pads) {
+    add('pad '+x+','+z,pad,timber,x,t+ph/2,z);
+  }
+  return group;
+}
+
+// The independent cardstock approaches stay on their banks in both views.
+function approaches(data) {
+  const palette=[0xd4b68e,0x697f83,0xf3e6c8,0x94b4a7,0xffd18a,0xfffdf2,0x9c623c]
+    .map(rgb=>new THREE.Color(rgb));
+  const material=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true});
+  function part(name,{vertices,faces,slots}){
+    const xyz=[],rgb=[];
+    for(const [i,[a,b,c]] of faces.entries()){
+      const color=palette[slots[i]];
+      for(const index of [a,c,b]){
+        const [x,y,z]=vertices[index];
+        xyz.push(x-380,z,y-285);
+        rgb.push(color.r,color.g,color.b);
+      }
+    }
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));
+    geo.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3));
+    geo.computeVertexNormals();
+    const mesh=new THREE.Mesh(geo,material);
+    mesh.name=name;
+    mesh.castShadow=mesh.receiveShadow=true;
+    return mesh;
+  }
+  return Object.entries(paintedRamps(data)).map(([id,{card,pad}])=>{
+    const group=new THREE.Group();
+    group.name=id;
+    group.add(part(id+' card',card),part(id+' pad',pad));
+    return group;
+  });
+}
+
 export function makeScene(canvas, data, images, redraw, craft) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: true });
   if (!gl) return null;
@@ -59,7 +145,26 @@ export function makeScene(canvas, data, images, redraw, craft) {
     map.needsUpdate = true;
     return map;
   }
-  const physical=terrain(data,craft.art,texture);
+  // Only single decks go through terrain's solid-slab builder. Keep the deck
+  // artwork aligned with the filtered array, including both wooden crossings.
+  const bridges=[],decks=[];
+  data.kit.bridges.forEach((b,i)=>{
+    const art=craft.art.decks[i];
+    if (b.levels===2) scene.add(roadBridge(b,art,texture));
+    else { bridges.push(b); decks.push(art); }
+  });
+  scene.add(...approaches(data));
+  // These paper details stay on the banks when switching building sets.
+  const screenMaterials=new Map();
+  for(const {id,x,y,w,d,h,color} of screenPanels(data)){
+    if(!screenMaterials.has(color))screenMaterials.set(color,new THREE.MeshLambertMaterial({color}));
+    const panel=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),screenMaterials.get(color));
+    panel.name='T6 '+id;
+    panel.position.set(x-380,h/2,y-285);
+    panel.castShadow=panel.receiveShadow=true;
+    scene.add(panel);
+  }
+  const physical=terrain({...data,kit:{...data.kit,bridges}},{...craft.art,decks},texture);
   scene.add(physical.assembly);
   for (const x of [-200,200]) {
     let level=-data.kit.bank-.02;

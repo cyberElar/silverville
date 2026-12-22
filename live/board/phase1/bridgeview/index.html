@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双层车桥装配 · Silverville 银溪平原</title>
+  <style>/* CSS */</style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="bridge" viewBox="0 0 32 24">
+        <path d="M2 8h28M2 16h28M6 8v12m20-12v12M3 20h6m14 0h6M6 15q10-12 20 0"/>
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 17l10 5 10-5M2 7v10m20-10v10M12 12v10"/></symbol>
+      <symbol id="explode" viewBox="0 0 24 24"><path d="m2 6 10-4 10 4-10 4zM2 18l10 4 10-4-5-2M2 18l5-2M3 10v4m18-4v4m-9 0v3"/></symbol>
+      <symbol id="flat" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="1"/><rect x="2" y="14" width="20" height="6" rx="1"/></symbol>
+      <symbol id="slope" viewBox="0 0 24 24"><path d="m1 16 7-8h8l7 8M8 8v8m8-8v8M1 19h22"/></symbol>
+      <symbol id="cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 12M8 16 21 4"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+      <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+      <symbol id="measure" viewBox="0 0 24 24"><path d="M2 16 16 2l6 6L8 22zM7 11l3 3m0-6 2 2m1-5 3 3"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="brand"><svg><use href="#bridge"/></svg>Silverville <span data-en="Bridge assembly">双层车桥装配</span></div>
+    <nav aria-label="模型视图 / Views">
+      <button data-mode="assembled" data-en="Bridge" aria-pressed="true"><svg><use href="#layers"/></svg>整桥</button>
+      <button data-mode="exploded" data-en="Exploded" aria-pressed="false"><svg><use href="#explode"/></svg>爆炸分解</button>
+      <button data-mode="flat" data-en="Print" aria-pressed="false"><svg><use href="#flat"/></svg>平放打印</button>
+      <button data-mode="ramps" data-en="Ramps" aria-pressed="false"><svg><use href="#slope"/></svg>两岸引道</button>
+    </nav>
+    <div class="actions">
+      <button id="language" data-en="中文" aria-label="English / 中文">EN</button>
+      <button data-open="manual" data-en="Guide"><svg><use href="#cut"/></svg>手工做法</button>
+      <button data-open="downloads" data-en="Files" class="primary" hidden><svg><use href="#download"/></svg>下载文件</button>
+    </div>
+  </header>
+  <main>
+    <div id="stage">
+      <canvas id="shade" aria-hidden="true"></canvas>
+      <canvas id="model" tabindex="0" aria-label="双层车桥，方向键旋转，加减键缩放，R 回正 / Bridge model. Arrows rotate, + and − zoom, R resets."></canvas>
+      <canvas id="labels" aria-hidden="true"></canvas>
+    </div>
+    <div class="caption" aria-live="polite">
+      <div><b id="location"></b><span>1∶1200</span></div>
+      <h1></h1>
+    </div>
+    <div class="colors" role="group" aria-label="桥面配色与选装拱 / Deck colours and arches">
+      <button data-color="mono" data-en="Mono" aria-pressed="false"><i></i>单色</button>
+      <button data-color="color" data-en="Colour" aria-pressed="true"><i></i>三色</button>
+      <button id="arches" data-en="T2 arches" aria-pressed="true" title="显示或隐藏北桥选装双拱 / Toggle optional T2 arches"><svg viewBox="0 0 24 20"><path d="M1 17h22M2 17Q9-11 22 17M2 17Q16-3 22 17M7 17V7M17 17V9"/></svg>北桥双拱</button>
+    </div>
+    <div class="help" data-en="Drag to rotate · Scroll to zoom · Double-click to reset"><svg><use href="#mouse"/></svg>拖动旋转 · 滚轮缩放 · 双击回正</div>
+    <div class="tools">
+      <button id="annotate" aria-label="尺寸和标注 / Dimensions" aria-pressed="true" title="开关尺寸和标注 / Toggle dimensions"><svg><use href="#measure"/></svg></button>
+      <button id="out" aria-label="缩小 / Zoom out" title="缩小 / Zoom out (−)"><svg><use href="#minus"/></svg></button>
+      <button id="in" aria-label="放大 / Zoom in" title="放大 / Zoom in (+)"><svg><use href="#plus"/></svg></button>
+      <button id="home" data-en="Reset" title="回正视角 / Reset (R)"><svg><use href="#reset"/></svg>回正视角</button>
+    </div>
+  </main>
+  <footer>
+    <svg id="diagram" viewBox="0 0 90 56" aria-hidden="true"></svg>
+    <section><h2></h2><p></p></section>
+    <dl></dl>
+  </footer>
+  <dialog id="manual" aria-labelledby="manual-title">
+    <form method="dialog"><button aria-label="关闭 / Close"><svg><use href="#close"/></svg></button></form>
+    <h2 id="manual-title" data-en="Build a double-deck bridge">手工搭一座双层车桥</h2>
+    <p data-en="Both bridges use the same decks. Quantities below are per bridge. Turn T2 arches off to see the plain bridge.">两桥主体相同，以下按一座计算。关闭「北桥双拱」即可看无拱桥身。</p>
+    <ol lang="zh-CN">
+      <li><strong>剪两片桥面</strong>用 A4 纸按 100% 单面打印，先量准 50 mm 校准尺。剪下两片 78 × 15 mm 的桥面，加背卡至约 0.8 mm 厚。</li>
+      <li><strong>垫起上层</strong>切四块 4 × 1.5 × 5 mm 的垫块。沿下层两条长边贴在四角，长边顺车道，距桥端 0.5 mm。对齐上下片，先试拼，再粘合。</li>
+      <li><strong>接两条引道</strong>各剪一条 125.2 × 15 mm 纸条，加背卡。从桥端量 15 mm 压折，长段向下。每条在折线靠桥一侧垫一块 13 × 2 × 5.8 mm 的底垫，用可移胶带接上层。</li>
+      <li><strong>看坡脚白箭头</strong>箭头预告坡脚外路口的转向，四条纸坡都保持直线。西板和东板的坡底朝向相反。</li>
+      <li><strong>仅北桥 T2 可选双拱</strong>用双拱纸样、06 盘或 Arch_STL 两件任选一种。北侧高拱顶偏西，南侧低拱顶偏东。四脚对准墩心，只粘上片，避开车道和引道。</li>
+      <li><strong>试着拆板</strong>整桥只固定一端。先揭开两端引道的胶带，托住桥面抬起，勿提拱。</li>
+    </ol>
+    <ol lang="en">
+      <li><strong>Cut two decks</strong>Print single-sided on A4 at 100%. Check the 50 mm scale. Back each 78 × 15 mm deck with card to 0.8 mm total thickness.</li>
+      <li><strong>Fit four posts</strong>Glue four 4 × 1.5 × 5 mm blocks along the long edges of the lower deck, 0.5 mm from each end. Dry-fit the upper deck before gluing.</li>
+      <li><strong>Fit two straight ramps</strong>Cut two 125.2 × 15 mm strips. Fold each once, 15 mm from the bridge end. Add a 13 × 2 × 5.8 mm pad just inside the fold. Tape the flat ends to the upper deck. White arrows show turns beyond the foot of each ramp.</li>
+      <li><strong>Optional arches for T2 only</strong>Use the arch sheet, tray 06 or both Arch_STL files. The tall north arch peaks west and the lower south arch peaks east. Glue only the four feet to the upper deck directly above the posts.</li>
+      <li><strong>Separate the boards</strong>Fix one end only. Release the ramp tape and lift by the deck. The arches are for display only.</li>
+    </ol>
+    <button class="primary" data-file="Silverville-Bridges.pdf" data-en="Decks & ramps · 2 sheets" hidden><svg><use href="#download"/></svg>桥面和引道 · 两页</button>
+    <button data-file="Silverville-T2-Arches.pdf" data-en="T2 arches · 1 sheet" hidden><svg><use href="#download"/></svg>北桥双拱 · 一页</button>
+  </dialog>
+  <dialog id="downloads" aria-labelledby="download-title">
+    <form method="dialog"><button aria-label="关闭 / Close"><svg><use href="#close"/></svg></button></form>
+    <h2 id="download-title" data-en="Download files">下载制作文件</h2>
+    <p data-en="Test a sample first. Choose one deck set and one ramp option. Tray 06 adds two optional arches for T2 only.">先试小样。选一份桥面，再选纸坡或一种打印引道。06 盘仅供北桥选装。</p>
+    <button data-file="00_Test_23mm.3mf" hidden><span data-en="23 mm sample · both decks">23 mm 试印段 · 一上一下<small>00_Test_23mm.3mf</small></span><svg><use href="#download"/></svg></button>
+    <button data-file="00_Color_Test_23mm.3mf" hidden><span data-en="23 mm sample · three colours">23 mm 三色试片 · 看细线<small>00_Color_Test_23mm.3mf</small></span><svg><use href="#download"/></svg></button>
+    <button data-file="01_Bridges_Flat.3mf" hidden><span data-en="Mono · two bridges">单色桥面 · 两座四件<small>01_Bridges_Flat.3mf</small></span><svg><use href="#download"/></svg></button>
+    <button data-file="02_Bridges_Color.3mf" hidden><span data-en="Three colours · two bridges">三色桥面 · 两座四件<small>02_Bridges_Color.3mf</small></span><svg><use href="#download"/></svg></button>
+    <button data-file="05_One_Bridge_Color.3mf" hidden><span data-en="Three colours · one bridge">三色桥面 · 单座两件，留出擦拭塔位置<small>05_One_Bridge_Color.3mf</small></span><svg><use href="#download"/></svg></button>
+    <button data-file="03_Ramps_125mm.3mf" hidden><span data-en="Four full-length ramps">可选整条引道 · 侧放四条<small>03_Ramps_125mm.3mf</small></span><svg><use href="#download"/></svg></button>
+    <button data-file="04_Ramps_Split.3mf" hidden><span data-en="Four split ramps · eight parts">小板分段引道 · 四组八件<small>04_Ramps_Split.3mf</small></span><svg><use href="#download"/></svg></button>
+    <button data-file="Silverville-Bridges.pdf" hidden><span data-en="Decks & ramps · 2 A4 sheets">桥面和引道纸样 · A4 两页<small>Silverville-Bridges.pdf</small></span><svg><use href="#download"/></svg></button>
+    <button data-file="06_T2_Arches.3mf" hidden><span data-en="T2 arches · print once">北桥选装双拱 · 一盘两片<small>06_T2_Arches.3mf</small></span><svg><use href="#download"/></svg></button>
+    <button data-file="Silverville-T2-Arches.pdf" hidden><span data-en="T2 arch templates · 1 A4 sheet">北桥双拱纸样和定位 · A4 一页<small>Silverville-T2-Arches.pdf</small></span><svg><use href="#download"/></svg></button>
+    <p data-en="Assign grey road, white markings and yellow centre line. Check the nozzle and use millimetres at 100%. Both alternative arch STLs are in Arch_STL in the ZIP.">三色版分灰路面、白标线、黄中线。核对喷嘴，保留毫米原尺寸。备用双拱 STL 在压缩包 Arch_STL 内。</p>
+  </dialog>
+  <script type="application/json" id="payload"><!-- DATA --></script>
+  <script>/* JS */</script>
+</body>
+</html>

@@ -14,6 +14,8 @@
 | 住户与功率 | [情景参数](../../../live/board/phase1/living.mjs) | 查 `base`、`homes`。200 户独栋、100 户联排、300 套公寓，户均 4、2.5、2 人。每户 0.85 kW、每人 0.4 kW、非住宅 830 kW 均为 19 时假设 |
 | 逐时供电 | [电力计算](../../../live/board/phase1/power.mjs) | 查 `hours`、`power`、`missing`。默认无交易、储能、移峰或故障。全日正缺口只有 148.1 和 150 kW，各 1 h，合计 298.1 kWh。仅将 `move` 改为 100 后余 98.1 kWh |
 | 核电份额 | 同上，查 `nuclear`、`fault` | 本区分配值 800 kW 与厂商 5 MWe 属不同口径。仅模拟 E3 晚间停供，19 时缺 950 kW。G1 只约束输送，不发电 |
+| 上下游与供水 | [布局](../../../live/board/phase1/plan.py) 的 `FARM_SHAPES`、`MICRO` 和[水系标记](../../../live/board/phase1/riverpark.py) | 北部 F1、F2 共 10,252.8 m²。W0 指向上游供水调查，W1 在工业区下游，南界 W2 拟联测东南岸 E3 下游水质。地界、调查点均不能证明水源安全或粮食产量 |
+| 双层桥与需求 | [车桥接路](../../../live/board/phase1/network.py) · [通勤分流](../../../live/board/phase1/travel.mjs) · [物资与雨洪](../../../live/board/phase1/living.mjs) | T2、T5 每桥上下各四车道。`upper_links()` 连两岸坡脚，`lower_ends()` 接滨河路。查各层进口、`regionalCap` 共享支路、`viaPark` 过岛人次和 `rainBudget` 的陆上增量、桥面及引道总径流 |
 
 ## History
 

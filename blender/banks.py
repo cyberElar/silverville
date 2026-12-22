@@ -1,5 +1,5 @@
 """Fine riparian plants and gravel on Silverville's existing bank profiles."""
-from math import sin, cos, tau
+from math import sin, cos, hypot, tau
 from random import Random
 
 import bpy
@@ -41,7 +41,8 @@ def _paint(name, rgb, leaf):
     return m
 
 
-def add_banks(layout):
+def add_banks(layout, *, clear=None):
+    """Optional clear(x, y, radius, *, tuft=False) uses mesh XY after the Y flip."""
     coll=bpy.data.collections.new('Silverville | Riparian habitat')
     bpy.context.scene.collection.children.link(coll)
     rng=Random(52673)
@@ -105,6 +106,7 @@ def add_banks(layout):
             slots.extend((tone,tone))
 
     def tuft(x,y,z,h,reed):
+        start,face_start=len(verts),len(faces)
         tone=rng.choice((0,0,1,1,2,2,3,4))
         for j in range(rng.randint(17,27)):
             a=2.4*j+u(-.35,.35)
@@ -117,6 +119,14 @@ def add_banks(layout):
             accent=rng.choice((5,6,6,7,7,8,9))
             for j in range(rng.randint(2,4)):
                 plume(x+u(-.18,.18),y+u(-.18,.18),z,h*u(1,1.36),u(0,tau),accent)
+        # Include leaning blades and plumes. Discard the complete tuft only
+        # after sampling so later plants retain their original random stream.
+        if clear is not None:
+            radius=max(hypot(vx-x,vy-y) for vx,vy,_ in verts[start:])
+            if not clear(x,y,radius,tuft=True):
+                del verts[start:]
+                del faces[face_start:]
+                del slots[face_start:]
 
     def pebble(x,y,z,radius):
         i=len(verts)
@@ -127,6 +137,9 @@ def add_banks(layout):
             verts.append((x+radius*cos(t),y+w*sin(t),z+h*u(-.23,.23)))
         verts.extend(((x+radius*.1,y-w*.16,z+h),(x,y,z-h)))
         color=rng.choice((10,10,11,11,12,13,14))
+        if clear is not None and not clear(x,y,max(radius,w)):
+            del verts[i:]
+            return
         for j in range(6):
             k,m=i+j,i+(j+1)%6
             faces.extend(((k,m,i+6),(m,k,i+7)))

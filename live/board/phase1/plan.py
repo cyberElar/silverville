@@ -10,6 +10,8 @@ from pathlib import Path
 import math
 import sys
 import riverpark
+import noisescreen
+import rampmarks
 import json
 import random
 import shapely as sh
@@ -36,6 +38,8 @@ LINKS=[
  ('U.S. Environmental Protection Agency  ·  Smart Growth','https://www.epa.gov/smartgrowth')
 ]
 NAME = 'Silverville'
+# These four have dedicated paths to the bank. The station and school
+# apartments also face the water, with access from the adjacent streets.
 RIVER_HOMES = {'A02','A03','A05','A06'}
 KIND = {'D':'D','L':'R','A':'A','M':'B1','O':'B2','S':'S','H':'H'}
 LABEL = {'B1':('社区商场','Shopping district'),'B2':('办公园区','Office park'),
@@ -120,7 +124,7 @@ for b in source('sites.json'):
         b.update(units=1 if key=='D' else 50 if key=='A' else len(b['members']))
     cn,en=LABEL.get(i,(CAT[key]['cn'],CAT[key]['en']))
     if i[0]=='M':cn,en='街铺','Shop'
-    if i in RIVER_HOMES:cn,en='临河公寓','Waterfront apartment'
+    if key=='A':cn,en='临河公寓','Waterfront apartment'
     if key=='E2':cn=('西南' if side(b)=='左' else '东南')+'光伏'
     if key=='R':cn='联排 '+str(b['units'])+' 户'
     b.update(cn=cn,en=en,model=style(b),layers=len(layers(b)),method=method(b))
@@ -165,7 +169,11 @@ DRY=AREA.difference(WATER)
 PANELS=[box(0,0,380,H),box(380,0,W,H)]
 PITCHES=[rect(x,415.6667,85.5,52.5) for x in (259.3333,500.6667)]
 RESERVE=box(12,10,92,91)
-MICRO=box(437,7,539.6667,62.3333)
+# A conceptual site on the downstream east bank, not a safety boundary.
+MICRO=box(415,513.5,446,557.5)
+FARM_SHAPES=[box(211,9,294,49),box(440,12,535,52)]
+FARMS=[dict(id=f'F{i}',points=outline(p),areaM2=round(p.area*1.44,2))
+       for i,p in enumerate(FARM_SHAPES,1)]
 WIND=box(3,465,315,567)
 # Straight decks are independent of building counts. The central pedestrian
 # crossing has its own bearing on each half, and no rigid part over the join.
@@ -177,9 +185,30 @@ for i,x,y,w,d in [('T6',380,136.3333,134,9),('T2',382,175.6667,78,15),
     if i.startswith('T3'):
         deck.update(access='walk',lanes=0,rail=.8,clear=3.2,h=1.8,deckThickness=.8)
     if i in ('T2','T5'):
-        deck.update(lanes=4,laneWidth=2.75,walkWidth=1.5,separator=.5)
+        # Two independent decks. Count deck lanes separately from the shared approaches.
+        deck.update(lanes=4,lanesPerDeck=4,levels=2,totalLanes=8,lanesPerDirection=2,
+                    laneWidth=2.75,walkWidth=1.5,separator=.5,deckThickness=.8,
+                    clearHeight=5.,deckRise=5.8,h=6.6,approachLanes=4,
+                    pads=[[u,v] for u in [-36.5,36.5] for v in [-6.75,6.75]],
+                    padSize=[4.,1.5,5.])
     BRIDGES.append(deck)
 ARTERIALS=[b for b in BRIDGES if b.get('lanes')]
+
+# One repeated hand-cut strip at all four bridgeheads. The deck remains
+# level over the riverside T-junction, then lands on the through street.
+# Local traffic turns at the river. There is no junction through the slab.
+APPROACHES=[]
+for bridge in ARTERIALS:
+    bridge.update(upperConnected=True, lowerAccess='bank', upperAccess='through',
+                  upperBus=True, rampLength=110, approachLength=125)
+    for tag,sign in (('W',-1),('E',1)):
+        start=bridge['x']+sign*bridge['w']/2
+        y=bridge['y']
+        pts=[[start,y,6.6],[start+15*sign,y,6.6],[start+125*sign,y,0.]]
+        APPROACHES.append(dict(id=bridge['id']+tag,bridge=bridge['id'],width=15,
+             lanes=4,laneWidth=2.75,points=pts,grade=.06,flat=15,run=110,
+             sheetLength=round(15+math.hypot(110,6.6),3),padSize=[2,13,5.8],
+             supports=[dict(x=start+14*sign,y=y,z=6.6,a=math.pi if sign<0 else 0.,width=13)]))
 STREET_BANDS=[box(205.3333,b['y']-7.5,554.6667,b['y']+7.5) for b in ARTERIALS]
 ROAD_POLYS=[LineString(r['points']).buffer(r['width']/2,quad_segs=5).intersection(AREA) for r in ROADS]
 ROAD=sh.union_all(ROAD_POLYS+STREET_BANDS)
@@ -215,25 +244,25 @@ TRAILS.extend([[[205.3333,255],[205.3333,182.4167],[259,182.4167]],
 # Shared stops use the same code in both directions. Map units are mm.
 NORTH,SOUTH=175.6667,357.6667
 STATIONS={
-    'W1':('西北住区',66,NORTH),'W2':('站西',185,NORTH),'T1':('银溪站',258.6667,NORTH),
-    'A5':('东岸公寓',463,NORTH),'C4':('医院东门',554.6667,211),
+    'W1':('西北办公区',66,NORTH),'W2':('站西',150,NORTH),'T1':('银溪站',211,NORTH),
+    'A5':('东岸公寓',554.6667,185),'C4':('医院东门',554.6667,211),
     'C1':('市政街',554.6667,267),'SE':('东南住区',623,SOUTH),
     'W3':('西南街口',55,350.234),'M':('主街西',152.1111,267),
     'W4':('西岸花园',112,324),'W5':('西校区西',175,SOUTH),
-    'S1':('小学与初中',253,SOUTH),'S3':('高中',492,SOUTH),'EE':('东岸住区',638,267)
+    'S1':('小学与初中',201,SOUTH),'S3':('高中',546.3333,SOUTH),'EE':('东岸住区',638,267)
 }
 SERVICES=[('U1',['W1','W2','T1','A5','C4','C1','SE']),
           ('U2',['W3','M','T1']),('U3',['W4','W5','S1','S3','C1','EE'])]
 STOPS=[list(t[1:])for t in STATIONS.values()]
 BUS=[[[50,NORTH],[554.6667,NORTH],[554.6667,SOUTH],[648.6667,SOUTH]],
-     [[50,354.52],[100,311.6667],[258.6667,NORTH]],
+     [[50,354.52],[100,311.6667],[205.3333,221.381],[205.3333,NORTH],[211,NORTH]],
      [[112,301.38],[112,SOUTH],[554.6667,SOUTH],[554.6667,267],[648.6667,267]]]
 # Curbside loading is outside the through lanes. School doors are reached on foot.
-BAYS=[dict(id='K1',cn='西校区落客',x=255,y=367,w=24,d=2.7,places=4),
-      dict(id='K2',cn='东校区落客',x=467,y=367,w=18,d=2.7,places=3)]
+BAYS=[dict(id='K1',cn='西校区落客',x=211,y=380,w=2.7,d=24,places=4),
+      dict(id='K2',cn='东校区落客',x=549.5,y=379,w=2.7,d=18,places=3)]
 def ctr(i):return [PARTS[i]['x'],PARTS[i]['y']]
 G=ctr('G1')
-GRID=[[ctr('E3'),[554.67,34.67],[554.67,108.33],[G[0],108.33],G],
+GRID=[[ctr('E3'),[430.5,476],[437.1999,467],[554.667,467],[554.667,175.667],[G[0],175.667],G],
       [ctr('E4'),G],[G,[G[0],136.3333],[205.333,136.3333],[205.333,465],[205.333,530]],
       [[205.333,530],[63,530],ctr('E1')],[[205.333,530],[271.333,530],ctr('E1C')],
       [ctr('E1B'),[167.167,530]], [ctr('E2'),[107.75,530]], [ctr('E2B'),[251.25,530]],
@@ -256,15 +285,22 @@ for side_id,sgn in enumerate([-1,1]):
 zone('T4I','trail','环岛步道','Island loop',[TRAILS[2],PARK_SPUR],2.45,at=[402,263])
 zone('T4C','trail','公园步行主径','Park path',[ISLAND_WALK],3.2,at=[369,264.3])
 zone('T4A','trail','社区步行接驳','Community walks',TRAILS[3:9],2.45,at=[319,192])
-for i,cn,en in [('T2','北桥 · 站前线','North bridge'),('T3','上岛步行桥','Park footbridges'),('T5','南桥 · 校园线','South bridge')]:
+for i,cn,en in [('T2','北桥 · 双层站前线','North double-deck bridge'),('T3','上岛步行桥','Park footbridges'),('T5','南桥 · 双层校园线','South double-deck bridge')]:
     decks=[p for p in BRIDGES if p['id'].startswith(i)]
     zone(i,'bridge',cn,en,[outline(footprint(q))for q in decks],at=[decks[0]['x'],decks[0]['y']])
 zone('T6','rail','东西城铁','Railway',[[[0,136.3333],[760,136.3333]]],4)
 for j,line in enumerate(BUS):zone('U'+str(j+1),'bus',['站前干线','斜街线','校园线'][j],'Bus '+str(j+1),[line],1.45)
 zone('G','grid','配电干线','Power grid',GRID,1.15,at=G)
 zone('P7','park','北岸绿地','North green',[outline(box(601,7,748,58))])
+for farm in FARMS:
+    bank_name='西' if farm['id']=='F1' else '东'
+    zone(farm['id'],'farm','上游'+bank_name+'岸农田',
+         'Upstream '+('west' if bank_name=='西' else 'east')+' farm',[farm['points']])
 # Tidy grass stencils avoid all registered parts, decks, and the island paths.
 FOOT={i:footprint(b) for i,b in PARTS.items()}
+NOISE_SCREENS=noisescreen.layout(sys.modules[__name__])
+CAT['rail']['aliases']+=' 隔音 声屏障 noise barrier noise screen'
+CAT['rail']['hint']+=' 住宅侧的五段紫线表示声屏障。可直接描线，或折起 3 mm 高的纸条，粘脚朝住宅。'
 ECO=riverpark.features(sys.modules[__name__])
 for b in ECO['fittings']:
     seat=b['kind']=='seat'
@@ -306,12 +342,39 @@ def validate():
     assert sum(p.area for i,p in FOOT.items()if PARTS[i]['key']=='E2')==37500
     assert 9500<ISLAND.area*1.44<9700 and WATER.is_valid
     assert sh.get_num_geometries(ROAD)==1
-    assert MICRO.contains(FOOT['E3'])
+    assert MICRO.contains(FOOT['E3']) and MICRO.bounds[1]>SOUTH and MICRO.disjoint(WATER.buffer(7))
+    assert all(FOOT['E3'].bounds[1]>p.bounds[3] for i,p in FOOT.items() if PARTS[i].get('units'))
+    assert len(ARTERIALS)==2 and {d['id'] for d in ARTERIALS}=={'T2','T5'}
+    assert abs(sum(f['areaM2'] for f in FARMS)-10252.8)<.01
+    for field in FARM_SHAPES:
+        assert field.bounds[3]<NORTH and field.within(AREA)
+        assert field.disjoint(WATER.buffer(7)) and field.disjoint(ROAD) and field.disjoint(RESERVE)
+        assert all(field.disjoint(p) for p in FOOT.values())
+        assert all(field.disjoint(LineString(path)) for path in TRAILS)
     for b in ARTERIALS:
-        assert b['d']==b['laneWidth']*4+2*(b['walkWidth']+b['separator'])
+        assert b['levels']==2 and b['lanes']==b['lanesPerDeck']==4
+        assert b['totalLanes']==b['lanesPerDeck']*b['levels']==8
+        assert b['d']==b['laneWidth']*b['lanesPerDeck']+2*(b['walkWidth']+b['separator'])
+        assert abs(b['deckThickness']*2+b['clearHeight']-b['h'])<.0001
+        assert b['deckRise']==b['clearHeight']+b['deckThickness']
+        assert all(abs(v)-b['padSize'][1]/2>=b['laneWidth']*2 for u,v in b['pads'])
         assert [r['lanes']for r in ROADS if r.get('link')==b['id']]==[4,4,4]
         for x in (b['x']-b['w']/2,b['x']+b['w']/2):
             assert DRY.contains(box(x-1,b['y']-7.5,x+1,b['y']+7.5))
+    assert len(APPROACHES)==4
+    for arm in APPROACHES:
+        a,b,c=arm['points']
+        assert a[2]==b[2]==6.6 and c[2]==0 and .06==arm['grade']
+        assert abs(a[0]-b[0])==15 and abs(b[0]-c[0])==110
+        assert (0<c[0]<a[0]<SEAM or SEAM<a[0]<c[0]<W)
+        slope=rect((b[0]+c[0])/2,b[1],110,15)
+        support=arm['supports'][0]
+        pad=rect(support['x'],support['y'],2,13)
+        assert DRY.contains(slope) and DRY.contains(pad)
+        assert all(slope.disjoint(v) for v in FOOT.values())
+        assert all(slope.disjoint(Point(x,y)) for n,x,y in STATIONS.values())
+        assert all(slope.disjoint(p) and pad.disjoint(p) for r,p in zip(ROADS,ROAD_POLYS)
+                   if r.get('link')!=arm['bridge']),arm['id']
     for b in BAYS:
         bay=rect(b['x'],b['y'],b['w'],b['d'])
         assert bay.disjoint(ROAD) and all(bay.disjoint(p) for p in FOOT.values()),b
@@ -321,7 +384,9 @@ def validate():
         for band in STREET_BANDS:
             assert footprint(b).distance(band)>=1,(b['id'],footprint(b).distance(band))
     assert all(LineString(t).disjoint(b) for t in TRAILS for b in FOOT.values())
-    assert all(35<=FOOT[i].distance(WATER)*1.2<47 for i in RIVER_HOMES)
+    apartments={i for i,b in PARTS.items() if b['key']=='A'}
+    assert len(apartments)==6 and RIVER_HOMES<=apartments
+    assert all(35<=FOOT[i].distance(WATER)*1.2<47 for i in apartments)
     assert sum(b['w']*b['d'] for b in PARTS.values() if b['key']=='E2' and b['x']<SEAM)==13000
     pieces=Counter(t for b in PARTS.values() if b['key'] not in ('D','R') for t in layers(b))
     assert pieces=={5:134,2.5:2,1:20},pieces
@@ -343,21 +408,22 @@ def validate():
             assert DRY.contains(rect(x,d['y'],1.4,d['d']))
     assert all(not LineString(r['points']).buffer(r['width']/2).intersects(ISLAND)
                for r in ROADS if r.get('access')!='walk')
-    for i in RIVER_HOMES:
+    for i in apartments:
         sight=LineString([ctr(i),[380,ctr(i)[1]]]).buffer(7.5)
         assert not any(sight.intersects(p)for j,p in FOOT.items()if j!=i and j!='P8'),i
 
 DATA=dict(revision='phase1-1200',width=W,height=H,scale=N,seam=SEAM,board=[400,600],mapOffset=[20,15],
+          rampPaint=rampmarks.surface(APPROACHES),
           categories=list(CAT.values()),blocks=BLOCKS,strips=STRIPS,zones=ZONES,streets=ROADS,stops=STOPS,
-          nodes=[G,*[ctr(i) for i in PARTS if i.startswith('E')]],bridges=BRIDGES,
-          micro=outline(MICRO),wind=outline(WIND),reserve=outline(RESERVE),island=outline(ISLAND),
+          nodes=[G,*[ctr(i) for i in PARTS if i.startswith('E')]],bridges=BRIDGES,noiseScreens=NOISE_SCREENS,
+          approaches=APPROACHES,upperConnected=True,farms=FARMS,farmAreaM2=round(sum(f['areaM2'] for f in FARMS),2),micro=outline(MICRO),wind=outline(WIND),reserve=outline(RESERVE),island=outline(ISLAND),
           addedPavement=round(PAVEMENT,2),reserveArea=round(RESERVE.area*1.44,2),stations=STATIONS,services=SERVICES,bays=BAYS,waterfront=sorted(RIVER_HOMES),parkArea=round(ISLAND.area*1.44),trails=TRAILS,
           parkPads=PARK_PADS,pitches=[outline(q)for q in PITCHES],bus=BUS,grid=GRID)
 def prepare():
     validate()
     plots=grass()
     rng=random.Random(1200)
-    blocked=sh.union_all([*FOOT.values(),*PITCHES,ROAD,WATER,DECKS,LineString([(380,0),(380,H)]),*[LineString(t)for t in TRAILS]])
+    blocked=sh.union_all([*FOOT.values(),*PITCHES,*FARM_SHAPES,MICRO,ROAD,WATER,DECKS,LineString([(380,0),(380,H)]),*[LineString(t)for t in TRAILS]])
     for patch in plots:
         zone=Polygon(patch['points'])
         for _ in range(80):

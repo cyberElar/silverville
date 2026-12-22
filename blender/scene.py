@@ -193,7 +193,7 @@ def pose(aerial):
     sc.view_settings.exposure=.03 if aerial else .23
     if aerial:sc.render.resolution_x,sc.render.resolution_y=(1050,740) if draft else (2520,1780)
     else:sc.render.resolution_x,sc.render.resolution_y=(1152,648) if draft else (2560,1440)
-    sc.render.filepath=str(root/('tmp' if draft else '.')/('Silverville-'+('aerial' if aerial else 'river')+'.png'))
+    sc.render.filepath=str(root/('tmp' if draft else 'output/images')/('Silverville-'+('aerial' if aerial else 'river')+'.png'))
     bpy.context.view_layer.update()
 pose(True)
 for screen in bpy.data.screens:
@@ -212,10 +212,10 @@ for aerial in ([False] if draft else [True,False]):
     pose(aerial)
     if not draft:
         name='Silverville-model.blend' if aerial else 'Silverville.blend'
-        bpy.ops.wm.save_as_mainfile(filepath=str(root/name),compress=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(root/'output/models'/name),compress=True)
     bpy.ops.render.render(write_still=True)
     if not aerial:
         sc.camera=street
-        sc.render.filepath=str(root/('tmp' if draft else '.')/'Silverville-street.png')
+        sc.render.filepath=str(root/('tmp' if draft else 'output/images')/'Silverville-street.png')
         bpy.ops.render.render(write_still=True)
 
