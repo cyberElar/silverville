@@ -1,0 +1,118 @@
+{
+  "format": "Silverville static city and geometry add-ons",
+  "testedInUnrealEditor": false,
+  "base": {
+    "meshes": 182,
+    "nodes": 11907,
+    "primitives": 2159,
+    "storedTriangles": 7474208,
+    "placedTriangles": 154207230,
+    "droppedDegenerates": 4778,
+    "bytes": 554841375,
+    "textureBytes": 122621343,
+    "materials": 478
+  },
+  "detail": {
+    "vertices": 1777690,
+    "triangles": 3064264,
+    "primitives": 119016,
+    "sites": 946,
+    "modules": 69,
+    "tierTriangles": [
+      671150,
+      1185752,
+      1207362
+    ]
+  },
+  "lodTriangles": [
+    3064264,
+    1856902,
+    671150
+  ],
+  "detailRoundTrip": {
+    "passed": true,
+    "strictPassed": false,
+    "strict": false,
+    "warning_deg": 0.1,
+    "blender": "5.3.1",
+    "sha256": "ce906a5ffadfd63eca216d88c3a03a7db11057cea329538fb01775e3f6eeeedc",
+    "axes": [
+      "East",
+      "North",
+      "Up"
+    ],
+    "units": "m",
+    "tiles": 85,
+    "sites": 946,
+    "boardIDs": 348,
+    "materials": 304,
+    "palette": 304,
+    "triangles": 3064264,
+    "vertices": 4949752,
+    "materialSlots": 1424,
+    "wrongMaterialFaces": 0,
+    "flippedFaces": 0,
+    "backFacingCorners": 0,
+    "faceOverLimit": 0,
+    "customWarnings": 25,
+    "replayMismatches": 0,
+    "corners": 9192792,
+    "bounds": [
+      [
+        -1116.1012115478516,
+        -909.0650939941406,
+        -3.8399999141693115
+      ],
+      [
+        1106.7027282714844,
+        1447.0,
+        168.38119506835938
+      ]
+    ],
+    "manifestBounds": [
+      [
+        -1116.101209,
+        -909.065096,
+        -3.84
+      ],
+      [
+        1106.702733,
+        1447.0,
+        168.38119
+      ]
+    ],
+    "maxError": {
+      "pivot_m": 1.337890626018634e-05,
+      "bounds_m": 3.396875001726585e-05,
+      "position_m": 2.083257831982455e-05,
+      "local_glb_m": 0.0,
+      "face_deg": 0.41228774773617877,
+      "polygon_deg": 0.41228849824500907,
+      "custom_deg": 0.3092717641767593,
+      "pbr": 9.536743172944284e-08
+    },
+    "limits": {
+      "pivot_m": 0.0001,
+      "bounds_m": 0.0001,
+      "position_m": 0.0001,
+      "local_glb_m": 1e-06,
+      "face_deg": 1.0,
+      "polygon_deg": 1.0,
+      "custom_deg": 1.0,
+      "pbr": 1e-06
+    }
+  },
+  "housingProxies": 306,
+  "collisionConfigured": false,
+  "cameraCount": 24,
+  "cameraSha256": "139c3d603ffb6d44050abb76a6f65e4afb52c9402bfb92142224f3f56159153d",
+  "sample": {
+    "file": "Try_M02_Ultra.glb",
+    "sha256": "a31d0c5ddf4428defcc2f68b5c324f64aa5cbabecddf7b730e0c74f224d54e5b"
+  },
+  "limitations": [
+    "The glTF scene is static. Materials and animations require engine setup.",
+    "LOD sets are independent alternatives. Match materials by name.",
+    "The stricter 0.1 degree imported split-normal check is separate from the 1 degree acceptance limit."
+  ]
+}
