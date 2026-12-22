@@ -2,6 +2,8 @@
 # Preserve those bytes, especially for offline use on Windows.
 Silverville-A2.html -text -diff
 Silverville-Capacity.html -text -diff
+Silverville-3D.html -text -diff
+output/Silverville-Riverfront.html -text -diff
 output/pdf/Silverville-*.pdf binary
 output/Silverville-*.zip binary
 output/Silverville-*.docx binary
@@ -13,3 +15,10 @@ output/models/Silverville-1200.blend binary
 output/UE5/Detail/Silverville_Detail.glb filter=lfs diff=lfs merge=lfs -text
 output/Silverville-UE5.zip filter=lfs diff=lfs merge=lfs -text
 output/models/Silverville-Ultra.blend filter=lfs diff=lfs merge=lfs -text
+output/Silverville-Ultra-Print/Silverville-Ultra-Civic.blend filter=lfs diff=lfs merge=lfs -text
+output/Silverville-Ultra-Print/Silverville-Print-Studio.html -text -diff
+output/Silverville-Ultra-Print/**/*.3mf binary
+output/Silverville-Ultra-Print/**/*.stl binary
+output/Silverville-Ultra-Print/**/*.pdf binary
+output/Silverville-Ultra-Print/**/*.zip binary
+output/Silverville-Ultra-Print/**/*.csv text eol=crlf

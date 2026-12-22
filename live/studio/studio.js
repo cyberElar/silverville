@@ -24,6 +24,7 @@ export function studio({table,setUses,details,model,scene,camera,rig,light,setSu
   const points = new Map(model.study.sites.map(b=>[b.id,b]));
   function world(b) {
     if (addresses.has(b.id)) return model.lots[homes[addresses.get(b.id)].index];
+    if(model.lots[b.source]?.waterfrontId===b.id)return model.lots[b.source];
     return points.get(b.id) || {x:(b.x-420)*1.8,y:(323-b.y)*1.8};
   }
   const name = b => b.cn || categories.get(b.key).cn;
@@ -184,8 +185,9 @@ export function studio({table,setUses,details,model,scene,camera,rig,light,setSu
       $('visit').onclick=()=>{
         const lot=world(site);
         const roadAngle=lot.a??site.a??0;
-        const offset=site.h ? (lot.d||site.d*1.8)/2+4 : 0;
-        const along=site.h?clamp((lot.w||site.w)*.6,6,13):0;
+        const gate=table.civic&&site.id==='C3';
+        const offset=gate?20.8:site.h ? (lot.d||site.d*1.8)/2+4 : 0;
+        const along=gate?0:site.h?clamp((lot.w||site.w)*.6,6,13):0;
         const x=lot.x+offset*Math.sin(roadAngle)+along*Math.cos(roadAngle);
         const y=lot.y-offset*Math.cos(roadAngle)+along*Math.sin(roadAngle);
         enter('walk');
@@ -196,7 +198,17 @@ export function studio({table,setUses,details,model,scene,camera,rig,light,setSu
     }
     const c=categories.get(active);
     $('siteInfo').innerHTML=c?`<strong>${spot(c)}${c.cn} · ${c.members.length} 处</strong><p>${c.hint}</p>
-      <div>${c.members.length<=8?c.members.map(b=>`<button data-site="${b.id}" aria-pressed="${site?.id===b.id}">${b.id}</button>`).join(''):''}</div>`:'';
+      <div>${c.members.length<=8||c.key==='B2'?c.members.map(b=>`<button data-site="${b.id}" aria-pressed="${site?.id===b.id}">${b.id}</button>`).join(''):''}</div>`:'';
+    if(c?.key==='C3'&&table.civic){
+      const button=document.createElement('button');
+      button.textContent='到原址看市政广场';button.id='visitPlaza';
+      button.onclick=()=>{
+        const {x,y,a}=table.civic.origin;
+        enter('walk');tour?.leave();
+        rig.visit(x+6.75*Math.sin(a),y-6.75*Math.cos(a),'市政广场',a);
+      };
+      $('siteInfo').lastElementChild.append(button);
+    }
     for(const b of $('directoryRows').children)b.setAttribute('aria-pressed',b.dataset.key===active);
   }
   function pick(b,center=false){

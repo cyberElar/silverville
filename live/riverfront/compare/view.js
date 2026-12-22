@@ -7,9 +7,9 @@ const names = {
   D:'独栋 Detached', R:'联排 Row', A:'公寓 Apartments',
   office:'写字楼 Office', spire:'尖顶楼 Spire', tower:'塔楼 Tower', B2:'办公楼 Offices · B2',
   homes:'住宅合计 All homes', offices:'办公合计 All offices', numbered:'其中有编号 Numbered',
-  civic:'公共设施 Civic'
+  civic:'公共设施 Civic',O:'办公高楼 Towers',skyline:'O01–O16 办公高楼 · Office towers'
 };
-const sides = ['改造前 Before','改造后 After'];
+const sides = ['上版 Before','滨河版 After'];
 const percent = s => (100*s.hit/s.count).toFixed(1)+'%';
 const points = coords => 'M'+coords.join('L');
 const patch = ring => points(ring)+'Z';
@@ -74,7 +74,8 @@ function building(b,i,side) {
   if (icons[b.icon]) sign = `<path d="${icons[b.icon]}" fill-rule="evenodd" transform="rotate(${-angle}) scale(${Math.min(w,d)*.046})"/>`;
   const fill = b.icon==='solar' ? `fill="url(#solar${side})"` : '';
   const group = key==='other' ? '' : `data-index="${i}"`;
-  return `<g ${group} class="site ${key} ${b.family ?? ''}" transform="translate(${x} ${y}) rotate(${angle})">
+  const tower = /^O\d{2}$/.test(b.id);
+  return `<g ${group} class="site ${key} ${b.family ?? ''}${tower?' skyline':''}" transform="translate(${x} ${y}) rotate(${angle})">
     <rect ${fill} x="${-w/2}" y="${-d/2}" width="${w}" height="${d}"/>${sign}</g>`;
 }
 
@@ -125,7 +126,16 @@ function caption(stats,side) {
       <strong>${percent(s)}</strong>
       <span>${s.hit} / ${s.count}</span></button>`;
   }
-  return `<h2>${sides[side].replace(' ','<small>')}</small></h2>` +
+  if(model.waterfront){
+    const s=stats.skyline;
+    return `<h2>${sides[side].replace(' ','<small>')}</small></h2>`+
+      metric('homes','滨河住宅','Homes · units','&lt;')+
+      `<button class="metric skyline" data-filter="skyline" aria-pressed="false" title="高亮 O01–O16 · Highlight office towers">
+        <b>高楼距岸中位数<small>O01–O16 · median</small></b>
+        <strong>${s.median.toFixed(1)} m</strong>
+        <span>${s.hit} / 16 &lt; ${limit} m</span></button>`;
+  }
+  return `<h2>${side?'改造后':'改造前'}<small>${side?'After':'Before'}</small></h2>` +
     metric('homes','滨水住宅','Homes · units','&lt;') +
     metric('offices','外围办公','Offices · buildings','≥');
 }
@@ -133,14 +143,16 @@ function caption(stats,side) {
 function setMode(key) {
   mode = key;
   model = data[mode];
-  for (const k of ['live','board']) $('#'+k).setAttribute('aria-pressed',k===mode);
+  for (const k of ['live','board','print']) $('#'+k).setAttribute('aria-pressed',k===mode);
+  $('#tower').hidden=!model.waterfront;
+  $('#tower').value='';
   lookup = model.maps.map(m => new Map(m.buildings.map(b => [b.id,b])));
   charts = figures.map((f,i) => {
     f.querySelector('figcaption').innerHTML = caption(model.stats[i],i);
     f.querySelector('.plate').innerHTML = chart(model.maps[i],i);
     return f.querySelector('svg');
   });
-  const groups = ['D','R','A',...(mode==='live' ? ['office','spire','tower'] : ['B2']),'civic'];
+  const groups = ['D','R','A',...(mode==='live' ? ['office','spire','tower'] : mode==='print'?['O','B2']:['B2']),'civic'];
   $('#legend').innerHTML = groups.map(k =>
     `<button data-filter="${k}" aria-pressed="false">${swatch(k)}${label(k)}</button>`).join('');
   filter = null;
@@ -157,25 +169,32 @@ function inspect(id) {
     if (!b) return;
     const r = Math.max(Math.hypot(b.w,b.d)*.53,model.view[2]/zoom/75);
     g.innerHTML = `<circle cx="${b.x}" cy="${b.y}" r="${r}"/>` +
-      (b.foot ? `<path d="M${b.x},${b.y}L${b.foot}"/><circle cx="${b.foot[0]}" cy="${b.foot[1]}" r="${model.view[2]/zoom/230}"/>` : '');
+      (b.foot ? `<path d="M${b.x},${b.y}L${b.foot}"/><circle cx="${b.foot[0]}" cy="${b.foot[1]}" r="${model.view[2]/zoom/230}"/>` : '')+
+      (b.housing?`<path d="${points(b.housing.line)}" style="stroke:#af4219;stroke-dasharray:none"/>`:'');
   });
   const b = items.find(Boolean);
   const info = $('#inspect');
   if (!b) {
+    if(model.stats[0].medianGap){
+      const gap=model.stats.map(s=>s.medianGap.toFixed(1)+' m').join(' → ');
+      info.innerHTML=`高楼到最近住宅的净距中位数 <span class="offices">${gap}</span><span>Median gap to nearest home</span>`;
+      return;
+    }
     const delta = k => {
       const diff = model.stats[1][k].median - model.stats[0][k].median;
       return (diff>=.05 ? '+' : '') + (Math.abs(diff)<.05 ? 0 : diff).toFixed(1)+' m';
     };
     info.innerHTML = `距岸中位数变化 Median Δ
       <span class="homes">住宅 Homes ${delta('homes')}</span>
-      <span class="offices">办公 Offices ${delta('offices')}</span>
+      <span class="offices">${model.waterfront?'O01–O16 '+delta('skyline'):'办公 Offices '+delta('offices')}</span>
       <span>点选建筑测距 · Select a site</span>`;
     return;
   }
   const name = b.name || names[b.key];
   const units = b.family === 'homes' ? ' · '+b.weight+' 户 / units' : '';
   const changes = b.foot ? '　'+items.map(t => t ? t.distance.toFixed(1)+' m' : '—').join(' → ') : '';
-  info.textContent = id+'　'+name+units+changes;
+  info.textContent = id+'　'+name+units+(b.foot?'　距岸':'')+changes;
+  if(b.housing)info.textContent+='　住宅净距 '+items.map(t=>t.housing.distance.toFixed(1)+' m').join(' → ');
 }
 
 function view() {
@@ -196,7 +215,7 @@ function view() {
 
 function reset() {
   const [x,y,w,h] = model.view;
-  zoom=1; cx=x+w/2; cy=y+h/2; selected=null;
+  zoom=1; cx=x+w/2; cy=y+h/2; selected=null;$('#tower').value='';
   view();
 }
 
@@ -218,6 +237,7 @@ function filterBy(k) {
   }
   for(const p of document.querySelectorAll('.contextPins'))p.style.opacity=filter?'.26':'1';
   selected = null;
+  $('#tower').value='';
   inspect();
 }
 
@@ -234,19 +254,39 @@ function report() {
       <td>${compare(k,t=>t.median.toFixed(1))}</td><td>${compare(k,t=>t.mean.toFixed(1))}</td>
       <td>${compare(k,share)}</td><td>${delta}</td></tr>`;
   };
-  $('#detail-title').textContent = (live?'精细城区 Live':'实物沙盘 Model 1∶1200')+'　改造前 → 改造后 / Before → After';
-  $('#rule').innerHTML = `住宅按户统计距岸 &lt; ${limit} m 的占比，办公按栋统计距岸 ≥ ${limit} m 的占比。<br>
+  $('#detail-title').textContent = (live?'精细城区 Live':mode==='print'?'打印版 1∶2000':'首期存档 1∶1200')+'　改造前 → 改造后 / Before → After';
+  $('#rule').innerHTML = model.waterfront?`住宅按户、办公按栋统计距岸 &lt; ${limit} m 的占比。16 栋办公高楼不含 B2 园区。<br>
+    Shares within ${limit} m count homes by unit and offices by building. O01–O16 exclude the B2 office park.`:`住宅按户统计距岸 &lt; ${limit} m 的占比，办公按栋统计距岸 ≥ ${limit} m 的占比。<br>
     Shares count homes within ${limit} m by unit and offices at least ${limit} m away by building.`;
   const keys = ['homes','D','R','A','offices',...(live ? ['office','spire','tower','numbered'] : ['B2'])];
+  if(model.waterfront)keys.push('skyline');
   $('table').innerHTML = `<thead><tr><th>用途 Use</th><th>中位数 Median · m</th><th>均值 Mean · m</th>
     <th>占比 Share</th><th>变化 Δ pp</th></tr></thead><tbody>${keys.map(row).join('')}</tbody>`;
   const weights = [...new Set(model.maps.flatMap(m => m.buildings.filter(t=>t.key==='A').map(t=>t.weight)))].join(' / ');
   $('#notes').innerHTML = `公寓每栋 ${weights} 户。取建筑中心到两侧外岸的最短直线距离，排除岛岸和河道端线。变化单位为百分点。<br>
     ${weights} units per apartment building. Straight-line distance to the nearest mainland bank excludes island shores and end caps. Δ in percentage points.<br>` +
-    (live ? '有编号办公是三类办公的子集，不重复计入。 Numbered offices are a subset of the three types.'
-      : '实物版包括站西 B2 和八栋外围写字楼。 Model offices include B2 and eight outer offices. 1 mm = 1.2 m.');
+    (mode==='print'?'17 处办公含 B2 园区和 16 栋高楼。600 户原位保留。 The 17 office sites include B2 and 16 towers. All 600 homes stay in place.':
+     live ? '精细城区的办公合计还包括 12 栋背景楼。17 处编号办公包含 16 栋 O 系高楼。 Live includes 12 background offices and 17 named sites.'
+      : '首期 1∶1200 存档包括站西 B2 和八栋外围写字楼。 Archive only. B2 and eight outer offices. 1 mm = 1.2 m.');
 }
 
+$('#print').hidden=!data.print;
+$('#print').onclick = () => setMode('print');
+$('#tower').innerHTML='<option value="">选高楼 · Find</option>'+Array.from({length:16},(_,i)=>{
+  const id='O'+String(i+1).padStart(2,'0');
+  return '<option>'+id+'</option>';
+}).join('');
+$('#tower').onchange=()=>{
+  const key=$('#tower').value;
+  if(!key){reset();return}
+  if(filter)filterBy(filter);
+  const [a,b]=lookup.map(dict=>dict.get(key));
+  const [,,w,h]=model.view;
+  selected=key;$('#tower').value=key;
+  cx=(a.x+b.x)/2;cy=(a.y+b.y)/2;
+  zoom=Math.min(3.1,w/(Math.abs(a.x-b.x)+220),h/(Math.abs(a.y-b.y)+200));
+  view();
+};
 $('#live').onclick = () => setMode('live');
 $('#board').onclick = () => setMode('board');
 $('#band').onclick = e => {
@@ -290,6 +330,7 @@ figures.forEach((f,i)=>{
   plate.onpointerup = () => {
     if (drag && !drag.moved) {
       selected = drag.id===selected ? null : drag.id;
+      $('#tower').value=/^O\d{2}$/.test(selected)?selected:'';
       inspect(selected);
     }
     drag=null;
@@ -303,4 +344,4 @@ figures.forEach((f,i)=>{
     resize(e.deltaY<0 ? 1.2 : 1/1.2,p);
   },{passive:false});
 });
-setMode('live');
+setMode(data.print?'print':'live');

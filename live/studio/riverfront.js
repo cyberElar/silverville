@@ -7,10 +7,15 @@ export function riverfront({model,rig,light,refresh,story,openWalk,canOpen}){
   const a=model.lots[model.study.homes.find(h=>h.id==='A03').index];
   const balcony=[a.x+10.45*Math.sin(a.a),a.y-10.45*Math.cos(a.a),20.55];
   const e=model.riverfront.nuclear;
+  const landmark=model.lots.find(l=>l.waterfrontId==='O01');
+  const officeShot=landmark?
+    ['滨河办公',[landmark.x-Math.sign(landmark.x)*242,landmark.y-238,190],
+      [landmark.x,landmark.y,56],27]:
+    ['外围办公',[-210,-115,145],[-480,81,55],27];
   const shots=[
     ['两岸住宅',[-115,-308,232],[-12,28,3],23],
     ['A03 望河',balcony,[-24,-18,3],24],
-    ['外围办公',[-210,-115,145],[-480,81,55],27],
+    officeShot,
     ['上游农田',[-573,290,152],[-661,427,0],26],
     ['北双层桥',[32,8,18],[59,111,15],22],
     ['南双层桥',[-106,-419,19],[-79,-317,5],24],

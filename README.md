@@ -1,5 +1,11 @@
 # Silverville 银溪平原
 
+**滨河街区 R2**　[看新旧位置](output/Silverville-Riverfront.html)或在 [3D 漫游](Silverville-3D.html)按 `V`。16 栋写字楼移到滨河住宅后方，600 户保留原位。按打印底面外缘测量，高楼到最近住宅的净距中位数从 265.8 m 降到 48.6 m。模型件和商家包沿用上版，地面图请认准第一张左上角的“滨河街区 R2”。[下载纸张店用的三页 A2](output/Silverville-Ultra-Print/Silverville-Paper-2000.zip) · [查位置和角度](output/Silverville-Ultra-Print/Maps/Office-Moves.csv) · [新版精修 Blender](output/Silverville-Ultra-Print/Silverville-Ultra-Civic.blend) · [日景](output/Silverville-Ultra-Print/Preview/15-RiverDay.jpg)
+
+**本轮 1∶2000 彩色打印**　按 Ultra 街区制作，C3 已迁到医院以东，旧址改成市政广场。打开 [装配预览](output/Silverville-Ultra-Print/Silverville-Print-Studio.html) 查单件或分解桥梁。[给拓竹商家的 11 盘工程](output/Silverville-Ultra-Print/Silverville-Bambu-2000.zip)含 356 件正式件和 28 件备用，报价时只发这一套。纸张店另用 [沿岸裁切的三页 A2](output/Silverville-Ultra-Print/Maps/Banks_A2_x3.pdf)，单面彩印 100%，先量 50 mm 标尺。有效图幅 760 × 570 mm。
+
+[装配指南](output/Silverville-Ultra-Print/Assembly-Guide.pdf) · [分盘认件](output/Silverville-Ultra-Print/Sorting.pdf) · [路口复核](output/Silverville-Ultra-Print/Maps/Junctions.pdf) · [两岸分工](output/Silverville-Ultra-Print/Teams/) · [打印版的来源和重建](live/board/ultraprint/README.md)。下方 1∶1200 手工方案采用另一套位置和桥长，零件与图纸请分套使用。
+
 **漫游与沙盘合并演示**　打开 [Silverville-3D.html](Silverville-3D.html)，按 `V` 看[新旧布局对照](output/Silverville-Riverfront.html)，选桥梁、立交或铁路机位后按 `J` 看图解，按 `K` 看建筑特写，`U` 对比精修前后，`C` 切换轮廓。另有 [24 组高清对照](output/Silverville-Details.html)及 [UE5 试导包](output/Silverville-UE5.zip)。
 
 **学校可以打印时**　打开[双层桥三维装配](output/Silverville-Bridges.html)，可旋转整桥、分解、平放和看两岸引道。[桥梁打印包](output/Silverville-Bridges-3D.zip)含独立单色、三色 3MF 和原始 STL。先试 23 mm 小样，两座正式桥共四件。四条引道可以用纸做。仅北桥可加装[高低双拱](output/pdf/Silverville-T2-Arches.pdf)，用透明片描或选印 [06 盘](output/bridges/06_T2_Arches.3mf)。

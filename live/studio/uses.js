@@ -1,8 +1,13 @@
 import {BufferAttribute,BufferGeometry} from 'three';
+import {prepareCivicGeometry,addSiteGeometry} from './civic.js';
+import {relocateFacades} from './waterfront.js';
 
-// Build a separate, position-only copy of registered shell faces. Nothing in
-// this module writes to the city's material, colour, UV or lighting buffers.
+// Build a separate, position-only copy of registered shell faces.
+// The optional C3 revision preserves material, colour, UV and lighting data.
 export function assignBuildingUses(objects,model,table,batches) {
+  // Apply the optional 1:2000 placement before sampling the outline mask.
+  if(table.civic)prepareCivicGeometry(objects,batches,table.civic);
+  const finish=model.waterfront?relocateFacades(objects,batches,model.waterfront):null;
   const lots=new Map(),sites=new Map(),faces=new Map(),ranges=new Map();
   const palette=new Map(table.categories.map(c=>[c.key,parseInt(c.color.slice(1),16)]));
   for(const b of table.blocks){
@@ -58,5 +63,10 @@ export function assignBuildingUses(objects,model,table,batches) {
   const geometry=new BufferGeometry();
   geometry.setAttribute('position',new BufferAttribute(positions,3));
   geometry.setAttribute('swatch',new BufferAttribute(colors,3,true));
+  if(finish){
+    finish();
+    if(model.waterfront.objects?.length)
+      addSiteGeometry(objects,model.waterfront.objects,'Waterfront • parcel paving');
+  }
   return {geometry,ranges,count};
 }

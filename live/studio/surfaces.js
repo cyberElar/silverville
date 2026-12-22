@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {relocateEntranceLights} from './waterfront.js';
 import {unpack} from '../webmotion.js';
 import {horizontalMirror} from '../water.js';
 import {readProps} from './items.js';
@@ -69,6 +70,8 @@ export async function loadSurfaces(){
   if(!document.getElementById('surfaceData'))return null;
   const data=JSON.parse(new TextDecoder().decode(await unpack('surfaceData')));
   const {names,params,tiles,lights,hedges}=data;
+  const moved=document.getElementById('officeLights');
+  if(moved)relocateEntranceLights(lights,JSON.parse(moved.textContent));
   const [[pigment,detail],rooms,press,items,terrain]=await Promise.all([
     textureArrays(Object.values(tiles)),page('roomData','jpeg'),page('pressData','png'),
     unpack('itemData'),unpack('wetlandData')]);

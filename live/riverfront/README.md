@@ -1,5 +1,7 @@
 # 银溪滨水住区、南北分区和双层桥
 
+**当前演示为滨河街区 R2**。打开[对照页](../../output/Silverville-Riverfront.html)默认显示 1∶2000 打印版。编号写字楼 O01–O16 与河岸的中心距离中位数由 408.4 m 调整到 192.7 m。住宅在第一排，办公楼沿后侧街道和车站布置，急救、学校、工业和能源位置不变。详见[共用布局与验收](../board/ultraprint/README.md)。下文的办公外移和 400 m 是早期 Live 基线与首期手作版的历史记录。
+
 ## 上课怎么讲
 
 打开[合并页](../../Silverville-3D.html)按 `V`。在同一比例下对照调整前后的布局，点建筑查看距岸距离。切到「实物沙盘」看两块板的摆法。[独立对照页](../../output/Silverville-Riverfront.html)也可离线打开。 / Press `V` in the combined demo to compare layouts. Select a building to check its distance to the bank. The standalone comparison also works offline.

@@ -4,7 +4,7 @@ const messages = {
   '两桥上下各 4 车道，四端接地。两条公交线各有 5 对站点。按地块中心沿模型路网到最近公交站计算，600 户在 400 m 内，500 m 内为 600 户。':'Both bridges have four lanes per deck and connect to streets at both ends. All 600 homes have a modelled walking route of up to 400 m to a stop on the two bus lines.',
   '规划对照':'Compare plans','布局对照 (V)':'Compare plans (V)','规划对照与实景机位':'Compare plans and live views',
   '返回三维城市':'Back to the city','实景机位':'Live views','住宅与办公调整前后':'Homes and offices before and after',
-  '两岸住宅':'Riverfront homes','A03 望河':'View from A03','外围办公':'Outer offices','上游农田':'Upstream farms',
+  '两岸住宅':'Riverfront homes','A03 望河':'View from A03','滨河办公':'Waterfront offices','上游农田':'Upstream farms',
   '图解':'Explain','桥梁与隔音图解':'Bridge and rail diagrams',
   '北桥立交':'North ramps','南桥立交':'South ramps','铁路隔音':'Rail barriers',
   '北双层桥':'North bridge','南双层桥':'South bridge','下游核电':'Nuclear site',
@@ -116,7 +116,14 @@ const messages = {
   '河岸与公园':'Parks and banks','水流 ↓　风向 ↑':'River ↓   Wind ↑',
   '200 栋独栋':'200 houses','100 户联排':'100 townhomes','6 栋公寓':'6 apartment blocks',
   '独栋每户可住 2–8 人，联排每户 1–4 人。每栋公寓 10 层，每层 5 套。白灰色楼块表示周围街区。':'Detached homes house 2–8 people and townhomes 1–4. Apartments have ten floors of five units. Gray blocks give context.',
-  '法院、市政厅和监狱共用市政广场。小学和初中分设两栋校舍，高中与运动场相邻。':'The court, city hall and jail share a plaza. Elementary and middle schools are separate. The high school adjoins the field.',
+  '法院和市政厅面向广场。短期羁押所在医院以东，由支路 33 接入。小学和初中分设两栋校舍，高中与运动场相邻。':'The courthouse and city hall face the plaza. Lane 33 serves the jail east of the hospital. Elementary and middle schools are separate. The high school adjoins the field.',
+  '1∶2000 定位参考':'1:2000 locations',
+  '到原址看市政广场':'Visit the former site',
+  '打印底图 · 1∶2000':'Ground prints · 1:2000','主体尺寸 · 1∶2000':'Building sizes · 1:2000',
+  '打印版与参考模型使用相同位置。纸样已换算为 760 × 570 mm，请用 100% 实际大小单面彩印，先量 50 mm 标尺。':'Sites match the reference model. Print the 760 × 570 mm artwork in colour at actual size, single-sided. Measure the 50 mm bar first.',
+  '两岸分别制作时选三张 A2。第一张西岸，第二张东岸，第三张河面与岛。整板图供大幅面打印，两种方案任选一套。':'Choose three A2 sheets for separate banks. The first is west, the second east and the third water and island. Alternatively use the full-size plotter sheet.',
+  '沿岸裁切':'Riverbank cutouts','整板底图':'Full sheet','3 页 A2':'3 A2 sheets',
+  '主体尺寸按打印件换算。坐标从 760 × 570 mm 图幅左上角量起。装配件另见 Parts.csv。':'Sizes match the print files. Measure from the upper left of the 760 × 570 mm artwork. See Parts.csv for other components.',
   '风电、光伏、微型核电和天然气接入 G1 变电站。南端下游的 E3 沿东岸接线，西岸线路经北拱桥过河。E3 仅为概念选址，需与供水部门和下游社区协调。供电量尚未测算。':'Four sources connect to G1. E3 is a proposed downstream nuclear site on the east bank. Its location requires consultation with water providers and downstream communities. Output has not been established.',
   '银溪向南流经开阔平原。两岸保留草甸、湿地和林带，河心岛设步道，东岸有足球场和篮球半场。':'Silver Creek flows south across an open plain. Meadows, wetlands and trees line both banks. Walk on the island or visit the east bank sports park.',
   '点选图号可在三维城市中定位。A1–C3 对应制作手册第 7–15 页。':'Select an ID to visit. A1–C3 refer to the original Field Kit, pages 7–15.',
@@ -128,24 +135,24 @@ const messages = {
 };
 
 const hints={
-  A:'Ten floors of five units per block. Score each floor on yellow foam.',
-  D:'Slice 4 × 5 mm foam every 5 mm. One household of 2–8 per house.',
-  R:'Cut each row as one strip. Mark a home every 3 mm, for 1–4 people.',
-  S:'Two schools share the west campus. The high school faces the east fields. Use blue for all three.',
-  C3:'Place the red block south of city hall.', C4:'Mark a white cross and leave a road entrance.',
-  C1:'The tallest civic block has a clock tower.', C2:'Place north of city hall facing the plaza.',
-  B2:'Group cuts by height. Use the B2 and O labels on the plan to place the office buildings.',
-  B1:'Use a large block for the market and small pieces for shops.',
+  A:'Six apartment blocks, A01–A06. Each block has ten floors with five homes per floor.',
+  D:'Each house is 3.6 × 4.5 × 4.5 mm. Face the entry toward the orange line.',
+  R:'Place 25 row-house strips for 100 homes. An orange dot identifies the start of each strip.',
+  S:'The west bank has the elementary and middle schools. The high school is on the east bank. The middle school has a dark blue solar roof.',
+  C3:'The jail is east of the hospital, off Lane 33. Its old site extends the civic plaza.', C4:'A red cross and a helipad mark the roof. The jail is to the east.',
+  C1:'Look for the clock tower. The new public plaza is just south of city hall.', C2:'Place north of city hall facing the plaza.',
+  B2:'B2 is the office park. The 16 office buildings O01 to O16 stand behind the riverfront homes.',
+  B1:'B1 is the community market. The M pieces are street-front shops.',
   H:'Follow the printed outlines near the station and main roads.',
   B3:'Mark the factory and fuel systems separately in the northeast.',
-  E1:'Mount a paper rotor on a 25 mm stem.',E2:'Draw a white grid on a dark blue panel.',
+  E1:'Three turbines share a single base. Hold them by the base.',E2:'Nine tilted dark blue solar arrays share a light grey base.',
   farm:'F1 and F2 are demonstration plots on the upstream plain. Use the printed base.',E3:'Represent E3 as a separate block downstream. Water use and siting need review with neighbouring cities.',E4:'Label the combined heat and power unit separately.',
   G1:'The four feeders meet here and follow the street across the bridge.',
-  T1:'Align the station with the railway.',park:'Use two bank strips and three park shapes.',
-  field:'Mark soccer and basketball courts on one green sheet.',river:'The river flows south around the island.',
-  bridge:'The north and south bridges each have two decks, four lanes per deck. The island crossing is for walking and cycling.',
-  trail:'Follow the banks with walking and cycling paths.',bus:'Two lines with five stop pairs each.',
-  rail:'The railway crosses the river and serves Silver Creek Station.',grid:'The orange line is a conceptual feeder. Capacity has not been calculated.'
+  T1:'The station runs east–west. Rest T6C and T6D on the open shelves at either end.',park:'One bandstand and two kiosks occupy the island. Keep both green banks open.',
+  field:'The soccer pitch and basketball half court are on the ground artwork.',river:'The river flows south around the island.',
+  bridge:'T2 and T5 each have four separate supports between two four-lane decks. Two T3 footbridges reach the island.',
+  trail:'The riverside walk connects to the island footbridges.',bus:'Two lines have five pairs of shelters each. Place the blue solar roof on top and face the seat toward the road.',
+  rail:'T6 has nine viaduct sections on 30 separate piers. Keep the span over piers 16 and 17 removable.',grid:'The orange line is a conceptual feeder. Capacity has not been calculated.'
 };
 
 export function language(data,redraw,spots=[]) {
@@ -158,6 +165,7 @@ export function language(data,redraw,spots=[]) {
   let english=false;
   try { english=localStorage.getItem('silverville.language')==='en' } catch {}
   function translate(source){
+    if(data.civic)source=source.replace('法院、市政厅和监狱共用市政广场。','法院和市政厅面向广场。短期羁押所在医院以东，由支路 33 接入。');
     if(!english)return source;
     const label=source.trim();
     if(dict.has(label))return source.replace(label,dict.get(label));
@@ -170,7 +178,7 @@ export function language(data,redraw,spots=[]) {
       .replace('查看全部','Show all ').replace('左板','West').replace('右板','East')
       .replace('每户 ','Unit ').replace('整段 ','Strip ').replace('长 ','Length ')
       .replace(/(\d+) 户超出/,(_,n)=>n==='1'?'1 home outside':n+' homes outside')
-      .replace(/(\d+) 户/,'$1 homes').replace(/(\d+) 处/,'$1 sites')
+      .replace(/(\d+) 户/,'$1 homes').replace(/(\d+) 处/,(_,n)=>n+' '+(n==='1'?'site':'sites'))
       .replace(/(\d+) 时/,'$1:00').replace('到站约','Stop ≈').replace('分钟','min')
       .split(/(　| · )/).map(s=>dict.get(s)||s).join('')
       .replace(/[一-龥]+/g,s=>dict.get(s)||s);

@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {relocateDetailBatches} from './civic.js';
+import {relocateOfficeDetails} from './waterfront.js';
 
 // The buffer is shared by all delivery formats. Positions here have already
 // been rotated to Y-up and placed at the true world origin by detail/web.py.
@@ -52,6 +54,8 @@ export function readDetails(buffer) {
   if(4+length+offset!==buffer.byteLength||vertices!==doc.stats.vertices||
       counts.some((n,i)=>n!==doc.stats.tierTriangles[i])||counts.reduce((a,b)=>a+b)!==doc.stats.triangles)
     throw Error('Incomplete detail geometry');
+  if(doc.civic)relocateDetailBatches(batches,doc.civic);
+  if(doc.waterfront)relocateOfficeDetails(batches,doc.waterfront);
   return {batches,stats:doc.stats,hash:doc.sha};
 }
 

@@ -1,0 +1,664 @@
+{
+  "sourceSHA256": "43edb77306927ac7798dda3545fd628e87e1bc2b7a773eb0904f7a919e82b59f",
+  "scale": 2000,
+  "width": 760,
+  "height": 570,
+  "seam": 380,
+  "addresses": 348,
+  "parts": 273,
+  "homes": 600,
+  "civic": {
+    "id": "C3",
+    "new": {
+      "x": 556,
+      "y": 340,
+      "a": -1.66822
+    },
+    "former": {
+      "x": 467.735,
+      "y": 283.81,
+      "a": 4.5288
+    },
+    "world": {
+      "x": 352,
+      "y": -63.2,
+      "a": -1.66822
+    },
+    "site": {
+      "w": 22,
+      "d": 20,
+      "link": [
+        [
+          535.5,
+          338
+        ],
+        [
+          546.05,
+          339.03
+        ]
+      ]
+    },
+    "nearestNumberedHousingMetres": [
+      11.656,
+      139.634
+    ]
+  },
+  "minDistanceMm": {
+    "adjacent": [
+      1.006323477141714,
+      "L25",
+      "L01"
+    ],
+    "ramps": [
+      1.0010989608712,
+      "T5W",
+      "L21"
+    ],
+    "streets": [
+      2.1507960765013774,
+      "T1"
+    ],
+    "river": [
+      16.44867157965478,
+      "M04"
+    ],
+    "seam": [
+      3.397095667305962,
+      "L08"
+    ]
+  },
+  "trays": 23,
+  "sampleIDs": [
+    "D001",
+    "D002",
+    "L08",
+    "A01",
+    "M02",
+    "E1",
+    "E2",
+    "C4",
+    "T6P01",
+    "T6H",
+    "U04",
+    "U09",
+    "P1-A",
+    "P1-B",
+    "Q1"
+  ],
+  "stl": 356,
+  "single3mf": 356,
+  "totalPieces": 356,
+  "rail": {
+    "lengthMm": 778.7562,
+    "trackTopMm": 8.84,
+    "supports": 30,
+    "spans": 9,
+    "bearingHeightMm": 7.2,
+    "pierClearanceMm": [
+      0.6957460088565692,
+      "T6P28"
+    ],
+    "order": [
+      "T6A",
+      "T6B",
+      "T6C",
+      "T6D",
+      "T6",
+      "T6F",
+      "T6G",
+      "T6H",
+      "T6J"
+    ]
+  },
+  "shelterOffsetsMm": {
+    "U04": 8.599,
+    "U09": 2.5313,
+    "U14": 1.6,
+    "U15": 0.9,
+    "U19": 1.6,
+    "U20": 0.9
+  },
+  "pieces": {
+    "A_Buildings": 73,
+    "B_Houses": 200,
+    "C_Bridges": 20,
+    "D_Railway": 39,
+    "E_Riverside": 4,
+    "F_Shelters": 20
+  },
+  "solidCM3": {
+    "A_Buildings": 96.2835,
+    "B_Houses": 10.5546,
+    "C_Bridges": 12.6626,
+    "D_Railway": 8.5166,
+    "E_Riverside": 0.2419,
+    "F_Shelters": 0.1166
+  },
+  "bambu": {
+    "recommended": {
+      "version": "02.09.02.65",
+      "projects": 11,
+      "objects": 384,
+      "backup": 28,
+      "grams": 184.444,
+      "modelGrams": 118.954,
+      "minutes": 1804.8,
+      "changes": 139,
+      "byNozzle": {
+        "0.2": [
+          1,
+          2,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "0.4": [
+          3,
+          4,
+          5,
+          8
+        ]
+      },
+      "checkedToolpaths": 384
+    },
+    "only04": {
+      "version": "02.09.02.65",
+      "projects": 11,
+      "objects": 384,
+      "backup": 28,
+      "grams": 190.312,
+      "modelGrams": 121.696,
+      "minutes": 1360.0,
+      "changes": 139,
+      "byNozzle": {
+        "0.2": [],
+        "0.4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "checkedToolpaths": 384
+    }
+  },
+  "ultraCivic": {
+    "newXY": [
+      352.0,
+      -63.2
+    ],
+    "movedCityTriangles": 228,
+    "entryElevationM": 0.41859999999999997,
+    "groundTriangles": 25720,
+    "reopened": true,
+    "images": 166,
+    "assetsChecked": 24599,
+    "sha256": "6330b42f2c1c006002760a04f152ea2153d6a3f5cdcf57e0b16914043b8570c8",
+    "intermediateSHA256": "c007484cbdcab7eaede1bf18e4e2b87bb36df4fd808179500074699a2d90dce7"
+  },
+  "identicalPrintFiles": 740,
+  "crossSeam": [
+    "T2W",
+    "T3E",
+    "T5E",
+    "T6"
+  ],
+  "maxSourceCenterErrorMm": 4.714045698438093e-07,
+  "validatedPlateItems": 356,
+  "validatedStl": 356,
+  "verifiedBridgeParts": 20,
+  "collisionTest": {
+    "pairs": 63190,
+    "detailed": 108,
+    "maximumCommonVolumeMm3": 3.02e-06
+  },
+  "railCoverage": {
+    "pierCapsChecked": 30,
+    "trackTipsChecked": 72,
+    "stationCrossSections": 3,
+    "screenPaths": 8,
+    "nominalJointGapMm": 1.0
+  },
+  "cropMeanError": 0.0116,
+  "vectorTickSpacingMm": 50,
+  "rasterTickEstimateMm": [
+    50.0,
+    50.0
+  ],
+  "junctions": {
+    "exact": 88,
+    "snapped": 38,
+    "waterSkipped": 0,
+    "landings": 4,
+    "lower": 4,
+    "shared": 8,
+    "paths": 53,
+    "nodes": 116,
+    "events": 130,
+    "links": 184,
+    "arms": 405,
+    "crossings": 343,
+    "cross": 49,
+    "complex": 9,
+    "tee": 54,
+    "ramp": 4,
+    "signal": 70,
+    "through": 193,
+    "stop": 107,
+    "yield": 35,
+    "priorityByJunction": {
+      "signal": 19,
+      "stop": 77,
+      "yield": 20
+    },
+    "connected": 116,
+    "unmarkedNearRail": [],
+    "barOnly": [
+      "J063"
+    ]
+  },
+  "maps": {
+    "fullSizeMm": [
+      760,
+      570
+    ],
+    "a2BankPages": 3,
+    "bankVectorRulersMm": [
+      50,
+      50,
+      50
+    ],
+    "meanChannelError": {
+      "west": 1.3003,
+      "east": 0.5162,
+      "island": 2.5707,
+      "water": 0.0002
+    },
+    "readablePartIDs": 273,
+    "contactGroups": [
+      "T2_L",
+      "T2W",
+      "T2E",
+      "T5_L",
+      "T5W",
+      "T5E",
+      "T3W",
+      "T3E",
+      "T6P01",
+      "T6P02",
+      "T6P03",
+      "T6P04",
+      "T6P05",
+      "T6P06",
+      "T6P07",
+      "T6P08",
+      "T6P09",
+      "T6P10",
+      "T6P11",
+      "T6P12",
+      "T6P13",
+      "T6P14",
+      "T6P15",
+      "T6W",
+      "T6E",
+      "T6P18",
+      "T6P19",
+      "T6P20",
+      "T6P21",
+      "T6P22",
+      "T6P23",
+      "T6P24",
+      "T6P25",
+      "T6P26",
+      "T6P27",
+      "T6P28",
+      "T6P29",
+      "T6P30",
+      "U01",
+      "U02",
+      "U03",
+      "U04",
+      "U05",
+      "U06",
+      "U07",
+      "U08",
+      "U09",
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U15",
+      "U16",
+      "U17",
+      "U18",
+      "U19",
+      "U20",
+      "P1-A",
+      "P1-B",
+      "P1-C",
+      "Q1"
+    ],
+    "wetContactMm2": 0,
+    "westCount": 178,
+    "eastCount": 95
+  },
+  "assembly": {
+    "objects": 356,
+    "homes": 600,
+    "cameras": 11,
+    "packedTextures": 1,
+    "mmPerUnit": 1,
+    "namedMaterials": true,
+    "placementChecked": true
+  },
+  "guide": {
+    "railSortingWidthsMm": [
+      95.563,
+      82.053,
+      106.285,
+      58.917,
+      72.6,
+      95.917,
+      93.204,
+      39.798,
+      79.021
+    ],
+    "rulerMm": 50
+  },
+  "glueFitExample": {
+    "designChecks": 13,
+    "narrowestMm": 0.9201,
+    "allowancePerPartMm": 0.3,
+    "remainingGapMm": 0.3201,
+    "pierContactCount": 37,
+    "erodedRailBearingMinMm2": 9.659
+  },
+  "shippedGeometry": [
+    {
+      "plateCount": 11,
+      "standard": 356,
+      "spare": 28,
+      "parts": 384,
+      "materialVolumes": 682,
+      "triangles": 166338,
+      "maxVertexDifferenceMm": 5.5e-06
+    },
+    {
+      "plateCount": 11,
+      "standard": 356,
+      "spare": 28,
+      "parts": 384,
+      "materialVolumes": 682,
+      "triangles": 166338,
+      "maxVertexDifferenceMm": 5.5e-06
+    }
+  ],
+  "waterfront": {
+    "edition": "R2",
+    "totalLots": 926,
+    "relocatedOffices": 16,
+    "backgroundSwaps": 11,
+    "treesMoved": 46,
+    "streetsRetained": true,
+    "apartmentsClearToMainBank": 6,
+    "homeAddressesFixed": 306,
+    "byShoreMetres": {
+      "before": {
+        "min": 406.11,
+        "median": 408.4,
+        "max": 519.78
+      },
+      "after": {
+        "min": 159.01,
+        "median": 192.72,
+        "max": 229.07
+      }
+    },
+    "under200m": [
+      0,
+      12
+    ],
+    "footprintGapToNearestHomeM": {
+      "before": {
+        "min": 234.92,
+        "median": 265.78,
+        "max": 372.07
+      },
+      "after": {
+        "min": 34.8,
+        "median": 48.6,
+        "max": 77.37
+      }
+    },
+    "detailedLotGapToHomeM": {
+      "min": 28.9,
+      "median": 41.61,
+      "max": 68.74
+    },
+    "detailLotClearanceM": 2.0222044585449646,
+    "porches": 16,
+    "minDoorPathWidthM": 3.48,
+    "projectedAddressIntersections": {
+      "before": {
+        "10": [],
+        "12": [],
+        "15": []
+      },
+      "after": {
+        "10": [
+          "D037",
+          "D085",
+          "D086",
+          "D087",
+          "D089",
+          "D121",
+          "D141",
+          "D147",
+          "D151",
+          "D152",
+          "D153",
+          "D172",
+          "D199"
+        ],
+        "12": [],
+        "15": [
+          "D015",
+          "D072",
+          "D075",
+          "D076",
+          "D077",
+          "D078",
+          "D079",
+          "D081",
+          "D101",
+          "D102",
+          "D103",
+          "D105",
+          "D106",
+          "D126",
+          "D127",
+          "D129",
+          "D130",
+          "D132",
+          "D138",
+          "D140",
+          "D143",
+          "D145",
+          "D146",
+          "D148",
+          "D159",
+          "D160",
+          "D161",
+          "D162",
+          "D163",
+          "D164",
+          "D166",
+          "D167",
+          "D168",
+          "D169",
+          "D200",
+          "R009",
+          "R010",
+          "R011",
+          "R012",
+          "R013",
+          "R016",
+          "R017",
+          "R018"
+        ]
+      }
+    },
+    "office": {
+      "O01": {
+        "shoreM": 198.8,
+        "oldShoreM": 417.7,
+        "housingGapM": 74.1,
+        "nearest": "D079",
+        "oldHousingGapM": 281.8,
+        "priorNearest": "D200"
+      },
+      "O02": {
+        "shoreM": 197.4,
+        "oldShoreM": 407.3,
+        "housingGapM": 35.5,
+        "nearest": "D141",
+        "oldHousingGapM": 234.9,
+        "priorNearest": "D141"
+      },
+      "O03": {
+        "shoreM": 229.1,
+        "oldShoreM": 406.8,
+        "housingGapM": 61.3,
+        "nearest": "D141",
+        "oldHousingGapM": 250.3,
+        "priorNearest": "D141"
+      },
+      "O04": {
+        "shoreM": 197.8,
+        "oldShoreM": 407.7,
+        "housingGapM": 51.2,
+        "nearest": "D164",
+        "oldHousingGapM": 271.8,
+        "priorNearest": "D195"
+      },
+      "O05": {
+        "shoreM": 185.3,
+        "oldShoreM": 408.7,
+        "housingGapM": 50.5,
+        "nearest": "D167",
+        "oldHousingGapM": 273.8,
+        "priorNearest": "D174"
+      },
+      "O06": {
+        "shoreM": 210.5,
+        "oldShoreM": 407.6,
+        "housingGapM": 58.5,
+        "nearest": "D147",
+        "oldHousingGapM": 238.6,
+        "priorNearest": "D031"
+      },
+      "O07": {
+        "shoreM": 170.7,
+        "oldShoreM": 428.8,
+        "housingGapM": 38.8,
+        "nearest": "D195",
+        "oldHousingGapM": 298.7,
+        "priorNearest": "D195"
+      },
+      "O08": {
+        "shoreM": 196.3,
+        "oldShoreM": 407.2,
+        "housingGapM": 53.2,
+        "nearest": "D153",
+        "oldHousingGapM": 247.0,
+        "priorNearest": "D030"
+      },
+      "O09": {
+        "shoreM": 176.9,
+        "oldShoreM": 408.1,
+        "housingGapM": 48.0,
+        "nearest": "D161",
+        "oldHousingGapM": 263.9,
+        "priorNearest": "D103"
+      },
+      "O10": {
+        "shoreM": 215.8,
+        "oldShoreM": 406.1,
+        "housingGapM": 34.8,
+        "nearest": "D103",
+        "oldHousingGapM": 263.3,
+        "priorNearest": "D196"
+      },
+      "O11": {
+        "shoreM": 187.3,
+        "oldShoreM": 443.9,
+        "housingGapM": 37.4,
+        "nearest": "D187",
+        "oldHousingGapM": 272.4,
+        "priorNearest": "D141"
+      },
+      "O12": {
+        "shoreM": 178.0,
+        "oldShoreM": 433.7,
+        "housingGapM": 39.3,
+        "nearest": "D002",
+        "oldHousingGapM": 295.6,
+        "priorNearest": "D195"
+      },
+      "O13": {
+        "shoreM": 189.1,
+        "oldShoreM": 409.2,
+        "housingGapM": 49.2,
+        "nearest": "D200",
+        "oldHousingGapM": 267.7,
+        "priorNearest": "D195"
+      },
+      "O14": {
+        "shoreM": 209.2,
+        "oldShoreM": 407.8,
+        "housingGapM": 77.4,
+        "nearest": "D200",
+        "oldHousingGapM": 259.0,
+        "priorNearest": "D095"
+      },
+      "O15": {
+        "shoreM": 181.2,
+        "oldShoreM": 413.1,
+        "housingGapM": 35.0,
+        "nearest": "D199",
+        "oldHousingGapM": 236.0,
+        "priorNearest": "D141"
+      },
+      "O16": {
+        "shoreM": 159.0,
+        "oldShoreM": 519.8,
+        "housingGapM": 35.0,
+        "nearest": "D079",
+        "oldHousingGapM": 372.1,
+        "priorNearest": "D103"
+      }
+    }
+  },
+  "waterfrontBlender": {
+    "sha256": "6330b42f2c1c006002760a04f152ea2153d6a3f5cdcf57e0b16914043b8570c8",
+    "groundSHA256": "e8eaccedbdb874091cb7378a3d879c74ddcea893cef3876c7800395328d4e922",
+    "groundTriangles": 32640,
+    "images": 166,
+    "cameras": 56,
+    "timelineCameras": 48,
+    "inventoryChecks": 24681,
+    "meshChecks": 88,
+    "maxHorizontalErrorM": 3.806398387951049e-05,
+    "reopened": true
+  }
+}

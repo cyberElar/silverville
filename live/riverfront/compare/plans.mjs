@@ -170,14 +170,17 @@ export function frame(pair, plans, live) {
   return [x0,y0,x1-x0,y1-y0];
 }
 
-export function summary(map, limit) {
+export function summary(map, limit,{waterfront=false}={}) {
   const result = {};
   for (const b of map.buildings) {
     if (!b.family) continue;
-    for (const k of [b.family,b.key,...(b.numbered && b.key !== 'B2' ? ['numbered'] : [])]) {
+    const groups=[b.family,b.key];
+    if(b.numbered&&(waterfront||b.key!=='B2'))groups.push('numbered');
+    if(waterfront&&/^O\d{2}$/.test(b.id))groups.push('skyline');
+    for (const k of groups) {
       const s = result[k] ??= {count:0,hit:0,values:[],sum:0};
       s.count += b.weight;
-      if ((b.distance < limit) === (b.family === 'homes')) s.hit += b.weight;
+      if ((b.distance < limit) === (waterfront||b.family === 'homes')) s.hit += b.weight;
       s.sum += b.weight*b.distance;
       for (let i=0; i<b.weight; i++) s.values.push(b.distance);
     }

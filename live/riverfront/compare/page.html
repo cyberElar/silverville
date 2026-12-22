@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Silverville · 滨水住宅与外围办公 | Riverfront homes &amp; outlying offices</title>
+<title>Silverville · 滨河住宅与办公 | Riverfront homes and offices</title>
 <style>/*STYLE*/</style>
 </head>
 <body>
@@ -17,10 +17,11 @@
     </svg>
     Silverville
   </div>
-  <h1>滨水住宅与外围办公<small>Riverfront homes &amp; outlying offices</small></h1>
+  <h1>滨河住宅与办公<small>Riverfront homes and offices</small></h1>
   <nav aria-label="切换方案 · Plan">
+    <button id="print">打印版 <span>1∶2000</span></button>
     <button id="live">精细城区 <span>Live</span></button>
-    <button id="board">实物沙盘 <span>Model 1∶1200</span></button>
+    <button id="board">首期存档 <span>1∶1200</span></button>
   </nav>
   <button id="report"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.5h13v11h-13zm0 4h13m-13 3.5h13M6 6.5v7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>分类数据 <span>Data</span></button>
 </header>
@@ -31,6 +32,7 @@
 <div class="tools">
   <div id="legend" role="group" aria-label="筛选图层 · Filter map"></div>
   <div class="controls">
+    <select id="tower" aria-label="查看写字楼 · Office building"></select>
     <button id="band" aria-pressed="true"></button>
     <button id="minus" aria-label="缩小 Zoom out">−</button>
     <button id="reset" aria-label="复位 Reset view">100%</button>

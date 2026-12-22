@@ -64,6 +64,10 @@ figcaption h2 small{font-size:14px}
 .office,.B2{--paint:#253fa2;--border:#142980}
 .spire{--paint:#8633b5;--border:#652889}
 .tower{--paint:#256ee0;--border:#1e55bf}
+.O,.skyline{--paint:#224bbc;--border:#183283;color:#2046a5}
+.site.skyline{stroke-width:1}
+#tower{font:inherit;color:var(--navy);padding:5px 9px;background:#fff;border:1px solid var(--line);border-radius:6px}
+[hidden]{display:none!important}
 .civic{--paint:#79949b;--border:#617e85}
 .other{--paint:#ced6d5;--border:#c7cecc}
 .site{stroke:var(--border);stroke-width:.6;vector-effect:non-scaling-stroke}
@@ -127,6 +131,8 @@ em{font-style:normal;color:#627e8e;margin:0 3px}
   .key{display:none}.readout{justify-content:flex-start}#inspect{flex:1}
 }
 @media(max-width:980px){
+  .controls{flex-wrap:wrap;justify-content:center;row-gap:3px}
+  .tools{flex-wrap:wrap;justify-content:center}
   h1{font-size:16px}.brand{font-size:23px}.brand svg{width:36px}
   h1 small{font-size:11px}header button{padding:0 7px;font-size:12px}
   .metric{grid-template-columns:auto}.metric b{grid-row:auto}.metric span{text-align:left}

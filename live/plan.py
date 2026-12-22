@@ -343,8 +343,9 @@ def riverside_housing():
     plotIndex.clear()
     for poly in occupied:
         for cell in cells(poly):plotIndex[cell].append(poly)
-    # Measured centre-to-bank distances. Footprint setback, roadways,
-    # walking links and the 1:1800 sheet margin are checked separately.
+    # These distances pin the archived Live source for repeatable mesh export.
+    # The current Ultra and 1:2000 versions re-site the numbered towers using
+    # board/ultraprint/waterfront.json after reading that immutable source.
     homes=[l for l in lots if l['type'] in ('detached','row','apartment')]
     offices=[l for l in lots if l['type'] in ('office','tower','spire')]
     bank=lambda l: water.distance(Point(l['x'],l['y']))

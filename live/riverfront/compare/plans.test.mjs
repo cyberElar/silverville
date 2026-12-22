@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
+import {readFileSync} from 'node:fs';
 import { addresses, frame, nearest, prepare, summary } from './plans.mjs';
 
 test('投影到有限线段，比较两岸，排除河口封边', () => {
@@ -55,4 +56,38 @@ test('前后取景相同且容纳迁到纸样外的办公楼', () => {
   const view = frame(maps,[],true);
   assert.ok(view[0]+view[2]>900);
   assert.deepEqual(view,frame(maps.reverse(),[],true));
+});
+
+test('R2 纸面、精修和逐件表共用 16 个办公楼落点，住宅全数原位保留',()=>{
+  const read=file=>readFileSync(new URL('../../../'+file,import.meta.url),'utf8');
+  const {print,live}=JSON.parse(read('output/Silverville-Riverfront.html').match(/id="plans">([^<]+)</)[1]);
+  const report=JSON.parse(read('output/Silverville-Ultra-Print/Checks.json')).waterfront;
+  const moves=JSON.parse(read('live/board/ultraprint/waterfront.json')).moves.filter(q=>q.id.startsWith('O'));
+  const near=(a,b,eps=.001)=>assert(Math.abs(a-b)<eps,a+' vs '+b);
+  assert.equal(moves.length,16);
+  assert.deepEqual(print.stats.map(k=>k.skyline.hit),[0,12]);
+  assert.equal(print.maps[1].buildings.length,348);
+  for(const [side,field]of [[0,'before'],[1,'after']]){
+    near(print.stats[side].medianGap,report.footprintGapToNearestHomeM[field].median,.006);
+    near(print.stats[side].skyline.median,report.byShoreMetres[field].median,.006);
+  }
+  for(const pair of [print,live]){
+    const [a,b]=pair.maps.map(model=>new Map(model.buildings.map(q=>[q.id,q])));
+    assert.equal(pair.stats[1].homes.count,600);
+    assert.deepEqual([...a.values()].filter(q=>q.family==='homes'),[...b.values()].filter(q=>q.family==='homes'));
+    assert.deepEqual(a.get('B2'),b.get('B2'));
+    for(const q of moves){
+      const before=a.get(q.id),after=b.get(q.id);
+      near(before.x,q.old.x);near(before.y,-q.old.y);
+      near(after.x,q.new.x);near(after.y,-q.new.y);
+      near(after.angle,-q.new.a*180/Math.PI);
+      assert(after.distance<before.distance);
+      if(pair===print){
+        const r=report.office[q.id];
+        near(after.housing.distance,r.housingGapM,.051);
+        assert.equal(after.housing.to,r.nearest);
+        assert(after.housing.distance<before.housing.distance);
+      }
+    }
+  }
 });

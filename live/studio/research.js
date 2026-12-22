@@ -174,7 +174,7 @@ export function research(data,model,setSun,changed){
       const cast=new Path2D();
       for(const b of model.lots){
         if(Math.abs(b.x)>825||Math.abs(b.y)>720)continue;
-        const c=Math.cos(b.a),s=Math.sin(b.a),h=b.h*(b.scale||1);
+        const c=Math.cos(b.a),s=Math.sin(b.a),h=b.waterfrontId?b.h:b.h*(b.scale||1);
         const base=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[
           b.x+(c*u*b.w-s*v*b.d)/2,b.y+(s*u*b.w+c*v*b.d)/2]);
         const shade=base.map(([x,y])=>[x+h*east,y+h*north]);
