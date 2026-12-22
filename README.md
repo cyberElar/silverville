@@ -1,5 +1,7 @@
 # Silverville 银溪平原
 
+**1∶1600 规划审查存档**　[17 页审查报告](output/pdf/Silverville-Planning-Review-1600.pdf) · [两页试摆附图](output/pdf/Silverville-Review-Sheets-1600.pdf) · [完整审查包与离线复算脚本](output/Silverville-Planning-Review-1600.zip)。这三份资料记录 R3 修正前的布局和试摆建议。核对整改结果请看 [R3 现场核对图解](output/Silverville-Print-1600/Planning/R3-Field-Notes.pdf)，送印请使用下方 R3 文件。
+
 **1∶1600 长边版已更新到 R3。** 若已送印上一套 1∶1600，请只换 [第 08 盘四条引道](output/Silverville-Print-1600/Silverville-R3-Only-08.zip) 与 [整套三页 A2](output/Silverville-Print-1600/Silverville-Paper-1600.zip)。其他十盘原件可用，25 件按 [新摆位](output/Silverville-Print-1600/Planning/Change-List.csv) 调整。若尚未下单，直接用下方完整 11 盘，勿重复加印 08。
 
 从 [装配网页](output/Silverville-Print-1600/Silverville-Print-1600.html) 顶部点“规划”，即可离线切换 [两岸出行](output/Silverville-Print-1600/Planning/Mobility.html) 和 [能源调度](output/Silverville-Print-1600/Planning/Energy.html)。另有 [现场核对与答辩图解](output/Silverville-Print-1600/Planning/R3-Field-Notes.pdf)、[双语图例及可剪标牌](output/Silverville-Print-1600/Teams/Display-A4.pdf) 和 [桥下通行核查](output/Silverville-Print-1600/Maps/Road-Proof.pdf)。
