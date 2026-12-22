@@ -1,0 +1,2163 @@
+{
+  "schema": 1,
+  "manifestSha256": "f3b943d548e143627b31af396f7439f3549afc9329f31172997d00109e7b28ba",
+  "routesSha256": "a73d82e69196224288f3f8353bf01b0d3b1e4d693d06287652dc9a38a2da9355",
+  "units": "m",
+  "originAxes": [
+    "East",
+    "North",
+    "Up"
+  ],
+  "gltfAxes": [
+    "East",
+    "Up",
+    "South"
+  ],
+  "maxLevel": 2,
+  "combined": "Silverville_Detail.glb",
+  "triangles": 3064264,
+  "degenerateByLevel": [
+    0,
+    0,
+    0
+  ],
+  "emptySites": [],
+  "assets": [
+    {
+      "name": "SM_SVD_Blocks_Em03_Nm01",
+      "file": "Tiles/SM_SVD_Blocks_Em03_Nm01.glb",
+      "origin": [
+        -560.0,
+        -112.0,
+        0.0
+      ],
+      "sites": [
+        "O04",
+        "O05",
+        "O07",
+        "O10",
+        "O14"
+      ],
+      "sha256": "3140760e53517d2b42bf80e3926b92190567d3ff333151fa16c8805625871abd",
+      "vertices": 132592,
+      "triangles": 81176
+    },
+    {
+      "name": "SM_SVD_Blocks_Em03_Np00",
+      "file": "Tiles/SM_SVD_Blocks_Em03_Np00.glb",
+      "origin": [
+        -560.0,
+        112.0,
+        0.0
+      ],
+      "sites": [
+        "O01",
+        "O09",
+        "O12",
+        "O13",
+        "O16"
+      ],
+      "sha256": "5a0687cde4ce28fc0c3a19063194b6b6c297d03e44420e687e30f9b78b74ec72",
+      "vertices": 131706,
+      "triangles": 80440
+    },
+    {
+      "name": "SM_SVD_Blocks_Em02_Np01",
+      "file": "Tiles/SM_SVD_Blocks_Em02_Np01.glb",
+      "origin": [
+        -336.0,
+        336.0,
+        0.0
+      ],
+      "sites": [
+        "H06"
+      ],
+      "sha256": "a711cfd1e5f69050cd572ccfb6e63d06f29283c631643a7418aab39000dcda61",
+      "vertices": 27420,
+      "triangles": 16948
+    },
+    {
+      "name": "SM_SVD_Blocks_Em01_Nm01",
+      "file": "Tiles/SM_SVD_Blocks_Em01_Nm01.glb",
+      "origin": [
+        -112.0,
+        -112.0,
+        0.0
+      ],
+      "sites": [
+        "H02"
+      ],
+      "sha256": "39cb13c393f2abc9e763c063601236485aa739c03526621fef7ae7cd6299cac0",
+      "vertices": 35896,
+      "triangles": 20696
+    },
+    {
+      "name": "SM_SVD_Blocks_Em01_Np00",
+      "file": "Tiles/SM_SVD_Blocks_Em01_Np00.glb",
+      "origin": [
+        -112.0,
+        112.0,
+        0.0
+      ],
+      "sites": [
+        "B2",
+        "H04"
+      ],
+      "sha256": "117408166101382ce505b4e20741e5d4223dc1c510b5e3121fec316559379cf9",
+      "vertices": 83220,
+      "triangles": 52024
+    },
+    {
+      "name": "SM_SVD_Blocks_Ep00_Nm01",
+      "file": "Tiles/SM_SVD_Blocks_Ep00_Nm01.glb",
+      "origin": [
+        112.0,
+        -112.0,
+        0.0
+      ],
+      "sites": [
+        "H03"
+      ],
+      "sha256": "a25fe9d45dd88e69f5a972fbab7d582783a2164d1efb678e471c66c21b2ac8f7",
+      "vertices": 28808,
+      "triangles": 16080
+    },
+    {
+      "name": "SM_SVD_Blocks_Ep01_Np00",
+      "file": "Tiles/SM_SVD_Blocks_Ep01_Np00.glb",
+      "origin": [
+        336.0,
+        112.0,
+        0.0
+      ],
+      "sites": [
+        "H01",
+        "H05"
+      ],
+      "sha256": "40a2f7176570c7073a8b54942315d4a18cc3054a81ac13fb3891bf910a8f64be",
+      "vertices": 49648,
+      "triangles": 28792
+    },
+    {
+      "name": "SM_SVD_Blocks_Ep02_Nm01",
+      "file": "Tiles/SM_SVD_Blocks_Ep02_Nm01.glb",
+      "origin": [
+        560.0,
+        -112.0,
+        0.0
+      ],
+      "sites": [
+        "O08"
+      ],
+      "sha256": "c240245d44abd6f322af447a5b9ceaaed40bf3fca8ddd28b91eb3dc2ae863e00",
+      "vertices": 23316,
+      "triangles": 13508
+    },
+    {
+      "name": "SM_SVD_Blocks_Ep02_Np00",
+      "file": "Tiles/SM_SVD_Blocks_Ep02_Np00.glb",
+      "origin": [
+        560.0,
+        112.0,
+        0.0
+      ],
+      "sites": [
+        "O02",
+        "O06",
+        "O11",
+        "O15"
+      ],
+      "sha256": "190b5f671eae4c85d3ab8c56ae9a5155aa915c344dbe8f1ccc3b0713b8f0c718",
+      "vertices": 100240,
+      "triangles": 61012
+    },
+    {
+      "name": "SM_SVD_Blocks_Ep02_Np01",
+      "file": "Tiles/SM_SVD_Blocks_Ep02_Np01.glb",
+      "origin": [
+        560.0,
+        336.0,
+        0.0
+      ],
+      "sites": [
+        "O03"
+      ],
+      "sha256": "2607884950a14f5e580167db23002fdee7898ce8e8b20fe20480d7b39c2e9550",
+      "vertices": 36508,
+      "triangles": 20308
+    },
+    {
+      "name": "SM_SVD_District_Em03_Nm01",
+      "file": "Tiles/SM_SVD_District_Em03_Nm01.glb",
+      "origin": [
+        -1280.0,
+        -256.0,
+        0.0
+      ],
+      "sites": [
+        "X830",
+        "X831"
+      ],
+      "sha256": "b1582baa679011e453b99ad3dff2ef51e25df2f5f8e471657e5905c176fc1717",
+      "vertices": 2064,
+      "triangles": 1200
+    },
+    {
+      "name": "SM_SVD_District_Em03_Np00",
+      "file": "Tiles/SM_SVD_District_Em03_Np00.glb",
+      "origin": [
+        -1280.0,
+        256.0,
+        0.0
+      ],
+      "sites": [
+        "X832",
+        "X833",
+        "X834",
+        "X844"
+      ],
+      "sha256": "b438b79cddee0af71d968044e9bb34438aaf715faede27ee05ed5a1217021092",
+      "vertices": 3936,
+      "triangles": 2192
+    },
+    {
+      "name": "SM_SVD_District_Em02_Nm02",
+      "file": "Tiles/SM_SVD_District_Em02_Nm02.glb",
+      "origin": [
+        -768.0,
+        -768.0,
+        0.0
+      ],
+      "sites": [
+        "X791",
+        "X792",
+        "X856",
+        "X857",
+        "X858",
+        "X859",
+        "X863"
+      ],
+      "sha256": "1932adc7f2da74697f1422fdb61f68e2beb880763a5372376dd8ff1616851595",
+      "vertices": 7704,
+      "triangles": 4720
+    },
+    {
+      "name": "SM_SVD_District_Em02_Nm01",
+      "file": "Tiles/SM_SVD_District_Em02_Nm01.glb",
+      "origin": [
+        -768.0,
+        -256.0,
+        0.0
+      ],
+      "sites": [
+        "X383",
+        "X516",
+        "X545",
+        "X553",
+        "X567",
+        "X568",
+        "X572",
+        "X574",
+        "X602",
+        "X603",
+        "X610",
+        "X634",
+        "X635",
+        "X698",
+        "X702",
+        "X710",
+        "X718",
+        "X730",
+        "X741",
+        "X749",
+        "X751",
+        "X752",
+        "X756",
+        "X776",
+        "X788",
+        "X790",
+        "X798",
+        "X799",
+        "X800",
+        "X815",
+        "X816",
+        "X829",
+        "X836",
+        "X837",
+        "X838",
+        "X839",
+        "X840",
+        "X841"
+      ],
+      "sha256": "a475fc2167e35c882551bddfeb12fd16475ae292d1c5a5470ea9b9e31b0c9d48",
+      "vertices": 50914,
+      "triangles": 30896
+    },
+    {
+      "name": "SM_SVD_District_Em02_Np00",
+      "file": "Tiles/SM_SVD_District_Em02_Np00.glb",
+      "origin": [
+        -768.0,
+        256.0,
+        0.0
+      ],
+      "sites": [
+        "X413",
+        "X462",
+        "X466",
+        "X468",
+        "X494",
+        "X498",
+        "X507",
+        "X530",
+        "X533",
+        "X540",
+        "X544",
+        "X556",
+        "X559",
+        "X588",
+        "X596",
+        "X604",
+        "X617",
+        "X620",
+        "X625",
+        "X660",
+        "X665",
+        "X667",
+        "X668",
+        "X671",
+        "X681",
+        "X687",
+        "X696",
+        "X699",
+        "X720",
+        "X728",
+        "X740",
+        "X743",
+        "X744",
+        "X745",
+        "X750",
+        "X762",
+        "X779",
+        "X801",
+        "X802",
+        "X835",
+        "X842",
+        "X843",
+        "X845",
+        "X847",
+        "X848"
+      ],
+      "sha256": "37096e7b7bd7fffd0fd20af6166a91cba7ca60718b8faabe821ad7ba36dfeb60",
+      "vertices": 78242,
+      "triangles": 48356
+    },
+    {
+      "name": "SM_SVD_District_Em02_Np01",
+      "file": "Tiles/SM_SVD_District_Em02_Np01.glb",
+      "origin": [
+        -768.0,
+        768.0,
+        0.0
+      ],
+      "sites": [
+        "X538",
+        "X688",
+        "X717",
+        "X721",
+        "X726",
+        "X760",
+        "X774",
+        "X780",
+        "X793",
+        "X813",
+        "X846",
+        "X864",
+        "X865",
+        "X866",
+        "X867",
+        "X868",
+        "X869",
+        "X875",
+        "X876"
+      ],
+      "sha256": "d0521b8d1e6c1251fa135ed5b628b3541d3194d6f0632f77dd23efe78a3d09fb",
+      "vertices": 22098,
+      "triangles": 12408
+    },
+    {
+      "name": "SM_SVD_District_Em01_Nm02",
+      "file": "Tiles/SM_SVD_District_Em01_Nm02.glb",
+      "origin": [
+        -256.0,
+        -768.0,
+        0.0
+      ],
+      "sites": [
+        "X605",
+        "X692",
+        "X694",
+        "X722",
+        "X727",
+        "X735",
+        "X753",
+        "X755",
+        "X766",
+        "X781",
+        "X849",
+        "X850",
+        "X851",
+        "X852",
+        "X853",
+        "X854",
+        "X855",
+        "X860",
+        "X861",
+        "X862"
+      ],
+      "sha256": "360a913d9cc556ec90ac3e1945f52e8282ddf2184e3df1fb3d2cc8724fe74526",
+      "vertices": 19680,
+      "triangles": 11272
+    },
+    {
+      "name": "SM_SVD_District_Em01_Nm01",
+      "file": "Tiles/SM_SVD_District_Em01_Nm01.glb",
+      "origin": [
+        -256.0,
+        -256.0,
+        0.0
+      ],
+      "sites": [
+        "X340",
+        "X345",
+        "X354",
+        "X366",
+        "X368",
+        "X388",
+        "X393",
+        "X396",
+        "X397",
+        "X417",
+        "X422",
+        "X427",
+        "X431",
+        "X433",
+        "X437",
+        "X440",
+        "X443",
+        "X453",
+        "X455",
+        "X460",
+        "X464",
+        "X471",
+        "X473",
+        "X476",
+        "X487",
+        "X492",
+        "X496",
+        "X504",
+        "X514",
+        "X524",
+        "X542",
+        "X547",
+        "X560",
+        "X569",
+        "X570",
+        "X598",
+        "X606",
+        "X608",
+        "X631",
+        "X643",
+        "X658",
+        "X678",
+        "X682",
+        "X689",
+        "X700",
+        "X705",
+        "X708",
+        "X715",
+        "X729",
+        "X732",
+        "X737",
+        "X814"
+      ],
+      "sha256": "2a6ae08db38b1e46820de256cc0357675bde217aed55e38ff3de71481c8e6fe5",
+      "vertices": 92285,
+      "triangles": 53340
+    },
+    {
+      "name": "SM_SVD_District_Em01_Np00",
+      "file": "Tiles/SM_SVD_District_Em01_Np00.glb",
+      "origin": [
+        -256.0,
+        256.0,
+        0.0
+      ],
+      "sites": [
+        "X323",
+        "X325",
+        "X329",
+        "X337",
+        "X339",
+        "X341",
+        "X342",
+        "X347",
+        "X348",
+        "X350",
+        "X351",
+        "X352",
+        "X355",
+        "X361",
+        "X362",
+        "X363",
+        "X364",
+        "X365",
+        "X367",
+        "X369",
+        "X370",
+        "X373",
+        "X375",
+        "X378",
+        "X381",
+        "X385",
+        "X387",
+        "X389",
+        "X391",
+        "X392",
+        "X398",
+        "X401",
+        "X403",
+        "X404",
+        "X405",
+        "X406",
+        "X410",
+        "X412",
+        "X418",
+        "X420",
+        "X423",
+        "X424",
+        "X426",
+        "X434",
+        "X435",
+        "X442",
+        "X444",
+        "X445",
+        "X447",
+        "X451",
+        "X452",
+        "X454",
+        "X457",
+        "X470",
+        "X477",
+        "X479",
+        "X482",
+        "X484",
+        "X489",
+        "X490",
+        "X491",
+        "X495",
+        "X522",
+        "X536",
+        "X551",
+        "X557",
+        "X580",
+        "X585",
+        "X614",
+        "X638",
+        "X650",
+        "X666",
+        "X669",
+        "X676",
+        "X704",
+        "X811",
+        "X812"
+      ],
+      "sha256": "fd61f7d4042753cc2e585b9f17faecd61b81a928720af8ce3101d74f272045f0",
+      "vertices": 170069,
+      "triangles": 104208
+    },
+    {
+      "name": "SM_SVD_District_Em01_Np01",
+      "file": "Tiles/SM_SVD_District_Em01_Np01.glb",
+      "origin": [
+        -256.0,
+        768.0,
+        0.0
+      ],
+      "sites": [
+        "X425",
+        "X456",
+        "X472",
+        "X503",
+        "X555",
+        "X582",
+        "X597",
+        "X599",
+        "X600",
+        "X609",
+        "X615",
+        "X619",
+        "X630",
+        "X639",
+        "X640",
+        "X641",
+        "X645",
+        "X647",
+        "X648",
+        "X652",
+        "X655",
+        "X659",
+        "X662",
+        "X674",
+        "X764",
+        "X785",
+        "X787",
+        "X870",
+        "X871",
+        "X872",
+        "X873",
+        "X874"
+      ],
+      "sha256": "69125e015b79c5bcdd2b4a9428a69941cbd8dd16dbeb3e21b009a7d185e54fac",
+      "vertices": 42558,
+      "triangles": 23952
+    },
+    {
+      "name": "SM_SVD_District_Ep00_Nm02",
+      "file": "Tiles/SM_SVD_District_Ep00_Nm02.glb",
+      "origin": [
+        256.0,
+        -768.0,
+        0.0
+      ],
+      "sites": [
+        "X754",
+        "X777",
+        "X789",
+        "X898",
+        "X899",
+        "X900",
+        "X901",
+        "X902",
+        "X909",
+        "X910",
+        "X911",
+        "X912"
+      ],
+      "sha256": "1f3401d64f9a20bcb3457315274bb890fac5392ae2b9cca1e35a35016cee306b",
+      "vertices": 13434,
+      "triangles": 7720
+    },
+    {
+      "name": "SM_SVD_District_Ep00_Nm01",
+      "file": "Tiles/SM_SVD_District_Ep00_Nm01.glb",
+      "origin": [
+        256.0,
+        -256.0,
+        0.0
+      ],
+      "sites": [
+        "X333",
+        "X334",
+        "X357",
+        "X371",
+        "X376",
+        "X380",
+        "X395",
+        "X414",
+        "X415",
+        "X432",
+        "X438",
+        "X439",
+        "X448",
+        "X450",
+        "X474",
+        "X475",
+        "X481",
+        "X485",
+        "X497",
+        "X501",
+        "X505",
+        "X512",
+        "X518",
+        "X520",
+        "X526",
+        "X527",
+        "X529",
+        "X535",
+        "X543",
+        "X550",
+        "X554",
+        "X561",
+        "X564",
+        "X565",
+        "X573",
+        "X576",
+        "X577",
+        "X578",
+        "X581",
+        "X584",
+        "X589",
+        "X591",
+        "X593",
+        "X611",
+        "X618",
+        "X621",
+        "X622",
+        "X628",
+        "X632",
+        "X642",
+        "X653",
+        "X656",
+        "X664",
+        "X670",
+        "X672",
+        "X673",
+        "X677",
+        "X683",
+        "X690",
+        "X693",
+        "X707",
+        "X719",
+        "X731",
+        "X733",
+        "X746",
+        "X758",
+        "X770"
+      ],
+      "sha256": "2c73191e35d203a8fd0b8e9f9dd722650803033ea59aa0bbaffbbfa7a9e7a4cb",
+      "vertices": 107327,
+      "triangles": 60608
+    },
+    {
+      "name": "SM_SVD_District_Ep00_Np00",
+      "file": "Tiles/SM_SVD_District_Ep00_Np00.glb",
+      "origin": [
+        256.0,
+        256.0,
+        0.0
+      ],
+      "sites": [
+        "X336",
+        "X356",
+        "X377",
+        "X379",
+        "X382",
+        "X390",
+        "X399",
+        "X400",
+        "X402",
+        "X407",
+        "X408",
+        "X409",
+        "X411",
+        "X419",
+        "X428",
+        "X429",
+        "X430",
+        "X436",
+        "X441",
+        "X446",
+        "X449",
+        "X458",
+        "X459",
+        "X463",
+        "X467",
+        "X469",
+        "X478",
+        "X480",
+        "X483",
+        "X493",
+        "X499",
+        "X500",
+        "X506",
+        "X508",
+        "X510",
+        "X517",
+        "X519",
+        "X521",
+        "X523",
+        "X525",
+        "X528",
+        "X537",
+        "X541",
+        "X549",
+        "X558",
+        "X562",
+        "X566",
+        "X571",
+        "X579",
+        "X586",
+        "X587",
+        "X590",
+        "X594",
+        "X595",
+        "X613",
+        "X616",
+        "X626",
+        "X629",
+        "X637",
+        "X644",
+        "X649",
+        "X686",
+        "X695",
+        "X716",
+        "X817",
+        "X818"
+      ],
+      "sha256": "4918760e37165c3afb040f561c0f1ed003168a9a84e88c56602f387bffbec1dc",
+      "vertices": 105382,
+      "triangles": 59488
+    },
+    {
+      "name": "SM_SVD_District_Ep00_Np01",
+      "file": "Tiles/SM_SVD_District_Ep00_Np01.glb",
+      "origin": [
+        256.0,
+        768.0,
+        0.0
+      ],
+      "sites": [
+        "X421",
+        "X486",
+        "X509",
+        "X511",
+        "X513",
+        "X515",
+        "X531",
+        "X539",
+        "X552",
+        "X575",
+        "X583",
+        "X592",
+        "X601",
+        "X627",
+        "X663",
+        "X675",
+        "X684",
+        "X697",
+        "X703",
+        "X709",
+        "X711",
+        "X713",
+        "X714",
+        "X723",
+        "X724",
+        "X736",
+        "X742",
+        "X769",
+        "X772",
+        "X820",
+        "X917",
+        "X918",
+        "X919",
+        "X921",
+        "X922",
+        "X923"
+      ],
+      "sha256": "d7fc1fb8f91757daa00621a082e323bb47b75782e10d3fcace9742864a112bd0",
+      "vertices": 46536,
+      "triangles": 26440
+    },
+    {
+      "name": "SM_SVD_District_Ep01_Nm02",
+      "file": "Tiles/SM_SVD_District_Ep01_Nm02.glb",
+      "origin": [
+        768.0,
+        -768.0,
+        0.0
+      ],
+      "sites": [
+        "X794",
+        "X803",
+        "X804",
+        "X877",
+        "X903",
+        "X904",
+        "X905",
+        "X906",
+        "X907",
+        "X908",
+        "X913",
+        "X914",
+        "X915",
+        "X916"
+      ],
+      "sha256": "1117a6144aaadf34fc4431f813a47d5b884be702dbe51cc2d091ce828df0a687",
+      "vertices": 14256,
+      "triangles": 8192
+    },
+    {
+      "name": "SM_SVD_District_Ep01_Nm01",
+      "file": "Tiles/SM_SVD_District_Ep01_Nm01.glb",
+      "origin": [
+        768.0,
+        -256.0,
+        0.0
+      ],
+      "sites": [
+        "X502",
+        "X534",
+        "X546",
+        "X563",
+        "X607",
+        "X612",
+        "X623",
+        "X636",
+        "X651",
+        "X654",
+        "X657",
+        "X661",
+        "X680",
+        "X685",
+        "X706",
+        "X712",
+        "X725",
+        "X734",
+        "X738",
+        "X739",
+        "X747",
+        "X757",
+        "X767",
+        "X768",
+        "X773",
+        "X775",
+        "X782",
+        "X783",
+        "X823",
+        "X824",
+        "X825",
+        "X826",
+        "X827",
+        "X828",
+        "X884",
+        "X885",
+        "X886",
+        "X887",
+        "X888"
+      ],
+      "sha256": "caff1e8d446baee4e3f009d4764324d002f8f3bb44f2e0a8d0f7a90d183efb13",
+      "vertices": 42114,
+      "triangles": 24300
+    },
+    {
+      "name": "SM_SVD_District_Ep01_Np00",
+      "file": "Tiles/SM_SVD_District_Ep01_Np00.glb",
+      "origin": [
+        768.0,
+        256.0,
+        0.0
+      ],
+      "sites": [
+        "X322",
+        "X374",
+        "X384",
+        "X416",
+        "X461",
+        "X488",
+        "X532",
+        "X548",
+        "X624",
+        "X633",
+        "X646",
+        "X679",
+        "X691",
+        "X701",
+        "X748",
+        "X759",
+        "X771",
+        "X778",
+        "X784",
+        "X786",
+        "X805",
+        "X806",
+        "X807",
+        "X819",
+        "X882",
+        "X883",
+        "X889",
+        "X890",
+        "X891",
+        "X892",
+        "X893",
+        "X894",
+        "X895",
+        "X896"
+      ],
+      "sha256": "234ab631eee9c2f3d60b5eaad4420ee9310925c675a8389b3ebebef3563cc7a1",
+      "vertices": 99376,
+      "triangles": 65500
+    },
+    {
+      "name": "SM_SVD_District_Ep01_Np01",
+      "file": "Tiles/SM_SVD_District_Ep01_Np01.glb",
+      "origin": [
+        768.0,
+        768.0,
+        0.0
+      ],
+      "sites": [
+        "X761",
+        "X763",
+        "X765",
+        "X795",
+        "X796",
+        "X797",
+        "X808",
+        "X809",
+        "X810",
+        "X821",
+        "X822",
+        "X897",
+        "X920",
+        "X924",
+        "X925"
+      ],
+      "sha256": "44318252dc5763a5015c118508cae04484d88e998e2d060b04a0e647d893c7fb",
+      "vertices": 15384,
+      "triangles": 9000
+    },
+    {
+      "name": "SM_SVD_District_Ep02_Nm01",
+      "file": "Tiles/SM_SVD_District_Ep02_Nm01.glb",
+      "origin": [
+        1280.0,
+        -256.0,
+        0.0
+      ],
+      "sites": [
+        "X878",
+        "X879",
+        "X880"
+      ],
+      "sha256": "304d936183dfb82c9b2370de7e1d83284491bd0d4a58f9b20d0c4dbda2bab7b8",
+      "vertices": 3192,
+      "triangles": 1904
+    },
+    {
+      "name": "SM_SVD_District_Ep02_Np00",
+      "file": "Tiles/SM_SVD_District_Ep02_Np00.glb",
+      "origin": [
+        1280.0,
+        256.0,
+        0.0
+      ],
+      "sites": [
+        "X881"
+      ],
+      "sha256": "3d1e94911e1b0d6d891edc9ac2b3ed233c93adefe37bb02376f96f2351700b9b",
+      "vertices": 1128,
+      "triangles": 704
+    },
+    {
+      "name": "SM_SVD_Homes_Em02_Nm03",
+      "file": "Tiles/SM_SVD_Homes_Em02_Nm03.glb",
+      "origin": [
+        -240.0,
+        -400.0,
+        0.0
+      ],
+      "sites": [
+        "D008",
+        "D026",
+        "D027",
+        "D028",
+        "D040",
+        "D042",
+        "D043",
+        "D044",
+        "D045",
+        "D046",
+        "D047",
+        "D048",
+        "D058",
+        "D059",
+        "D060",
+        "D061",
+        "D062",
+        "D063",
+        "D073",
+        "D074",
+        "D090",
+        "D096",
+        "D098",
+        "D142",
+        "D173",
+        "D188",
+        "D189",
+        "D190",
+        "D191",
+        "R001",
+        "R023",
+        "R024",
+        "R025",
+        "R058",
+        "R064",
+        "R065",
+        "R097",
+        "R098",
+        "R099"
+      ],
+      "sha256": "62ff13f1b095ec440b2154eace69554c99b225827d46057e69735173701862af",
+      "vertices": 146210,
+      "triangles": 81716
+    },
+    {
+      "name": "SM_SVD_Homes_Em02_Nm02",
+      "file": "Tiles/SM_SVD_Homes_Em02_Nm02.glb",
+      "origin": [
+        -240.0,
+        -240.0,
+        0.0
+      ],
+      "sites": [
+        "D017",
+        "D018",
+        "D019",
+        "D020",
+        "D022",
+        "D032",
+        "D033",
+        "D034",
+        "D035",
+        "D036",
+        "D038",
+        "D039",
+        "D049",
+        "D050",
+        "D051",
+        "D052",
+        "D053",
+        "D054",
+        "D057",
+        "D065",
+        "D095",
+        "D107",
+        "D113",
+        "D116",
+        "D117",
+        "D175",
+        "D176",
+        "D177",
+        "D178",
+        "D179",
+        "D180",
+        "D196",
+        "R026",
+        "R027",
+        "R028",
+        "R084",
+        "R100"
+      ],
+      "sha256": "18628e7a9c07e99efc79475f37fd8606cfcc2c1df1c9bd52c00f145fe63085c3",
+      "vertices": 141111,
+      "triangles": 78628
+    },
+    {
+      "name": "SM_SVD_Homes_Em02_Nm01",
+      "file": "Tiles/SM_SVD_Homes_Em02_Nm01.glb",
+      "origin": [
+        -240.0,
+        -80.0,
+        0.0
+      ],
+      "sites": [
+        "D174",
+        "D185",
+        "D192",
+        "D193",
+        "D194",
+        "D195",
+        "D200",
+        "R057",
+        "R085",
+        "R086",
+        "R088",
+        "R094"
+      ],
+      "sha256": "5224d8f940b89e28cd013fade60ff4ae27a1ed8d0a698cb786514473ac16c132",
+      "vertices": 42628,
+      "triangles": 23936
+    },
+    {
+      "name": "SM_SVD_Homes_Em02_Np00",
+      "file": "Tiles/SM_SVD_Homes_Em02_Np00.glb",
+      "origin": [
+        -240.0,
+        80.0,
+        0.0
+      ],
+      "sites": [
+        "D002",
+        "D064",
+        "D103"
+      ],
+      "sha256": "818a55295dee8affd3ef7baef7b73e4745dc597b66909dd800d525b0f663d7b6",
+      "vertices": 11964,
+      "triangles": 6648
+    },
+    {
+      "name": "SM_SVD_Homes_Em02_Np03",
+      "file": "Tiles/SM_SVD_Homes_Em02_Np03.glb",
+      "origin": [
+        -240.0,
+        560.0,
+        0.0
+      ],
+      "sites": [
+        "D197",
+        "D198"
+      ],
+      "sha256": "3668d9729c19519e1b37b3e1fbf0b8093ea8d9c5695598a4957a7342d2f51301",
+      "vertices": 7600,
+      "triangles": 4224
+    },
+    {
+      "name": "SM_SVD_Homes_Em01_Nm03",
+      "file": "Tiles/SM_SVD_Homes_Em01_Nm03.glb",
+      "origin": [
+        -80.0,
+        -400.0,
+        0.0
+      ],
+      "sites": [
+        "R002",
+        "R003",
+        "R022",
+        "R042",
+        "R043",
+        "R045",
+        "R047",
+        "R049",
+        "R066",
+        "R067"
+      ],
+      "sha256": "1c55bea6bbb5b99b6ce10211ea2490c2c523483c1e64ebf2c3beac1894dd1768",
+      "vertices": 29348,
+      "triangles": 16748
+    },
+    {
+      "name": "SM_SVD_Homes_Em01_Nm01",
+      "file": "Tiles/SM_SVD_Homes_Em01_Nm01.glb",
+      "origin": [
+        -80.0,
+        -80.0,
+        0.0
+      ],
+      "sites": [
+        "R054",
+        "R055"
+      ],
+      "sha256": "42e1c03c32c3e0c6edcd012660e2b819bbf48e7df6086ca05ee9e1d2c83a701c",
+      "vertices": 5932,
+      "triangles": 3380
+    },
+    {
+      "name": "SM_SVD_Homes_Em01_Np00",
+      "file": "Tiles/SM_SVD_Homes_Em01_Np00.glb",
+      "origin": [
+        -80.0,
+        80.0,
+        0.0
+      ],
+      "sites": [
+        "D001",
+        "D003",
+        "D016",
+        "D021",
+        "D023",
+        "D024",
+        "D025",
+        "D070",
+        "D071",
+        "D072",
+        "D081",
+        "D115",
+        "D127",
+        "D144",
+        "D148",
+        "R044",
+        "R046",
+        "R048",
+        "R093",
+        "R095",
+        "R096"
+      ],
+      "sha256": "36249502a709f17e8593b8ac95fc23168e76ebfb78db33119ea8b3a7a44cb03c",
+      "vertices": 81714,
+      "triangles": 45832
+    },
+    {
+      "name": "SM_SVD_Homes_Em01_Np01",
+      "file": "Tiles/SM_SVD_Homes_Em01_Np01.glb",
+      "origin": [
+        -80.0,
+        240.0,
+        0.0
+      ],
+      "sites": [
+        "D009",
+        "D010",
+        "D011",
+        "D012",
+        "D013",
+        "D014",
+        "D015",
+        "D075",
+        "D076",
+        "D077",
+        "D078",
+        "D079",
+        "D097",
+        "D099",
+        "D138",
+        "D140",
+        "D143",
+        "R029",
+        "R030",
+        "R031",
+        "R033",
+        "R035"
+      ],
+      "sha256": "afb8026888f0f22706be2842a5d10cc30cf6365e28b1ea3670c0fc4d817f229c",
+      "vertices": 82388,
+      "triangles": 46068
+    },
+    {
+      "name": "SM_SVD_Homes_Em01_Np02",
+      "file": "Tiles/SM_SVD_Homes_Em01_Np02.glb",
+      "origin": [
+        -80.0,
+        400.0,
+        0.0
+      ],
+      "sites": [
+        "D100",
+        "D102",
+        "D104",
+        "D106",
+        "D119",
+        "D126",
+        "D129",
+        "D130",
+        "D137",
+        "D145",
+        "D160",
+        "D161",
+        "D162",
+        "D163",
+        "D164",
+        "D165",
+        "D166",
+        "D167",
+        "D168",
+        "D169",
+        "R009",
+        "R010",
+        "R011",
+        "R012",
+        "R013",
+        "R014",
+        "R015",
+        "R016",
+        "R017",
+        "R018",
+        "R059",
+        "R060",
+        "R061",
+        "R062",
+        "R063"
+      ],
+      "sha256": "8c838af9e058500f45fc308ba48ab26fbc60dd1a651063d6247c4ef142815903",
+      "vertices": 123432,
+      "triangles": 69244
+    },
+    {
+      "name": "SM_SVD_Homes_Em01_Np03",
+      "file": "Tiles/SM_SVD_Homes_Em01_Np03.glb",
+      "origin": [
+        -80.0,
+        560.0,
+        0.0
+      ],
+      "sites": [
+        "D004",
+        "D005",
+        "D006",
+        "D055",
+        "D056",
+        "D088",
+        "D101",
+        "D105",
+        "D131",
+        "D132",
+        "D146",
+        "D159",
+        "R004",
+        "R005",
+        "R006",
+        "R007",
+        "R008",
+        "R037",
+        "R039",
+        "R041",
+        "R087",
+        "R089",
+        "R090",
+        "R091",
+        "R092"
+      ],
+      "sha256": "2246cb299ab8b537e560dde2f7c95c44f95ad8e3e19ae270727296642c06b7eb",
+      "vertices": 89084,
+      "triangles": 50228
+    },
+    {
+      "name": "SM_SVD_Homes_Ep00_Nm01",
+      "file": "Tiles/SM_SVD_Homes_Ep00_Nm01.glb",
+      "origin": [
+        80.0,
+        -80.0,
+        0.0
+      ],
+      "sites": [
+        "D007",
+        "D108",
+        "D114",
+        "D118",
+        "D122",
+        "D123",
+        "D125",
+        "D128",
+        "D133",
+        "D135",
+        "D139",
+        "D170",
+        "D171",
+        "D172",
+        "D181",
+        "D182",
+        "D183",
+        "D184",
+        "D186",
+        "D187",
+        "R019",
+        "R020",
+        "R021",
+        "R050",
+        "R051",
+        "R052",
+        "R053",
+        "R056"
+      ],
+      "sha256": "765629eae3d0efe1d0556c4f3d85d76dc2acacb010d80bbd34342427c72efd5a",
+      "vertices": 105690,
+      "triangles": 59232
+    },
+    {
+      "name": "SM_SVD_Homes_Ep00_Np00",
+      "file": "Tiles/SM_SVD_Homes_Ep00_Np00.glb",
+      "origin": [
+        80.0,
+        80.0,
+        0.0
+      ],
+      "sites": [
+        "D041"
+      ],
+      "sha256": "ecf048dac7efc7d5c0317d0e56a9e1de761ec364180a247ddd7813240d04d121",
+      "vertices": 4194,
+      "triangles": 2324
+    },
+    {
+      "name": "SM_SVD_Homes_Ep01_Nm01",
+      "file": "Tiles/SM_SVD_Homes_Ep01_Nm01.glb",
+      "origin": [
+        240.0,
+        -80.0,
+        0.0
+      ],
+      "sites": [
+        "D091",
+        "D092",
+        "D093",
+        "D094",
+        "D157",
+        "D158"
+      ],
+      "sha256": "1188534a2e0700cc7ab88f53e5e014f914155f3360a923af3beb0989052db517",
+      "vertices": 25414,
+      "triangles": 14180
+    },
+    {
+      "name": "SM_SVD_Homes_Ep01_Np00",
+      "file": "Tiles/SM_SVD_Homes_Ep01_Np00.glb",
+      "origin": [
+        240.0,
+        80.0,
+        0.0
+      ],
+      "sites": [
+        "D029",
+        "D030",
+        "D031",
+        "D066",
+        "D067",
+        "D068",
+        "D069",
+        "D080",
+        "D109",
+        "D124",
+        "D134",
+        "D136",
+        "D152",
+        "D153",
+        "D154",
+        "D155",
+        "D156"
+      ],
+      "sha256": "bdd034a9751bcca3eb5fadbfb8189d69a9853ab3f69d8c6e0650ce659816fd43",
+      "vertices": 66458,
+      "triangles": 36920
+    },
+    {
+      "name": "SM_SVD_Homes_Ep01_Np01",
+      "file": "Tiles/SM_SVD_Homes_Ep01_Np01.glb",
+      "origin": [
+        240.0,
+        240.0,
+        0.0
+      ],
+      "sites": [
+        "D037",
+        "D082",
+        "D083",
+        "D084",
+        "D085",
+        "D086",
+        "D087",
+        "D089",
+        "D110",
+        "D111",
+        "D112",
+        "D120",
+        "D121",
+        "D141",
+        "D147",
+        "D149",
+        "D150",
+        "D151",
+        "D199",
+        "R038",
+        "R040",
+        "R073",
+        "R077",
+        "R078",
+        "R079",
+        "R080",
+        "R082"
+      ],
+      "sha256": "3f7847359d5e14119f1a4c342e7c638304dc386dd0e229a113640bbb772a860c",
+      "vertices": 99344,
+      "triangles": 55540
+    },
+    {
+      "name": "SM_SVD_Homes_Ep01_Np02",
+      "file": "Tiles/SM_SVD_Homes_Ep01_Np02.glb",
+      "origin": [
+        240.0,
+        400.0,
+        0.0
+      ],
+      "sites": [
+        "R032",
+        "R034",
+        "R036",
+        "R068",
+        "R069",
+        "R070",
+        "R071",
+        "R072",
+        "R074",
+        "R075",
+        "R076",
+        "R081",
+        "R083"
+      ],
+      "sha256": "c72e795311eeef48505f0503fcbd92c694c54cb34870aaf38a56e5bd23cae8b8",
+      "vertices": 38120,
+      "triangles": 21748
+    },
+    {
+      "name": "SM_SVD_Scene_Em01_Nm01",
+      "file": "Tiles/SM_SVD_Scene_Em01_Nm01.glb",
+      "origin": [
+        -160.0,
+        -160.0,
+        0.0
+      ],
+      "sites": [
+        "T3"
+      ],
+      "sha256": "e139e77d0ecec8ef7fd7bd4f50b396009b223faffe06e9fad8f9a2584d039e94",
+      "vertices": 95572,
+      "triangles": 58992
+    },
+    {
+      "name": "SM_SVD_Scene_Em01_Np00",
+      "file": "Tiles/SM_SVD_Scene_Em01_Np00.glb",
+      "origin": [
+        -160.0,
+        160.0,
+        0.0
+      ],
+      "sites": [
+        "Crossings",
+        "Stops"
+      ],
+      "sha256": "be60f94f8c637a93d2cadd5ae6c0e793959abee1e920803f82c50162873b9144",
+      "vertices": 320364,
+      "triangles": 225648
+    },
+    {
+      "name": "SM_SVD_Scene_Em01_Np04",
+      "file": "Tiles/SM_SVD_Scene_Em01_Np04.glb",
+      "origin": [
+        -160.0,
+        1440.0,
+        0.0
+      ],
+      "sites": [
+        "Floodplain"
+      ],
+      "sha256": "6d284f84159c49dd7d4826f67d24fd5345959dafb967c0d2017996231019ae79",
+      "vertices": 125459,
+      "triangles": 102402
+    },
+    {
+      "name": "SM_SVD_Scene_Ep00_Nm01",
+      "file": "Tiles/SM_SVD_Scene_Ep00_Nm01.glb",
+      "origin": [
+        160.0,
+        -160.0,
+        0.0
+      ],
+      "sites": [
+        "Island",
+        "TreePits"
+      ],
+      "sha256": "89be466da752ad219f9cdffd832907990414b51df4443523edf18f6c3b5031c4",
+      "vertices": 114328,
+      "triangles": 69190
+    },
+    {
+      "name": "SM_SVD_Scene_Ep00_Np00",
+      "file": "Tiles/SM_SVD_Scene_Ep00_Np00.glb",
+      "origin": [
+        160.0,
+        160.0,
+        0.0
+      ],
+      "sites": [
+        "Quay"
+      ],
+      "sha256": "ba83d8e0f0a16d6349194b38033ec6a96250d0b480c26ac1c696440677c82815",
+      "vertices": 49296,
+      "triangles": 33376
+    },
+    {
+      "name": "SM_SVD_Site_A01_apartment1",
+      "file": "Tiles/SM_SVD_Site_A01_apartment1.glb",
+      "origin": [
+        -20.9445,
+        298.8005,
+        0.0
+      ],
+      "sites": [
+        "A01"
+      ],
+      "sha256": "fb70be73ffaafa7be88343587dd40355a6ae8e2515cb557263714b73cc08122c",
+      "vertices": 27628,
+      "triangles": 14800
+    },
+    {
+      "name": "SM_SVD_Site_A02_apartment2",
+      "file": "Tiles/SM_SVD_Site_A02_apartment2.glb",
+      "origin": [
+        -33.6723,
+        131.3347,
+        0.0
+      ],
+      "sites": [
+        "A02"
+      ],
+      "sha256": "5550e8e66c67da5ec127b40deb787014c41e308697f497bcc41d5657cae39324",
+      "vertices": 55918,
+      "triangles": 38584
+    },
+    {
+      "name": "SM_SVD_Site_A03_apartment3",
+      "file": "Tiles/SM_SVD_Site_A03_apartment3.glb",
+      "origin": [
+        85.3836,
+        -60.7279,
+        0.0
+      ],
+      "sites": [
+        "A03"
+      ],
+      "sha256": "69553e852ac43955f9fe6e5b06d833959ddf65f880bfc1932aeaaa252e44aad0",
+      "vertices": 48896,
+      "triangles": 28108
+    },
+    {
+      "name": "SM_SVD_Site_A04_apartment4",
+      "file": "Tiles/SM_SVD_Site_A04_apartment4.glb",
+      "origin": [
+        163.8085,
+        171.8831,
+        0.0
+      ],
+      "sites": [
+        "A04"
+      ],
+      "sha256": "232a4209521c5bcad3301162d6523d2a028d272fbccb3211851d44d5fd8733e0",
+      "vertices": 46044,
+      "triangles": 27612
+    },
+    {
+      "name": "SM_SVD_Site_A05_apartment5",
+      "file": "Tiles/SM_SVD_Site_A05_apartment5.glb",
+      "origin": [
+        142.2513,
+        28.099,
+        0.0
+      ],
+      "sites": [
+        "A05"
+      ],
+      "sha256": "bf2a98a3e06389411ed488c5332a6b60cc4a68aababf5080377b1c89c2888767",
+      "vertices": 32572,
+      "triangles": 17424
+    },
+    {
+      "name": "SM_SVD_Site_A06_apartment6",
+      "file": "Tiles/SM_SVD_Site_A06_apartment6.glb",
+      "origin": [
+        -200.1152,
+        -260.1367,
+        0.0
+      ],
+      "sites": [
+        "A06"
+      ],
+      "sha256": "7bd5640a63efc1f247224630144a885544a3074c6a7c8ae95b4337b95c44f022",
+      "vertices": 42946,
+      "triangles": 25048
+    },
+    {
+      "name": "SM_SVD_Site_B1_market",
+      "file": "Tiles/SM_SVD_Site_B1_market.glb",
+      "origin": [
+        -187.5803,
+        -107.8123,
+        0.145
+      ],
+      "sites": [
+        "B1"
+      ],
+      "sha256": "04444c6f3d7563d7f96f831e8e1da55878da726adb73a5779385837469e368d6",
+      "vertices": 148725,
+      "triangles": 128596
+    },
+    {
+      "name": "SM_SVD_Site_B3_factory",
+      "file": "Tiles/SM_SVD_Site_B3_factory.glb",
+      "origin": [
+        541.2699,
+        513.2563,
+        0.145
+      ],
+      "sites": [
+        "B3"
+      ],
+      "sha256": "c2f59feebba378620078b5295a2962357fb2b573186fb080a491721e56b65550",
+      "vertices": 25452,
+      "triangles": 14704
+    },
+    {
+      "name": "SM_SVD_Site_C1_cityhall",
+      "file": "Tiles/SM_SVD_Site_C1_cityhall.glb",
+      "origin": [
+        171.2738,
+        72.3744,
+        0.145
+      ],
+      "sites": [
+        "C1"
+      ],
+      "sha256": "668534c9b084b58f4f2dcffbfa49d698237fdc2a60026674cc13fc946be2a1d9",
+      "vertices": 77294,
+      "triangles": 59312
+    },
+    {
+      "name": "SM_SVD_Site_C2_court",
+      "file": "Tiles/SM_SVD_Site_C2_court.glb",
+      "origin": [
+        171.2738,
+        72.3744,
+        0.145
+      ],
+      "sites": [
+        "C2"
+      ],
+      "sha256": "bf26b980dacd19debd81c25541406482cf86b2f9dae4e1c610d9f642dfdd1df1",
+      "vertices": 44980,
+      "triangles": 31032
+    },
+    {
+      "name": "SM_SVD_Site_C3_civic_annex",
+      "file": "Tiles/SM_SVD_Site_C3_civic_annex.glb",
+      "origin": [
+        171.2738,
+        72.3744,
+        0.145
+      ],
+      "sites": [
+        "C3"
+      ],
+      "sha256": "b231d07f0f32954e227d9cf8920e22fe8936e079a39080faa877b59f49a782d9",
+      "vertices": 27684,
+      "triangles": 16088
+    },
+    {
+      "name": "SM_SVD_Site_C4_clinic",
+      "file": "Tiles/SM_SVD_Site_C4_clinic.glb",
+      "origin": [
+        235.6693,
+        -62.4343,
+        0.145
+      ],
+      "sites": [
+        "C4"
+      ],
+      "sha256": "c384a9ee8bcc3dd30dbd981850dfa38676d82be73366bd8c5279b2ad5939a0b7",
+      "vertices": 49642,
+      "triangles": 35444
+    },
+    {
+      "name": "SM_SVD_Site_E1_wind",
+      "file": "Tiles/SM_SVD_Site_E1_wind.glb",
+      "origin": [
+        421.3794,
+        494.979,
+        0.145
+      ],
+      "sites": [
+        "E1"
+      ],
+      "sha256": "a99bf7e7f4d9d936047fdb653216ffbd2c91a47e86c3710366ff1009d44035b9",
+      "vertices": 62256,
+      "triangles": 41172
+    },
+    {
+      "name": "SM_SVD_Site_E2_photovoltaic",
+      "file": "Tiles/SM_SVD_Site_E2_photovoltaic.glb",
+      "origin": [
+        421.3794,
+        494.979,
+        0.145
+      ],
+      "sites": [
+        "E2"
+      ],
+      "sha256": "7fe2bd9838c5d6dafa1aa0651f9dc4ef0126702d7a5de786470b314be4faf9cb",
+      "vertices": 214704,
+      "triangles": 121608
+    },
+    {
+      "name": "SM_SVD_Site_E3_microstation",
+      "file": "Tiles/SM_SVD_Site_E3_microstation.glb",
+      "origin": [
+        80.0,
+        -406.0,
+        0.145
+      ],
+      "sites": [
+        "E3"
+      ],
+      "sha256": "6a5421a21fa4c7d570446bb68cc9a8568972d26250fc7f808d6804263fc2b344",
+      "vertices": 6216,
+      "triangles": 3348
+    },
+    {
+      "name": "SM_SVD_Site_E4_gas",
+      "file": "Tiles/SM_SVD_Site_E4_gas.glb",
+      "origin": [
+        541.2699,
+        513.2563,
+        0.145
+      ],
+      "sites": [
+        "E4"
+      ],
+      "sha256": "bf713fc90f223c07509a372ac848fd095da9bab4d19d8de5419d8185c4b79f75",
+      "vertices": 17304,
+      "triangles": 10064
+    },
+    {
+      "name": "SM_SVD_Site_G1_substation",
+      "file": "Tiles/SM_SVD_Site_G1_substation.glb",
+      "origin": [
+        421.3794,
+        494.979,
+        0.145
+      ],
+      "sites": [
+        "G1"
+      ],
+      "sha256": "55f7112f519c0dc8a9ef809ce3f0fbc42e11c58023b3865d8d49e662da6a5dd7",
+      "vertices": 37844,
+      "triangles": 20200
+    },
+    {
+      "name": "SM_SVD_Site_M01_shop327",
+      "file": "Tiles/SM_SVD_Site_M01_shop327.glb",
+      "origin": [
+        -157.3992,
+        47.4508,
+        0.0
+      ],
+      "sites": [
+        "M01"
+      ],
+      "sha256": "c403be53c613fa736493ceb281a43e6a32e2fe4eec27de85c957c3772d0b18a8",
+      "vertices": 26064,
+      "triangles": 16752
+    },
+    {
+      "name": "SM_SVD_Site_M02_quay335",
+      "file": "Tiles/SM_SVD_Site_M02_quay335.glb",
+      "origin": [
+        -66.23275729934188,
+        52.37129181530879,
+        0.15
+      ],
+      "sites": [
+        "M02"
+      ],
+      "sha256": "f76a9fee292117de1713f2d210b279ad2d567348dbc07c037241d880fe751956",
+      "vertices": 36040,
+      "triangles": 22936
+    },
+    {
+      "name": "SM_SVD_Site_M03_quay346",
+      "file": "Tiles/SM_SVD_Site_M03_quay346.glb",
+      "origin": [
+        193.23313675310257,
+        140.3970089591558,
+        0.15
+      ],
+      "sites": [
+        "M03"
+      ],
+      "sha256": "98406aa102be35a6d36dcb321d11282f356367ce18dff2ba15566b1bbe87504a",
+      "vertices": 19248,
+      "triangles": 13120
+    },
+    {
+      "name": "SM_SVD_Site_M04_quay358",
+      "file": "Tiles/SM_SVD_Site_M04_quay358.glb",
+      "origin": [
+        33.61501739365673,
+        -109.05305920038032,
+        0.15
+      ],
+      "sites": [
+        "M04"
+      ],
+      "sha256": "5761e94c2046cb3d898ae06df21f2b75b6f75fa3f29668fa21e0c2eadd3333f7",
+      "vertices": 24604,
+      "triangles": 19532
+    },
+    {
+      "name": "SM_SVD_Site_P1_pavilion",
+      "file": "Tiles/SM_SVD_Site_P1_pavilion.glb",
+      "origin": [
+        -13.71,
+        -4.0,
+        0.0
+      ],
+      "sites": [
+        "P1"
+      ],
+      "sha256": "b9477b27fadf03a4325acfdf9e27a972f83a5605bcb0bed330ad7f758b744f3f",
+      "vertices": 36940,
+      "triangles": 23472
+    },
+    {
+      "name": "SM_SVD_Site_P2_courtpark",
+      "file": "Tiles/SM_SVD_Site_P2_courtpark.glb",
+      "origin": [
+        44.22,
+        -217.67,
+        0.0
+      ],
+      "sites": [
+        "P2"
+      ],
+      "sha256": "0dcdc4d1dda1ef490d7dc2bb9c0af914e5287365f532b7c343fb3b571972a9db",
+      "vertices": 34512,
+      "triangles": 21440
+    },
+    {
+      "name": "SM_SVD_Site_Q330_quay330",
+      "file": "Tiles/SM_SVD_Site_Q330_quay330.glb",
+      "origin": [
+        -132.98752505995114,
+        -31.539136889025713,
+        0.15
+      ],
+      "sites": [
+        "Q330"
+      ],
+      "sha256": "82a8efb1d78a27c4cac91e2e82600f82a250261b77716bf637b6362ae3c19bb9",
+      "vertices": 22732,
+      "triangles": 15116
+    },
+    {
+      "name": "SM_SVD_Site_Q386_quay386",
+      "file": "Tiles/SM_SVD_Site_Q386_quay386.glb",
+      "origin": [
+        18.55085495225122,
+        -143.36212489506923,
+        0.15
+      ],
+      "sites": [
+        "Q386"
+      ],
+      "sha256": "27aecfcfa3c1e87c107b9ab23d6a39ad15cbd2771c6e7321bcff911098b42472",
+      "vertices": 19498,
+      "triangles": 13224
+    },
+    {
+      "name": "SM_SVD_Site_Q465_quay465",
+      "file": "Tiles/SM_SVD_Site_Q465_quay465.glb",
+      "origin": [
+        170.9727820170031,
+        137.16641439434719,
+        0.15
+      ],
+      "sites": [
+        "Q465"
+      ],
+      "sha256": "57babc05fa3882df62872bc0e5fc304a0b3328440f450f5878ea6875b0be771e",
+      "vertices": 19868,
+      "triangles": 13976
+    },
+    {
+      "name": "SM_SVD_Site_S1_library_school",
+      "file": "Tiles/SM_SVD_Site_S1_library_school.glb",
+      "origin": [
+        -344.6009,
+        -209.4529,
+        0.145
+      ],
+      "sites": [
+        "S1"
+      ],
+      "sha256": "1909fa5877bb5f9f0bbe8fb4b548b7ab80a1dd657a5665d7bd2f3b8c7dd180db",
+      "vertices": 32296,
+      "triangles": 22836
+    },
+    {
+      "name": "SM_SVD_Site_S2_middle_school",
+      "file": "Tiles/SM_SVD_Site_S2_middle_school.glb",
+      "origin": [
+        -344.6009,
+        -209.4529,
+        0.145
+      ],
+      "sites": [
+        "S2"
+      ],
+      "sha256": "2c1fc4fd4eae9f3de7ccd360d8c975361119cbf1b96a2bd2b199ee29d50cc17c",
+      "vertices": 41394,
+      "triangles": 25444
+    },
+    {
+      "name": "SM_SVD_Site_S3_high_school",
+      "file": "Tiles/SM_SVD_Site_S3_high_school.glb",
+      "origin": [
+        114.2959,
+        -213.651,
+        0.145
+      ],
+      "sites": [
+        "S3"
+      ],
+      "sha256": "799426a3efc15629ebbe9a58ed50f455cfec6f6114fa2f86e6c5fb13dd60f27e",
+      "vertices": 39950,
+      "triangles": 26564
+    },
+    {
+      "name": "SM_SVD_Site_T1_station",
+      "file": "Tiles/SM_SVD_Site_T1_station.glb",
+      "origin": [
+        -175.0,
+        247.0,
+        0.0
+      ],
+      "sites": [
+        "T1"
+      ],
+      "sha256": "bb891bac7c96be172209c40bb2a05880bc404a23b306ad0f3159d08bfee12e91",
+      "vertices": 60272,
+      "triangles": 36440
+    },
+    {
+      "name": "SM_SVD_Site_T2_northbridge",
+      "file": "Tiles/SM_SVD_Site_T2_northbridge.glb",
+      "origin": [
+        61.95,
+        110.62,
+        0.0
+      ],
+      "sites": [
+        "T2"
+      ],
+      "sha256": "4e6582125d8c3336c11e9becadc6b729a986b9fa9eb811d4b88af2662c261b5d",
+      "vertices": 43670,
+      "triangles": 28004
+    },
+    {
+      "name": "SM_SVD_Site_T5_southbridge",
+      "file": "Tiles/SM_SVD_Site_T5_southbridge.glb",
+      "origin": [
+        -67.59,
+        -318.69,
+        0.0
+      ],
+      "sites": [
+        "T5"
+      ],
+      "sha256": "6526adb7432c8b7f7e47135e2511b3022f1d61cc6d9206bcc3db85c20d783d28",
+      "vertices": 64480,
+      "triangles": 38172
+    },
+    {
+      "name": "SM_SVD_Site_Viaduct_railspan",
+      "file": "Tiles/SM_SVD_Site_Viaduct_railspan.glb",
+      "origin": [
+        20.05,
+        247.0,
+        0.0
+      ],
+      "sites": [
+        "Viaduct"
+      ],
+      "sha256": "64cd9452a2d32ef6af8386c13b1013f6ca615f2955208187d78e970426ddfdc0",
+      "vertices": 69396,
+      "triangles": 40504
+    }
+  ]
+}
