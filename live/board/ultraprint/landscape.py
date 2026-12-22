@@ -243,17 +243,17 @@ def paint_arm(p,a):
     p.c.restoreState()
 
 
-def highways(p):
+def highways(p,*,network=None,streets=None,layers=None,wet=None):
     rng=Random(365)
-    config=traffic()
+    config=traffic() if network is None else network
     # Contiguous fill and a single turning envelope keep all cross streets
     # at the same grade. The final land clip removes all elevated spans.
-    tint,curb,asphalt=rounded()
+    tint,curb,asphalt=rounded() if layers is None else layers
     road_area(p,tint,'#C1C2B4')
     road_area(p,curb,'#F5EDDC')
     road_area(p,asphalt,'#7E8D92')
     crossings=config['mask']
-    for road,w,sw,i in PATHS:
+    for road,w,sw,i in PATHS if streets is None else streets:
         for edge in (-1,1):
             curve=road.offset_curve(edge*(w/2-.195))
             for q in sh.get_parts(curve.difference(crossings)):
@@ -266,7 +266,7 @@ def highways(p):
             else:p.line(list(q.coords),'#EDEDE4',.129,[1.52,1.8])
         for dist in range(8,round(road.length)-4,rng.randint(28,42)):
             u=road.interpolate(dist);v=road.interpolate(dist+1)
-            if u.distance(crossings)<4 or WATER.intersects(u) or u.distance(RAMPS)<4:continue
+            if u.distance(crossings)<4 or (WATER if wet is None else wet).intersects(u) or u.distance(RAMPS)<4:continue
             angle=math.atan2(v.y-u.y,v.x-u.x)
             offset=w*.244*rng.choice((-1,1))
             car(p,u.x-math.sin(angle)*offset,u.y+math.cos(angle)*offset,math.degrees(angle),rng)

@@ -26,7 +26,7 @@ from bridges import SLAB,TOP
 from forms import union
 from manufacture import archive,csvbytes
 
-ROWS=json.loads((STAGE/'rows.json').read_text(encoding='utf8'))
+ROWS=json.loads((STAGE/'rows.json').read_text(encoding='utf8')) if (STAGE/'rows.json').is_file() else []
 by_id={r['id']:r for r in ROWS}
 
 
@@ -68,7 +68,7 @@ def compare_verts(a,aa,b,bb):
     return error(a[mapped],b)
 
 
-def verify_job(archive_bytes,meta):
+def verify_job(archive_bytes,meta,*,masters=master,catalog=by_id):
     count=0;maxerr=0.;triangles=0;volume_count=0
     names=set()
     with ZipFile(io.BytesIO(archive_bytes))as z:
@@ -92,10 +92,10 @@ def verify_job(archive_bytes,meta):
             assert name not in names and it.get('printable')=='1',name
             names.add(name)
             key=info[5]or name
-            orig=master(key)
+            orig=masters(key)
             # Bambu centres single-material objects on their instance and
             # multi-volume objects on the original common print origin.
-            datum=np.array(by_id[key]['dims'])/2 if len(orig)==1 else np.zeros(3)
+            datum=np.array(catalog[key]['dims'])/2 if len(orig)==1 else np.zeros(3)
             assert np.allclose(shift(it)-datum,[float(info[11]),float(info[12]),0],rtol=0,atol=.0002),key
             basis=objs[it.get('objectid')]
             parts=label.findall('part')
@@ -260,6 +260,7 @@ def roster():
 
 
 def main():
+    assert len(ROWS)==356,'Generate the 1:2000 solids with manufacture.py first'
     checks=json.loads((OUT/'Checks.json').read_text(encoding='utf8'))
     from waterfront_check import audit as check_sites
     checks['waterfront']=check_sites()

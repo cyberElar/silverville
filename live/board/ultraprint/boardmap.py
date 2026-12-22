@@ -32,7 +32,7 @@ A2=(420,594)
 FRAME=(12,26,748,544)
 output=OUT/'Maps'
 output.mkdir(parents=True,exist_ok=True)
-rows=json.loads((STAGE/'rows.json').read_text(encoding='utf8'))
+rows=json.loads((STAGE/'rows.json').read_text(encoding='utf8')) if (STAGE/'rows.json').is_file() else []
 rowmap={r['id']:r for r in rows}
 rng=random.Random(82)
 CIVIC_PLAN=civic()['plan']
@@ -282,6 +282,7 @@ def draw_board(p,labels,leaders,*,atlas=False):
 
 
 def generate():
+    assert len(rows)==356,'Generate the 1:2000 solids with manufacture.py first'
     leaders=callouts()
     print(len(leaders),'external labels',flush=True)
     for labels,name in [('index','Overview'),('place','Ground'),(False,'Terrain')]:

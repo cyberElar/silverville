@@ -1,0 +1,21 @@
+{
+  "source": "export",
+  "crossings": 235,
+  "stripesCoveredMm2": 0.0,
+  "overflown": 12,
+  "closestStripeMm": 1.2972,
+  "gateMinimumTravelWidthM": 3.444,
+  "lowerMoves": 48,
+  "rampMoves": 24,
+  "offsetCenterlineOverlapMm": 0.0,
+  "minimumUnderpassHeightMm": 4.75,
+  "minimumFootingDistanceMm": 0.938,
+  "shortLinks": 6,
+  "vehicleM": [
+    2.1,
+    4.8
+  ],
+  "turnRadiusM": 6.0,
+  "lowerDeckGapMm": 3.75,
+  "lowerLaneReserveMm": 0.507
+}

@@ -1,0 +1,288 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Silverville R3  /  两岸出行</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163f40;background:#eeefe8;font:14px/1.52 "Segoe UI","Microsoft YaHei UI",sans-serif}button,input,select{font:inherit;color:inherit;min-height:36px;border:1px solid #c8d6cd;border-radius:7px;background:#fff;padding:6px 11px;cursor:pointer}button:hover,select:hover{border-color:#137768}button[aria-pressed=true],button.on{background:#105d54;color:#fff;border-color:#105d54}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cb853a;outline-offset:2px}header,.controls,.legend,.spread,nav,.pair{display:flex;align-items:center;gap:8px}header{background:#113e40;color:#fff;padding:11px 21px;justify-content:space-between}h1,h2,p{margin:0}h1{font-size:22px;letter-spacing:-.4px}header small{font-size:11px;color:#c4dfcc;font-weight:650;letter-spacing:.15em}header button{background:transparent;color:white;border-color:#67958c;font-size:13px}nav{flex-wrap:wrap;padding:10px 20px;border-bottom:1px solid #dce4dc;background:#fcfcf6}nav b{padding-right:12px;font-size:13px}nav button{font-weight:650;font-size:13px;min-height:34px}main{display:grid;grid-template-columns:minmax(0,1fr) 346px;gap:14px;margin:14px auto;max-width:1660px;padding:0 16px}section,aside{background:#fffefa;min-width:0;border:1px solid #d1ded6;border-radius:13px;overflow:hidden;align-self:start}#map{height:clamp(405px,calc(100vh - 236px),950px);background:#dde7de;position:relative}canvas{display:block;touch-action:none;cursor:crosshair;width:100%;height:100%}#mapbar{position:absolute;display:flex;gap:5px;left:12px;top:12px}#mapbar button{font-size:13px;font-weight:650;min-width:34px;background:#fffff9f0;box-shadow:0 1px 5px #14302d17}#mapbar button.on{color:#fff;background:#125d54}h2{font-size:17px}.spread{justify-content:space-between;padding:12px 15px;flex-wrap:wrap}.legend{padding:10px 16px;font-size:12px;flex-wrap:wrap;gap:9px 17px;color:#44665e}i{display:inline-block;height:4px;width:19px;background:var(--c);margin:0 6px 3px 0;border-radius:3px}.muted,small{color:#4d6c63;font-size:12px}aside{padding:16px}.pair{align-items:flex-end;gap:9px}.pair>label{flex:1;min-width:0}.pair>label:first-child{flex:0 0 103px}label{display:block;font-size:12px;color:#507067;font-weight:600}input,select{display:block;color:#113e40;font-size:14px;width:100%;margin-top:5px;padding-inline:7px}label#more{padding-bottom:11px}#gates{display:flex;gap:6px;padding:6px 0 9px}#gates button{flex:1;font-size:12px;min-height:36px;padding:6px 3px}#gates button[aria-pressed=true]{background:#a4442c;border-color:#a4442c;color:white}#gates button:disabled{opacity:.5;cursor:default}.subhead{margin:13px 0 1px;font-size:12px;font-weight:650;color:#456b5e}.result{margin:9px -1px 5px;padding:12px 14px;background:#e4f2e9;border-radius:10px}.result.bad{background:#fceae0;color:#933827}.large{font-size:32px;font-weight:720;letter-spacing:-1px;line-height:1.21}.large sup{font-size:15px;font-weight:550;letter-spacing:0;margin-left:4px}#via{font-size:13px;margin-top:6px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}strong{display:block;font-size:22px;line-height:1.3}.bar{height:6px;border-radius:6px;overflow:hidden;background:#e5eae4;margin:7px 0}.bar>span{display:block;height:100%;background:#147e68}.copy{font-size:13px;color:#345a53;line-height:1.6}#advice{border-top:1px solid #deded3;padding-top:10px}#recovery{width:100%;margin-top:8px;border-color:#176a58;font-weight:650}#scope{font-size:12.5px;margin-top:9px;color:#59746b}details{background:#fffffa;padding:13px 18px;border:1px solid #d4dcd3;margin:14px 16px 20px;border-radius:10px;color:#315950;font-size:13px}summary{cursor:pointer;font-weight:700}details p{margin-top:8px}#datahint{margin-top:11px}#error{color:#953f28;font-size:12px}#clear{font-size:12px;min-height:27px;padding:4px 9px}button[hidden]{display:none}#line{font-weight:700;color:#135b54;word-break:break-word}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr) 310px;margin:10px auto;gap:8px;padding:0 9px}nav{padding:9px;gap:6px}nav b{display:none}#mapbar button{padding-inline:8px}.spread{padding:10px}aside{padding:12px}#navHint{display:none}}
+@media(max-width:755px){main{display:flex;flex-direction:column}main>*{width:100%}#map{height:clamp(270px,68vw,430px)}nav button{font-size:12px;padding:6px 9px}h1{font-size:18px}header{padding:9px 12px}nav{flex-wrap:nowrap;overflow-x:auto}nav button{white-space:nowrap;flex:none}.legend{font-size:11.5px;gap:6px 12px}#mapbar{left:6px;top:6px}#mapbar button{min-height:29px;min-width:29px;padding:4px 7px}#metricsTop{display:block}details{margin:10px}.spread{padding:8px 11px}#line{font-size:14px}}
+</style></head>
+<body>
+<header><div><small>SILVERVILLE　/　R3　・　1∶1600</small><h1 id="title"></h1></div><button id="lang">EN</button></header>
+<nav id="presets"></nav>
+<main>
+<section><div class="spread"><h2 id="line"></h2><span class="muted" id="navHint"></span></div>
+<div id="map"><canvas id="scene" role="img" aria-label="Silverville"></canvas><div id="mapbar"><button id="all"></button><button id="focus"></button><button id="plus">+</button><button id="minus">−</button></div></div>
+<div class="legend" id="legend"></div></section>
+<aside><div class="pair"><label><span id="from"></span><input id="origin" list="homes" value="A02" autocomplete="off" maxlength="5"><datalist id="homes"></datalist></label>
+<label><span id="to"></span><select id="target"></select></label></div>
+<p id="error" role="status"></p>
+<div class="spread" style="padding:13px 0 1px"><label id="closures"></label><button id="clear"></button></div>
+<div id="gates"><button data-gate="T2"></button><button data-gate="T3"></button><button data-gate="T5"></button></div>
+<div id="result" class="result" aria-live="polite"><small id="fromTo"></small><div class="large" id="length"></div><div id="via"></div></div>
+<div class="metrics" id="metrics"></div><p id="advice" class="copy"></p><button id="recovery" hidden></button>
+<p id="scope"></p><p class="muted" id="datahint"></p></aside></main>
+<details><summary id="methodTitle"></summary><div id="method"></div></details>
+<script type="application/json" id="routing">__ROUTING__</script>
+<script>
+const data=JSON.parse(document.getElementById('routing').textContent),$=id=>document.getElementById(id)
+const canvas=$('scene'),ctx=canvas.getContext('2d'),base=new Image()
+const E='#9b4028',B='#0a5797',G='#076b55',AMBER='#d27d2f'
+let en=new URLSearchParams(location.search).get('lang')==='en'
+let home='A02',goal='car',closed=new Set(['T2']),preset='med',mode='focus',trace=null
+let scale=1,cx=380,cy=285,w=0,h=0,offsetX=0,offsetY=0,drag=null
+const tr=(a,b)=>en?b:a
+const places={C4:['医院急诊','Hospital ER'],W1:['站前急救预留点','Proposed first aid'],XW:['西岸图外交接','West handoff'],S1:['小学','Primary'],S2:['初中','Middle school'],S3:['高中','High school'],T1:['银溪站','Rail station'],B1:['市集','Market'],M04:['东岸提货','East pickup'],W2:['西岸集合候选地','West muster site'],E5:['东岸集合候选地','East muster site'],P1:['河心公园','Island park'],P2:['球场','Sports field'],Q1:['码头','Pier']}
+const dest=k=>k?(k+(places[k]?' '+tr(...places[k]):'')):''
+const shelters=Object.keys(data.stops).filter(k=>k.startsWith('U')),stops=Object.keys(data.stops)
+const local=stops.filter(k=>k.startsWith('V')||Number(k.slice(1))>10||['U05','U09','U10'].includes(k))
+const options={
+car:['车行至 C4 医院','Drive to C4',['C4']],first:['车行至 W1 急救点','Drive to W1',['W1']],out:['车行至西岸交接点','Drive to handoff',['XW']],
+walk:['步行至 C4 医院','Walk to C4',['C4']],s1:['步行至 S1 小学','Walk to S1',['S1']],s2:['步行至 S2 初中','Walk to S2',['S2']],s3:['步行至 S3 高中','Walk to S3',['S3']],
+shops:['市集或东岸提货点','Market or pickup',['B1','M04']],market:['步行至 B1 市集','Walk to B1',['B1']],station:['步行至 T1 车站','Walk to T1',['T1']],
+bus:['最近的 20 座站亭','Nearest shelter',shelters],shuttle:['加开 6E 接驳','With 6E shuttle',stops],limited:['仅 6B 与 6E 运营','Only 6B and 6E',local],
+island:['步行至 P1 公园','Walk to P1',['P1']],park:['步行至 P2 球场','Walk to P2',['P2']],evac:['两岸集合候选地','Muster sites',['W2','E5']]}
+const recipes={
+med:['急诊绕行','Hospital detour','A02','car',['T2']],school:['上学路线','To school','A03','s1',[]],transit:['东岸接驳','Shuttle','A03','shuttle',[]],
+cut:['双桥停用','Both bridges closed','A02','car',['T2','T5']],flood:['撤离演练','Evacuation','A03','evac',['T2','T3','T5']],food:['就近取货','Food pickup','D139','shops',['T3']]}
+function build(g){
+ const adj=Array.from(g.nodes,()=>[])
+ g.edges.forEach(([a,b,d,t,v],i)=>{adj[a].push([b,d,t,i]);adj[b].push([a,d,t,i])})
+ g.adj=adj
+}
+
+function screen(p){return [offsetX+p[0]*scale,offsetY+p[1]*scale]}
+function localPos(x,y){return [(x-offsetX)/scale,(y-offsetY)/scale]}
+function poly(path,col,width,dash=[]){
+ if(path.length<2)return
+ ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=width;ctx.setLineDash(dash)
+ path.forEach((v,i)=>i?ctx.lineTo(...screen(v)):ctx.moveTo(...screen(v)))
+ ctx.stroke();ctx.setLineDash([])
+}
+function point(p,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(...screen(p),r,0,Math.PI*2);ctx.fill()}
+function label(v,name,c,dy=-19){
+ const [x,y]=screen(v),margin=10
+ ctx.font='bold 12px "Segoe UI",sans-serif'
+ let ww=ctx.measureText(name).width+14
+ let px=Math.min(w-ww-margin,Math.max(margin,x-ww/2)),py=Math.max(35,Math.min(h-26,y+dy))
+ if(x<0||y<0||x>w||y>h)return
+ ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(px,py-10,ww,21,5);ctx.fill()
+ ctx.fillStyle='#ffffff';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillText(name,px+ww/2,py)
+}
+function fit(){
+ if(!trace)return
+ const {r,normal}=trace
+ let ps=[...r.path,...normal.path]
+ if(!ps.length||mode==='all')ps=[[0,0],[760,570]]
+ const X=ps.map(c=>c[0]),Y=ps.map(c=>c[1]),a=Math.min(...X),b=Math.min(...Y),c=Math.max(...X),d=Math.max(...Y)
+ cx=(a+c)/2;cy=(b+d)/2
+ scale=mode==='all'?Math.min((w-10)/760,(h-10)/570):Math.max(.15,Math.min(7,(w-76)/(c-a+39),(h-104)/(d-b+30)))
+ $('all').classList.toggle('on',mode==='all');$('focus').classList.toggle('on',mode==='focus')
+ paint()
+}
+function paint(){
+ if(!trace||!base.naturalWidth)return
+ const {r,normal,driving,bus,to,g}=trace
+ offsetX=w/2-cx*scale;offsetY=h/2-cy*scale
+ ctx.clearRect(0,0,w,h);ctx.lineJoin=ctx.lineCap='round'
+ ctx.drawImage(base,offsetX,offsetY,760*scale,570*scale)
+ ctx.fillStyle='rgba(255,255,248,.16)';ctx.fillRect(offsetX,offsetY,760*scale,570*scale)
+ for(const [k,line]of Object.entries(data.structures)){
+  poly(line,'#fffffc',Math.max(4,scale*(k[1]==='3'?4.6:9)))
+  poly(line,closed.has(k)?'#ce8676':k[1]==='3'?'#b99462':'#637b7f',Math.max(2,scale*(k[1]==='3'?3.2:7.5)))
+  if(k[1]!=='3')poly(line,'#e3d394',Math.max(.7,.31*scale),[3,4])
+ }
+ if(bus){
+  for(const [k,path]of Object.entries(data.transit)){
+   if(k==='6E'&&goal==='bus'||k==='6A'&&goal==='limited')continue
+   const c={'6A':B,'6B':'#6c579b','6E':AMBER}[k]
+   poly(path,'#fff',5);poly(path,c,2.8)
+  }
+  for (const k of to) {
+    let p=g.nodes[g.anchors[k]]
+    point(p,'white',5.5);point(p,k[0]==='V'?AMBER:+k.slice(1)>10?'#6c579b':B,3.8)
+    if(scale>2.7)label(p,k,k[0]==='V'?AMBER:B, -13)
+  }
+ }
+ if(goal==='evac'){
+  for(const k of data.watch)point(data.walk.nodes[data.walk.anchors[k]],'#C98042aa',Math.max(2,1.4*scale))
+  for(const k of ['E5','W2']){const p=g.nodes[g.anchors[k]];point(p,'white',9);point(p,G,6);label(p,k,G)}
+ }
+ if(closed.size&&normal.distance!==r.distance){poly(normal.path,'#FFFEEC',6);poly(normal.path,'#687497',3.4,[7,5])}
+ if(r.end){poly(r.path,'white',8.1);poly(r.path,G,4.6)}
+ for(const [k,p]of Object.entries(data.labels)){
+  if(k==='T3'&&driving)continue
+  if(!closed.has(k)){label(p,k,'#445E64',-16);continue}
+  point(p,'white',10);point(p,E,8);ctx.strokeStyle='#fff';ctx.lineWidth=2.3;const [a,b]=screen(p)
+  for(const s of [-1,1]){ctx.beginPath();ctx.moveTo(a-3,b-3*s);ctx.lineTo(a+3,b+3*s);ctx.stroke()}
+  label(p,k+' ×',E,24)
+ }
+ for(const [key,c,off]of [[home,'#A35222',20],[r.end||to[0],r.end?G:E,-20]]){
+  const v=g.nodes[g.anchors[key]]
+  point(v,'white',8);point(v,c,5.8);label(v,key,c,off)
+ }
+ // Metric bar for the current zoom. It is never an absolute paper template.
+ const size=[200,100,50,25,10,5].find(t=>t*scale/1.6<Math.min(w*.28,127))||2
+ let px=size*scale/1.6
+ ctx.fillStyle='#fffff5f5';ctx.fillRect(9,h-40,px+21,32)
+ ctx.fillStyle='#183d41';ctx.fillRect(18,h-18,px,2);ctx.fillRect(18,h-22,2,6);ctx.fillRect(18+px-1,h-22,2,6)
+ ctx.font='11px "Segoe UI"';ctx.textAlign='left';ctx.fillText(size+' m',18,h-29)
+}
+function zoom(f,x=w/2,y=h/2){
+ const v=localPos(x,y);scale=Math.min(Math.max(scale*f,Math.min(w/980,h/755)),16)
+ cx=v[0]-(x-w/2)/scale;cy=v[1]-(y-h/2)/scale;paint()
+}
+function startAt(key){
+ key=key.trim().toUpperCase()
+ if(!Object.hasOwn(data.homes,key)){$('error').textContent=tr('输入门牌，例如 A02、D166 或 R073。','Enter a home such as A02, D166 or R073.');return}
+ home=key;preset='';$('error').textContent='';mode='focus';update()
+}
+function select(k){
+ preset=k;const r=recipes[k];home=r[2];goal=r[3];closed=new Set(r[4]);$('error').textContent='';mode=k==='flood'||k==='transit'?'all':'focus';update()
+}
+$('presets').onclick=e=>{const k=e.target.dataset.k;if(k)select(k)}
+$('target').onchange=e=>{goal=e.target.value;preset='';mode='focus';update()}
+$('gates').onclick=e=>{let k=e.target.dataset.gate;if(!k)return;if(closed.has(k))closed.delete(k);else closed.add(k);preset='';update()}
+$('clear').onclick=()=>{closed.clear();preset='';update()}
+$('origin').onchange=e=>startAt(e.target.value)
+$('origin').onfocus=e=>e.target.select()
+$('origin').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
+$('homes').innerHTML=Object.keys(data.homes).sort().map(k=>'<option value="'+k+'"></option>').join('')
+$('recovery').onclick=()=>{goal='first';update()}
+$('lang').onclick=()=>{en=!en;setText();update()}
+$('all').onclick=()=>{mode='all';fit()};$('focus').onclick=()=>{mode='focus';fit()}
+$('plus').onclick=()=>zoom(1.52);$('minus').onclick=()=>zoom(.65)
+canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(Math.min(.54,Math.max(-.54,-e.deltaY*.0016))),e.offsetX,e.offsetY)}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.offsetX,e.offsetY,cx,cy]}
+canvas.onpointermove=e=>{if(drag){cx=drag[2]-(e.offsetX-drag[0])/scale;cy=drag[3]-(e.offsetY-drag[1])/scale;paint()}}
+canvas.onpointerup=e=>{
+ if(drag&&Math.hypot(drag[0]-e.offsetX,drag[1]-e.offsetY)<5){
+  const [x,y]=localPos(e.offsetX,e.offsetY)
+  let best=14/scale+4,key
+  for(const k of Object.keys(data.homes)){
+   let [a,b]=data.sites[k],d=Math.hypot(x-a,y-b)
+   if(d<best){best=d;key=k}
+  }
+  if(key)startAt(key)
+ }
+ drag=null
+}
+canvas.onpointercancel=()=>drag=null
+new ResizeObserver(()=>{let box=canvas.getBoundingClientRect();w=box.width;h=box.height
+ const d=Math.min(2,devicePixelRatio);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);fit()}).observe(canvas)
+base.onload=()=>paint();base.src='data:image/png;base64,__GROUND__'
+build(data.walk);build(data.car)
+function find(g,to,off){
+ const costs=new Float64Array(g.nodes.length).fill(Infinity),link=new Int32Array(costs.length).fill(-1),incoming=new Int32Array(costs.length).fill(-1)
+ const heap=[]
+ function add(pair){
+  let i=heap.length;heap.push(pair)
+  while(i){let j=(i-1)>>1;if(heap[j][0]<=pair[0])break;heap[i]=heap[j];i=j}
+  heap[i]=pair
+ }
+ function pop(){
+  let first=heap[0],val=heap.pop(),i=0
+  if(heap.length){
+    while(i*2+1<heap.length){
+      let n=i*2+1
+      if(n+1<heap.length&&heap[n+1][0]<heap[n][0])n++
+      if(val[0]<=heap[n][0])break
+      heap[i]=heap[n];i=n
+    }
+    heap[i]=val
+  }
+  return first
+ }
+ for(const k of to){
+  if(k==='P1'&&off.has('T3'))continue
+  let n=g.anchors[k]
+  if(n===undefined)throw new Error(k)
+  costs[n]=0;add([0,n])
+ }
+ while(heap.length){
+  const [d,i]=pop()
+  if(costs[i]<d)continue
+  for(const [j,len,t,ix] of g.adj[i]){
+   if(off.has(t.slice(0,2)))continue
+   if(d+len<costs[j]-1e-7){costs[j]=d+len;link[j]=i;incoming[j]=ix;add([d+len,j])}
+  }
+ }
+ const from=g.anchors[home],path=[g.nodes[from]],bridges=[]
+ let i=from,reach=0,near=0
+ while(link[i]>=0){
+  const [a,b,d,tag,mids]=g.edges[incoming[i]]
+  if(tag.startsWith('T')&&bridges.at(-1)!==tag)bridges.push(tag)
+  path.push(...(a===i?mids:[...mids].reverse()),g.nodes[link[i]])
+  i=link[i]
+ }
+ for(const [k,n]of Object.entries(data.homes)){
+  const t=costs[g.anchors[k]]
+  if(isFinite(t))reach+=n
+  if(t<=400)near+=n
+ }
+ const end=to.find(k=>g.anchors[k]===i)
+ return {distance:costs[from],path,bridges,reach,near,end,costs}
+}
+function setText(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ $('lang').textContent=tr('EN','中文')
+ $('title').textContent=tr('两岸出行与应急演练','Cross-river travel and emergency access')
+ $('presets').innerHTML='<b>'+tr('演练','Test a route')+'</b>'+Object.entries(recipes).map(([k,v])=>'<button data-k="'+k+'">'+tr(...v)+'</button>').join('')
+ $('from').textContent=tr('住宅门牌','Home ID');$('to').textContent=tr('出行目的','Destination')
+ $('target').innerHTML=Object.entries(options).map(([k,v])=>'<option value="'+k+'">'+tr(...v)+'</option>').join('')
+ $('closures').textContent=tr('点击切换桥梁状态','Toggle bridge access');$('clear').textContent=tr('全部开放','Open all')
+ $('all').textContent=tr('全图','City');$('focus').textContent=tr('路线','Route')
+ $('navHint').textContent=tr('点选住宅换起点，滚轮缩放，按住拖动','Pick a home · scroll to zoom · drag to pan')
+ $('methodTitle').textContent=tr('怎么算的，哪些条件还没核实？','How are the routes measured?')
+ $('method').innerHTML=[
+ tr('按 306 个住宅门牌计算。200 户独栋、100 户联排各计一户，六栋公寓各计 50 户。服务按东岸 242 户、西岸 358 户统计。制作分板按上游 366 户、下游 234 户，两种分组不同。','Distances use 306 residential addresses. Each house or row home represents one home and each apartment building represents 50. The east and west banks hold 242 and 358 homes. The upstream and downstream panels hold 366 and 234.'),
+ tr('步行沿人行铺装、白纹过街线和实画小路。按站亭底座和桥墩扣除障碍，公共通道按 1.22 m 净宽筛查，门前短接线另计。用铺面三角网的边中点计算可行路线，距离可能高于实际步行最短路。下层车桥只在有管理的车行暂停时段让行人通过。','Walking follows sidewalks, zebra crossings and mapped paths. The public corridor is screened for 1.22 m width after obstacles. Door links are separate. A pavement mesh uses edge midpoints and can overestimate actual walking distance. Pedestrians on lower road decks require supervised traffic holds.'),
+ tr('车行以门口至道路的短接线、道路中心线、引道绕行和急诊回车道量距。上层仅从弯引道进入。每次关闭车桥同时停用上下层，T3 始终禁机动车。未计信号延误、排队、道路坡度、室内楼梯和图外路段。','Vehicle distances include local pickup, street axes, ramp detours and the emergency court. Upper decks connect at ramp ends only. Closing a bridge removes both levels. T3 never allows vehicles. No traffic, signal delay, slope, indoor or off-map time is included.'),
+ tr('6E 试用东岸 6A 的部分站点，再接 V1 医院、V2 高中两处双向停靠。V1 和 V2 是纸面站位。距离量到站点，不包含乘车、等候和换乘。运营前须核验停靠条件、班次、转向与经费。','The proposed 6E uses east-bank 6A stops, adding two-way stops at V1 for the hospital and V2 for the high school. They are paper markings. Walking distance ends at the stop. Headways, terminal turns, vehicles and funding remain unconfirmed.'),
+ tr('W1 是站前急救预留点。图外交接须另有接收医院、车辆和通信协议。W2、E5 只作两岸集合候选地，须核高程、回水和容量。洪水时先撤离河心岛，关闭 P1、T3 与 Q1 码头。50 m 岸带仅用于筛查。','W1 is a proposed first-aid post. Off-map transfer requires hospital acceptance, vehicles and communications. W2 and E5 need elevation, backwater and capacity checks. Evacuate the island before closing P1, T3 and pier Q1. A 50 m shoreline band only sets a review priority.')
+ ].map(t=>'<p>'+t+'</p>').join('')
+}
+function score(reach,label){return '<div><small>'+label+'</small><strong>'+reach+' <small>/ 600</small></strong><div class="bar"><span style="display:block;width:'+reach/6+'%"></span></div></div>'}
+function update(){
+ let driving=['car','first','out'].includes(goal)
+ const g=driving?data.car:data.walk, to=options[goal][2]
+ const r=find(g,to,closed),normal=find(g,to,new Set())
+ let note=tr('按现状图上的通行条件估算路程，实际通勤时间需另查。','Model distance only. Observe actual travel times separately.')
+ if(goal==='car')note=tr('T2、T5 的上层和下层在封桥时同时停用。车不能借道 T3 步行桥。','T2 and T5 close on both levels. Motor vehicles cannot use T3.')
+ if(['first','out'].includes(goal))note=tr('W1 只提供初步处置。XW 为西岸出图交接点，仍需确认接收医院、车辆与联络办法。','W1 provides initial assistance only. XW is a proposed handoff at the west edge. A receiving hospital and transfer arrangements are still needed.')
+ if(goal==='evac')note=tr('先撤岛，后封 T3 和 Q1。W2、E5 是待核高程和容量的两岸候选地。50 米观察带涉及 '+data.watch.reduce((s,k)=>s+data.homes[k],0)+' 户，不代表洪水范围。','Clear the island, then close T3 and Q1. W2 and E5 need elevation and capacity checks. The 50 m review strip covers 334 homes and does not predict flooding.')
+ if(['s1','s2','s3'].includes(goal))note=tr('沿标线过街。K1、K2、K3 是校外接送点。过车桥走下层，需现场管控暂停车流。','Follow the zebra crossings. K1–K3 are off-campus drop-offs. Walking on the lower decks requires a supervised traffic hold.')
+ const bus=['bus','shuttle','limited'].includes(goal)
+ if(bus){
+ const compare=find(g,shelters,closed)
+ note=tr('6E 沿大学街连接 V1 医院和 V2 高中。两处均为双向地面站位。只计算走到站点的距离。','6E links V1 hospital and V2 high school via College Street. Both have two marked stops. Distances end at the stop.')
+ if(goal==='bus')note=tr('只计算原 20 座站亭。选择“加开 6E 接驳”可比较两个新增双向站点。','These are the 20 built shelters. Select the 6E option to include four new curb stops.')
+ if(goal==='limited')note=tr('假设只保留西岸 6B 和东岸 6E，6A 全线停运。','Assumes 6B on the west and 6E on the east. 6A is suspended.')
+ if(goal==='shuttle'&&isFinite(compare.distance))note+=tr(' 只用原站亭时，起点距最近站约 '+Math.round(compare.distance)+' 米。',' With shelters alone the nearest is '+Math.round(compare.distance)+' m away.')
+ }
+ if(goal==='shops')note=tr('B1 在西岸，M04 为东岸提货点。冷链、电源与补货时窗待核。','B1 is on the west. M04 offers pickup on the east. Check refrigeration, power and delivery slots.')
+ const ok=Number.isFinite(r.distance)
+ $('origin').value=home;$('target').value=goal
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===preset)))
+ for(const b of document.querySelectorAll('[data-gate]')){
+   const k=b.dataset.gate;b.setAttribute('aria-pressed',String(closed.has(k)))
+   b.textContent=k+' '+(closed.has(k)?tr('已关','closed'):tr('开放','open'))
+   b.disabled=driving&&k==='T3'
+   if(b.disabled)b.textContent=tr('T3 步行','T3 foot')
+ }
+ $('line').textContent=home+' → '+(r.end||to.length===1?dest(r.end||to[0]):tr(...options[goal]))
+ $('fromTo').textContent=tr(data.side[home]==='E'?'东岸出发':'西岸出发',data.side[home]==='E'?'From the east bank':'From the west bank')+'   /   '+(driving?tr('车行','Drive'):tr('步行','Walk'))
+ $('result').classList.toggle('bad',!ok)
+ $('length').innerHTML=ok?r.distance.toFixed(1)+'<sup>'+tr('米','m')+'</sup>':tr('图内不通','No route')
+ const delta=Math.round(r.distance-normal.distance)
+ const via=r.bridges.map(k=>k.replace('L',tr(' 下层',' lower')).replace('U',tr(' 上层',' upper'))).join(' · ')
+ $('via').textContent=ok?(via||tr('同岸可达','Same bank'))+(delta>0?tr('，比全开多 '+delta+' 米',' · '+delta+' m longer'):tr('，与全开时相同',' · unchanged')):tr('当前封闭条件下没有可用路线。','Disconnected under these closures.')
+ $('metrics').innerHTML=score(r.reach,tr('图内可达户数','Homes with a route'))+score(r.near,tr('400 米以内','Within 400 m'))
+ $('advice').textContent=note
+ $('scope').textContent=tr('每栋公寓按 50 户计，合计 600 户。400 米作为比较距离。','Each apartment building contributes 50 homes. The 400 m threshold is a comparison only.')
+ $('datahint').textContent=tr('点开下方说明可核对测量方法与假设。','See the method below for assumptions.')
+ $('recovery').hidden=!(goal==='car'&&!ok&&data.side[home]==='W')
+ $('recovery').textContent=tr('改去 W1 站前急救点','Try W1 first aid instead')
+ $('legend').innerHTML=[[G,tr('当前路线','Active')],['#737F9C',tr('全开路线','All open')],[E,tr('停用','Closed')],...(bus?[[B,'6A'],['#6c579b','6B'],[AMBER,'6E']]:[])].map(([c,t])=>'<span><i style="--c:'+c+'"></i>'+t+'</span>').join('')
+ trace={r,normal,bus,driving,g,to};fit()
+}
+setText();select('med')
+</script></body></html>

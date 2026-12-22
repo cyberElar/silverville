@@ -1,0 +1,739 @@
+{
+  "E2": {
+    "meanPct": 2.4541,
+    "maxPct": 39.3613,
+    "peakSun": [
+      210,
+      15
+    ],
+    "maxSampleDiffPct": 0.2099,
+    "panelProjectionM2": 784.08,
+    "samples": [
+      {
+        "alt": 15,
+        "az": 135,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 15,
+        "az": 150,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 15,
+        "az": 165,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 15,
+        "az": 180,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 15,
+        "az": 195,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 15,
+        "az": 210,
+        "shade": 39.3613,
+        "blockers": {
+          "O06": 31.097,
+          "O15": 5.946,
+          "O02": 2.318
+        }
+      },
+      {
+        "alt": 15,
+        "az": 225,
+        "shade": 15.4352,
+        "blockers": {
+          "O06": 15.435
+        }
+      },
+      {
+        "alt": 25,
+        "az": 135,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 25,
+        "az": 150,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 25,
+        "az": 165,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 25,
+        "az": 180,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 25,
+        "az": 195,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 25,
+        "az": 210,
+        "shade": 26.4078,
+        "blockers": {
+          "O06": 26.408
+        }
+      },
+      {
+        "alt": 25,
+        "az": 225,
+        "shade": 4.6895,
+        "blockers": {
+          "O06": 4.689
+        }
+      },
+      {
+        "alt": 35,
+        "az": 135,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 150,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 165,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 180,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 195,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 210,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 225,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 135,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 150,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 165,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 180,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 195,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 210,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 225,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 135,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 150,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 165,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 180,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 195,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 210,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 225,
+        "shade": 0,
+        "blockers": {}
+      }
+    ]
+  },
+  "S2": {
+    "meanPct": 0.0,
+    "maxPct": 0,
+    "peakSun": [
+      135,
+      15
+    ],
+    "maxSampleDiffPct": 0,
+    "panelProjectionM2": 144.0,
+    "samples": [
+      {
+        "alt": 15,
+        "az": 135,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 15,
+        "az": 150,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 15,
+        "az": 165,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 15,
+        "az": 180,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 15,
+        "az": 195,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 15,
+        "az": 210,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 15,
+        "az": 225,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 25,
+        "az": 135,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 25,
+        "az": 150,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 25,
+        "az": 165,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 25,
+        "az": 180,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 25,
+        "az": 195,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 25,
+        "az": 210,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 25,
+        "az": 225,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 135,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 150,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 165,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 180,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 195,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 210,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 225,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 135,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 150,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 165,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 180,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 195,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 210,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 225,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 135,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 150,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 165,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 180,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 195,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 210,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 225,
+        "shade": 0,
+        "blockers": {}
+      }
+    ]
+  },
+  "former-E2": {
+    "meanPct": 15.0001,
+    "maxPct": 35.519,
+    "peakSun": [
+      165,
+      35
+    ],
+    "maxSampleDiffPct": 0.2331,
+    "panelProjectionM2": 784.08,
+    "samples": [
+      {
+        "alt": 15,
+        "az": 135,
+        "shade": 22.3734,
+        "blockers": {
+          "E1": 22.373
+        }
+      },
+      {
+        "alt": 15,
+        "az": 150,
+        "shade": 17.1643,
+        "blockers": {
+          "E1": 17.164
+        }
+      },
+      {
+        "alt": 15,
+        "az": 165,
+        "shade": 27.7683,
+        "blockers": {
+          "E1": 27.768
+        }
+      },
+      {
+        "alt": 15,
+        "az": 180,
+        "shade": 25.1197,
+        "blockers": {
+          "E1": 24.71,
+          "G1": 0.409
+        }
+      },
+      {
+        "alt": 15,
+        "az": 195,
+        "shade": 13.4952,
+        "blockers": {
+          "E1": 7.152,
+          "G1": 6.343
+        }
+      },
+      {
+        "alt": 15,
+        "az": 210,
+        "shade": 30.9272,
+        "blockers": {
+          "O06": 21.438,
+          "G1": 9.489
+        }
+      },
+      {
+        "alt": 15,
+        "az": 225,
+        "shade": 5.9177,
+        "blockers": {
+          "G1": 5.918
+        }
+      },
+      {
+        "alt": 25,
+        "az": 135,
+        "shade": 21.079,
+        "blockers": {
+          "E1": 21.079
+        }
+      },
+      {
+        "alt": 25,
+        "az": 150,
+        "shade": 16.2069,
+        "blockers": {
+          "E1": 16.207
+        }
+      },
+      {
+        "alt": 25,
+        "az": 165,
+        "shade": 26.3227,
+        "blockers": {
+          "E1": 26.323
+        }
+      },
+      {
+        "alt": 25,
+        "az": 180,
+        "shade": 29.4942,
+        "blockers": {
+          "E1": 29.494
+        }
+      },
+      {
+        "alt": 25,
+        "az": 195,
+        "shade": 10.6859,
+        "blockers": {
+          "E1": 10.673,
+          "G1": 0.013
+        }
+      },
+      {
+        "alt": 25,
+        "az": 210,
+        "shade": 0.2583,
+        "blockers": {
+          "G1": 0.258
+        }
+      },
+      {
+        "alt": 25,
+        "az": 225,
+        "shade": 0.1102,
+        "blockers": {
+          "G1": 0.11
+        }
+      },
+      {
+        "alt": 35,
+        "az": 135,
+        "shade": 21.5419,
+        "blockers": {
+          "E1": 21.542
+        }
+      },
+      {
+        "alt": 35,
+        "az": 150,
+        "shade": 18.5343,
+        "blockers": {
+          "E1": 18.534
+        }
+      },
+      {
+        "alt": 35,
+        "az": 165,
+        "shade": 35.519,
+        "blockers": {
+          "E1": 35.519
+        }
+      },
+      {
+        "alt": 35,
+        "az": 180,
+        "shade": 28.6124,
+        "blockers": {
+          "E1": 28.612
+        }
+      },
+      {
+        "alt": 35,
+        "az": 195,
+        "shade": 10.9095,
+        "blockers": {
+          "E1": 10.91
+        }
+      },
+      {
+        "alt": 35,
+        "az": 210,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 35,
+        "az": 225,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 135,
+        "shade": 30.839,
+        "blockers": {
+          "E1": 30.839
+        }
+      },
+      {
+        "alt": 45,
+        "az": 150,
+        "shade": 30.0706,
+        "blockers": {
+          "E1": 30.071
+        }
+      },
+      {
+        "alt": 45,
+        "az": 165,
+        "shade": 30.4075,
+        "blockers": {
+          "E1": 30.408
+        }
+      },
+      {
+        "alt": 45,
+        "az": 180,
+        "shade": 23.1103,
+        "blockers": {
+          "E1": 23.11
+        }
+      },
+      {
+        "alt": 45,
+        "az": 195,
+        "shade": 0.7905,
+        "blockers": {
+          "E1": 0.791
+        }
+      },
+      {
+        "alt": 45,
+        "az": 210,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 45,
+        "az": 225,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 135,
+        "shade": 16.7643,
+        "blockers": {
+          "E1": 16.764
+        }
+      },
+      {
+        "alt": 60,
+        "az": 150,
+        "shade": 15.7344,
+        "blockers": {
+          "E1": 15.734
+        }
+      },
+      {
+        "alt": 60,
+        "az": 165,
+        "shade": 14.862,
+        "blockers": {
+          "E1": 14.862
+        }
+      },
+      {
+        "alt": 60,
+        "az": 180,
+        "shade": 0.3842,
+        "blockers": {
+          "E1": 0.384
+        }
+      },
+      {
+        "alt": 60,
+        "az": 195,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 210,
+        "shade": 0,
+        "blockers": {}
+      },
+      {
+        "alt": 60,
+        "az": 225,
+        "shade": 0,
+        "blockers": {}
+      }
+    ]
+  },
+  "limits": "Other printed objects only. Equal-weight sky directions, fixed blades, no self-shading, vegetation, weather or annual yield."
+}

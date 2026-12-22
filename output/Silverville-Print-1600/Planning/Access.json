@@ -1,0 +1,94 @@
+{
+  "changes": {
+    "unchangedPrintGeometry": 333,
+    "locationOnly": 25,
+    "revisedParts": [
+      "T2E",
+      "T2W",
+      "T5E",
+      "T5W"
+    ],
+    "sameShopProjects": {
+      "Silverville-Bambu-1600.zip": 10,
+      "Alternatives/Silverville-Bambu-1600-Only04.zip": 10
+    },
+    "sparesUnchanged": 28,
+    "replace08": "14139348196980f6fc1583586e40c363b35210875dbdd0cc1013735cd15101b8"
+  },
+  "publicSpace": {
+    "footbridge": {
+      "T3W": {
+        "x": 419.613519,
+        "y": 315.469026,
+        "angleCCW": 94.5,
+        "toAsphaltMm": 6.159,
+        "actualContactAreaOnAsphaltMm2": 0.0,
+        "dryFootings": 2,
+        "toWalkCenterMm": 1.52
+      },
+      "T3E": {
+        "x": 415.622254,
+        "y": 264.755205,
+        "angleCCW": 94.5,
+        "toAsphaltMm": 3.5199,
+        "actualContactAreaOnAsphaltMm2": 0.0,
+        "dryFootings": 2,
+        "toWalkCenterMm": 1.52
+      }
+    },
+    "continuousParkLinkMm": 6.5178,
+    "betweenLandingsMm": 6.5178,
+    "pathToPier09Mm": 2.511,
+    "frontageJointMm": 0.45
+  },
+  "bus": {
+    "verifiedShelters": 20,
+    "sections": 3420,
+    "extraSignedStops": 4,
+    "minimumFrontM": 5.026,
+    "separateAisleM": 1.68,
+    "boardingM": [
+      1.824,
+      2.592
+    ],
+    "closestZebraM": {
+      "U01": 7.51,
+      "U02": 52.05,
+      "U03": 24.79,
+      "U04": 7.28,
+      "U05": 12.93,
+      "U06": 8.23,
+      "U07": 50.81,
+      "U08": 24.93,
+      "U09": 9.82,
+      "U10": 12.93,
+      "U11": 8.85,
+      "U12": 22.41,
+      "U13": 23.42,
+      "U14": 6.6,
+      "U15": 30.76,
+      "U16": 9.37,
+      "U17": 25.17,
+      "U18": 24.92,
+      "U19": 8.9,
+      "U20": 32.48,
+      "V1A": 9.24,
+      "V1B": 10.5,
+      "V2A": 10.06,
+      "V2B": 10.8
+    }
+  },
+  "walking": {
+    "connectedAddresses": 348,
+    "netTriangleCount": 13697,
+    "doorConnections": 348,
+    "screenedPublicWidthM": 1.22,
+    "unresolvedSpurs": [],
+    "geomWaterBandM": 50,
+    "musterDistanceToShoreM": {
+      "W2": 250.7,
+      "E5": 80.3
+    },
+    "note": "Walking graph uses midpoint discretization. This is not an accessibility or elevation certificate."
+  }
+}
