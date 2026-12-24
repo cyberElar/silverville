@@ -1,6 +1,12 @@
 # Silverville 城市漫游与规划平台｜City Walk & Planning Hub
 
-> **版本说明｜Model versions**　实体搭建和首期试算见 [1∶1200 互动沙盘](../../Silverville-A2.html)、[承载力试算](../../Silverville-Capacity.html) 与 [案例和协商表](../../output/pdf/Silverville-Capacity.pdf)。[大合并版](../../Silverville-3D.html)采用精细城区和 1∶1800 叠图。 / Use the 1:1200 board for construction and first-phase calculations. The combined demo uses the detailed Live district and its 1:1800 overlay.
+**当前课堂方案为 1∶1600 R3。** [建城思路与两条路线](r3/README.md) · [能源 Q1–11](r3/energy.md) · [个人 Q12](r3/roles.md) · [评分表与排练顺序](r3/rubric.md) · [APA 资料](r3/sources.md) · [Word](../../output/Silverville-Defense-R3.docx) · [PDF](../../output/pdf/Silverville-Defense-R3.pdf)
+
+银溪平原把住宅、学校、就业和公共步道安排在两岸。课堂可以从 A03 的孩子怎样过河上学讲起，再用封桥和停电检验服务能否延续。R3 采用 6A、6B 与拟议 6E，S2 是带屋顶光伏的初中。下文保留早期版本的推演过程。
+
+## 首期与精细漫游存档
+
+> [1∶1200 互动沙盘](../../Silverville-A2.html)、[承载力试算](../../Silverville-Capacity.html) 与 [案例和协商表](../../output/pdf/Silverville-Capacity.pdf)记录首期方案。[大合并版](../../Silverville-3D.html)采用精细城区和 1∶1800 叠图。 / These earlier models use different layouts and assumptions from the R3 classroom board.
 
 **沿河看布局｜Follow the river**　银溪自北向南流。北端上游 F1、F2 两块农田在首期共 10,252.8 m²，在精细城区共 8,967 m²。南端下游的 E3 微型核电站仅为课堂概念选址。公共供水、农田径流和下游水质监测仍需与供水部门及邻城协调。 / Silver Creek flows south. The two upstream farms F1 and F2 cover 10,252.8 m² on the first-phase plan and 8,967 m² in Live. The downstream E3 micro nuclear plant at the southern end is a classroom concept. Review public water supply, farm runoff and downstream monitoring with the water utility and neighboring communities.
 

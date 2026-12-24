@@ -1,5 +1,7 @@
 # Silverville 长边沙盘 · 1∶1600 R3
 
+课堂讲解见[建城思路](../../../docs/planning/r3/README.md)、[四种能源与晚高峰](../../../docs/planning/r3/energy.md)、[个人问题](../../../docs/planning/r3/roles.md)和[评分表](../../../docs/planning/r3/rubric.md)。[打印手册](../../../output/pdf/Silverville-Defense-R3.pdf)与[可编辑稿](../../../output/Silverville-Defense-R3.docx)独立于送印包。
+
 ## 从上一套 1∶1600 更新
 
 只更换 [08 盘四条弯引道](../../../output/Silverville-Print-1600/Silverville-R3-Only-08.zip) 和 [三页 A2 底图](../../../output/Silverville-Print-1600/Silverville-Paper-1600.zip)。初次下单直接发完整 11 盘即可。旧版 333 件正式件和 28 件备用仍可用，其中 25 件改了摆位。打开 [变更表](../../../output/Silverville-Print-1600/Planning/Change-List.csv) 查看原位和新坐标。B2、岛片和 T3 两段仍可拆。组员此前确认两块板由教师发放或认可，实测每块约 60 × 40 cm，误差约 1 cm。保留 760 × 570 mm 图幅。项目书两页的通用上限表述有出入，这里只依据本组的实板。
@@ -16,6 +18,18 @@ R3 在引道下留出贯通空腔。T2E 顶板下有固定纵肋，请保留。�
 - [能量表](../../../output/Silverville-Print-1600/Planning/Energy-Hourly.csv)按 27 组假设各推演 72 小时。初始光伏假设合计 96.84 kWp。未干预日 19 时缺 150 kW，移峰和双储能只在相应条件下补足。地面遮挡见 [35 方向日照对比](../../../output/Silverville-Print-1600/Planning/Sunlight.csv)。等权角度抽样不等于年均发电损失。
 
 [团队制作包](../../../output/Silverville-Print-1600/Silverville-Workshop-1600.zip)供组员离线解压。初次查看建议先打开[成品俯视图](../../../output/Silverville-Print-1600/Preview/01-Board.jpg)和[装配手册](../../../output/Silverville-Print-1600/Assembly-Guide-1600.pdf)。[完整目录](../../../output/Silverville-Print-1600/)另有商家备选配置、单件文件和其他纸张版式。旧的 [1∶2000 套件](../ultraprint/README.md)仍可独立使用。
+
+## 更新课堂答辩稿
+
+正文在 [docs/planning/r3](../../../docs/planning/r3/) 的五篇 Markdown。修改时先核对 R3 的地址、出行和逐小时电力表。保留各标题前的定位标记，方便评分表跳题。手册使用本版已有的两张模型渲染、双语图例和现场图解，不依赖教师课件。
+
+从仓库根目录运行下列命令，或用已装有 python-docx、pypdfium2 和 Pillow 的 Python 直接运行脚本。默认写入 `tmp/scratch/defense-r3/Silverville-Defense-R3.docx`，也可在脚本名后指定另一份 DOCX 路径。
+
+```powershell
+uv run --no-project --python 3.12 --with python-docx --with pypdfium2 --with Pillow python live/board/print1600/defense.py
+```
+
+在 Word 中全选并按 F9 更新目录页码，核对 A4 分页、题号跳转、图表和来源。若分页变化，同步调整 `guide()` 的预览页码。核对无手改遗漏后将可编辑稿保存至 `output/Silverville-Defense-R3.docx`，按标题建立书签，导出 `output/pdf/Silverville-Defense-R3.pdf`。答辩稿不参与模型制作包重建。
 
 ## 印制与分工
 

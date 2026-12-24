@@ -1,5 +1,9 @@
 # Silverville 银溪平原
 
+**课堂答辩用 1∶1600 长边版 R3。** 从 [为什么沿着银溪建城](docs/planning/r3/README.md) 看两户人家的上学和就医路线，再按老师的顺序练习 [四种能源 Q1–11](docs/planning/r3/energy.md) 和 [个人反思及三个职业问题 Q12](docs/planning/r3/roles.md)。[评分表逐项回应与 18 分钟安排](docs/planning/r3/rubric.md) 对应实体 40 分、展示 60 分，另附 [数据复算与 APA 来源](docs/planning/r3/sources.md)。
+
+[下载可编辑答辩稿 Word](output/Silverville-Defense-R3.docx) · [打印答辩手册 PDF](output/pdf/Silverville-Defense-R3.pdf) · [对照实体的双语图例](output/Silverville-Print-1600/Teams/Display-A4.pdf)。R3 的屋顶光伏在 S2 初中。原始负荷情景从 17 时起连续三个小时缺电，合计约 318.6 kWh。下方首期材料供回看早期方案。
+
 **1∶1600 规划审查存档**　[17 页审查报告](output/pdf/Silverville-Planning-Review-1600.pdf) · [两页试摆附图](output/pdf/Silverville-Review-Sheets-1600.pdf) · [完整审查包与离线复算脚本](output/Silverville-Planning-Review-1600.zip)。这三份资料记录 R3 修正前的布局和试摆建议。核对整改结果请看 [R3 现场核对图解](output/Silverville-Print-1600/Planning/R3-Field-Notes.pdf)，送印请使用下方 R3 文件。
 
 **1∶1600 长边版已更新到 R3。** 若已送印上一套 1∶1600，请只换 [第 08 盘四条引道](output/Silverville-Print-1600/Silverville-R3-Only-08.zip) 与 [整套三页 A2](output/Silverville-Print-1600/Silverville-Paper-1600.zip)。其他十盘原件可用，25 件按 [新摆位](output/Silverville-Print-1600/Planning/Change-List.csv) 调整。若尚未下单，直接用下方完整 11 盘，勿重复加印 08。
@@ -28,7 +32,7 @@
 
 **Physical model check-in.** Open Silverville-A2.html, press L for English and T for the tour. Use N and P to move between stops. Open the evidence for a stop, then press Esc to return. The three planning roles are perspectives on one shared project.
 
-[整套课堂文件](output/Silverville-Teacher.zip) · [双语操作与反馈页](output/pdf/Silverville-Demo.pdf) · [可编辑 Word 草稿](output/Silverville-Scratch.docx) · [三视角研究笔记](docs/planning/scratch/README.md)
+[首期课堂文件](output/Silverville-Teacher.zip) · [双语操作与反馈页](output/pdf/Silverville-Demo.pdf) · [首期 Word 草稿](output/Silverville-Scratch.docx) · [首期三视角研究笔记](docs/planning/scratch/README.md)
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
