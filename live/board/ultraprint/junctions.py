@@ -172,13 +172,13 @@ def _position(line, s, direction, w, road, room, obstacles, shared=False):
     return fallback or (None, min(room, SETBACK+CLEAR))
 
 
-def plan(paths):
+def plan(paths,*,frame=None,wet=None,occupied=None):
     """Return a paint mask, ordered ground junctions and coverage counts."""
     from landscape import FRAME
 
     paths = sorted(paths, key=lambda path: (path[3], path[0].bounds))
     stats = Counter(exact=0, snapped=0, waterSkipped=0, landings=0, lower=0)
-    water = WATER.difference(ISLAND)
+    water = WATER.difference(ISLAND) if wet is None else wet
     # The four bank-road crossings are real LOWER deck connections. The
     # elevated ramp projection is not a ground road. Reserve only its sockets
     # (including the short registration patches in bearings.print_contacts).
@@ -226,9 +226,11 @@ def plan(paths):
     # Only the actual pier feet block an at-grade crosswalk.
     from elevated import contact_shapes
     walk = LineString(points(ZONES['T3']['lines'][0])).buffer(1.9)
-    keepout = sh.union_all([water, ramps, walk, *contact_shapes().values(), *SHAPES.values()]).buffer(.18)
+    if occupied is None:
+        occupied=[*contact_shapes().values(), *SHAPES.values()]
+    keepout = sh.union_all([water, ramps, walk, *occupied]).buffer(.18)
     sh.prepare(keepout)
-    border = FRAME.boundary
+    border = (FRAME if frame is None else frame).boundary
     for i, entries in intervals.items():
         line, w, _, road = paths[i]
         neighbours = [g for j,g in enumerate(asphalt) if i != j and g.intersects(asphalt[i])]

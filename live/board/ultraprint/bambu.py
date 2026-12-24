@@ -143,7 +143,7 @@ def calibrated_config(nozzle,palette,number):
     return p
 
 
-def project(source,config,title):
+def project(source,config,title,offset=(65,38)):
     """Add extruder-to-volume bindings. Core 3MF display colours alone do not
     assign AMS slots. The temporary file is re-exported by Bambu Studio itself.
     """
@@ -180,7 +180,7 @@ def project(source,config,title):
     ET.SubElement(settings,'assemble')
     # Leave a dedicated vertical strip for the AMS prime tower on a P1S.
     def shift(m):
-        return (' 1 '+str(round(float(m[1])+65,5))+' '+str(round(float(m[2])+38,5))+' 0"').encode()
+        return (' 1 '+str(round(float(m[1])+offset[0],5))+' '+str(round(float(m[2])+offset[1],5))+' 0"').encode()
     parts['3D/3dmodel.model']=re.sub(rb' 1 ([0-9.]+) ([0-9.]+) 0"',shift,xml)
     parts['Metadata/model_settings.config']=ET.tostring(settings,encoding='UTF-8',xml_declaration=True)
     parts['Metadata/project_settings.config']=json.dumps(config,ensure_ascii=False).encode('utf8')
@@ -211,13 +211,13 @@ def verify_export(f,placed,materials):
         return settings
 
 
-def process(number,placed,materials,nozzle):
+def process(number,placed,materials,nozzle,*,scale=2000,side=180,offset=(65,38)):
     name=f'{number:02}_{NAMES[number]}'
     tmp=CLI/nozzle/name
     tmp.mkdir(parents=True,exist_ok=True)
     cfg=calibrated_config(nozzle,materials,number)
-    generic=plate(name,placed)
-    (tmp/'source.3mf').write_bytes(project(generic,cfg,name))
+    generic=plate(name,placed,scale=scale,side=side)
+    (tmp/'source.3mf').write_bytes(project(generic,cfg,name,offset))
     # Two independent passes. Publish only the re-openable, unsliced export.
     file=tmp/(name+'.3mf')
     invoke(tmp,['--export-3mf',file.name,'source.3mf'],'export')
@@ -231,8 +231,8 @@ def process(number,placed,materials,nozzle):
         obj=actual[r['id']]
         b=obj['bbox']
         assert np.allclose([b['width'],b['depth'],b['height']],r['dims'],rtol=0,atol=.0002),(r['id'],b,r['dims'])
-        assert np.allclose([b['x'],b['y'],b['z']],[x+65,y+38,0],atol=.001),(r['id'],b)
-        entries.append(dict(id=r['id'],name=r['name'],spareOf=r.get('spareOf'),x=x+65,y=y+38,
+        assert np.allclose([b['x'],b['y'],b['z']],[x+offset[0],y+offset[1],0],atol=.001),(r['id'],b)
+        entries.append(dict(id=r['id'],name=r['name'],spareOf=r.get('spareOf'),x=x+offset[0],y=y+offset[1],
                             dims=r['dims'],colors=list(r['colors'])))
     ids=[v['id']for v in page['filaments'] if v['main_used_g']>0]
     assert sorted(ids)==list(range(1,len(materials)+1)),(name,materials,ids)

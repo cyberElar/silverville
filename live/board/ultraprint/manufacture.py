@@ -63,13 +63,13 @@ def check_binary(payload,solid,code):
     assert abs(actual.bounds[0]).max()<.00001 and weld.slice(.001).area()>.2,code
 
 
-def stl(solid,code):
+def stl(solid,code,*,scale=2000):
     raw=solid.to_mesh64()
     vertices=np.asarray(raw.vert_properties[:,:3])
     faces=np.asarray(raw.tri_verts)
     obj=tm.Trimesh(vertices,faces,process=False)
     payload=obj.export(file_type='stl')
-    payload=('Silverville / Ultra / 1:2000 / mm / '+code).encode().ljust(80,b' ')+payload[80:]
+    payload=(f'Silverville / Ultra / 1:{scale} / mm / '+code).encode().ljust(80,b' ')+payload[80:]
     check_binary(payload,solid,code)
     return payload
 
@@ -97,7 +97,7 @@ def layout(items,side=180):
         yield current
 
 
-def verify_3mf(payload,placed,expected,palette):
+def verify_3mf(payload,placed,expected,palette,side=180):
     model=PARSER.CreateModel()
     reader=model.QueryReader('3mf')
     reader.SetStrictModeActive(True)
@@ -125,7 +125,7 @@ def verify_3mf(payload,placed,expected,palette):
             actual=mf.Manifold(mf.Mesh64(read_vertices,np.ascontiguousarray(tri,dtype=np.uint64)))
             assert actual.status()==mf.Error.NoError and actual.volume()>0,(code,color)
         w,d=item['dims'][:2]
-        assert min(x,y)>=5.99 and max(x+w,y+d)<174.01,(code,w,d)
+        assert min(x,y)>=5.99 and max(x+w,y+d)<side-5.99,(code,w,d)
         for u,v,a,b in rects:
             assert max(u-x-w,v-y-d,x-u-a,y-v-b)>3.99,code
         rects.append((x,y,w,d))
@@ -139,9 +139,9 @@ def verify_3mf(payload,placed,expected,palette):
                 assert node.get('name').endswith('_'+palette[int(node.get('pindex'))])
 
 
-def plate(title,placed):
+def plate(title,placed,*,scale=2000,side=180):
     doc=ET.Element('model',{'unit':'millimeter','xml:lang':'en-US','xmlns':CORE})
-    ET.SubElement(doc,'metadata',name='Title').text='Silverville Ultra / 1:2000 / '+title
+    ET.SubElement(doc,'metadata',name='Title').text=f'Silverville Ultra / 1:{scale} / '+title
     res=ET.SubElement(doc,'resources')
     jobs=ET.SubElement(doc,'build')
     colors=ET.SubElement(res,'basematerials',id='1')
@@ -180,7 +180,7 @@ def plate(title,placed):
         index+=1
     payload=archive({'[Content_Types].xml':TYPES,'_rels/.rels':RELS,
                      '3D/3dmodel.model':ET.tostring(doc,encoding='UTF-8',xml_declaration=True)})
-    verify_3mf(payload,placed,expected,palette)
+    verify_3mf(payload,placed,expected,palette,side)
     return payload
 
 

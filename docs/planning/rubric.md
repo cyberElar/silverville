@@ -1,5 +1,7 @@
 # Silverville 逐题讨论清单｜Rubric & Oral Defense
 
+> **1∶1600 R3** 请用[新版 25 项评分回应与 18 分钟排练](r3/rubric.md)、[Q1–11](r3/energy.md)及[Q12](r3/roles.md)。下文保留首期与漫游版的题意、课程对照和早期自查。
+
 > **版本说明｜Model versions**　实体搭建和首期试算见 [1∶1200 互动沙盘](../../Silverville-A2.html)、[承载力试算](../../Silverville-Capacity.html) 与 [案例和协商表](../../output/pdf/Silverville-Capacity.pdf)。[大合并版](../../Silverville-3D.html)采用精细城区和 1∶1800 叠图。 / Use the 1:1200 board for construction and first-phase calculations. The combined demo uses the detailed Live district and its 1:1800 overlay.
 
 先按老师的要求做独立核查，再由每位同学检验自己的理解。下表记录证据、可能扣分的位置和补救办法。状态代表准备程度，分数由老师评定。

@@ -1,0 +1,940 @@
+{
+  "edition": "Long River R3 1:1600",
+  "boardMm": [
+    760,
+    570
+  ],
+  "seamXmm": 380,
+  "mapCoordinates": "Upper left, X right, Y down. Angles CCW.",
+  "R3": {
+    "access": {
+      "changes": {
+        "unchangedPrintGeometry": 333,
+        "locationOnly": 25,
+        "revisedParts": [
+          "T2E",
+          "T2W",
+          "T5E",
+          "T5W"
+        ],
+        "sameShopProjects": {
+          "Silverville-Bambu-1600.zip": 10,
+          "Alternatives/Silverville-Bambu-1600-Only04.zip": 10
+        },
+        "sparesUnchanged": 28,
+        "replace08": "14139348196980f6fc1583586e40c363b35210875dbdd0cc1013735cd15101b8"
+      },
+      "publicSpace": {
+        "footbridge": {
+          "T3W": {
+            "x": 419.613519,
+            "y": 315.469026,
+            "angleCCW": 94.5,
+            "toAsphaltMm": 6.159,
+            "actualContactAreaOnAsphaltMm2": 0.0,
+            "dryFootings": 2,
+            "toWalkCenterMm": 1.52
+          },
+          "T3E": {
+            "x": 415.622254,
+            "y": 264.755205,
+            "angleCCW": 94.5,
+            "toAsphaltMm": 3.5199,
+            "actualContactAreaOnAsphaltMm2": 0.0,
+            "dryFootings": 2,
+            "toWalkCenterMm": 1.52
+          }
+        },
+        "continuousParkLinkMm": 6.5178,
+        "betweenLandingsMm": 6.5178,
+        "pathToPier09Mm": 2.511,
+        "frontageJointMm": 0.45
+      },
+      "bus": {
+        "verifiedShelters": 20,
+        "sections": 3420,
+        "extraSignedStops": 4,
+        "minimumFrontM": 5.026,
+        "separateAisleM": 1.68,
+        "boardingM": [
+          1.824,
+          2.592
+        ],
+        "closestZebraM": {
+          "U01": 7.51,
+          "U02": 52.05,
+          "U03": 24.79,
+          "U04": 7.28,
+          "U05": 12.93,
+          "U06": 8.23,
+          "U07": 50.81,
+          "U08": 24.93,
+          "U09": 9.82,
+          "U10": 12.93,
+          "U11": 8.85,
+          "U12": 22.41,
+          "U13": 23.42,
+          "U14": 6.6,
+          "U15": 30.76,
+          "U16": 9.37,
+          "U17": 25.17,
+          "U18": 24.92,
+          "U19": 8.9,
+          "U20": 32.48,
+          "V1A": 9.24,
+          "V1B": 10.5,
+          "V2A": 10.06,
+          "V2B": 10.8
+        }
+      },
+      "walking": {
+        "connectedAddresses": 348,
+        "netTriangleCount": 13697,
+        "doorConnections": 348,
+        "screenedPublicWidthM": 1.22,
+        "unresolvedSpurs": [],
+        "geomWaterBandM": 50,
+        "musterDistanceToShoreM": {
+          "W2": 250.7,
+          "E5": 80.3
+        },
+        "note": "Walking graph uses midpoint discretization. This is not an accessibility or elevation certificate."
+      }
+    },
+    "roadUnderpass": {
+      "source": "export",
+      "crossings": 235,
+      "stripesCoveredMm2": 0.0,
+      "overflown": 12,
+      "closestStripeMm": 1.2972,
+      "gateMinimumTravelWidthM": 3.444,
+      "lowerMoves": 48,
+      "rampMoves": 24,
+      "offsetCenterlineOverlapMm": 0.0,
+      "minimumUnderpassHeightMm": 4.75,
+      "minimumFootingDistanceMm": 0.938,
+      "shortLinks": 6,
+      "vehicleM": [
+        2.1,
+        4.8
+      ],
+      "turnRadiusM": 6.0,
+      "lowerDeckGapMm": 3.75,
+      "lowerLaneReserveMm": 0.507
+    },
+    "scenarioTrips": {
+      "open": {
+        "reachable": 600,
+        "within400": 210,
+        "within800": 523,
+        "mean": 539.6,
+        "longest": 1023.9
+      },
+      "north": {
+        "reachable": 600,
+        "within400": 210,
+        "within800": 352,
+        "mean": 752.2,
+        "longest": 1631.5,
+        "detours": 221,
+        "over300": 209
+      },
+      "south": {
+        "reachable": 600,
+        "within400": 210,
+        "within800": 416,
+        "mean": 589.2,
+        "longest": 1190.6,
+        "detours": 137,
+        "over300": 0
+      },
+      "both": {
+        "reachable": 242,
+        "within400": 210,
+        "within800": 242,
+        "mean": 281.0,
+        "longest": 596.4,
+        "detours": 0,
+        "over300": 0
+      },
+      "W1": {
+        "reachable": 358,
+        "within400": 168,
+        "within800": 336,
+        "mean": 470.4,
+        "longest": 836.5
+      },
+      "response": {
+        "reachable": 600,
+        "within400": 378,
+        "within800": 578,
+        "mean": 394.0,
+        "longest": 836.5
+      },
+      "handover": {
+        "reachable": 358,
+        "within400": 117,
+        "within800": 214,
+        "mean": 670.2,
+        "longest": 1220.2
+      },
+      "walk-S1": {
+        "reachable": 600,
+        "within400": 140,
+        "within800": 510,
+        "mean": 604.5,
+        "longest": 1120.4
+      },
+      "walk-S2": {
+        "reachable": 600,
+        "within400": 118,
+        "within800": 504,
+        "mean": 626.3,
+        "longest": 1095.7
+      },
+      "walk-S3": {
+        "reachable": 600,
+        "within400": 145,
+        "within800": 526,
+        "mean": 603.1,
+        "longest": 1314.4
+      },
+      "walk-B1": {
+        "reachable": 600,
+        "within400": 141,
+        "within800": 558,
+        "mean": 497.0,
+        "longest": 1111.0
+      },
+      "walk-T1": {
+        "reachable": 600,
+        "within400": 176,
+        "within800": 559,
+        "mean": 554.0,
+        "longest": 913.2
+      },
+      "walk-C4": {
+        "reachable": 600,
+        "within400": 207,
+        "within800": 534,
+        "mean": 524.3,
+        "longest": 1190.8
+      },
+      "walk-P1": {
+        "reachable": 600,
+        "within400": 366,
+        "within800": 582,
+        "mean": 388.8,
+        "longest": 992.1
+      },
+      "walk-P2": {
+        "reachable": 600,
+        "within400": 138,
+        "within800": 457,
+        "mean": 651.1,
+        "longest": 1362.5
+      },
+      "walk-Q1": {
+        "reachable": 600,
+        "within400": 275,
+        "within800": 593,
+        "mean": 423.4,
+        "longest": 825.9
+      },
+      "walk-W2": {
+        "reachable": 600,
+        "within400": 164,
+        "within800": 521,
+        "mean": 599.8,
+        "longest": 959.0
+      },
+      "walk-E5": {
+        "reachable": 600,
+        "within400": 206,
+        "within800": 549,
+        "mean": 515.5,
+        "longest": 1194.6
+      },
+      "noIsland-S1": {
+        "reachable": 600,
+        "within400": 140,
+        "within800": 482,
+        "mean": 633.7,
+        "longest": 1120.4
+      },
+      "noIsland-B1": {
+        "reachable": 600,
+        "within400": 141,
+        "within800": 558,
+        "mean": 538.7,
+        "longest": 1111.0
+      },
+      "noIsland-S3": {
+        "reachable": 600,
+        "within400": 145,
+        "within800": 516,
+        "mean": 606.5,
+        "longest": 1314.4
+      },
+      "local-W2": {
+        "reachable": 358,
+        "within400": 164,
+        "within800": 314,
+        "mean": 526.5,
+        "longest": 959.0
+      },
+      "local-E5": {
+        "reachable": 242,
+        "within400": 206,
+        "within800": 242,
+        "mean": 282.8,
+        "longest": 615.8
+      },
+      "assembly": {
+        "reachable": 600,
+        "within400": 370,
+        "within800": 556,
+        "mean": 428.2,
+        "longest": 959.0
+      },
+      "shelters": {
+        "reachable": 600,
+        "within400": 599,
+        "within800": 600,
+        "mean": 180.4,
+        "longest": 403.8
+      },
+      "withShuttle": {
+        "reachable": 600,
+        "within400": 600,
+        "within800": 600,
+        "mean": 154.7,
+        "longest": 374.3
+      },
+      "localTransit": {
+        "reachable": 600,
+        "within400": 600,
+        "within800": 600,
+        "mean": 183.8,
+        "longest": 374.3
+      },
+      "shops": {
+        "reachable": 600,
+        "within400": 348,
+        "within800": 569,
+        "mean": 370.4,
+        "longest": 1111.0
+      }
+    },
+    "siteBankHomes": {
+      "E": 242,
+      "W": 358
+    },
+    "solar": {
+      "E2": {
+        "meanPct": 2.4541,
+        "maxPct": 39.3613,
+        "peakSun": [
+          210,
+          15
+        ],
+        "maxSampleDiffPct": 0.2099,
+        "panelProjectionM2": 784.08
+      },
+      "former-E2": {
+        "meanPct": 15.0001,
+        "maxPct": 35.519,
+        "peakSun": [
+          165,
+          35
+        ],
+        "maxSampleDiffPct": 0.2331,
+        "panelProjectionM2": 784.08
+      },
+      "S2": {
+        "meanPct": 0.0,
+        "maxPct": 0,
+        "peakSun": [
+          135,
+          15
+        ],
+        "maxSampleDiffPct": 0,
+        "panelProjectionM2": 144.0
+      }
+    },
+    "hourlyScenarios": 27,
+    "sitesApproved": false,
+    "energyCapacityMeasured": false
+  },
+  "prints": {
+    "scale": 1600,
+    "parts": 337,
+    "groups": {
+      "Buildings": 73,
+      "Houses": 200,
+      "Bridges": 20,
+      "Railway": 20,
+      "Riverside": 4,
+      "Shelters": 20
+    },
+    "spares": 28,
+    "addresses": 348,
+    "homes": 600,
+    "assemblies": {
+      "上游": 195,
+      "下游": 138,
+      "合板": 4
+    },
+    "solidVolumeCC": 242.1398,
+    "primaryByBoard": {
+      "上游": 150,
+      "下游": 122,
+      "合板": 1
+    },
+    "seamItems": [
+      "B2",
+      "P1-A",
+      "P1-B",
+      "P1-C"
+    ],
+    "byteIdenticalSingleAndPlateMeshes": true
+  },
+  "teams": {
+    "上游": {
+      "parts": 195,
+      "dwellings": 366,
+      "primary": 150
+    },
+    "下游": {
+      "parts": 138,
+      "dwellings": 234,
+      "primary": 122
+    },
+    "合板": {
+      "parts": 4,
+      "dwellings": 0,
+      "primary": 1
+    }
+  },
+  "partsVsGeneric3mf": {
+    "genericPlates": 12,
+    "genericObjects": 337,
+    "machineGcodeIncluded": false
+  },
+  "bambu": {
+    "recommended": {
+      "version": "02.09.02.65",
+      "projects": 11,
+      "objects": 365,
+      "backup": 28,
+      "grams": 279.089,
+      "modelGrams": 198.474,
+      "minutes": 2544.9,
+      "changes": 175,
+      "byNozzle": {
+        "0.2": [
+          1,
+          2,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "0.4": [
+          3,
+          4,
+          5,
+          8
+        ]
+      },
+      "checkedToolpaths": 365,
+      "maxGeometryErrorMm": 9.7e-06,
+      "triangles": 142568,
+      "materialBodies": 659,
+      "sha256": "4b0307ec9f041c455026c2a0927305094ae9e0f56b0485e5364db4e18d02916f"
+    },
+    "only04": {
+      "version": "02.09.02.65",
+      "projects": 11,
+      "objects": 365,
+      "backup": 28,
+      "grams": 288.281,
+      "modelGrams": 203.729,
+      "minutes": 1932.1,
+      "changes": 175,
+      "byNozzle": {
+        "0.2": [],
+        "0.4": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "checkedToolpaths": 365,
+      "maxGeometryErrorMm": 9.7e-06,
+      "triangles": 142568,
+      "materialBodies": 659,
+      "sha256": "9065e7c2cc2db5368f78fa1d8bc69cdc5323de16cdf299a4bd2fd60347f8530c"
+    },
+    "plate08": "14139348196980f6fc1583586e40c363b35210875dbdd0cc1013735cd15101b8"
+  },
+  "interferenceAndJoints": {
+    "parts": 337,
+    "pairs": 56616,
+    "detailed": 127,
+    "crossSeam": [
+      "B2"
+    ],
+    "sharedIsland": [
+      "P1-A",
+      "P1-B",
+      "P1-C"
+    ],
+    "otherSeamClearanceMm": 1.9325,
+    "maxInterferenceMm3": 0.0,
+    "minBoardEdgeMm": 11.9197,
+    "contact": {
+      "gapsMm": {
+        "T6C / T1": 1.25,
+        "T1 / T6D": 1.25,
+        "T6D / T6": 1.25,
+        "T6 / T6F": 1.25,
+        "T6F / T6G": 1.1502,
+        "T2 / T2W": 1.25,
+        "T2 / T2E": 1.25,
+        "T5 / T5W": 1.25,
+        "T5 / T5E": 1.25
+      },
+      "nominalMm": 1.25,
+      "smallestMm": 1.1502,
+      "assumedOverrunEachMm": 0.35,
+      "minimumRemainingMm": 0.4502,
+      "railSeats": 18,
+      "railMinContactAfterAllowanceMm2": 15.514,
+      "roadMinContactMm2": 11.25,
+      "footprints": 47,
+      "bridgeBodyTopMm": 6.75,
+      "railTopMm": 11.05
+    }
+  },
+  "groundSheets": {
+    "paperPages": 3,
+    "pageMm": [
+      420,
+      594
+    ],
+    "boardMm": [
+      760,
+      570
+    ],
+    "mainPositions": 273,
+    "markedSupports": 47,
+    "printedRailSpans": 0,
+    "splitRegistrationMeanChannelError": {
+      "upstream-bay": 0.0095,
+      "upstream-direct": 0.0086,
+      "upstream-underlay": 0.0003,
+      "downstream-bay": 0.0205,
+      "downstream-direct": 0.0191,
+      "downstream-underlay": 0.0017,
+      "island": 1.1095
+    },
+    "rasterRulerMm": [
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0
+    ],
+    "waterLinersMm": [
+      356,
+      170
+    ],
+    "islandSizeMm": [
+      110.833,
+      53.793
+    ],
+    "packageSHA256": "dddfb9c4b10b95bab382984148f407d1cfb62aeb37d704b9373658673329db45"
+  },
+  "documents": {
+    "Maps/Ground.pdf": {
+      "pages": 1,
+      "sheetMm": [
+        760,
+        570
+      ]
+    },
+    "Maps/Board_A2_x2.pdf": {
+      "pages": 2,
+      "sheetMm": [
+        420,
+        594
+      ]
+    },
+    "Maps/Banks_A2_x3.pdf": {
+      "pages": 3,
+      "sheetMm": [
+        420,
+        594
+      ]
+    },
+    "Assembly-Guide-1600.pdf": {
+      "pages": 8,
+      "sheetMm": [
+        210,
+        297
+      ]
+    },
+    "Sorting-1600.pdf": {
+      "pages": 11,
+      "sheetMm": [
+        297,
+        210
+      ]
+    },
+    "Maps/Alignment-A4.pdf": {
+      "pages": 4,
+      "sheetMm": [
+        210,
+        297
+      ]
+    },
+    "Teams/Workcards-A4.pdf": {
+      "pages": 8,
+      "sheetMm": [
+        210,
+        297
+      ]
+    },
+    "Teams/Display-A4.pdf": {
+      "pages": 4,
+      "sheetMm": [
+        297,
+        210
+      ]
+    },
+    "Maps/Junctions.pdf": {
+      "pages": 2,
+      "sheetMm": [
+        420,
+        297
+      ]
+    },
+    "Planning/R3-Field-Notes.pdf": {
+      "pages": 8,
+      "sheetMm": [
+        210,
+        297
+      ]
+    },
+    "Maps/Road-Proof.pdf": {
+      "pages": 1,
+      "sheetMm": [
+        420,
+        297
+      ]
+    },
+    "Maps/Separate/01-Upstream_A2.pdf": {
+      "pages": 1,
+      "sheetMm": [
+        420,
+        594
+      ]
+    },
+    "Maps/Separate/02-Downstream_A2.pdf": {
+      "pages": 1,
+      "sheetMm": [
+        420,
+        594
+      ]
+    },
+    "Maps/Separate/03-Water-Island_A2.pdf": {
+      "pages": 1,
+      "sheetMm": [
+        420,
+        594
+      ]
+    }
+  },
+  "guide": {
+    "guidePages": 8,
+    "rulersMm": [
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0
+    ],
+    "sortingPages": 11
+  },
+  "alignment": {
+    "pages": 4,
+    "rulersMm": [
+      50.0,
+      50.0,
+      50.0,
+      50.0
+    ],
+    "parts": [
+      "T1",
+      "T2E",
+      "T2W",
+      "T2_U",
+      "T5E",
+      "T5W",
+      "T5_U",
+      "T6",
+      "T6C",
+      "T6D",
+      "T6F",
+      "T6G"
+    ],
+    "allPierFeet": 15
+  },
+  "workbook": {
+    "tabs": [
+      "材料预算",
+      "分盘收货",
+      "上板清点"
+    ],
+    "quoted": false,
+    "countedParts": 337
+  },
+  "roadLayout": {
+    "exact": 62,
+    "snapped": 22,
+    "waterSkipped": 0,
+    "landings": 4,
+    "lower": 4,
+    "shared": 6,
+    "paths": 37,
+    "nodes": 80,
+    "events": 88,
+    "links": 124,
+    "arms": 277,
+    "crossings": 235,
+    "cross": 37,
+    "complex": 5,
+    "tee": 34,
+    "ramp": 4,
+    "signal": 52,
+    "through": 129,
+    "stop": 77,
+    "yield": 19,
+    "components": [
+      80
+    ],
+    "rules": {
+      "signal": 15,
+      "stop": 54,
+      "yield": 11
+    },
+    "managedShortLinks": 6,
+    "alternatingRampThroats": 4
+  },
+  "digital": {
+    "html": "Silverville-Print-1600.html",
+    "offline": true,
+    "stlFiles": 337,
+    "colour3mfFiles": 337,
+    "embeddedMaps": 2,
+    "blender": {
+      "reopened": true,
+      "scale": 1600,
+      "mmPerUnit": 1,
+      "objects": 337,
+      "homes": 600,
+      "addresses": 348,
+      "groups": {
+        "Houses": 200,
+        "Buildings": 73,
+        "Bridges": 20,
+        "Railway": 20,
+        "Riverside": 4,
+        "Shelters": 20
+      },
+      "panelCounts": {
+        "上游": 195,
+        "下游": 138,
+        "合板": 4
+      },
+      "cameras": 10,
+      "calibratedBoardMM": [
+        760,
+        570
+      ],
+      "seamMM": 380,
+      "removableParts": [
+        "B2",
+        "P1-A",
+        "P1-B",
+        "P1-C"
+      ],
+      "islandPaperRemovable": true,
+      "totalPaperAreaMM2": 433199.9614,
+      "packedTextures": 1,
+      "packedTerrainSize": [
+        3800,
+        2850
+      ],
+      "groundSHA256": "c8421b21a0cf9f4c007410b5ab330ebb984aecd898018bb408913fa8ba9d9b8a",
+      "namedMaterials": true,
+      "placementChecked": true,
+      "verified3MF": 337,
+      "maxVertexDeviationMM": 1.5271294216745446e-05,
+      "vertices": 70526,
+      "triangles": 138028,
+      "materialSlots": 613,
+      "frames": {
+        "01-Board": {
+          "size": [
+            2700,
+            1800
+          ],
+          "bytes": 1283138,
+          "seconds": 12.162,
+          "sha256": "299883dfa27529fbabe9015afe66f1be422914adc129deb08ed96cc0b719720b"
+        },
+        "02-NorthBridge": {
+          "size": [
+            2700,
+            1800
+          ],
+          "bytes": 845798,
+          "seconds": 12.53,
+          "sha256": "999d8d613b7c44ae321a5df3093f62fd3bfc83999500aba533f661f40ddd0c01"
+        },
+        "03-Station": {
+          "size": [
+            2700,
+            1800
+          ],
+          "bytes": 999348,
+          "seconds": 12.784,
+          "sha256": "0023fda7e7983cf40147d1c3e2fd8315e2315083256591c909eab55c10ab29f2"
+        },
+        "04-Island": {
+          "size": [
+            2700,
+            1800
+          ],
+          "bytes": 751026,
+          "seconds": 12.591,
+          "sha256": "3d116e80cc41f857fdaff4cabd8b70e02252f7eb559174a6ee788b94c9f06a37"
+        },
+        "05-SouthBridge": {
+          "size": [
+            2700,
+            1800
+          ],
+          "bytes": 894401,
+          "seconds": 12.603,
+          "sha256": "97453b6c2aca5b674ca3b932dbf0d8934202f2be2358a061cd1a2ea75553630f"
+        },
+        "06-Riverside": {
+          "size": [
+            2700,
+            1800
+          ],
+          "bytes": 854722,
+          "seconds": 12.776,
+          "sha256": "dd23364384fad4aa18e68d3adc9508b06815601e790b7e5c9d2be100e8086b97"
+        },
+        "07-MarketStreet": {
+          "size": [
+            2700,
+            1800
+          ],
+          "bytes": 1067276,
+          "seconds": 13.016,
+          "sha256": "a371b15b66f0a80b7852677b628e7b55431281fa9eb360da5eb8db47de5f2264"
+        },
+        "08-Power": {
+          "size": [
+            2700,
+            1800
+          ],
+          "bytes": 547569,
+          "seconds": 12.177,
+          "sha256": "4b01964313f0bb0a054419e0b35c4d7b4f31a94d9ea7d2b371f365f6becaa2d3"
+        },
+        "09-RailBridge": {
+          "size": [
+            2700,
+            1800
+          ],
+          "bytes": 987735,
+          "seconds": 13.096,
+          "sha256": "cc622bbe2c20cd6bca2eab1bd27a6f01decbd7ae6854b450e03ad03451c4fbc6"
+        },
+        "10-CivicSquare": {
+          "size": [
+            2700,
+            1800
+          ],
+          "bytes": 830631,
+          "seconds": 13.673,
+          "sha256": "061ab99ec5ecb8735ddb77577573a2843a8ad3daca4aa6997d6abbb6ff810df4"
+        }
+      },
+      "blendSHA256": "1b87bcaaa3ec4d374fcb9a4ee6d32b368402dc7553461e60ed7f126cbb4de2ed",
+      "bytes": 6967291
+    }
+  },
+  "physicalTestPrint": false,
+  "vendorOrderPlaced": false,
+  "shopPackages": [
+    "Silverville-Bambu-1600.zip",
+    "Silverville-Paper-1600.zip"
+  ],
+  "sha256": {
+    "Silverville-Bambu-1600.zip": "4b0307ec9f041c455026c2a0927305094ae9e0f56b0485e5364db4e18d02916f",
+    "Silverville-Paper-1600.zip": "dddfb9c4b10b95bab382984148f407d1cfb62aeb37d704b9373658673329db45",
+    "Silverville-Print-1600.html": "7ff5fb7b4933f639f4fd637716f8ea7a4575a2ecc6e395bd11656f51e703a6b3",
+    "Materials-1600.xlsx": "d067f70a937b76e2459d31546ba1395abf79f9a513bcbed9289ce8a29d793b94",
+    "Silverville-Assembly-1600.blend": "1b87bcaaa3ec4d374fcb9a4ee6d32b368402dc7553461e60ed7f126cbb4de2ed",
+    "Assembly-Guide-1600.pdf": "6dab966a34fdbecd586d196ceac522d4741b7887bfe189cb81f53163fc36d67b",
+    "Parts.csv": "4854476e513ecfe902c790f5ec04af0e842b740240a96098b96d9c706bd934f7",
+    "Addresses.csv": "1ec81a694481537d0800d296b515b27ccf2a1007461dd50c3187555ef0175e0c",
+    "Sorting-1600.pdf": "088cb66863727c1ba07513b70fa6b79d83e21ece4ac16928de1b90eab9badba8",
+    "Maps/Alignment-A4.pdf": "b6f2650765a7d60937588261094387c2e4db72a2b344bdd8394a91557b9925c8",
+    "Teams/Workcards-A4.pdf": "a118c4b09a083ebdb6d6bf977b5f4d42ecc0959d54996cf11890cfb608d7a6d9",
+    "Teams/Display-A4.pdf": "de561ebfd2ddee7d2003166d41676e1bcd4c9c294173ed678200ef610810909b",
+    "Bambu-Items.csv": "a5390453015f96d90d10ed2f8aad435b0aa8dc64909fe5daf7ce8295c0d61087",
+    "Bambu-Plates.csv": "c0381bb9061127011400be740dc9843501c51c4b1f6d434f4564fb7259466276",
+    "Maps/Junctions.csv": "256fc306c2d25840427b747ee97d7e48afa59d7675539726b11b7d952a50090c",
+    "Maps/Junctions.pdf": "9bdf6135b340b80750977dff4f6b45c64c97c38d72ef1d1997b75605e772e38a",
+    "Maps/Road-Proof.pdf": "648417c3e3745ec66f79527e25e950704a66db70c1c2e3db93e54c87176da34a",
+    "Silverville-R3-Only-08.zip": "14139348196980f6fc1583586e40c363b35210875dbdd0cc1013735cd15101b8",
+    "Planning/R3-Field-Notes.pdf": "b1445546222e77544be94ea63179f9dbd45f5c1e43544e9a823e141e99e1611e",
+    "Planning/Change-List.csv": "c220ac13668ffd7752d449deaf68288de1e3643b5b4dd1eb8fb359961cfd1f5e",
+    "Planning/Access.json": "8b07c87554337bad489fc237cd30f626e8967edd2a7a92afad8d56b016fbf2e1",
+    "Planning/RoadCheck.json": "ca93e58ba01e2bf1e103786f2df7ec3ef8d5bb93bb4c6855484338a88812ac24",
+    "Planning/Crossings.csv": "d32ffe067d4a021176741318033053951e3fa6cc43b665f824fd33341fb2c5c7",
+    "Planning/Movements.csv": "f4f81e5540501d4e52ea0bf8fead80e845523091e7ed4161cbef14609e5549d1",
+    "Planning/Gates.csv": "dac6f22278ad13e2ec19bf01eb755c755ef34f41468c60c4e4bf21da5e24e676",
+    "Planning/KeepClear.csv": "a1cff1770c2167e272c99a8ccb29364a654ac01cf59a939bc094b2940028813c",
+    "Planning/StreetVectors.json": "853eda5ece18c0a1dcdfaeb8d60190b0fe19de909006cccaa7b7a22431846260",
+    "Planning/Stops.csv": "43fc88935b3eddee0e2dbed4b1bce1063b001d6cb376f12ef20bd9398c46b0d5",
+    "Planning/Journeys.csv": "4895deb9c7ae357f8334b69538fa8dc9623958832e4ae4896aa7695b8d93ce8e",
+    "Planning/Mobility.html": "147cd2f241bda6ef12586d193fb9c2a0370cbdd36fe9d44bc6f7ba885bc9fcf1",
+    "Planning/Mobility.json": "1377195fa897de12975204051105aec753593dcade4635a7b4f94f30c0d79ede",
+    "Planning/Energy.html": "b7ccae7ef422281d28285fb03e53691ff0fc394ee554f397820fde2bf84144d2",
+    "Planning/Energy-Hourly.csv": "b92aa58c2380caa4f21c0a5b75a05c047fc977db131913252ce390b242a29b0c",
+    "Planning/Energy-Checks.json": "6217f1fadedea6279b050684c7bb22f994ad52fcd57fa87b6d18cf543499fc98",
+    "Planning/Sunlight.csv": "63d1aaace4c402283b8d0c82241933a0531e486d0581c9da0d94c85350de6688",
+    "Planning/Sunlight.json": "bc1495b8e37d3fd763f1a17d1eca012fb1070d33d1c303672846d948f2fa395a"
+  }
+}

@@ -1,5 +1,7 @@
 # Silverville 两人设计核对稿
 
+> 这是 1∶1200 首期短会记录。最新 1∶1600 长边版请看 [R3 建城思路](../r3/README.md)、[能源与个人问题](../r3/energy.md)、[三种职业视角](../r3/roles.md)和[评分表](../r3/rubric.md)。
+
 **短会先打开 [双语互动沙盘](../../../Silverville-A2.html)，按 L 切英文，再按 T 讲解。** 一个同学操作，另一个指着同一台笔记本解释，随时可以互换。N 下一站，P 上一站，Esc 返回。普通浏览器窗口即可。离线打开需要先下载完整文件。
 
 [可编辑 Word 核对稿](../../../output/Silverville-Scratch.docx) · [中英文按键、八站路线与反馈纸](../../../output/pdf/Silverville-Demo.pdf) · [城市承载力](../../../Silverville-Capacity.html) · [最新展示总图](../../../output/Silverville-Overview.png) · [学校打印小件](../../../output/Silverville-School.zip)

@@ -1,5 +1,7 @@
 # 12 题证据自查与追问｜Energy Defense Audit
 
+> **1∶1600 R3** 请用[新版能源问答](r3/energy.md)与[逐时复算](r3/energy.md#q11)。新版以 E2 地面和 S2 初中屋顶计光伏，原始负荷下全天缺电 318.6 kWh。下文仅比较首期和早期漫游。
+
 > **版本说明｜Model versions**　实体搭建和首期试算见 [1∶1200 互动沙盘](../../Silverville-A2.html)、[承载力试算](../../Silverville-Capacity.html) 与 [案例和协商表](../../output/pdf/Silverville-Capacity.pdf)。[大合并版](../../Silverville-3D.html)采用精细城区和 1∶1800 叠图。 / Use the 1:1200 board for construction and first-phase calculations. The combined demo uses the detailed Live district and its 1:1800 overlay.
 
 **课堂结论｜Working conclusion**　两版地图均标出 E1 风电、E2 光伏、E3 微型核电、E4 天然气。光、核、气对应课堂清单，陆上风电为另选的替代能源。以 600 户在高温日傍晚的用电检验组合，四类齐全仍可能有缺口。 / Both maps show E1 wind, E2 solar PV, E3 micro nuclear and E4 natural gas. Solar, nuclear and gas are on the class list. Onshore wind is the additional alternative. Test whether these sources can meet demand for 600 households on a hot evening.

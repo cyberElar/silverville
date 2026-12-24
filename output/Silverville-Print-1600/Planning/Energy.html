@@ -1,0 +1,442 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Silverville · 银溪供电核算</title>
+<style>
+:root{--ink:#143837;--sub:#496465;--line:#d4dfd8;--green:#006b5a;--dark:#103e39;--pale:#e5f1e9;--warn:#a93d25;--blue:#295879;--white:#fffefa;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f0;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;max-width:100%;cursor:pointer}button,select{border:1px solid #c6d6ce;border-radius:7px;padding:7px 11px;background:#fff;line-height:1.35}
+button:hover,select:hover{border-color:#6b948c;background:#eef6ee}button[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cc700a;outline-offset:2px}
+input{accent-color:var(--green)}input[type=range]{width:100%;margin:0;min-height:20px}
+header{background:var(--white);border-bottom:1px solid var(--line)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 34px}.row,.titlebar,.brand,.tools,.legend,.toggles{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row,.titlebar{justify-content:space-between}.titlebar{min-height:72px}.brand{gap:12px;font-size:22px;font-weight:700}.brand small{font:600 11px/1.4 var(--mono);display:block;color:var(--green);letter-spacing:1.1px}
+.brand>span{font-family:Georgia,serif;line-height:1.1}.tools{gap:8px}.tools button{font-weight:600}.tools #get{background:var(--dark);color:white}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.1vw,40px);line-height:1.23;letter-spacing:-.8px}h2{font-size:19px;line-height:1.3}h3{font-size:16px}
+p,.sub{color:var(--sub)}p+p{margin-top:7px}.hero{margin:29px 0 21px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.hero p{margin-top:8px;max-width:760px}.hero select{min-width:232px;max-width:100%}.hero label{display:grid;gap:4px;max-width:100%;font-weight:600}.hero label span{color:var(--sub);font-size:12px}
+.toggles{gap:6px}.toggles button{font-size:13px;padding:7px 10px}.metrics{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;margin:17px 0 18px;background:var(--dark);color:white;border-radius:12px;padding:18px 5px}
+.metric{padding:0 21px;border-left:1px solid #36655e}.metric:first-child{border-left:0}.metric strong{display:block;font-size:clamp(22px,2.4vw,31px);line-height:1.26;margin:5px 0;white-space:nowrap;letter-spacing:-.7px}.metric strong small{font-size:14px;font-weight:500;letter-spacing:0}.metric .caption{font-size:12px;color:#b9dbcf}.metric .alert{color:#ffbf9f}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:18px}.grid>*{min-width:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:19px 21px;min-width:0}
+.eyebrow{font:600 12px/1.4 var(--mono);color:var(--green);letter-spacing:1.15px;margin-bottom:6px}
+#story{border-left:3px solid var(--green);padding:8px 12px;background:#edf5ee;margin-top:13px;min-height:40px}
+#story.warn{border-color:#bb532f;background:#fff1e9;color:#813119}
+.legend{gap:6px 16px;font-size:12px;color:var(--sub);margin:14px 0 5px}.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:11px;height:11px;display:inline-block;border-radius:2px}
+#chart{display:block;width:100%;min-height:180px;cursor:crosshair;touch-action:pan-y}
+.scrub{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;color:var(--sub);font-size:13px}
+#selected{color:var(--ink);font:bold 17px/1 var(--mono)}
+.detail{background:#f1f5f0;border-radius:8px;padding:12px 15px;margin-top:12px}
+#ledger{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;font-size:13px;margin:10px 0}
+#ledger div{display:flex;gap:7px;justify-content:space-between;align-items:baseline;min-width:0}#ledger b{white-space:nowrap}
+#ledger span{color:var(--sub)}#snapshot{border-top:1px solid var(--line);padding-top:9px;font-size:13px}
+#critical{margin-top:13px;border-top:1px solid var(--line);padding-top:11px}
+#critical p{margin-top:4px}#critical b{font-size:14.5px}#critical a,.references a{color:var(--green);text-underline-offset:3px}
+.references{overflow-wrap:anywhere}.references li+li{margin-top:10px}.references ol{padding-left:1.3em;margin-bottom:0}
+#hourly{font-weight:700}.bad{color:var(--warn)}.ok{color:var(--green)}
+.settings{align-self:start}.settings .row{margin-bottom:7px}.settings label{display:block}
+.settings .slider{margin-top:11px}.settings .slider>span{display:flex;justify-content:space-between;gap:6px;font-size:13px}
+.settings output{color:var(--green);white-space:nowrap;font-weight:700}.settings .opt{margin:11px 0 0;display:flex;align-items:center;gap:8px;font-size:13px}
+.settings .opt input{flex-shrink:0;width:16px;height:16px}.settings .choice{margin-top:10px;font-size:13px}.choice select{width:100%;margin-top:4px}
+.divider{border-top:1px solid var(--line);margin-top:14px;padding-top:11px}.small{font-size:12.5px;color:var(--sub)}
+.addendum{margin-top:18px}.addendum p{margin-top:9px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.scroll{overflow:auto;margin-top:12px}table{width:100%;border-spacing:0;font-size:13px;text-align:left;line-height:1.5}td,th{border-bottom:1px solid var(--line);padding:9px}
+th{color:var(--sub);background:#eaf0ea;font-weight:600}.num th,.num td{text-align:right;white-space:nowrap}.num th:first-child,.num td:first-child{text-align:left}
+tbody tr.active{background:#eef6ee;color:var(--green)}td:first-child{font-weight:600}tfoot td{font-weight:700}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:15px 30px;margin-top:17px}.evidence>div{border-top:1px solid var(--line);padding-top:12px}
+.evidence h3{color:var(--green)}.evidence p{font-size:14px}
+summary{font-size:16px;font-weight:700;cursor:pointer}.notes{display:grid;gap:8px;margin-top:12px}.notes p{margin:0}
+footer{padding:21px 0 30px;color:var(--sub);font-size:12px;overflow-wrap:anywhere}footer p{margin:5px 0}
+#result{min-height:22px}.footnotes{overflow-wrap:anywhere}
+@media(max-width:1020px){.wrap{padding:0 20px}.grid{grid-template-columns:minmax(0,1fr) 265px;gap:12px}.metric{padding:0 15px}.panel{padding:16px}.legend{gap:5px 10px}}
+@media(max-width:830px){.grid,.pair{grid-template-columns:1fr}.settings #ranges{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px}.metric{padding:0 10px}.panel{padding:15px}}
+@media(max-width:680px){.wrap{padding:0 13px}.titlebar{padding:12px 0;gap:8px}.hero{margin:18px 0 14px}.hero label,.hero select{width:100%;min-width:0}.tools button{font-size:12px;padding:7px 9px}.metrics{grid-template-columns:1fr 1fr;gap:15px 0;padding:15px 4px}.metric:nth-child(3){border-left:0}.metric .caption{font-size:11.5px}.metric{font-size:12px}.metric strong{font-size:24px}.metric strong small{font-size:12px}.evidence{grid-template-columns:1fr}#ledger{grid-template-columns:1fr}.scrub{grid-template-columns:auto 1fr}.scrub>.hint{display:none}.toggles button{font-size:12px}.legend{gap:3px 9px}.row{gap:8px}.brand{font-size:20px}.brand svg{width:35px;height:35px}.brand small{font-size:10px}.panel{padding:13px}.addendum{margin-top:13px}}
+@media(max-width:450px){.settings #ranges{grid-template-columns:1fr}.tools{gap:5px}.tools #get{padding-inline:7px}.metric strong{font-size:20px}.brand{gap:7px}.metric{padding:0 8px}.panel{padding:12px}}
+@media print{.wrap{max-width:none;padding:0}.tools,.hero label,#presets,.settings,.scrub,.toggles{display:none}.grid,.pair{display:block}.metrics{background:white;color:var(--ink);border:1px solid var(--line)}.metric .caption,.metric .alert{color:var(--ink)}.panel{break-inside:avoid}.hero{margin:12px 0}.panel,.addendum{margin-bottom:10px}.metric{padding:0 9px}.legend{font-size:10px}*{print-color-adjust:exact}.scroll{overflow:visible}.num{font-size:10px}td,th{padding:4px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="titlebar">
+<div class="brand"><svg width="43" height="43" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#0c5148"/>
+<path fill="#e3ad50" d="M9 25V13h6v12zm10 0V8h6v17zm10 0V16h6v9z"/>
+<path fill="none" stroke="#e2f5ed" stroke-width="2.1" stroke-linecap="round" d="M7 30q4-3 10 0t10 0 10 0M7 35q4-3 10 0t10 0 10 0"/></svg>
+<span>Silverville<small id="tag"></small></span></div>
+<div class="tools"><button id="lang">English</button><button id="get"></button></div>
+</div></div></header>
+<main class="wrap">
+<div class="hero"><div><h1 id="headline"></h1><p id="deck"></p></div>
+<label><span id="selectLabel"></span><select id="scenarios"></select></label></div>
+<div id="presets" class="toggles"></div>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div class="grid"><section class="panel">
+<div class="row"><div><div class="eyebrow" id="powerTitle"></div><h2 id="caseName"></h2></div><div id="days" class="toggles"></div></div>
+<div id="story"></div><div class="legend" id="legend"></div>
+<svg id="chart" role="img"></svg>
+<label class="scrub"><output id="selected" for="hour"></output><input id="hour" type="range" min="0" max="23" step="1" value="19"><span class="hint" id="hourHint"></span></label>
+<div class="detail"><div class="row"><span id="hourly"></span><span id="status"></span></div><div id="ledger"></div><p id="snapshot"></p></div>
+<div id="critical"><b id="boundary"></b><p id="storage"></p><p id="fallback"></p></div>
+</section>
+<aside class="panel settings">
+<div class="row"><h2 id="adjust"></h2><button id="reset"></button></div>
+<div id="ranges"></div><div class="divider" id="options"></div><p id="limits" class="small divider"></p>
+</aside></div>
+<section class="panel addendum">
+<div class="row"><h2 id="balanceTitle"></h2><span class="small" id="balanceHint"></span></div>
+<div class="scroll"><table class="num" id="endings"></table></div><p id="rollover"></p>
+</section>
+<div class="pair">
+<section class="panel"><h2 id="proofTitle"></h2><p id="proof"></p><div class="scroll"><table id="coverage" class="num"></table></div></section>
+<section class="panel"><h2 id="reserveTitle"></h2><div class="notes" id="reserveNote"></div></section>
+</div>
+<section class="panel addendum"><h2 id="boardTitle"></h2><p id="mix"></p><div class="evidence" id="sites"></div>
+<div class="scroll"><table id="positions" class="num"></table></div><p id="origin" class="small"></p></section>
+<details class="panel addendum"><summary id="method"></summary><div class="notes" id="math"></div></details>
+<details class="panel addendum"><summary id="hourTitle"></summary><div class="scroll"><table class="num" id="data"></table></div></details>
+<details class="panel addendum references"><summary id="sourceTitle"></summary><p id="sourceCaution"></p><ol id="sources"></ol></details>
+<footer id="refs"></footer></main>
+<script type="application/json" id="inputs">{"input":{"home":[0.46,0.4,0.36,0.35,0.34,0.38,0.52,0.74,0.66,0.55,0.5,0.51,0.59,0.56,0.52,0.55,0.66,0.84,0.97,1,0.94,0.83,0.7,0.55],"civic":[0.46,0.44,0.43,0.43,0.44,0.5,0.62,0.83,1.08,1.15,1.19,1.21,1.18,1.2,1.22,1.2,1.15,1.08,1.04,1,0.88,0.78,0.65,0.53],"solar":[0,0,0,0,0,0,0.04,0.17,0.33,0.48,0.59,0.66,0.68,0.65,0.58,0.46,0.28,0.09,0,0,0,0,0,0],"load":{"fixed":0.85,"personLoad":0.4,"business":830,"nuclear":800,"gas":950,"g1":2500,"critical":60,"cover":28,"D":4,"R":2.5,"A":2,"wind":33.333333333333336,"sun":100},"eta":0.9486832980505138,"population":1650,"references":[{"topic":"storage","cite":"Hawaiian Electric. (n.d.). Power facts.","url":"https://www.hawaiianelectric.com/about-us/power-facts"},{"topic":"shift","cite":"Austin Energy. (n.d.). District energy & cooling.","url":"https://austinenergy.com/commercial/commercial-services/district-energy-cooling"},{"topic":"hospital","cite":"Gore, V. (2019). Solar emergency microgrids for Fremont fire stations (CEC-500-2019-054). California Energy Commission.","url":"https://www.energy.ca.gov/publications/2019/solar-emergency-microgrids-fremont-fire-stations-demonstrating-energy-savings"},{"topic":"trade","cite":"Burlington Electric Department. (2026, June 1). Burlington Electric Department announces new hydroelectricity power purchase agreements with New England Reliable Hydropower Holdings subsidiary and Relevate Power.","url":"https://www.burlingtonelectric.com/hydropurchase-260601"}],"ground":68.04,"roof":28.8,"groundBlue":156.816,"dwellings":600,"turbines":3,"measurements":{"E2":{"sizeMm":[28.125,16.875,2.25],"blueProjectionM2":784.08,"baseM2":1215.0,"sha256":"0c9dbe14426480e86937f1a87125714ed9f53e3f22e6bc3509b5663a54dc91ed"},"S2":{"sizeMm":[18.0,12.375,13.5],"blueProjectionM2":144.0,"baseM2":570.24,"sha256":"d3363183c9f75642891b389dbdf13de6c187a6e87c191aa5fd52e8c942dd6ff2"},"S3":{"sizeMm":[22.5,7.875,11.25],"blueProjectionM2":0.0,"baseM2":453.6,"sha256":"3489e557527edf1137082404d01a7d6f8648bf079d01f4b4764c43736fcc707b"}},"positions":{"E1":{"xMm":52.0,"yMm":36.0,"ccwDeg":94.5},"E2":{"xMm":76.0,"yMm":27.5,"ccwDeg":94.5},"E3":{"xMm":637.5247,"yMm":208.5902,"ccwDeg":15.8223},"E4":{"xMm":48.499,"yMm":88.4732,"ccwDeg":157.051},"G1":{"xMm":70.1284,"yMm":58.1501,"ccwDeg":327.5277},"C4":{"xMm":415.8218,"yMm":128.444,"ccwDeg":52.5251},"S2":{"xMm":540.8643,"yMm":497.0383,"ccwDeg":251.9603}},"housing":{"D":200,"L":100,"A":300},"densityKWpPerM2":0.2,"scale":1600},"presets":[{"key":"plan","label":["移峰与双储能","Shift + two stores"],"params":{"people":1650,"other":830,"shift":100,"shared":300,"reserve":300,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":"S2-normal-backup"},{"key":"base","label":["原始负荷","Unmodified demand"],"params":{"people":1650,"other":830,"shift":0,"shared":0,"reserve":0,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":"E2 & S2"},{"key":"shift","label":["仅移峰","Shift only"],"params":{"people":1650,"other":830,"shift":100,"shared":0,"reserve":0,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":"S2-shed"},{"key":"shared","label":["仅共享储能","Shared storage only"],"params":{"people":1650,"other":830,"shift":0,"shared":300,"reserve":0,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"outage","label":["G1 停运","G1 outage"],"params":{"people":1650,"other":830,"shift":100,"shared":300,"reserve":300,"wind":33.333333333333336,"sun":100,"fault":"grid","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"transfer","label":["C4 切换失败","C4 transfer fails"],"params":{"people":1650,"other":830,"shift":100,"shared":300,"reserve":300,"wind":33.333333333333336,"sun":100,"fault":"grid","switchOk":false,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"lossE3","label":["E3 晚间停供","Evening E3 outage"],"params":{"people":1650,"other":830,"shift":100,"shared":300,"reserve":300,"wind":33.333333333333336,"sun":100,"fault":"nuclear","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"noE3","label":["E3 尚未核准","No E3 allocation"],"params":{"people":1650,"other":830,"shift":100,"shared":300,"reserve":300,"wind":33.333333333333336,"sun":100,"fault":"unlicensed","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"weather","label":["无风低光","Calm, low sun"],"params":{"people":1650,"other":830,"shift":100,"shared":300,"reserve":300,"wind":0,"sun":20,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"growth","label":["增至 2,050 人","2,050 residents"],"params":{"people":2050,"other":830,"shift":100,"shared":300,"reserve":300,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"busy","label":["商业负荷增加","Higher business load"],"params":{"people":1650,"other":1150,"shift":100,"shared":300,"reserve":300,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"combined","label":["低光、无风及 G1 停运","Calm, low sun + G1 out"],"params":{"people":1650,"other":830,"shift":100,"shared":300,"reserve":300,"wind":0,"sun":20,"fault":"grid","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"recovery","label":["复合停电后补足 C4","Restore C4 after compound outage"],"params":{"people":1650,"other":830,"shift":100,"shared":300,"reserve":300,"wind":0,"sun":20,"fault":"grid","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":true},"review":null},{"key":"late","label":["增员与 18 时互济","Growth + imports from 18:00"],"params":{"people":2050,"other":830,"shift":100,"shared":300,"reserve":300,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":220,"tieStart":18,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"contract","label":["增员与假设互济","Growth + possible import"],"params":{"people":2050,"other":830,"shift":100,"shared":300,"reserve":300,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":220,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"winterTie","label":["低光、无风与假设互济","Calm, low sun + possible import"],"params":{"people":1650,"other":830,"shift":100,"shared":300,"reserve":300,"wind":0,"sun":20,"fault":"none","switchOk":true,"tie":220,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"nightTie","label":["E3 停供与假设互济","E3 outage + possible import"],"params":{"people":1650,"other":830,"shift":100,"shared":300,"reserve":300,"wind":33.333333333333336,"sun":100,"fault":"nuclear","switchOk":true,"tie":220,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":null},{"key":"rawGrid","label":["原负荷与 G1 停运","Original demand, G1 out"],"params":{"people":1650,"other":830,"shift":0,"shared":0,"reserve":0,"wind":33.333333333333336,"sun":100,"fault":"grid","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":"S2-grid"},{"key":"rawNuclear","label":["原负荷与 E3 停供","Original demand, E3 out"],"params":{"people":1650,"other":830,"shift":0,"shared":0,"reserve":0,"wind":33.333333333333336,"sun":100,"fault":"nuclear","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":"S2-nuclear"},{"key":"rawReserve","label":["专储 50%，未移峰","Half reserved, no shift"],"params":{"people":1650,"other":830,"shift":0,"shared":300,"reserve":300,"wind":33.333333333333336,"sun":100,"fault":"grid","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":"S2-backup"},{"key":"weak","label":["专储 25%，未移峰","Quarter reserved, no shift"],"params":{"people":1650,"other":830,"shift":0,"shared":450,"reserve":150,"wind":33.333333333333336,"sun":100,"fault":"grid","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":"S2-grid25"},{"key":"rawGrowth","label":["增员，未干预","Growth alone"],"params":{"people":2050,"other":830,"shift":0,"shared":0,"reserve":0,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":"S2-growth"},{"key":"rawWeather","label":["无风低光，未干预","Weather alone"],"params":{"people":1650,"other":830,"shift":0,"shared":0,"reserve":0,"wind":0,"sun":20,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":"S2-still"},{"key":"low","label":["低商业负荷，未干预","Lower business load alone"],"params":{"people":1650,"other":600,"shift":0,"shared":0,"reserve":0,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":"S2-low"},{"key":"high","label":["高商业负荷，未干预","Higher business load alone"],"params":{"people":1650,"other":1150,"shift":0,"shared":0,"reserve":0,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":false,"recover":false},"review":"S2-high"},{"key":"noRoof","label":["只计地面光伏","Ground PV only"],"params":{"people":1650,"other":830,"shift":0,"shared":0,"reserve":0,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":false,"blue":false,"recover":false},"review":"literal E2"},{"key":"color","label":["按蓝色投影试算","Blue projection sensitivity"],"params":{"people":1650,"other":830,"shift":0,"shared":0,"reserve":0,"wind":33.333333333333336,"sun":100,"fault":"none","switchOk":true,"tie":0,"tieStart":17,"roofOn":true,"blue":true,"recover":false},"review":"E2 & S2 colors"}]}</script>
+<script>
+// AC-bus trial for the long board. All powers are net hourly means in kW.
+// Each time step lasts exactly 1 h. Capacities and state of charge are in kWh.
+// Kept portable so energy_plan.py can inline this module in the offline page.
+function trial(input, u, days=2) {
+  const {home,civic,solar,ground,roof,groundBlue,dwellings,turbines,eta,load}=input
+  const {people,other,shift,shared,reserve,wind,sun,fault,switchOk,tie,roofOn,blue}=u
+  const peakPV=(blue?groundBlue:ground)+(roofOn?roof:0)
+  const daily=home.map((v,h)=>(dwellings*load.fixed+people*load.personLoad)*v+other*civic[h])
+  const move=Math.min(shift,daily[18]/4,daily[19]/4)
+  const rate=shared/2, hospitalRate=reserve/2
+  let stored=0, protectedStore=reserve
+  const pos=x=>Math.max(0,x), out=[]
+  for(let d=1;d<=days;d++)for(let h=0;h<24;h++){
+    const start=stored, cStart=protectedStore, baseline=daily[h]
+    const moved=([12,13].includes(h)?1:[18,19].includes(h)?-1:0)*move
+    const need=baseline+moved
+    const event=h>=18&&h<22
+    const gridOffline=fault==='grid'&&event
+    const g1=gridOffline?0:load.g1
+    const atomic=(fault==='unlicensed'||(fault==='nuclear'&&event))?0:load.nuclear
+    const w=turbines*100*wind/100, pv=peakPV*solar[h]*sun/100
+    const supply=atomic+w+pv
+    const busLoad=Math.min(need,g1), clean=Math.min(busLoad,supply)
+    // Serve variable PV and wind first, then the allocated E3 flow. Spill is explicit.
+    const pvLoad=Math.min(pv,clean), windLoad=Math.min(w,pos(clean-pvLoad))
+    const atomicLoad=pos(clean-pvLoad-windLoad)
+    const gas=Math.min(load.gas,pos(busLoad-clean))
+    const discharge=Math.min(rate,start*eta,pos(busLoad-clean-gas))
+    // Firm top-up is a hypothetical bilateral contract only. It still uses G1.
+    const buy=h>=u.tieStart&&h<22?Math.min(tie,pos(busLoad-clean-gas-discharge)):0
+    const through=clean+gas+discharge+buy
+    // Critical hospital demand is already included within need. Under normal
+    // operation C4 has first call on delivered power, no automatic extra load.
+    const critical=Math.min(need,load.critical)
+    const directC4=Math.min(through,critical)
+    const hospital=gridOffline&&switchOk?Math.min(hospitalRate,cStart*eta,pos(critical-directC4)):0
+    const criticalGap=pos(critical-directC4-hospital)
+    const missing=pos(need-through-hospital)
+    // Reserve has first call on surplus. The explicitly selected recovery test
+    // can also use spare gas power from 00:00 to 06:00 for C4 only.
+    const surplus=pos(supply-clean)
+    const canCharge=Math.min(surplus,pos(g1-through))
+    const greenRefill=Math.min(canCharge,hospitalRate,pos(reserve-cStart)/eta)
+    const charge=Math.min(pos(canCharge-greenRefill),rate,pos(shared-start)/eta)
+    const gasRefill=u.recover&&h<6?Math.min(pos(load.gas-gas),pos(hospitalRate-greenRefill),
+      pos((reserve-cStart)/eta-greenRefill),pos(g1-through-greenRefill-charge)):0
+    const refill=greenRefill+gasRefill
+    const spill=pos(surplus-charge-greenRefill)
+    stored=Math.min(shared,pos(start+charge*eta-discharge/eta))
+    protectedStore=Math.min(reserve,pos(cStart+refill*eta-hospital/eta))
+    const loss=(charge+refill)*(1-eta)+(discharge+hospital)*(1/eta-1)
+    const served=need-missing
+    const residual=supply+gas+gasRefill+buy-spill-served-(stored-start)-(protectedStore-cStart)-loss
+    if(Math.abs(residual)>1e-7||through+charge+refill>g1+1e-7||
+       (discharge+hospital)*(charge+refill)>1e-7||criticalGap>missing+1e-7)
+      throw Error('Energy accounting error at hour '+h)
+    out.push({day:d,hour:h,baseline,moved,need,pv,wind:w,atomic,pvLoad,windLoad,atomicLoad,
+      clean,gas,gasRefill,buy,g1,charge,discharge,start,stored,refill,hospital,cStart,protectedStore,critical,
+      directC4,criticalGap,spill,served,missing,loss,residual})
+  }
+  return out
+}
+
+const payload=JSON.parse(document.getElementById('inputs').textContent)
+const {input:I,presets:P}=payload
+const $=id=>document.getElementById(id), L=(zh,en)=>english?en:zh, put=(id,s)=>$(id).textContent=s
+const byId=k=>P.find(p=>p.key===k)
+const sum=(rows,k)=>rows.reduce((a,r)=>a+r[k],0)
+const fmt=(v,n=1)=>Number(v.toFixed(n)).toLocaleString('en-US',{maximumFractionDigits:n})
+const hh=h=>String(h).padStart(2,'0')+':00'
+const gap=v=>v>1e-6
+let english=new URLSearchParams(location.search).get('lang')==='en'
+const requested=new URLSearchParams(location.search).get('case')
+let key=byId(requested)?requested:'plan',u={...byId(key).params},day=1,hour=19,custom=false,hours,rows,days
+const bars=[
+  ['atomicLoad','#315571','微堆配额','E3 share'],['windLoad','#428c75','风电','Wind'],['pvLoad','#e8b248','光伏','Solar'],
+  ['gas','#b67548','燃气','Gas'],['discharge','#037886','共享放电','Shared'],['hospital','#8b5da2','医院放电','Hospital'],
+  ['buy','#8ba449','购入','Import'],['missing','#cc422e','缺电','Unserved']]
+function pressed(id,value){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===String(value))))}
+function buttons(id,values,onClick){
+  $(id).replaceChildren()
+  for(const [k,txt] of values){
+    const b=document.createElement('button');b.type='button';b.textContent=txt;b.dataset.k=k
+    b.onclick=()=>onClick(k);$(id).appendChild(b)
+  }
+}
+function choose(k){if(!byId(k))return;key=k;u={...byId(k).params};custom=false;day=['recovery','combined'].includes(k)?2:1;hour=k==='late'?17:k==='recovery'?0:19;sync();refresh()}
+function optionList(sel,choices){sel.replaceChildren();for(const [v,t]of choices){const el=document.createElement('option');el.value=String(v);el.textContent=t;sel.appendChild(el)}}
+function changes(){custom=Object.keys(u).some(k=>u[k]!==byId(key).params[k]);refresh()}
+function controls(){
+  const sliders=[
+   ['people',L('人口','Residents'),1000,2300,50,''],
+   ['other',L('非住宅负荷基数','Non-residential base'),500,1300,10,' kW'],
+   ['shift',L('两档各提前用电','Shift per hour'),0,200,10,' kWh'],
+   ['shared',L('G1 共享储能','G1 shared storage'),0,600,50,' kWh'],
+   ['reserve',L('C4 医院专储','C4 hospital storage'),0,600,50,' kWh'],
+   ['wind',L('三台风机合计出力','Combined wind output'),0,300,10,' kW'],
+   ['sun',L('光照系数','Solar multiplier'),0,110,5,'%']
+  ]
+  $('ranges').replaceChildren()
+  for(const [id,name,min,max,step,suffix]of sliders){
+    const label=document.createElement('label')
+    label.className='slider'
+    label.innerHTML='<span>'+name+'<output id="v_'+id+'" for="i_'+id+'"></output></span><input type="range" id="i_'+id+'" min="'+min+'" max="'+max+'" step="'+step+'">'
+    $('ranges').appendChild(label)
+    const el=$('i_'+id);el.setAttribute('aria-label',name)
+    el.oninput=()=>{u[id]=id==='wind'?Number(el.value)/3:Number(el.value);put('v_'+id,fmt(Number(el.value),0)+suffix);changes()}
+    el.dataset.suffix=suffix
+  }
+  $('options').replaceChildren()
+  const selects=[
+    ['fault',L('故障设定','Outage'),[
+      ['none',L('无故障','No outage')],['grid',L('G1 停运 18–22 时','G1 down 18:00–22:00')],
+      ['nuclear',L('E3 停供 18–22 时','E3 off 18:00–22:00')],['unlicensed',L('E3 全天无配额','No E3 share all day')]]],
+    ['tie',L('假设购电上限','Hypothetical import'),[[0,L('无协议，不购电','No agreement')],[100,'100 kW'],[220,'220 kW'],[350,'350 kW'],[500,'500 kW']]],
+    ['tieStart',L('互济开始时间','Import window'),[[17,'17:00–22:00'],[18,'18:00–22:00']]]
+  ]
+  for(const [id,name,opts]of selects){
+    const label=document.createElement('label');label.className='choice'
+    label.innerHTML=name+'<select id="i_'+id+'"></select>';$('options').appendChild(label)
+    const el=$('i_'+id);optionList(el,opts);el.onchange=()=>{u[id]=id==='fault'?el.value:Number(el.value);changes()}
+  }
+  const opts=[['switchOk',L('C4 可独立切换','C4 transfer works')],['recover',L('凌晨可用 E4 补医院专储','Gas may refill C4 before 06:00')],
+    ['roofOn',L('计入 S2 屋顶','Include the S2 roof')],['blue',L('改按 E2 蓝色投影估算','Use blue E2 area as a test')]]
+  for(const [id,name]of opts){
+    const label=document.createElement('label');label.className='opt'
+    label.innerHTML='<input type="checkbox" id="i_'+id+'">'+name;$('options').appendChild(label)
+    const el=$('i_'+id);el.onchange=()=>{u[id]=el.checked;changes()}
+  }
+}
+function sync(){
+  $('scenarios').value=key
+  for(const [k,v]of Object.entries(u)){
+    const el=$('i_'+k)
+    if(el.type==='checkbox'){el.checked=v;continue}
+    if(el.type==='range'){const n=k==='wind'?v*3:v;el.value=n;put('v_'+k,fmt(n,0)+el.dataset.suffix)}
+    else el.value=String(v)
+  }
+}
+function cards(values){$('metrics').innerHTML=values.map(([name,val,unit,cap,bad])=>'<div class="metric"><div>'+name+'</div><strong class="'+(bad?'alert':'')+'">'+val+' <small>'+unit+'</small></strong><div class="caption">'+cap+'</div></div>').join('')}
+function grid(id,cols,body){$(id).innerHTML='<thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+body.map(([cells,sel])=>'<tr class="'+(sel?'active':'')+'">'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>'}
+function alertNum(n,d=1){return '<b class="'+(gap(n)?'bad':'ok')+'">'+fmt(n,d)+'</b>'}
+function note(id,paragraphs){$(id).innerHTML=paragraphs.map(t=>'<p>'+t+'</p>').join('')}
+function chart(){
+  const svg=$('chart'),w=Math.max(275,Math.round(svg.clientWidth)),h=w<420?228:w<740?248:290
+  const left=w<420?39:47,right=9,top=22,y0=h-25,span=w-left-right,step=span/24
+  const ceiling=Math.ceil(Math.max(2100,...rows.map(x=>Math.max(x.need,x.baseline)))/500)*500
+  const yy=x=>y0-x/ceiling*(y0-top),xx=i=>left+(i+.5)*step
+  const pts=[]
+  svg.setAttribute('viewBox','0 0 '+w+' '+h)
+  svg.setAttribute('height',h)
+  svg.setAttribute('aria-label',L('按时段查看供电与缺口。下方滑块可切换小时。','Hourly supply and shortfall. Use the slider under the chart to change hour.'))
+  pts.push('<defs><pattern id="stripe" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="5" height="5" fill="#cc422e"/><rect width="1.35" height="5" fill="#e98870"/></pattern></defs>')
+  pts.push('<rect x="'+(xx(hour)-step/2)+'" y="4" width="'+step+'" height="'+(y0-4)+'" fill="#d6e7dc" rx="4"/>')
+  for(let n=0;n<=ceiling;n+=500){
+    pts.push('<path stroke="#d8e0db" d="M'+left+' '+yy(n)+'h'+span+'"/><text fill="#54706d" font-size="11" x="'+(left-6)+'" y="'+(yy(n)+4)+'" text-anchor="end">'+n+'</text>')
+  }
+  pts.push('<text fill="#54706d" font-size="11" x="'+(left-6)+'" y="10" text-anchor="end">kW</text>')
+  const before=[],after=[]
+  for(let i=0;i<24;i++){
+    const r=rows[i],cx=xx(i),bw=step*.75
+    let low=0
+    for(const [k,color]of bars){
+      if(r[k]<1e-7)continue
+      pts.push('<rect x="'+(cx-bw/2)+'" y="'+yy(low+r[k])+'" width="'+bw+'" height="'+(yy(low)-yy(low+r[k]))+'" fill="'+(k==='missing'?'url(#stripe)':color)+'"/>')
+      low+=r[k]
+    }
+    if(gap(r.missing))pts.push('<circle cx="'+cx+'" cy="'+(yy(r.need)-4)+'" r="2.8" stroke="white" stroke-width=".7" fill="#ae341c"/>')
+    if(i%(w<480?4:2)===0)pts.push('<text x="'+cx+'" y="'+(y0+17)+'" text-anchor="middle" font-size="11" fill="#54706d">'+String(i).padStart(2,'0')+'</text>')
+    before.push(cx+','+yy(r.baseline));after.push(cx+','+yy(r.need))
+  }
+  if(u.shift>0)pts.push('<polyline points="'+before.join(' ')+'" fill="none" stroke="#67746d" stroke-width="1.5" stroke-dasharray="4 3"/>')
+  pts.push('<polyline points="'+after.join(' ')+'" fill="none" stroke="#122e32" stroke-width="1.65" stroke-linejoin="round"/>')
+  pts.push('<circle r="4" cx="'+xx(hour)+'" cy="'+yy(rows[hour].need)+'" fill="#fffefa" stroke="#173939" stroke-width="2"/>')
+  svg.innerHTML=pts.join('')
+  svg.onclick=e=>{
+    const box=svg.getBoundingClientRect()
+    hour=Math.min(23,Math.max(0,Math.floor(((e.clientX-box.left)*w/box.width-left)/step)));inspect()
+  }
+}
+function inspect(){
+  $('hour').value=hour;put('selected',hh(hour));chart()
+  const r=rows[hour],ok=!gap(r.missing)
+  put('hourly',hh(hour)+' – '+hh(hour+1)+L(' 供电明细',' • dispatch'))
+  $('status').className=ok?'ok':'bad'
+  put('status',ok?L('本小时电力平衡','Hour balanced'):L('未供 ','Unserved ')+fmt(r.missing,2)+' kW')
+  const lines=[
+    [L('原始负荷','Original load'),r.baseline],[L('移峰后需求','Adjusted load'),r.need],
+    [L('风电直供','Wind to load'),r.windLoad],[L('光伏直供','PV to load'),r.pvLoad],
+    [L('微堆分配直供','E3 to load'),r.atomicLoad],[L('燃气直供','Gas to load'),r.gas],
+    [L('共享储能放电','Shared discharge'),r.discharge],[L('医院专储放电','C4 discharge'),r.hospital],
+    [L('互济输入','Imports'),r.buy],[L('已供负荷','Served load'),r.served],
+    [L('共享储能充电','Shared charge'),r.charge],[L('医院专储补电','C4 recharge'),r.refill],
+    [L('G1 通过量','G1 flow'),r.served-r.hospital+r.charge+r.refill],
+    [L('未利用出力','Curtailed power'),r.spill]]
+  $('ledger').innerHTML=lines.map(([name,n])=>'<div><span>'+name+'</span><b>'+fmt(n,2)+' kW</b></div>').join('')
+  put('snapshot',L('时段末，G1 共享余电 ','End of hour • Shared ')+fmt(r.stored,2)+' / '+u.shared+' kWh'+L('，C4 专储余电 ',' • C4 ')+fmt(r.protectedStore,2)+' / '+u.reserve+' kWh'+L('。其中 E4 补专储 ',' • Gas for C4 refill ')+fmt(r.gasRefill,2)+' kW'+L('。此时光伏可用 ',' • Available PV ')+fmt(r.pv,2)+' kW'+L('。','.') )
+  grid('data',[L('小时','Hour'),L('需求','Load'),L('三源直供','PV, wind, E3'),L('燃气直供','Gas'),L('购入','Imports'),L('共享放电','Shared out'),L('C4 放电','C4 out'),L('总缺口','Gap'),L('关键缺口','C4 gap')],
+    rows.map(r=>[[hh(r.hour),...[r.need,r.clean,r.gas,r.buy,r.discharge,r.hospital].map(n=>fmt(n,2)),alertNum(r.missing,2),alertNum(r.criticalGap,2)],r.hour===hour]))
+}
+function refresh(){
+  hours=trial(I,u,3)
+  days=[hours.slice(0,24),hours.slice(24,48),hours.slice(48,72)]
+  rows=days[day-1]
+  pressed('days',day);pressed('presets',custom?'':key)
+  $('i_tieStart').disabled=u.tie===0
+  put('caseName',(custom?L('自定 · ','Custom · '):'')+byId(key).label[Number(english)]+L(' · 第 ',' · Day ')+day+L(' 天',''))
+  const need=sum(rows,'need'),lost=sum(rows,'missing'),critical=sum(rows,'criticalGap')
+  const peak=rows.reduce((x,r)=>x.need>=r.need?x:r),bad=rows.filter(r=>gap(r.missing)),pv=(u.blue?I.groundBlue:I.ground)+(u.roofOn?I.roof:0)
+  const worst=Math.max(...rows.map(r=>r.missing))
+  cards([
+    [L('峰值需求','Peak load'),fmt(peak.need),'kW',hh(peak.hour)+L(' 起的一小时',' hourly mean')],
+    [L('19 时缺口','Gap at 19:00'),fmt(rows[19].missing,2),'kW',L('当日最大缺口 ','Worst gap ')+fmt(worst,2)+' kW',gap(rows[19].missing)],
+    [L('全城全天缺电','City energy gap'),fmt(lost,2),'kWh',bad.length+L(' 个时段供电不足',' hours short'),gap(lost)],
+    [L('C4 关键负荷缺电','Critical C4 gap'),fmt(critical,2),'kWh',L('已计入全城缺口','Included in city gap'),gap(critical)]])
+  $('story').className=gap(lost)?'warn':''
+  let msg=L('当日需求 ','Daily load ')+fmt(need,1)+' kWh'+L('，实供 ',' • served ')+fmt(need-lost,1)+' kWh'+L('。','.')
+  if(u.fault==='grid'){
+    msg+=L(' G1 每天 18–22 时中断。',' G1 trips daily from 18:00 to 22:00.')
+    if(!u.switchOk)msg+=L(' C4 切换失败，电池仍有电也无法送给医院。',' C4 cannot use its reserve when transfer fails.')
+    else msg+=L(' C4 专储交付 ',' C4 reserve delivers ')+fmt(sum(rows,'hospital'),2)+L(' / 240 kWh。仅保护关键负荷。',' / 240 kWh for essential loads only.')
+  } else if(u.fault==='unlicensed')msg+=L(' E3 全天按零计，未获批的场址不能当成稳定供电。',' No E3 output is assumed without a confirmed allocation.')
+  else if(gap(lost))msg+=L(' 首次缺电为 ',' First shortfall at ')+hh(bad[0].hour)+L('。光伏在 19 时出力为零。','. PV is zero at 19:00.')
+  else msg+=L(' 当日平衡取决于当前假设，仍需核对次日补能和故障。',' Balanced under these inputs. Test recharge and outages too.')
+  if(u.tie)msg+=L(' 购电仅为假设，今天需 ',' Hypothetical imports today total ')+fmt(sum(rows,'buy'),2)+' kWh.'
+  put('story',msg)
+  const usable=u.switchOk?Math.min(4*u.reserve/2,rows[18].cStart*I.eta,240):0
+  put('boundary',L('如果今天 18 时起断电 4 小时','If power fails for four hours at 18:00'))
+  put('storage',L('按 18 时实际余量和切换条件，医院专储可交付 ','Given the simulated reserve at 18:00 and the transfer setting, C4 could deliver ')+fmt(usable,2)+L(' / 240 kWh。专储起始满电需事先提供 ',' / 240 kWh. Precharging the initial reserve requires ')+fmt(u.reserve/I.eta,2)+L(' kWh，单列在试算开始前。',' kWh before this trial starts.'))
+  const backup=Math.max(0,worst)
+  put('fallback',u.fault==='grid'?L('G1 中断时，增加经 G1 购电的上限不能保供。要保障其他用户，须另核独立配电、关键负荷顺序及撤离预案。','Imports via G1 cannot bypass its failure. Other users need a separately verified feeder, load priorities and evacuation plans.'):
+    gap(backup)?L('若其余调度不变，还需最多 ','Keeping this dispatch unchanged would require up to ')+fmt(backup,2)+L(' kW 的可靠补给或相应限载。当天缺电合计 ',' kW of reliable additional supply or equivalent load cuts. Daily unserved energy totals ')+fmt(lost,2)+' kWh.':
+    u.fault==='none'?L('当前供电假设包括可用的 E3 配额。选择“E3 全天无配额”可测试项目尚未核准时的缺口。','The normal case assumes an E3 allocation. Choose “No E3 share all day” to test an unapproved project.'):
+    L('当前情景有余量时，仍须核实备用供应的合同和接入能力。','Verify reserve contracts and interconnection limits even when this case has spare capacity.'))
+  $('legend').innerHTML=bars.filter(([k])=>sum(rows,k)>1e-5||k==='missing').map(([,col,zh,en])=>'<span><i style="background:'+col+'"></i>'+L(zh,en)+'</span>').join('')+
+    '<span><i style="height:0;border-top:2px solid #122e32"></i>'+L('需求','Demand')+'</span>'+
+    (u.shift?'<span><i style="height:0;border-top:2px dashed #67746d"></i>'+L('移峰前','Before shift')+'</span>':'')
+  put('limits',L('光伏按 ','PV ')+fmt(pv,2)+' kWp'+L(' 计。共享和专储逆变功率分别为 ',' • Shared and C4 inverter limits ')+fmt(u.shared/2)+' / '+fmt(u.reserve/2)+L(' kW。互济也需经过 G1，尚无供电承诺。',' kW. Hypothetical imports also go through G1.'))
+  const compare=days.map((v,k)=>[[L('第 ','Day ')+(k+1)+L(' 天',''),fmt(sum(v,'need')),alertNum(sum(v,'missing'),2),
+    fmt(sum(v,'charge'),2),fmt(sum(v,'discharge'),2),fmt(v[23].stored,2),
+    fmt(v[18].cStart,2),fmt(sum(v,'refill'),2),fmt(v[23].protectedStore,2),alertNum(sum(v,'criticalGap'),2),fmt(sum(v,'loss'),2)],k===day-1])
+  grid('endings',[L('日','Day'),L('需求','Load'),L('缺口','Gap'),L('共享充入','Shared in'),L('共享放出','Shared out'),L('共享日末','Shared end'),L('C4 晚峰前','C4 at 18:00'),L('C4 补电','C4 in'),L('C4 日末','C4 end'),L('关键缺口','Critical gap'),L('充放损耗','Losses')],compare)
+  const steady=['stored','protectedStore'].every(k=>Math.abs(days[1][23][k]-days[2][23][k])<1e-5)
+  const shortage=sum(hours,'missing'),cr=sum(hours,'criticalGap')
+  let explanation=gap(cr)?L('三天内关键负荷供电不足。先查 G1、中断切换和专储补能。','C4 falls short over the three days. Check G1, transfer and recovery.'):
+     gap(shortage)?L('三天内医院关键负荷有保障，城市其他负荷仍有缺口。','Critical hospital loads are covered in this trial, but other loads are short.'):
+     L('三天内每小时都满足当前假设负荷。','Every hour of the three-day trial is served.')
+  explanation+=steady?L(' 第 2 天和第 3 天日末余电一致。',' Both stores end days 2 and 3 at the same levels.'):
+     L(' 第 2 天和第 3 天日末余电有变化，不能据此推定长期平衡。',' Storage levels still change between days 2 and 3. A lasting balance is unproven.')
+  if(u.recover)explanation+=L(' 三天内为专储额外使用 E4 电量 ',' Extra E4 electricity to recharge C4 over the trial totals ')+fmt(sum(hours,'gasRefill'),2)+' kWh.'
+  put('rollover',explanation)
+  inspect()
+}
+function language(){
+  document.documentElement.lang=english?'en':'zh-CN'
+  document.title='Silverville · '+L('银溪供电核算','Power balance')
+  put('tag',L('银溪平原  /  长边版   1∶1600','LONG RIVER  /  1:1600'))
+  put('get',L('下载当前 72 小时 CSV','Export 72 h CSV'))
+  put('lang',L('English','中文'))
+  put('headline',L('晚高峰的电从哪里来？','What powers the evening peak?'))
+  put('deck',L('600 户的课堂试算。对照 19 时的供需，再看连续三天后电池还剩多少电。','A classroom model for 600 homes. Compare supply and demand at 19:00, then check the batteries after three days.'))
+  put('selectLabel',L('载入完整情景','Load a scenario'))
+  optionList($('scenarios'),P.map(p=>[p.key,p.label[Number(english)]]))
+  buttons('presets',[['base',L('原始负荷','Initial load')],['shift',L('只移峰','Shift only')],['plan',L('建议方案','Proposed plan')],['outage',L('G1 停运','G1 outage')],['combined',L('停电叠加低风光','Outage + low renewables')],['recovery',L('补足医院专储','Refill hospital reserve')]],choose)
+  buttons('days',[1,2,3].map(d=>[d,L('第 ','Day ')+d+L(' 天','')]),n=>{day=n;refresh()})
+  put('powerTitle',L('小时平均功率   /   kW','HOURLY MEAN POWER   /   kW'))
+  put('hourHint',L('点柱形或拖动看数值','Select a bar or drag'))
+  $('hour').setAttribute('aria-label',L('查看小时','Hour of day'))
+  put('adjust',L('调整假设','Test inputs'))
+  put('reset',L('恢复此情景','Reset case'))
+  put('balanceTitle',L('电池每天不清零','Batteries carry over overnight'))
+  put('balanceHint',L('电量单位 kWh，余电为电池内部存量','kWh • end values are energy inside the stores'))
+  put('proofTitle',L('为什么要同时移峰和储能？','Why shift load and store energy?'))
+  put('proof',L('以下采用固定假设。19 时原需求为 600 × 0.85 + 1,650 × 0.4 + 830 = 2,000 kW。风电 100 + 光伏 0 + 微堆 800 + 燃气 950 = 1,850 kW，差 150 kW。建议 B1 市集与办公园区先核实能否把 18、19 时各 100 kWh 的冷负荷提前到 12、13 时。','Fixed trial at 19:00. Demand is 600 × 0.85 + 1,650 × 0.4 + 830 = 2,000 kW. Wind 100 + PV 0 + E3 800 + gas 950 = 1,850 kW, leaving 150 kW unmet. B1 and office operators should verify whether 100 kWh of cooling per hour can shift from 18:00 and 19:00 to noon and 13:00.'))
+  grid('coverage',[L('固定试算','Fixed case'),L('19 时缺 kW','19:00 gap kW'),L('日缺 kWh','Daily gap kWh')],
+      ['base','shift','shared','plan'].map(k=>{const t=trial(I,byId(k).params,1);return [[byId(k).label[Number(english)],alertNum(t[19].missing,2),alertNum(sum(t,'missing'),2)],k==='plan']}))
+  put('reserveTitle',L('连续停电时，医院能撑多久？','Can C4 survive repeated outages?'))
+  note('reserveNote',[
+    L('医院关键回路假设为 60 kW，已计入总需求。连续 4 小时需交付 240 kWh，考虑放电损耗后，至少要预存 253 kWh。','A 60 kW essential circuit is already part of demand. Four hours need 240 kWh delivered, or at least 253 kWh stored after allowing for discharge losses.'),
+    L('若无风、光照只有 20% 且 G1 每晚中断，满电 300 kWh 专储能保首夜。仅靠剩余出力回充，第二夜关键负荷缺 112.15 kWh。','With calm air, 20% sun and G1 down each evening, a full 300 kWh reserve covers night one. Recharging from surplus alone leaves 112.15 kWh of essential demand unmet on night two.'),
+    L('在此情景下让 G1 修复后于凌晨 0–6 时用 E4 的空余电功率补电，第二天需额外 266.67 kWh 燃气发电。只保护关键回路，仍需核实独立切换、消防、燃料和检修。','In that trial, use spare E4 generation from midnight to 06:00 after G1 recovers. Day two takes 266.67 kWh of extra gas generation. Only essential circuits are protected. Verify switching, fire safety, fuel and maintenance.'),
+    L('以上比较为固定试算，切换上方情景可复核。','These are fixed trials. Load the scenarios above to reproduce them.')])
+  put('boardTitle',L('对照沙盘上的四类能源','Four energy sources on the board'))
+  put('mix',L('取项目书列出的太阳能、核能和天然气，加上风能。S2 屋顶与 E2 同属太阳能。G1 只承担配电，电池只转移电量。','Three sources from the assignment list are solar, nuclear and natural gas. Wind is the additional renewable source. S2 and E2 both use solar. G1 distributes power and batteries shift delivery in time.'))
+  const sites=[
+   [L('E1 · 三台风机','E1 · Three turbines'),
+    L('一件底座承载三台风机。模型设定为南风，机头朝南。假设每台额定 100 kW，通常情景合计取 100 kW。实际出力要看测风、叶轮、尾流和检修条件。','One base carries three turbines facing the assumed southerly wind. The model assigns 100 kW rated per unit and 100 kW combined in the reference day. Wind records, rotors, wake and maintenance remain unverified.')],
+   [L('E2 与 S2 · 地面和屋顶光伏','E2 and S2 · Ground and rooftop PV'),
+    L('E2 底座 28.125 × 16.875 mm，按比例为 1,215 m²。按假设覆盖率 28% 和 0.20 kWp/m² 得 68.04 kWp。S2 初中三排蓝色顶面水平投影为 144 m²，再计 28.8 kWp。合计 96.84 kWp。','E2 measures 28.125 × 16.875 mm, equivalent to 1,215 m². At 28% coverage and 0.20 kWp/m², that gives 68.04 kWp. Three blue roof rows at middle school S2 project to 144 m², adding 28.8 kWp for a total of 96.84 kWp.')],
+   [L('E3 · 微型核电候选点','E3 · Candidate microreactor site'),
+    L('800 kW 是假设分配给城区的净电功率。未核准时选“E3 全天无配额”。仅凭靠水的位置无法核定冷却、洪水风险、应急规划或许可。','The 800 kW share is hypothetical net power. Choose “No E3 share all day” if unapproved. Proximity to water does not establish adequate cooling, flood safety, emergency planning or licensing.')],
+   [L('E4 · 天然气热电联产','E4 · Gas combined heat and power'),
+    L('假设净电上限 950 kW，补足其他电源不足。E4 的余热单列，B3、医院的供回水、热需求和损失尚未核实，不在电量里另计。增加燃气发电需要另核燃料、排放和费用。','A net 950 kW electrical ceiling covers residual demand. Recovered heat is separate. B3 and hospital heat demand, return lines and losses remain unverified. Any extra gas generation requires fuel, emissions and cost checks.')],
+   [L('G1 与 C4 · 供电和隔离','G1 and C4 · Delivery and isolation'),
+    L('四类电源通过 G1 的假设 2,500 kW 配电上限供给负荷。G1 共享储能与 C4 专储各按 300 kWh、150 kW 预留，分开计量。仅 C4 关键回路允许在 G1 断电时独立切换。设备位置和消防间距须另核。','All four sources use a 2,500 kW G1 delivery limit. G1 and C4 each have a proposed 300 kWh, 150 kW store with separate accounts. Only the C4 essential circuit may transfer independently during a G1 outage. Siting and fire clearances need review.')],
+   [L('扩建条件 · 先核峰值，再签互济','Before expansion · Test the timing of imports'),
+    L('按建议方案增至 2,050 人，全天还缺 494.21 kWh。若互济上限 220 kW，只从 18 时开始仍缺 4.88 kWh。提前至 17 时且持续至 22 时才可补足这一情景。无已签协议，不能按现有可靠容量计入。','At 2,050 residents the proposed plan still lacks 494.21 kWh. A hypothetical 220 kW import limit starting at 18:00 leaves 4.88 kWh unmet. Starting at 17:00 and continuing until 22:00 covers this case. There is no signed agreement.')]
+  ]
+  $('sites').innerHTML=sites.map(([title,s])=>'<div><h3>'+title+'</h3><p>'+s+'</p></div>').join('')
+  const role={E1:L('风机机头朝南','Wind turbines facing south'),E2:L('光伏低边朝南','Ground PV sloping south'),E3:L('候选场址','Candidate site'),E4:L('燃气热电联产','Gas CHP'),G1:L('配电与共用储能预留','Distribution and proposed shared store'),C4:L('医院专用储能预留','Proposed hospital reserve'),S2:L('初中屋顶','Middle school roof')}
+  grid('positions',[L('件号','ID'),L('定位','Feature'),'X (mm)','Y (mm)',L('摆位角度','Rotation')],Object.entries(I.positions).map(([k,v])=>[[k,role[k],fmt(v.xMm,2),fmt(v.yMm,2),fmt(v.ccwDeg,2)+'°'],false]))
+  put('origin',L('从 760 × 570 mm 有效图幅左上角量到印件中心。X 向右，Y 向下，摆位角从图右逆时针量。正南在图右略偏上。','Measure from the top left of the 760 × 570 mm drawing to each model centre. X points right and Y down. Rotation is counterclockwise from right. South points slightly above the right edge.'))
+  put('method',L('核对公式、假设和限制','Equations, assumptions and limitations'))
+  note('math',[
+   L('图上可核查的量为 200 户独栋、100 户联排、300 户公寓和各件尺寸。1 mm 相当于 1.6 m。按每户 4、2.5、2 人假设，共 1,650 人。','The board shows 200 detached homes, 100 row homes, 300 apartments and the measured part dimensions. One millimetre represents 1.6 m. Assuming 4, 2.5 and 2 people per unit gives 1,650 residents.'),
+   L('每小时原负荷 = (600 × 0.85 + 人数 × 0.4) × 住宅系数 + 非住宅基数 × 公共系数。基准非住宅为 830 kW。可调额度限制在原 18 时、19 时各档需求的 25% 以内。','Original hourly load = (600 × 0.85 + people × 0.4) × home factor + other base × civic factor. Other demand starts at 830 kW. Each shifted amount is capped at 25% of each donor hour.'),
+   L('E2 的低边朝南。主算例按场地覆盖率计算。“蓝色投影”测试改用 784.08 m² × 0.20 kWp/m²。两种口径互斥。S3 高中与旧版五片光伏地不计，公交亭光伏仅作自用。无逐时遮挡、气象和逆变器实测，不能年化。','E2 slopes south. The main estimate uses site coverage. The alternative uses 784.08 m² of blue projection × 0.20 kWp/m² instead. S3 and older ground arrays are excluded. Shelters serve themselves. No hourly shading, weather or inverter measurements support annual extrapolation.'),
+   L('供电次序为可用光伏、风电、微堆配额、燃气、共享放电、假设互济。G1 中断时，上述通路全部停用。图中柱形为实际送到负荷的功率和未供部分，充电、弃电与未利用的发电能力单列。','Order of supply is PV, wind, E3, gas, shared discharge, then possible imports. G1 failure interrupts all those paths. Bars stack delivery to loads plus unserved demand. Charging and unused output are tracked separately.'),
+   L('单程效率 η = √0.90。下一时段余电 = 上时段余电 + 充电 × η − 放电 ÷ η。共享从空开始，专储预充满。每组逆变器功率上限为容量除以 2 小时。优先用余电补专储，再补共享。停运时段每天重复，跨日保持余电。','Each direction uses η = √0.90. Next stored energy = previous energy + charge × η − discharge ÷ η. Shared storage starts empty. C4 starts full. Each inverter limit is capacity divided by two hours. Surplus charges C4 first. Outages repeat daily and stored energy carries over.'),
+   L('模型按一小时平均交流功率试算。没有模拟线路潮流、爬坡、备用切换时延、老化、热网损耗或真实场址审批。结果可用于课堂比较，不可直接据此建设。','This is an hourly AC balance. It omits feeder flows, ramp rates, transfer delays, ageing, heat network losses and site approvals. Use it for classroom comparisons only.')])
+  put('hourTitle',L('逐小时查看所选日的供电账，单位 kW','Selected-day hourly dispatch in kW'))
+  put('sourceTitle',L('现实案例与查证入口','Real-world examples to check'))
+  put('sourceCaution',L('取自项目原有文献表。案例只用于查证思路，不能证明本站功率、储能时长或购电额度。点击原始文献时需联网。','From the project bibliography. These examples illustrate methods. Local capacity, backup time and contracts require separate verification. Opening a source requires a connection.'))
+  const topics={storage:L('核对功率与容量','Power and capacity'),shift:L('制冷移峰','Shifting cooling loads'),hospital:L('应急微电网','Emergency microgrids'),trade:L('互济合同','Purchase agreements')}
+  $('sources').replaceChildren()
+  for(const r of I.references){
+    const li=document.createElement('li'),a=document.createElement('a')
+    li.append(topics[r.topic]+' · ');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=r.cite
+    li.append(a);$('sources').appendChild(li)
+  }
+  note('refs',[
+    L('核算来源与适用范围','Sources and scope'),
+    L('银溪平原项目组（2026）。1∶1600 长边版模型与件号表 [3D 打印模型及数据]。Parts.csv 与 E2、S2、S3 的 3MF 分色面。','Silverville project team. (2026). Long River 1:1600 parts and model [3D files and inventory]. Parts.csv and E2, S2, S3 material volumes.'),
+    L('银溪平原项目组（2026）。负荷与电力试算 [课堂假设]。live/board/phase1/living.mjs 与 power.mjs。仅沿用曲线及负荷假设。','Silverville project team. (2026). Demand and dispatch trials [Classroom assumptions]. live/board/phase1/living.mjs and power.mjs. Only assumptions and profiles carry over.'),
+    L('银溪平原项目组（2026）。1∶1600 规划审查，表 06 [情景数据]。本页用于核算与复述练习。正式展示须另核科学资料及 APA 引用。','Silverville project team. (2026). Planning review, Table 06 [Scenario data]. This tool supports calculations and practice. Check scientific claims and APA references before presenting.')])
+  controls();sync();refresh()
+}
+$('lang').onclick=()=>{english=!english;language()}
+$('scenarios').onchange=e=>choose(e.target.value)
+$('reset').onclick=()=>choose(key)
+$('hour').oninput=e=>{hour=+e.target.value;inspect()}
+$('get').onclick=()=>{
+   const keys=Object.keys(hours[0])
+   const metadata=Object.keys(u)
+   const titles=keys.map(k=>['day','hour'].includes(k)?k:k+(['start','stored','cStart','protectedStore','loss','residual'].includes(k)?'_kWh':'_kW'))
+   const csv=[['case',...metadata.map(k=>'setting_'+k),...titles].join(','),...hours.map(r=>[custom?'custom':key,...metadata.map(k=>u[k]),...keys.map(k=>+r[k].toFixed(8))].join(','))].join('\r\n')
+   const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))
+   const a=document.createElement('a');a.href=url;a.download='Silverville-1600-'+(custom?'custom':key)+'-72h.csv';a.click()
+   setTimeout(()=>URL.revokeObjectURL(url),6000)
+}
+window.addEventListener('resize',()=>requestAnimationFrame(chart))
+language()
+</script></body></html>

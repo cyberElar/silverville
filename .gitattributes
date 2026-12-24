@@ -25,3 +25,15 @@ output/Silverville-Ultra-Print/**/*.stl binary
 output/Silverville-Ultra-Print/**/*.pdf binary
 output/Silverville-Ultra-Print/**/*.zip binary
 output/Silverville-Ultra-Print/**/*.csv text eol=crlf
+output/Silverville-Print-1600/*.html -text -diff
+output/Silverville-Print-1600/Planning/*.html -text -diff
+output/Silverville-Print-1600/Planning/*.json -text whitespace=cr-at-eol
+output/Silverville-Print-1600/**/*.jpg binary
+output/Silverville-Print-1600/**/*.png binary
+output/Silverville-Print-1600/*.blend binary
+output/Silverville-Print-1600/*.xlsx binary
+output/Silverville-Print-1600/**/*.3mf binary
+output/Silverville-Print-1600/**/*.stl binary
+output/Silverville-Print-1600/**/*.pdf binary
+output/Silverville-Print-1600/**/*.zip binary
+output/Silverville-Print-1600/**/*.csv text eol=crlf
